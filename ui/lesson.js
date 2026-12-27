@@ -2,7 +2,7 @@
 
 import { t, getLang, tLang } from './i18n.js';
 import { speak, isSoundEnabled } from './audio.js';
-import { markBeat, markComplete } from './progress.js';
+import { markBeat, markComplete, isComplete } from './progress.js';
 import { celebrate } from './celebrate.js';
 
 const BEATS = [
@@ -21,6 +21,8 @@ let _mountId     = 0;      // nonce — cancels stale async sketch mounts
 let _available   = null;   // Set of lesson ids that actually have content
 let _worlds      = null;   // worlds.json (cached) — for the Aha payoff's world colour
 let _worldColor  = null;   // current lesson's world colour
+let _params      = {};     // live slider values — survive beat and language changes
+let _checksDone  = new Set();   // indices of this lesson's finished checks
 
 export function getLessonIdFromURL() {
   return new URLSearchParams(window.location.search).get('lesson');
@@ -38,6 +40,11 @@ export async function loadLesson(id) {
   _lesson = await res.json();
   _worldColor = (_worlds.find(w => w.id === _lesson.world) || {}).color || null;
   _beat   = 0;
+  _params = {};
+  for (const [key, ctrl] of Object.entries(_lesson.controls || {})) {
+    if (ctrl.default !== undefined) _params[key] = ctrl.default;
+  }
+  _checksDone = new Set();
   _renderAll();
 
   // Re-render on language change; update sketch lang param instead of remounting.
@@ -91,10 +98,12 @@ function _renderBeatNav() {
   if (!nav) return;
 
   nav.innerHTML = BEATS.map((b, i) => {
-    const cls = i === _beat ? 'is-active' : i < _beat ? 'is-done' : '';
+    // A skipped check must not earn a tick just because the learner moved past it.
+    const done = i < _beat && (b.id !== 'check' || _isLessonDone());
+    const cls = i === _beat ? 'is-active' : done ? 'is-done' : '';
     return `
       <button class="beat-dot ${cls}" data-beat="${i}" aria-label="${t('beats.' + b.id)}">
-        <span class="beat-dot-pip">${i < _beat ? '✓' : i + 1}</span>
+        <span class="beat-dot-pip">${done ? '✓' : i + 1}</span>
         <span class="beat-dot-label">${t('beats.' + b.id)}</span>
       </button>
     `;
@@ -128,10 +137,17 @@ function _goToBeat(idx) {
   _renderBeatNav();
   _renderBeat();
   _renderControls();
-  if (_lesson) {
-    if (idx === BEATS.length - 1) markComplete(_lesson.id);
-    else markBeat(_lesson.id, idx);
-  }
+  if (_lesson) markBeat(_lesson.id, idx);
+}
+
+// A lesson is complete once every check is finished — never by paging to the end.
+function _isLessonDone() {
+  return isComplete(_lesson.id) || _lesson.checks.length === 0;
+}
+
+function _checkDone(ci) {
+  _checksDone.add(ci);
+  if (_checksDone.size >= _lesson.checks.length) markComplete(_lesson.id);
 }
 
 // ── Beat content ───────────────────────────────────────────────────────────────
@@ -161,7 +177,12 @@ function _renderBeat() {
   if (beatId === 'aha') celebrate({ colors: _worldColor ? [_worldColor] : undefined });
   if (beatId === 'play' && _lesson.visualizer) _mountSketch();
   if (beatId === 'check') _wireCheckInteraction(container);
-  if (beatId === 'connect') _wireConnectShare(container);
+  if (beatId === 'play') _wireSliders(container);
+  if (beatId === 'connect') {
+    _wireConnectShare(container);
+    container.querySelector('#connect-check')?.addEventListener('click', () =>
+      _goToBeat(BEATS.findIndex(b => b.id === 'check')));
+  }
 }
 
 // Connect beat: a shareable, code-rendered, always-bilingual "aha" card —
@@ -196,6 +217,97 @@ function _wireConnectShare(container) {
   });
 }
 
+// ── Per-lesson pictures (Hook + Aha) ───────────────────────────────────────────
+// Declared in the lesson JSON as `visuals: { hook, aha }`; a lesson without one
+// shows no picture rather than somebody else's.
+//   { type: 'beads', count }          objects matched one-to-one with numbers
+//   { type: 'count', count }          "5 = ●●●●●"
+//   { type: 'equation', text }        one big line of maths
+//   { type: 'line', min, max, marks } a small number line with marked points
+function _visualHTML(v) {
+  switch (v?.type) {
+    case 'beads': return `
+      <div class="beat-illustration hook-illustration" aria-hidden="true">
+        <div class="hook-units">
+          ${Array.from({ length: v.count }, (_, i) => `
+            <div class="hook-unit" style="--delay:${(i * 0.1).toFixed(2)}s">
+              <span class="hook-token"></span>
+              <span class="hook-link"></span>
+              <span class="hook-num">${i + 1}</span>
+            </div>`).join('')}
+        </div>
+      </div>`;
+    case 'count': return `
+      <div class="aha-reveal" aria-hidden="true">
+        <div class="aha-number">${v.count}</div>
+        <div class="aha-equals">=</div>
+        <div class="aha-items">${'<span>●</span>'.repeat(v.count)}</div>
+      </div>`;
+    case 'equation': return `
+      <div class="aha-reveal" aria-hidden="true">
+        <div class="visual-equation">${v.text}</div>
+      </div>`;
+    case 'line': return `<div class="aha-reveal" aria-hidden="true">${_lineSVG(v)}</div>`;
+    default: return '';
+  }
+}
+
+function _lineSVG({ min, max, marks }) {
+  const W = 340, y = 46, pad = 22;
+  const x = n => pad + ((n - min) / (max - min)) * (W - pad * 2);
+  const label = n => (n < 0 ? `−${-n}` : `${n}`);
+  const ticks = Array.from({ length: max - min + 1 }, (_, i) => min + i);
+  return `
+    <svg class="visual-line" viewBox="0 0 ${W} 86">
+      <line class="vl-axis" x1="6" y1="${y}" x2="${W - 6}" y2="${y}"/>
+      ${ticks.map(n => `<line class="vl-axis" x1="${x(n)}" y1="${y - 5}" x2="${x(n)}" y2="${y + 5}"/>`).join('')}
+      ${marks.filter(n => n !== 0).map(n =>
+        `<line class="vl-span" x1="${x(0)}" y1="${y}" x2="${x(n)}" y2="${y}"/>`).join('')}
+      <circle class="vl-zero" cx="${x(0)}" cy="${y}" r="6"/>
+      <text class="vl-text" x="${x(0)}" y="${y + 28}">0</text>
+      ${marks.filter(n => n !== 0).map(n => `
+        <circle class="vl-mark" cx="${x(n)}" cy="${y}" r="9"/>
+        <text class="vl-text vl-text-mark" x="${x(n)}" y="${y - 18}">${label(n)}</text>`).join('')}
+    </svg>`;
+}
+
+// ── Play-beat sliders ──────────────────────────────────────────────────────────
+
+const _sliderText = (ctrl, value) =>
+  ctrl.unit === 'percent' ? `${Math.round(value * 100)}%` : value < 0 ? `−${-value}` : `${value}`;
+
+function _slidersHTML() {
+  const ranges = Object.entries(_lesson.controls || {}).filter(([, c]) => c.type === 'range');
+  if (!ranges.length) return '';
+  return `
+    <div class="play-sliders">
+      ${ranges.map(([key, c]) => `
+        <div class="play-slider">
+          <div class="play-slider-head">
+            <label for="ctl-${key}">${t(c.label)}</label>
+            <output for="ctl-${key}" id="ctl-${key}-val">${_sliderText(c, _params[key])}</output>
+          </div>
+          <input type="range" id="ctl-${key}" data-control="${key}"
+                 min="${c.min}" max="${c.max}" step="${c.step ?? 1}" value="${_params[key]}"
+                 aria-valuetext="${_sliderText(c, _params[key])}">
+        </div>`).join('')}
+    </div>`;
+}
+
+function _wireSliders(container) {
+  container.querySelectorAll('[data-control]').forEach(input => {
+    const key  = input.dataset.control;
+    const ctrl = _lesson.controls[key];
+    input.addEventListener('input', () => {
+      _params[key] = parseFloat(input.value);
+      const text = _sliderText(ctrl, _params[key]);
+      container.querySelector(`#ctl-${key}-val`).textContent = text;
+      input.setAttribute('aria-valuetext', text);
+      _sketch?.setParam(key, _params[key]);
+    });
+  });
+}
+
 // ── Beat HTML templates ────────────────────────────────────────────────────────
 
 function _beatHTML(beat) {
@@ -220,16 +332,7 @@ function _beatHTML(beat) {
         <h2 class="beat-title" data-i18n="${i18n.hook_title}">${t(i18n.hook_title)}</h2>
         <p class="beat-body" data-i18n="${i18n.hook_body}">${t(i18n.hook_body)}</p>
         ${audioBtn(i18n.hook_body)}
-        <div class="beat-illustration hook-illustration" aria-hidden="true">
-          <div class="hook-units">
-            ${[1, 2, 3, 4, 5].map((n, i) => `
-              <div class="hook-unit" style="--delay:${(i * 0.1).toFixed(2)}s">
-                <span class="hook-token"></span>
-                <span class="hook-link"></span>
-                <span class="hook-num">${n}</span>
-              </div>`).join('')}
-          </div>
-        </div>
+        ${_visualHTML(lesson.visuals?.hook)}
       </div>`;
 
     case 'play': return `
@@ -242,6 +345,7 @@ function _beatHTML(beat) {
         <p class="beat-body" data-i18n="${i18n.play_instruction}">${t(i18n.play_instruction)}</p>
         ${audioBtn(i18n.play_instruction)}
         <div class="sketch-wrap" id="sketch-wrap"></div>
+        ${_slidersHTML()}
       </div>`;
 
     case 'aha': return `
@@ -253,13 +357,7 @@ function _beatHTML(beat) {
         <h2 class="beat-title" data-i18n="${i18n.aha_title}">${t(i18n.aha_title)}</h2>
         <p class="beat-body" data-i18n="${i18n.aha_body}">${t(i18n.aha_body)}</p>
         ${audioBtn(i18n.aha_body)}
-        <div class="aha-reveal">
-          <div class="aha-number">5</div>
-          <div class="aha-equals">=</div>
-          <div class="aha-items">
-            <span>●</span><span>●</span><span>●</span><span>●</span><span>●</span>
-          </div>
-        </div>
+        ${_visualHTML(lesson.visuals?.aha)}
         <div class="mascot-guide" aria-live="polite">
           <img class="mascot-char" src="assets/mascot.svg" alt="" aria-hidden="true" width="46" height="46">
 
@@ -287,13 +385,21 @@ function _beatHTML(beat) {
         </div>
       </div>`;
 
-    case 'connect': return `
+    case 'connect': {
+      const done     = _isLessonDone();
+      const titleKey = done ? 'ui.connect_title' : 'ui.connect_title_pending';
+      return `
       <div class="beat-card beat-connect">
         <div class="beat-eyebrow">
           <span class="beat-name">${t('beats.connect')}</span>
           <span class="beat-sub"> · ${t('beats.connect_sub')}</span>
         </div>
-        <h2 class="beat-title" data-i18n="ui.connect_title">${t('ui.connect_title')}</h2>
+        <h2 class="beat-title" data-i18n="${titleKey}">${t(titleKey)}</h2>
+        ${done ? '' : `
+        <div class="check-pending">
+          <p>${t('ui.check_pending')}</p>
+          <button class="connect-btn connect-next" type="button" id="connect-check">${t('ui.check_go')}</button>
+        </div>`}
         <p class="beat-body" data-i18n="${i18n.connect_body}">${t(i18n.connect_body)}</p>
         ${audioBtn(i18n.connect_body)}
         <div class="connect-actions">
@@ -311,6 +417,7 @@ function _beatHTML(beat) {
           <button class="connect-btn connect-share" type="button" id="connect-share">${t('ui.share_aha')}</button>
         </div>
       </div>`;
+    }
 
     default:
       return `<div class="beat-card"><p>${beat}</p></div>`;
@@ -334,14 +441,8 @@ async function _mountSketch() {
   const freshWrap = document.getElementById('sketch-wrap');
   if (!freshWrap) return;
 
-  const initParams = { lang: getLang() };
-  if (_lesson.controls) {
-    for (const [key, ctrl] of Object.entries(_lesson.controls)) {
-      if (ctrl.default !== undefined) initParams[key] = ctrl.default;
-    }
-  }
   _sketch = mountSketch(freshWrap, viz, {
-    params:      initParams,
+    params:      { ..._params, lang: getLang() },
     aspectRatio: 16 / 9,
   });
 }
@@ -398,6 +499,7 @@ function _wireTapCount(ci) {
       if (tapped >= target && success) {
         success.hidden = false;
         success.classList.add('pop-in');
+        _checkDone(ci);
       }
     });
   });
@@ -416,7 +518,7 @@ async function _wireSceneCount(taskEl, ci) {
   try {
     const { mountSceneCount } = await import('./scene-count.js');
     if (!document.body.contains(mount)) return;   // beat changed while loading
-    _sceneHandle = await mountSceneCount(mount, sceneId, {});
+    _sceneHandle = await mountSceneCount(mount, sceneId, { onComplete: () => _checkDone(ci) });
   } catch {
     _sceneFallback(mount, ci);
   }

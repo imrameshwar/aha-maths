@@ -6,6 +6,14 @@
   "tiers": ["beginner", "explorer", "deep"],
   "default_tier": "beginner",
   "visualizer": "area-of-circle",
+  "visuals": {
+    "hook": { "type": "equation", "text": "πr² = ?" },
+    "aha": { "type": "equation", "text": "πr × r = πr²" }
+  },
+  "controls": {
+    "slices": { "type": "range", "min": 8, "max": 256, "step": 2, "default": 64, "label": "control.slices" },
+    "unroll": { "type": "range", "min": 0, "max": 1, "step": 0.01, "default": 0, "unit": "percent", "label": "control.unroll" }
+  },
   "i18n": {
     "title":            "lesson.circle_area.title",
     "subtitle":         "lesson.circle_area.subtitle",

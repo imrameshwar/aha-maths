@@ -6,6 +6,10 @@
   "tiers": ["beginner", "explorer", "deep"],
   "default_tier": "beginner",
   "visualizer": "pythagoras-theorem",
+  "visuals": {
+    "hook": { "type": "equation", "text": "3² + 4² = 5²" },
+    "aha": { "type": "equation", "text": "9 + 16 = 25" }
+  },
   "i18n": {
     "title":            "lesson.pythagoras.title",
     "subtitle":         "lesson.pythagoras.subtitle",
@@ -22,7 +26,7 @@
   "checks": [
     {
       "type": "tap-count",
-      "count": 5,
+      "count": 9,
       "i18n": { "prompt": "lesson.pythagoras.check_q1.prompt" }
     }
   ],

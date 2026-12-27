@@ -1,7 +1,7 @@
 // sw.js — Service Worker for offline support.
 // Strategy: cache-first for static assets, network-first for JSON data.
 
-const CACHE = 'am-v40';
+const CACHE = 'am-v41';
 const SHELL = [
   './',
   'index.html',
@@ -76,7 +76,7 @@ const SHELL = [
   'content/lessons/2-01-addition.json',
   'content/lessons/4-04-circle-area.json',
   'content/lessons/5-04-pythagoras.json',
-  'visualizers/counting-dots.js',
+  'visualizers/counting.js',
   'visualizers/place-value.js',
   'visualizers/number-line.js',
   'visualizers/addition.js',

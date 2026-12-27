@@ -1,5 +1,9 @@
 {
+  "control": {"count": "Number", "position": "Position", "group_a": "First group", "group_b": "Second group", "slices": "Slices", "unroll": "Unroll"},
   "ui": {
+    "connect_title_pending": "Almost there!",
+    "check_pending": "One quick check is left. Finish it to complete this lesson.",
+    "check_go": "Do the check",
     "aha_maths": "Aha Maths",
     "settings": "Settings",
     "language": "Language",
@@ -218,7 +222,7 @@
       },
       "play": {
         "title":       "Slice and unroll",
-        "instruction": "Watch the circle slice into wedges and unroll into a rectangle. More slices = closer to a perfect rectangle. The formula lives inside this shape!"
+        "instruction": "Slide \"Unroll\" to open the circle into a rectangle. Then add more slices. More slices = closer to a perfect rectangle. The formula lives inside this shape!"
       },
       "aha": {
         "title": "A circle IS a rectangle in disguise!",
@@ -251,7 +255,7 @@
         "body":  "9+1 doesn't create a new digit — it CARRIES. Ones reset to 0, and tens gets 1. The SAME 10 digits (0–9) describe every number ever, because the column they're in multiplies their value."
       },
       "check": { "title": "Let's make sure!" },
-      "check_q1": { "prompt": "Set the slider to 14. How many full tens do you see? Tap once for each." },
+      "check_q1": { "prompt": "How many full tens are there in 14? Tap once for each." },
       "connect": {
         "body":       "Place value is why 2, 22, and 222 look similar but mean completely different things. Next: what if all numbers had a home on a line?",
         "next_label": "Next: The Number Line →"
@@ -342,7 +346,7 @@
         "title": "Let's make sure!"
       },
       "check_q1": {
-        "prompt": "In a 3-4-5 triangle: tap 5 times to count the extra cells that c² has over a² alone."
+        "prompt": "In a 3-4-5 triangle, c² has 25 cells and b² (4×4) has 16. Tap the 9 extra cells. They are exactly a² (3×3)!"
       },
       "connect": {
         "body":       "Pythagoras works in navigation, architecture, and even your phone's GPS. Next: how do we read patterns from graphs?",

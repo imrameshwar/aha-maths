@@ -6,9 +6,13 @@
   "tiers": ["beginner", "explorer", "deep"],
   "default_tier": "beginner",
   "visualizer": "addition",
+  "visuals": {
+    "hook": { "type": "equation", "text": "3 + 4 = ?" },
+    "aha": { "type": "equation", "text": "3 + 4 = 4 + 3" }
+  },
   "controls": {
-    "a": { "type": "range", "min": 1, "max": 9, "default": 3 },
-    "b": { "type": "range", "min": 1, "max": 9, "default": 4 }
+    "a": { "type": "range", "min": 1, "max": 9, "default": 3, "label": "control.group_a" },
+    "b": { "type": "range", "min": 1, "max": 9, "default": 4, "label": "control.group_b" }
   },
   "i18n": {
     "title":              "lesson.addition.title",

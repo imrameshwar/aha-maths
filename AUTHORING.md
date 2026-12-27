@@ -30,8 +30,12 @@ Create `content/lessons/<id>.json`:
   "default_tier": "beginner",
   "visualizer": "multiplication",
   "controls": {
-    "a": { "type": "range", "min": 1, "max": 9, "default": 3 },
-    "b": { "type": "range", "min": 1, "max": 9, "default": 4 }
+    "a": { "type": "range", "min": 1, "max": 9, "default": 3, "label": "control.rows" },
+    "b": { "type": "range", "min": 1, "max": 9, "default": 4, "label": "control.cols" }
+  },
+  "visuals": {
+    "hook": { "type": "equation", "text": "3 × 4 = ?" },
+    "aha":  { "type": "equation", "text": "3 × 4 = 4 × 3" }
   },
   "i18n": {
     "title":              "lesson.multiplication.title",
@@ -61,8 +65,14 @@ Create `content/lessons/<id>.json`:
 
 **Key fields:**
 - `visualizer` — must match a file in `visualizers/`
-- `controls` — exposed as sliders in the Play beat; synced to the p5 sketch
-- `checks` — array of interactive challenges for the Check beat
+- `controls` — exposed as sliders in the Play beat; synced to the p5 sketch.
+  `label` is an i18n key (add it under `"control"` in both language files). Optional: `step`,
+  and `"unit": "percent"` to show 0–1 as 0–100%
+- `visuals` — optional pictures for the Hook and Aha beats: `beads` / `count` (`count`),
+  `equation` (`text`), or `line` (`min`, `max`, `marks`). Leave one out to show no picture
+- `checks` — array of interactive challenges for the Check beat. The lesson is marked complete
+  only when every check is finished; the Play sliders are not on this screen, so prompts must
+  not ask for them
   - `type: "tap-count"` — user taps `count` items; emoji is 🥭 by default
 - `watch_url` — YouTube Shorts URL (null until the Short is published)
 - `next` / `prev` — lesson IDs for navigation arrows

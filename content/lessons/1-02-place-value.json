@@ -6,8 +6,12 @@
   "tiers": ["beginner", "explorer", "deep"],
   "default_tier": "beginner",
   "visualizer": "place-value",
+  "visuals": {
+    "hook": { "type": "equation", "text": "9 + 1 = ?" },
+    "aha": { "type": "equation", "text": "9 + 1 = 10" }
+  },
   "controls": {
-    "count": { "type": "range", "min": 0, "max": 19, "default": 7 }
+    "count": { "type": "range", "min": 0, "max": 19, "default": 7, "label": "control.count" }
   },
   "i18n": {
     "title":              "lesson.place_value.title",

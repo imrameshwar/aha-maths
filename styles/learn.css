@@ -412,6 +412,44 @@ body {
   width: 100% !important;
 }
 
+/* ── Play sliders ──────────────────────────────────────────────────────────── */
+.play-sliders { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.play-slider  { flex: 1 1 220px; }
+.play-slider-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  font-size: calc(14px * var(--font-scale)); font-weight: 600;
+}
+.play-slider-head output { font-family: var(--font-mono); font-size: 18px; color: var(--primary); }
+/* The input is 44px tall for fingers; only the thin track is painted. */
+.play-slider input[type=range] {
+  height: 44px; background: none; touch-action: pan-y;
+}
+.play-slider input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: var(--grid); }
+.play-slider input[type=range]::-moz-range-track              { height: 6px; border-radius: 3px; background: var(--grid); }
+.play-slider input[type=range]::-webkit-slider-thumb { width: 28px; height: 28px; margin-top: -11px; }
+.play-slider input[type=range]::-moz-range-thumb { width: 28px; height: 28px; border: 0; border-radius: 50%; background: var(--primary); }
+.play-slider input[type=range]:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 8px; }
+
+/* ── Per-lesson pictures ───────────────────────────────────────────────────── */
+.visual-equation {
+  font-family: var(--font-mono); font-weight: 800; line-height: 1.2; text-align: center;
+  font-size: clamp(28px, 9vw, 56px); color: var(--primary);
+}
+.visual-line { width: 100%; max-width: 480px; height: auto; }
+.vl-axis { stroke: var(--text-lo); stroke-width: 1.5; }
+.vl-span { stroke: var(--secondary); stroke-width: 5; opacity: 0.45; }
+.vl-zero { fill: var(--primary); }
+.vl-mark { fill: var(--secondary); }
+.vl-text { font-family: var(--font-mono); font-weight: 700; font-size: 15px; fill: var(--text-hi); text-anchor: middle; }
+.vl-text-mark { font-size: 18px; fill: var(--secondary); }
+
+/* ── Connect beat while the check is still open ────────────────────────────── */
+.check-pending {
+  display: flex; flex-direction: column; gap: 12px; padding: 16px;
+  background: var(--surface2); border: 1px solid var(--grid); border-radius: 12px;
+}
+.check-pending .connect-btn { border: 0; font-family: inherit; }
+
 /* ── Hook illustration ─────────────────────────────────────────────────────── */
 /* Authored "one-to-one correspondence" hook visual (replaces the 🍞 emoji):
    a glowing object (token) linked to its count number, five across. */

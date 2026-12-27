@@ -6,6 +6,10 @@
   "tiers": ["beginner", "explorer", "deep"],
   "default_tier": "beginner",
   "visualizer": "counting",
+  "visuals": {
+    "hook": { "type": "beads", "count": 5 },
+    "aha": { "type": "count", "count": 5 }
+  },
   "i18n": {
     "title":            "lesson.counting.title",
     "subtitle":         "lesson.counting.subtitle",

@@ -25,7 +25,9 @@ export default defineVisualizer({
     const merge = Math.max(0, Math.min(1, (t - 0.35) / 0.2));
     const merged = merge >= 1;
 
-    const dotR   = Math.min(W / (Math.max(a, b, 4) * 3.2), H * 0.14, 24);
+    // Merged, all a+b dots share one row; apart, each group gets under half the width.
+    const rowDots = merged ? a + b : Math.max(a, b, 4) * 2.4;
+    const dotR   = Math.min(W * 0.94 / (rowDots * 2.2), H * 0.14, 24);
     const dotGap = dotR * 2.2;
     const midY   = H * 0.46;
     const midX   = W * 0.5;
