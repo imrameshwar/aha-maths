@@ -7,4 +7,7 @@ Working draft for the new number system site. Not built yet, and not linked from
 - `chapters/ch1.md` to `ch9.md`: the script. Each ends with an answer key.
 - `check-numbers.py`: checks the numbers used in the chapters (`python3 docs/number-system/check-numbers.py`).
 
-**Status:** draft 1, before review.
+- `reviews/round-1/`: ten reviews of draft 1, by AI reviewers playing different roles.
+- `decisions-draft-2.md`: what changes in draft 2, and why.
+
+**Status:** draft 1 reviewed (scores 5.5 to 7 out of 10). Draft 2 is being written.
