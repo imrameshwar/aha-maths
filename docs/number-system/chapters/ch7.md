@@ -1,87 +1,73 @@
 # Ch7. Percent of What? / किसका प्रतिशत?
 
-**Idea:** A percent means "for every 100" of a stated whole. No whole, no amount.
-**Time:** three sittings of about 5 minutes (Scenes 1–2; Scene 3 and the hook; Scenes 4–5).
+*Draft 2*
 
-### Grown-up door (plain page, no characters)
-> **₹500 item. Shop A: 30% off. Shop B: 20% off, then 10% off the new price. Which costs less?**
-> **₹500 की चीज़। दुकान A: 30% छूट। दुकान B: पहले 20% छूट, फिर नई क़ीमत पर 10%। कहाँ सस्ती पड़ेगी?**
+# Part 1. The chapter
 
-Choose A, B or Same, then drag the cuts off two ₹500 bars: A ₹350, B ₹360. "B's second cut came from ₹400, not ₹500." Then: "Same idea, higher stakes. Someone is stuck 1.4 km out. You have two fuel tanks. Drive?" **Yes** opens Scene 2; **Another puzzle** opens the game.
+**Idea:** A percent means "for every 100" of a stated whole.
+**Time:** 3 × 5 minutes (to the game; Scenes 3–4; the ride home).
 
 ## 1. Shift log
-- The crew has the light trapped inside one metre. The rails are mended; the cart's tank is empty.
+- The light is trapped inside one metre. The cart's tank is empty.
 - Last wire: "ONE METRE. COME AND GET ME. BRING FUEL."
 
-**Strip:** 1.414 ahead · 1.415 behind.
-**Two return questions:** (recent) Put 0.4 + 0.35 on a 0–1 line. (older) Put 3/4 on the same line. Both pins land on one point. Keep it for Scene 5.
+**Strip:** 1.414 ahead · 1.415 behind · dark gap **1 m**.
 
 ## 2. Impossible problem
-Two service roads run beside the Line, equally long. **North: 18 of 24 lamps lit. South: 21 of 30 lit.** The cart needs the better-lit road.
+Two **tracks** run beside the Line, equally long. **North: 18 of 24 lamps lit. South: 21 of 30.** The cart needs the better-lit one.
 
-PAKKA: "Twenty-one beats eighteen. South. PAKKA!" / "इक्कीस अठारह से ज़्यादा है। दक्षिण। पक्का!"
+**Which is better lit, when they don't have the same number of lamps? / लैंप बराबर नहीं हैं, तो ज़्यादा रोशन पटरी कौन-सी है?**
 
-**Which road is better lit, when the roads don't have the same number of lamps?**
+*Learner first, **Maybe / शायद** or **Confident / भरोसा है**.* Then PAKKA: "Twenty-one beats eighteen. South. PAKKA!" / "इक्कीस अठारह से ज़्यादा है। दक्षिण। पक्का!"
+
+*If the learner also chose south,* no joke. VAHIDA: "Counting works when both rows have the same number. These don't. So let us make them match." / "दोनों क़तारें बराबर हों, तो गिनना ही सही तरीक़ा है। ये बराबर नहीं हैं। चलो, बराबर बनाते हैं।"
 
 ## 3. Story
 
 ### Scene 1. The Hundred Tape / सौ का फ़ीता (Depot gate)
-Vahida hands you an elastic tape. It always has 100 marks. Stretch it over anything and that thing becomes the whole.
+Vahida's elastic tape has 100 marks. Whatever you stretch it over becomes the whole.
 
-*Learner:* marks a guess, then stretches the tape over all 24 northern lamps. The 18th sits at **75**. Then over all 30 southern lamps. The 21st sits at **70**.
+*Learner:* each lamp has an equal box. Stretch the tape over north's 24, then cut the row into equal groups. 24 lamps share 100 marks: 6 lamps get 25, so 18 get **75**. South: 3 lamps get 10, so 21 get **70**. Write it: 18/24 = 75/100 = **75%**.
 
-*Changes:* the north gate opens. 75 for every 100 beats 70 for every 100.
+*Changes:* the north gate opens.
 
-VAHIDA: "Are you sure now?" / "अब पक्का है?"
+VAHIDA: "Are you sure now?" / "अब यक़ीन है?"
 PAKKA: "One hundred percent!" / "सौ प्रतिशत!"
 VAHIDA: "Of what?" / "किसका?"
 PAKKA: "Of the lamps I checked." … "One lamp." / "जितने लैंप मैंने जाँचे, उनका।" … "एक।"
 
-His arm still says OF WHAT? From now on he asks it about everything.
+**Return questions** (movable line): place 1/4 + 1/2. Place 0.75. One point; it stays for Scene 4.
 
 ### Scene 2. Same line, different fuel (fuel store)
-Two tanks, equally tall, one thin, one wide: 80 L and 200 L. Both gauges say 25%.
+Two tanks, equally tall: 80 L and 200 L. Both gauges say 25%.
 
-PAKKA: "Same number, same fuel. Take the small one, it's cuter." / "नंबर बराबर, तो तेल बराबर। छोटी वाली ले लो, प्यारी है।"
+*Learner:* same fuel, or different? Then open both taps. **20 L** and **50 L** pour into the cart.
 
-*Learner:* guesses which gives more, then opens both taps. **20 L** and **50 L** pour into the cart.
+PAKKA: "Together, 70 of 280 litres. That is 25% again!" / "कुल 280 में से 70 लीटर। यह भी 25% ही हुआ!"
+*Learner:* stamp it or not? Stretch the tape over both tanks. **He is right.** He asks for that in writing.
 
-*Changes:* the cart has 70 L. At 20 metres per litre, that is **1400 m**. Vahida climbs aboard with a covered plate.
+*Changes:* 70 L, at 20 metres per litre, drives **1400 m**. Vahida climbs in with a covered plate.
 
 VAHIDA: "I am coming. To inspect the fault." / "मैं भी चलूँगी। ख़राबी की जाँच करने।"
 PAKKA: "What is under the cloth?" / "कपड़े के नीचे क्या है?"
-VAHIDA: "Paperwork." / "काग़ज़ी काम।"
+VAHIDA: "Paperwork." / "काग़ज़ी कार्रवाई।"
 
-*(Rest point.)*
+Belts click. Even the goat's. **Play Last Drop** (section 5). *Rest.*
 
-### Scene 3. The trial of Baaki (yard)
-Pakka has locked the gate. It is a crime scene. His log for the cooling-water drum: 100 L, **up 20%, down 20%**. Now it holds 96 L.
+### Scene 3. The last drop (north track, 1400 m)
+Lit lamps slide past in fog. At 1.05, Baaki scoops up the biscuit tin. At 1400 m the engine coughs and stops. No path, only rail over dark. Ahead, one lamp, and two boots.
 
-PAKKA: "Up 20, down 20, back to 100. Four litres missing. The goat did it. PAKKA!" / "20 बढ़ा, 20 घटा, तो वापस 100। चार लीटर ग़ायब। बकरी ने पिया। पक्का!"
-VAHIDA: "Evidence?" / "सबूत?"
-PAKKA: "Her beard is wet." / "दाढ़ी गीली है।"
-*Caption: Baaki's beard is always wet.*
+WIRE / तार: "14 METRES TO GO. 1 PERCENT MORE." / "14 मीटर बाक़ी। बस 1 प्रतिशत और।"
+You: **HOW DO YOU KNOW? / कैसे पता?**
+WIRE: "YOUR GAUGE LAMP SAYS 1400." / "तुम्हारे मीटर पर 1400 लिखा है।"
+You: **1 PERCENT OF WHAT? / किसका 1 प्रतिशत?**
+WIRE: "WORK IT OUT. I HAVE BISCUITS." / "ख़ुद सोचो। मेरे पास बिस्कुट हैं।"
 
-*Learner:* raises the water by 20 marks: 120 L. The tape lets go and re-stretches to the new top. Now pull down 20 marks. The falling slice is **24 L**, not 20. It stops at **96**.
+VAHIDA: "The brake holds a stopped cart. It cannot stop a moving one. Pour exactly." / "ब्रेक रुकी गाड़ी को थामता है, चलती को नहीं रोकता। नापकर डालना।"
 
-*Changes:* case closed, gate open.
-PAKKA: "The goat is innocent. I was wrong at great speed." / "बकरी बेक़सूर है। मैं ग़लत था, पर तेज़ी से।"
-Baaki eats the charge sheet.
+*Learner:* the spare can holds 2 L. Stretch the tape over the whole you mean and pull down 1%. A ghost cart tries it first.
 
-**On the way out:** the night shop sells the rescue hook. This is the proof task, below. *(Rest point.)*
-
-### Scene 4. One percent (north road, 1400 m)
-Lit lamps slide past. At 1.05, Baaki scoops up Noor's biscuit tin. At 1400 m the cart coughs and stops. Ahead, the light is now clearly a lamp. Beside it swing two boots.
-
-NOOR (wire): "I SEE YOU. 1 PERCENT MORE." / "दिख गए। बस 1 प्रतिशत और।"
-You wire back: **PERCENT OF WHAT? / किसका प्रतिशत?**
-NOOR: "WORK IT OUT. I HAVE BISCUITS." / "ख़ुद सोचो। मेरे पास बिस्कुट हैं।"
-
-The spare can holds 2 L. The safe stop, the 1.414 mark, is 14 m away.
-
-*Learner:* stretches the tape over one of three wholes, and taps **1%**. The Finder shines where the cart would stop:
-
-|1% of|Fuel|Cart stops at|
+|1% of|Fuel|Ghost stops at|
 |---|---|---|
 |the 200 L tank|2 L|1440 m, 26 m too far|
 |the 80 L tank|0.8 L|1416 m, 2 m too far|
@@ -89,118 +75,179 @@ The spare can holds 2 L. The safe stop, the 1.414 mark, is 14 m away.
 
 70 L drove 1400 m, so 1% of that fuel drives 1% of that road: 14 m.
 
-*Changes:* **Go / चलाइए**. The last drop hangs from the pipe. It falls. The cart rolls, slower, slower, and stops.
+*Changes:* now the real one. Your thumb pulls the last drop. It hangs. It falls. The cart rolls, slower, slower, stops.
 
-### Scene 5. Dinner for nobody (1.414)
-No music. Nobody stamps anything. In the headlight: a woman sits on the wire beside one burning lamp, half a biscuit in her hand.
+### Scene 4. Dinner for nobody (1.414)
+No music. Nobody stamps anything. The fog thins. A woman sits on the wire beside one burning lamp, half a biscuit in her hand.
 
-PAKKA (whisper): "Chief. The fault has legs." / "चीफ़। ख़राबी के पैर हैं।"
-VAHIDA: "That is not a fault. That is my sister." / "यह ख़राबी नहीं है। यह मेरी बहन है।"
+PAKKA (whisper): "Chief. The fault has legs." / "चीफ़। ख़राबी के तो पैर हैं।"
+VAHIDA: "That is not a fault. That is my sister. Her name is Noor." / "यह ख़राबी नहीं है। यह मेरी बहन है। इसका नाम नूर है।"
 
-*Hold for three seconds. Only the wind. (Tap to go on.)*
+*Three seconds of wind.*
 
-NOOR: "You got old." / "तुम बूढ़ी हो गईं।"
-VAHIDA: "You got stuck." / "तुम अटक गईं।"
+NOOR: "You got old, Apa." / "बूढ़ी हो गई हो, आपा।"
+VAHIDA: "You got stuck." / "और तुम अटक गई हो।"
 PAKKA: "She has small letters too!" / "ये धीरे भी बोलती हैं!"
 
-Vahida holds out the plate. Noor lifts the cloth: three quarter-pieces of roti and a ginger biscuit.
+Noor's two hooks hold her to the wire. She cannot open them until something else holds her.
+*Learner:* measure the gap: **21 cm**, shorter than a school ruler. Carry the cart's safety hook across to her belt. *Click.* Vahida checks it. Twice.
+
+Vahida holds out the plate. Noor lifts the cloth. Three quarter-pieces of roti. A ginger biscuit.
 
 NOOR: "Who is this for?" / "यह किसके लिए है?"
 VAHIDA: "Nobody." … "Every night." / "किसी के लिए नहीं।" … "रोज़ रात।"
+NOOR: "You stopped asking me to dinner." / "तुमने खाने पर बुलाना छोड़ दिया।"
+VAHIDA: "I never stopped setting it." / "थाली लगाना नहीं छोड़ा।"
 
-*Caption: For the first time tonight, Noor has no reply.*
+*For the first time tonight, Noor has no reply. / आज रात पहली बार, नूर के पास जवाब नहीं है।*
 
-*Learner:* the roti becomes a 0–1 line with the point from the shift log. Hang three name plates: **3/4, 0.75, 75%**. All three go on the same nail.
+Vahida puts out her hand. Noor looks at the hand. She looks at the plate. She takes the plate. Then she takes the hand.
 
+In the cart, she counts the pieces.
+*Learner:* on the kept point, hang three nameplates: **3/4, 0.75, 75%**. One nail.
 NOOR (quietly): "Seventy-five percent." / "पचहत्तर प्रतिशत।"
 VAHIDA: "Of what?" / "किसका?"
-*Caption: Vahida has asked a question.*
-*Learner:* hangs the last label: **of one roti / एक रोटी का**.
+*Vahida already knows. / वहीदा को पता है।*
+*Learner* hangs the last label: **of one roti / एक रोटी का**.
 
-Now the gap. The tape says the lamp is **21 cm** beyond the cart.
-*Learner:* drags the hook across those 21 cm and clips Noor's belt. Vahida puts out her hand. Noor looks at the hand. She looks at the plate. She takes the plate. Then she takes the hand.
+VAHIDA: "Next time, tell someone before you climb." / "अगली बार चढ़ने से पहले किसी को बताना।"
+NOOR: "Next time, have a box for it on the form." / "अगली बार फ़ॉर्म में इसका ख़ाना रखना।"
 
-NOOR: "Will you tell them, or shall I?" / "इन्हें तुम बताओगी या मैं?"
-VAHIDA: "Eat." / "खाना खाओ।"
-*Caption: Baaki puts down the biscuit tin. It is lighter than it was. / बाक़ी डिब्बा रख देती है। डिब्बा अब थोड़ा हल्का है।*
+Vahida lifts a brush to paint 1.414 on the lamp's blank nameplate. Baaki looks at the last 21 cm and sits. She does not cross gaps.
+NOOR: "For a rescue, close enough. For a map, false." / "बचाने के लिए इतना पास काफ़ी है। नक्शे के लिए यह झूठ है।"
+She unscrews the nameplate, still blank, and brings it along. The lamp burns on.
+
+*The rescue is done. You can happily finish here. / बचाव पूरा हुआ। चाहें तो यहीं ख़ुशी से रुक जाइए।*
+
+### Scene 5. The trial of Baaki (rolling home, downhill)
+Noor is judge, eating. Pakka reads the cooling-water log: 100 L, **up 20%, then down 20%**.
+
+*Learner:* what should be left: less than 100, 100, or more?
+
+PAKKA: "Up 20, down 20: 100. The drum says 96. The goat drank four litres. PAKKA!" / "20 बढ़ा, 20 घटा: 100। ड्रम में 96 है। चार लीटर बकरी पी गई। पक्का!"
+NOOR: "Evidence?" / "सबूत?"
+PAKKA: "Her beard is wet." / "दाढ़ी गीली है।"
+*Baaki's beard is always wet. / बाक़ी की दाढ़ी हमेशा गीली रहती है।*
+
+*Learner:* raise the water 20 marks, past 100, to 120 L. The tape re-stretches over the new whole. Pull down 20 marks. The slice is **24 L**, not 20. It stops at **96**.
+
+PAKKA (to Baaki): "I was wrong at great speed. Sorry. I did not check." / "मैं ग़लत था, पर तेज़ी से। माफ़ करना। मैंने जाँचा नहीं।"
+NOOR: "Not guilty of the water. Now, my tin." / "पानी के मामले में बेक़सूर। अब मेरा डिब्बा।"
+*Baaki puts it down. It is lighter than it was. / बाक़ी डिब्बा रख देती है। डिब्बा अब कुछ हल्का है।*
 
 ## 4. 3D simulation: The Hundred Tape
-It works inside Scenes 2 and 3 and stays open for free play.
-
-- **On screen:** a glass tank, 5 dm tall, 4 dm deep, its level fixed at 25%. The tape stands beside it.
-- **One finger, part A:** drag the side wall. Width 1, 4, 10 dm makes a 20, 80, 200 L tank; the 25% slice holds **5, 20, 50 L**. Drag empty space: from the front the levels match; from above the floors differ.
-- **One finger, part B:** move the water by marks: 100 → 120 → 96 L. After each change the tape re-fits. The 20 L and 24 L slices stand side by side: same percent, different thickness.
-- **Learner notices:** the mark stays; the amount changes, because the whole changed.
-- **Flat view:** compare levels from the front ("Flat view: judge here. / सपाट दृश्य: यहाँ नापिए।"). Depth is there only to show the hidden size.
+Runs inside Scenes 2 and 5. A glass tank, 5 dm tall, 4 dm deep; the tape beside it.
+- **Drag the side wall:** width 1, 4, 10 dm makes 20, 80, 200 L. The same 25% holds **5, 20, 50 L**.
+- **Drag the water:** 100 → 120 → 96 L. The 20 L and 24 L slices stand side by side.
+- **Notice:** same mark, new whole, new amount.
+- **Flat view:** judge levels from the front; only from above do sizes show.
 
 ## 5. 3D game: Last Drop / आख़िरी बूँद
-**Goal:** give the cart just enough fuel to stop under a lamp. It drives 20 m per litre.
-**Core action:** pull **one** level line across all the tanks. Every tank gives that percent of itself. Press Go.
-**Feel:** the hum climbs with the line. Lamps tick past, the engine cuts, and one last drop buys the final metres. Too much fuel: the cart rolls softly past and the tape shows how far.
-**Why the action is the maths:** you set a percent, but only litres move the cart. Litres stay hidden until Go, so you must ask each tank "of what?"
-**Unlike the simulation:** there you change the whole and watch; here you aim.
+**Goal:** park every cart under its lamp. Lamps are marked in litres.
+**Core action:** choose which tank feeds which cart, then pull **one** level line across them all. Go.
+**Feel:** the hum climbs with the line; the engine cuts; one last drop buys the final stretch.
+**Why this is the maths:** one line sets one percent; each tank turns it into its own litres. The simulation shows this; here you plan with it.
 
-|Level|Start|Lamp|Solution|
+|Level|Tanks|Lamps|Solution|
 |---|---|---|---|
-|1|One 50 L tank|500 m|25 L: line at 50%|
-|2|60 L and 140 L, one line|800 m|40 of 200 L: line at 20% (12 + 28)|
-|3a|Two 40 L tanks, locked at 50% and 20%. Open one|400 m|The 50% one: 20 L, not 8|
-|3b|Same locks, but the 20% tank is now 200 L|800 m|The 20% one: 40 L beats 20|
-|4|A 100 L drum went up 25%, to 125 L. Pull it back|2000 m|Needs 100 L: down **20%** of 125|
-|5 Pro|Drum shows 96 L after a 20% rise. Find the old level|1600 m|Stretch the tape until 96 sits at 120; 100 sits at **80 L**|
+|1 Warm-up|60 L|15|25%|
+|2|50, 90, 120, 150 L|15 and 45|50 and 150 at **30%** (only answer)|
+|3 Backwards, after Scene 5|One drum rose 20%, now 96 L|its old level|Stretch until 96 sits at 120; 100 sits at **80 L**|
+|4 Break it|40, 60, 90, 100, 150, 160 L|24, 36, 60|Find both: 60, 90, 150 at 40%; 40, 60, 100 at 60%|
 
-**Harder / replay:** unequal tanks, then a moving whole, then backwards. New widths each time; or set a secret line and send the lamp to a friend. About 40 seconds a level.
-**Last screen:** 20% of 60 + 20% of 140 = 12 + 28 = 40 L; 40 × 20 = 800 m.
+**Replay:** new tanks; or set a secret line and read the code aloud to a friend.
+**Last screen:** 30% of 50 = 15; 30% of 150 = 45.
 
 ## 6. Common wrong answers
-1. **"21 lit beats 18" (or "fewer dark lamps wins").** "Counting works when both roads have equally many lamps. These don't. Stretch the tape over each road." Next: 1 of 2 lit, or 90 of 100? The second has more dark lamps, 10 against 1, yet is far better lit.
-2. **Pair: 50% of 40 or 20% of 40? Then 50% of 40 or 20% of 200?** "The bigger percent wins when the whole is the same: 20 beats 8. Here the wholes differ: 20 against 40. Find the whole first." / "पूरा एक ही हो, तो बड़ा प्रतिशत जीतता है: 20 और 8। यहाँ पूरे अलग हैं: 20 और 40। पहले पूछिए, किसका प्रतिशत?"
-3. **Pair: ₹100 up ₹20, down ₹20? Then ₹100 up 20%, down 20%?** "Rupees cancel: ₹100. Percents came from two wholes: 20% of ₹100 is ₹20, but 20% of ₹120 is ₹24. You land on ₹96. Re-stretch the tape after each change." / "रुपये बराबर कट जाते हैं: ₹100। पर यहाँ पूरा बदल गया: ₹100 का 20% है ₹20, और ₹120 का 20% है ₹24। इसलिए ₹96। हर बदलाव के बाद फ़ीता फिर से लगाइए।"
-4. **"25% and 25% makes 50% of the store."** "Percents add when they share one whole. These don't. Add the litres: 70 of 280 L, still 25%."
-5. **"20% then 10% is 30% off."** "That works if both cuts come from ₹500. The second comes from ₹400. Hang the right whole on each."
+"21 beats 18": see section 2.
+1. **Pair: 50% or 20% of 40? Then 50% of 40 or 20% of 200?** "With one whole, the bigger percent wins: 20 beats 8. Here the wholes differ: 20 against 40. Find the whole first." / "पूरा एक ही हो, तो बड़ा प्रतिशत जीतता है: 20 और 8। यहाँ पूरे अलग हैं: 20 और 40। पहले पूछिए, किसका?"
+2. **Pair: ₹100 up ₹20, down ₹20? Then up 20%, down 20%?** "Rupees cancel: ₹100. But 20% of ₹120 is ₹24, so you land on ₹96. Re-stretch the tape after every change." / "रुपये बराबर कट जाते हैं: ₹100। पर ₹120 का 20% ₹24 है, इसलिए ₹96 बचे। हर बदलाव के बाद फ़ीता फिर से लगाइए।"
 
 ## 7. Aha line
 A percent is half a sentence. The other half is "of what?"
 **प्रतिशत आधी बात है। बाक़ी आधी है: "किसका?"**
 
-## 8. Proof-of-understanding task: the rescue hook
-Hook: **₹500**. Crew's cash box: **exactly ₹350**. Two shutters: **30% off**, or **20% off, then 10% off the new price**. Which one can we afford?
+## 8. Proof-of-understanding task: Noor's new hook (Depot)
+Noor's old hook is bent. A new one costs **₹500**. The cash box holds **₹350**. **30% off**, or **20% off, then 10% off the new price**?
 
-*Learner:* predicts, then cuts each price bar with the tape. ₹350 buys it; ₹360 is ₹10 too much.
-**Reason without typing:** hang a whole on every cut: "of ₹500", "of ₹400". Then mend Pakka's receipt, "20% of ₹500 + 10% of ₹500 = 30% off", by swapping its one false label.
-**Second go** (first go if you used the grown-up door): ₹400 hook, ₹300 in the box. 25% off, or 15% then 10%? ₹300 against ₹306.
+*Learner:* picks a shop and a reason. Then the bars are cut.
+- "₹100 and then ₹40 come off: ₹140, not ₹150." / "पहले ₹100, फिर ₹40 घटे: ₹140, ₹150 नहीं।" ✓
+- "20% and 10% make 30%, so both cost ₹350." / "20% और 10% मिलकर 30% हुए, तो दोनों ₹350।"
+- "Two cuts beat one, so 20% and 10% wins." / "दो छूट एक से बेहतर, तो 20% और 10% वाली।"
 
-## 9. Easy / Normal / Pro
-- **Easy / आसान:** spoken, on a tray of 100 squares. 50%, 25%, 10% only. 10% of 80 L is 8 L; 10% of 200 L is 20 L. Baaki's drum goes up half, down half: 100 → 150 → 75. Hook: "₹100, half off, then half off again. Free?" No: ₹25.
-- **Normal / सामान्य:** everything above.
-- **Pro / प्रो:** ₹96 after a 20% rise: old price ₹80. (20% off ₹96 gives ₹76.80. Why?) Which fall undoes a 25% rise? 20%. Does "10% then 20% off" beat "20% then 10% off"? No, both give ₹360. A battery goes from 40% to 50%: up 10 percentage points, yet it holds 25% more charge.
+₹350 buys it; ₹360 does not. **Fresh, no picture, typed:** ₹400, 15% off, then 10% off. Price? (₹306.)
 
-## 10. Ending hook
-Vahida takes out a brush to write 1.414 on the lamp's bare post. Baaki walks to the front of the cart, looks at the last 21 cm, and sits down. *Caption: Baaki does not cross gaps.* The brush stops.
+## 9. Ending hook (Depot gate)
+PAKKA: "I have seen the lamp now. No address, no power. It is on the form." / "अब मैंने लैंप देख लिया है। पता नहीं, तो बिजली नहीं। फ़ॉर्म में लिखा है।"
+VAHIDA: "I wrote that form." / "वह फ़ॉर्म मैंने ही लिखा था।"
+PAKKA: "By when?" / "कब तक?"
+VAHIDA: "The form does not say." / "फ़ॉर्म में नहीं लिखा।"
 
-NOOR: "For a rescue, close enough. For a map, false. What do we paint on the post?" / "बचाने के लिए इतना पास काफ़ी है। नक्शे के लिए यह झूठ है। तो खंभे पर लिखें क्या?"
+Noor puts the blank nameplate on the bench. Her lamp stays lit if someone can write its name.
+NOOR (to you): "Ask her who hung the lamp." / "इनसे पूछो, यह लैंप किसने टाँगा था।"
+Vahida looks towards the yard. She does not answer.
 
-**Strip:** you are at 1.414, 21 cm short. **Tool earned:** the Hundred Tape. **On your map:** 3/4 = 0.75 = 75%, one point, three names.
+**Strip:** 1.414 ahead, 21 cm short. **Tool:** the Hundred Tape. **On your map:** 3/4 = 0.75 = 75%.
 *Good place to rest. / रुकने की अच्छी जगह।*
 
-## 11. Phone and reduced motion
-Tanks and liquid are scaled boxes; the lamps repeat one shape. The level line has a wide side handle, and marks show as numbers too. Fallback: flat SVG bars with widths to scale, same drag, same numbers. Reduced motion: the drive becomes three cuts (start, last drop, stop). Scene 5 is stills with text and works with sound off.
+# Part 2. Paths and cards
 
-## Answer key
-- Roads: 18/24 = 3/4 = 75%. 21/30 = 7/10 = 70%. Dark lamps: 6 and 9. Check: 1/2 = 50%, 90/100 = 90%.
-- Tanks: 25% of 80 = 20; 25% of 200 = 50; total 70 L of 280 L = 25%; 70 × 20 = 1400 m.
-- Tank sizes: 4 × 4 × 5 dm = 80 L; 10 × 4 × 5 = 200 L; 1 × 4 × 5 = 20 L. 25% of the height is 1.25 dm: 20, 50 and 5 L.
-- Drum: 20% of 100 = 20, giving 120; 20% of 120 = 24, giving 96. Rupees: 100 + 20 − 20 = 100. Easy: 100 + 50 = 150; half is 75.
-- 1%: of 70 = 0.7, 70.7 × 20 = 1414 m. Of 80 = 0.8, 70.8 × 20 = 1416 m. Of 200 = 2, 72 × 20 = 1440 m. 14 m is 1% of 1400 m. The 2 L can covers all three.
-- Gap: √2 km = 1414.2136 m, so 21 cm past 1414 m (21.36 cm). Internal only: no one says √2 here.
-- Plate: 3 quarters of one roti = 3/4 = 0.75 = 75%.
-- Wrong answers: 50% of 40 = 20; 20% of 40 = 8; 20% of 200 = 40. Return questions: 0.4 + 0.35 = 0.75 = 3/4.
-- Game: (1) 25/50 = 50%, 25 × 20 = 500. (2) 40/200 = 20%, 12 + 28 = 40, × 20 = 800. (3a) 20 L → 400 m; 8 L → 160 m. (3b) 40 L → 800 m; 20 L → 400 m. (4) 25/125 = 20%, 100 × 20 = 2000 m; pulling 25% leaves 93.75 L → 1875 m. (5) 96 ÷ 1.2 = 80, × 20 = 1600 m.
-- Hook: 500 − 150 = 350. 500 − 100 = 400, 400 − 40 = 360. Second go: 400 − 100 = 300; 400 − 60 = 340, 340 − 34 = 306. Easy: 100 → 50 → 25.
-- Pro: 80 × 1.2 = 96; 96 × 0.8 = 76.80; 125 × 0.8 = 100; 500 → 450 → 360 and 500 → 400 → 360; 50/40 = 1.25.
+## See it / देखिए
+The same story, smaller numbers.
 
-## Notes to lead
-- The 2 L spare can and Vahida riding in the cart are new. She must be there for the meeting.
-- This chapter reveals only that they are sisters. Nothing about the rope, the yard or the map.
-- The plate comes from Ch3, the "of what?" arm-note from Ch5, the biscuit tin at 1.05 from Ch6.
-- The body runs over 1,200 words because of the grown-up door and the rescue. First cuts: Pro battery item, then wrong answer 4.
+|Scene|Sees|The one thing they do|Numbers|Line|
+|---|---|---|---|---|
+|1|A short track with 5 of 10 lamps lit, a long one with 5 of 20|Stretch the tape over each; pick the brighter|half = 50 marks; a quarter = 25|"Same five. Which is brighter?" / "दोनों में पाँच। ज़्यादा रोशन कौन?"|
+|2|A small tank and a big tank, both half full: 50%|Open both taps, see which gives more|20 and 50 L|"Both half. Not the same." / "दोनों आधी। पर बराबर नहीं।"|
+|Game|One tank, one lamp|Pull the line to half|50%|"Half of what?" / "किसका आधा?"|
+|3|70 litres of fuel, cut into 100 equal drops|Pour **one** drop. The cart reaches Noor|1 of 100|"One drop in a hundred: 1 percent." / "सौ में से एक बूँद: 1 प्रतिशत।"|
+|4|Noor on the wire; then the plate|Clip her hook. Then stretch the tape over 4 roti pieces; count 3|25, 25, 25: 75|"Seventy-five of a hundred." / "सौ में से पचहत्तर।"|
+|5|The goat's drum: up by half, down by half|Pull the water down to half of the **new** height|100, 150, 75|"The goat is innocent." / "बकरी बेक़सूर है।"|
+|Shop|A ₹100 hook: half off, then half off again|Cut the price bar twice. Free?|100, 50, 25|"Not free. ₹25." / "मुफ़्त नहीं। ₹25।"|
+|End|The blank nameplate|Carry it to the yard|none|"Ask her who hung the lamp." / "इनसे पूछो, यह लैंप किसने टाँगा था।"|
+
+## Break it / तोड़िए
+- **Game Level 4:** three carts, one line, two answers.
+- **Right answer, shaky reason.** PAKKA: "North has fewer dark lamps, 6 against 9. So north. PAKKA!" / "उत्तर में बुझे लैंप कम हैं: 6 और 9। इसलिए उत्तर। पक्का!" North *is* better lit. Will his reason always work? Build two tracks that break it. (1 of 2 lit; 90 of 100 lit.)
+- **Tile proof:** up 20%, then down 20%, always loses, whatever you start with. Order four tiles; one of the five is false.
+  1. "Cut the start into 100 equal parts." / "शुरुआत के 100 बराबर हिस्से कीजिए।"
+  2. "Up 20%: now 120 parts." / "20% बढ़ा: अब 120 हिस्से।"
+  3. "20% of 120 parts is 24 parts." / "120 हिस्सों का 20%, यानी 24 हिस्से।"
+  4. "120 − 24 = 96. Four of every 100 parts are gone." / "120 − 24 = 96। हर 100 में से 4 हिस्से गए।"
+  - False: "20% of 120 parts is 20 parts." / "120 हिस्सों का 20%, यानी 20 हिस्से।" With it Pakka's chain ends at 100; the drum says 96.
+
+## I know this / मुझे आता है
+A price rose 20%. Then a shop took 25% off. Now it is ₹450. What was it at first? / दाम 20% बढ़ा, फिर 25% छूट मिली। अब ₹450 है। शुरू में कितना था? **(₹500.)**
+
+## In your textbook / आपकी किताब में
+- **Percent / प्रतिशत:** out of every 100. / हर 100 में से।
+- **The whole, or base / आधार:** what the percent is *of*. / जिसका प्रतिशत लिया जाए।
+- **Percent increase, decrease / प्रतिशत वृद्धि, कमी:** change ÷ the old amount × 100. / बदलाव ÷ पुरानी मात्रा × 100।
+- **Discount / छूट:** a percent of the marked price. / अंकित मूल्य का प्रतिशत।
+
+## For the family / घर वालों के लिए
+We measured fuel, prices and a goat's water in percents, always asking "of what?" **Ask:** "A ₹100 shirt is half off, then half off again. Is it free?" **Answer:** no, ₹25; the second half is half of ₹50. If you hear "50 and 50 make 100", that is adding from two different wholes. Tear a roti in half, then tear one half again, and look at what is left.
+हमने तेल, दाम और एक बकरी का पानी प्रतिशत से नापा, और हर बार पूछा, "किसका?" **पूछिए:** "₹100 की कमीज़ पर आधी छूट, फिर आधी और। क्या मुफ़्त हो गई?" **जवाब:** नहीं, ₹25। दूसरी बार आधा ₹50 का हुआ। अगर सुनाई दे, "50 और 50, हो गए 100", तो समझिए दो अलग चीज़ों के प्रतिशत जुड़ गए। एक रोटी आधी कीजिए, फिर उस आधी को आधा कीजिए, और देखिए कितनी बची।
+
+## Class view
+**Vote:** 50% of 40 or 20% of 200? **Show:** the two tanks. **Notebook:** ₹100 up 20%, then down 20%: show both wholes.
+
+# Part 3. Answer key
+Checked by `checks/ch7.py`.
+- **Tracks:** 18/24 = 3/4 = 75%; 6/24 = 25%. 21/30 = 70%; 3/30 = 10%. Return: 1/4 + 1/2 = 3/4 = 0.75.
+- **Tanks:** 25% of 80 = 20; of 200 = 50. 70/280 = 25%, so Pakka is right. 70 × 20 = 1400 m. Sizes: 4×4×5 = 80 L; 10×4×5 = 200 L; 1×4×5 = 20 L, 25% of it 5 L.
+- **1%:** of 70 = 0.7: 70.7 × 20 = 1414 m. Of 80 = 0.8: 1416 m. Of 200 = 2: 1440 m. 14/1400 = 1%. The 2 L can covers all three.
+- **Gap:** 0.2136 m, so 21 cm. Nobody says √2 here.
+- **Drum:** 100 → 120 → 96 (20% of 120 = 24). For any start: 1.2 × 0.8 = 0.96.
+- **Game, whole-number percents, one tank per cart:** L1 15/60 = 25%. L2 30% of 50 = 15, of 150 = 45; only answer. L3 96 ÷ 1.2 = 80 (pulling 20% off 96 gives 76.8, not the old level). L4 40% of 60, 90, 150 = 24, 36, 60; 60% of 40, 60, 100 = 24, 36, 60; no others.
+- **Pairs:** 50% of 40 = 20; 20% of 40 = 8; 20% of 200 = 40. ₹100 + 20 − 20 = ₹100; up then down 20% = ₹96.
+- **Shop:** 500 − 150 = 350. 500 − 100 − 40 = 360. Fresh: 400 → 340 → 306.
+- **Break it:** 1 of 2 lit = 50%, 1 dark; 90 of 100 = 90%, 10 dark.
+- **I know this:** 450 ÷ 0.75 = 600; 600 ÷ 1.2 = 500.
+- **See it:** 5/10 = 50%, 5/20 = 25%. Tanks of 40 L and 100 L at half: 20 + 50 = 70 L. 100 → 150 → 75. ₹100 → 50 → 25.
+
+**Phone and reduced motion:** tanks are scaled boxes; lamps repeat one shape. The level line has a wide side handle; the camera is locked in the game. Fallback: flat bars with widths to scale, same drag, same numbers. Reduced motion: the drive is three cuts. Scene 4 is stills with text, and works with sound off.
+
+**Notes to lead**
+- Game Level 2 uses new tanks (50, 90, 120, 150; lamps 15 and 45). Your 50, 80, 200 has the same answer as Scene 2, so it would only be copied.
+- The ₹500 door is out; its sum lives on as the shop task.

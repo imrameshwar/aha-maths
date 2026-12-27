@@ -1,138 +1,177 @@
-# NOT ON THE MAP / नक्शे पर नहीं: writers' bible
+# NOT ON THE MAP / नक्शे पर नहीं: writers' bible, draft 2
 
-Maths and tasks: `teaching-plan.md`. Checked numbers and level ideas: `draft-chapters.md`.
+Matches `decisions-draft-2.md`; if you find a difference, the decisions win. Maths: `teaching-plan.md`.
 
 ## 1. World and through-line
 
-**The Line** is a cable of light strung across a dark valley. A lamp hangs at every whole number. The **Depot** stands at 0. One **span (पड़ाव)** is the distance between lamps: 1 km. The night crew's official map shows whole numbers and nothing else.
+**The Line** is a cable of light across a dark valley, a lamp at every whole number. The **Depot** stands at 0. One **span/पड़ाव** between lamps is 1 km. Two **tracks** run beside the Line, for the crew cart. Beyond the Depot there is no path, only rail over dark. The official map shows whole numbers and nothing else.
 
-Tonight a light blinks between Lamps 1 and 2.
+One light on the Line is on no map. The logbook has called it FAULT for forty-five years. **Tonight it answers back.**
 
-**Through-line: "Someone is blinking from a place our map says does not exist. Where are they?"**
-**"कोई उस जगह से रोशनी दिखा रहा है, जो नक्शे में है ही नहीं। वह जगह है कहाँ?"**
+**Through-line: "Someone is signalling from a place our map says does not exist. Where is that place?"**
+**"कोई ऐसी जगह से इशारा कर रहा है, जो नक्शे में है ही नहीं। वह जगह कहाँ है?"**
 
-**Final answer:** √2. A definite place that no fraction names. You reach it by swinging the diagonal of a square.
+**Answer:** √2, an exact place that no fraction names. You reach it by swinging the diagonal of a square.
 
-**The hero is the learner, the new Night Engineer.** Only the learner measures, cuts, drives and names. Every tool earned is a new kind of address. At the end the learner paints the missing name on the map.
+**The learner, the new Night Engineer, is the hero:** only the learner measures, cuts, pours, drives, proves and paints the name.
 
-**How the hunt works (no magic):**
-- The **Finder** is a beam at the Depot. Set an address and it shines there. The light answers AHEAD (आगे) or BEHIND (पीछे): one tap or two in Ch1, words later.
-- The **Address Strip** (screen bottom) shows how tightly the light is trapped.
-- **Secret until Ch9:** as girls, sisters Vahida and Noor swung a rope from the Depot's square yard and hung a lamp where it landed. Vahida became Chief, could not name the place, and left it off the map. She logs its glow as "FAULT". Tonight Noor came to change the bulb; her rope fell. She is stuck, safe, with biscuits.
-- Noor cannot simply tell us: she does not know the address either.
+**Fog.** "You can see the light. You cannot see how far, or who. / रोशनी दिखती है। कितनी दूर, और कौन, यह नहीं।"
 
-**No countdown.** "This night lasts as long as you need. / यह रात उतनी लंबी है, जितनी तुम्हें चाहिए।"
+**The Finder** (from Ch1) shines at any address you set. The light answers AHEAD/आगे or BEHIND/पीछे: taps in Ch1, words from Ch2.
+
+**The Model Yard/छोटा नमूना आँगन,** behind the Depot: one stone square, 1 metre a side. Its bottom edge is the Line in miniature, 0 to 1; a brass strip carries it past 1. "One metre here is one span out there." The Finder can copy any mark from here to the Line, 1,000 times larger. V and N are scratched in the stone corner at 0. Never call the yard 1 km wide.
+
+**What really happened (Ch9 tells it).** As girls, Vahida and Noor swung a skipping rope, about a metre and a half, across this yard, corner to corner, and marked where it landed. A grown-up drove the crew cart out and hung the lamp there, everyone belted. Vahida became Chief, could not write its number, and left it off the map. Tonight Noor came to change the bulb. Her climbing rope fell; she is clipped on, warm, with biscuits.
+
+**Who knows what**
+
+|Who|Knows|Does not know|
+|---|---|---|
+|Vahida|The lamp, how it was placed; soon guesses who is there|Its number. The pencilled fractions in the logbook are hers: "Not my handwriting. / यह मेरी लिखाई नहीं है।"|
+|Noor|The lamp, how it was placed; she promised not to tell|Its number. She has no near-address of her own|
+|Pakka, learner|Only what is measured|Who is out there, until Ch7|
+
+**Stakes.** Safe from Ch2, rescued in Ch7. Then: no address, no power, and Vahida wrote that form herself. Noor brings home the blank nameplate; the lamp stays lit only if someone can write its name. No countdown, ever: "The light is steady. It can wait. This night lasts as long as you need. / रोशनी टिकी हुई है। वह रुक सकती है। यह रात उतनी लंबी है, जितनी आपको चाहिए।"
+
+**Safety, always visible.** Nobody rides the goods cage except Pakka, parcels and a straw sack; learner and Vahida work it from the landing, gate shut. Belts are clipped before anything on the Line. Saws and grinders are guarded bench machines. "The brake holds a stopped cart. It cannot stop a moving one."
 
 ## 2. Characters
 
-**Vahida (वहीदा), 60s, Chief.** Dry, exact, brave with cables. *Fault:* hides what she cannot answer. *Arc:* "The map is complete" to "I left it off."
-- "Not a mystery. Paperwork." / "रहस्य नहीं है। काग़ज़ी काम है।"
-- "I drew that map. It has no holes." / "यह नक्शा मैंने बनाया है। इसमें कोई छेद नहीं।"
+**Vahida/वहीदा, 60s, Chief.** Dry, exact. *Fault:* hides what she cannot answer, though she keeps handing you the tools to find it. *Arc:* "The map is complete" to an apology.
+- "Not a mystery. Paperwork." / "रहस्य नहीं है। काग़ज़ी कार्रवाई है।"
+- "I could not say it. So I kept handing you tools." / "मुँह से कह नहीं पाई। इसलिए तुम्हें औज़ार देती रही।" (Ch9)
 
-**Pakka (पक्का), clerk robot with a rubber stamp.** Loyal, fast, always certain. *Fault:* uses whole-number rules everywhere, then stamps **पक्का! (SURE!)**. The common mistake is always his, never "yours". *Humour:* adopts each new rule instantly, often too far. *Arc:* learns to say "शायद" (maybe); in Ch9 he stamps only after a proof.
-- "Thirty-five beats five. PAKKA!" / "पैंतीस पाँच से बड़ा है। पक्का!" (quoting his error only)
-- "I was wrong at great speed." / "मैं ग़लत था, पर तेज़ी से।"
+**Pakka/पक्का, clerk robot with a rubber stamp.** Loyal, always certain. Uses whole-number rules everywhere, but **is right at least once a chapter**. *Arc:* his first "शायद" (maybe) is in Ch9, not before.
+- First stamp, once glossed: "PAKKA! (Sure!)" / "पक्का!"
+- "I was wrong at great speed." / "मैं ग़लत था, पर तेज़ी से।" (Ch1, Ch2, Ch7 only)
 
-**Noor (नूर), 58, on the wire.** Playful, impatient, vain about her biscuits. *Fault:* turns everything into a dare. In Ch1 she can only tap digits; from Ch2 she wires short capitals. Wants the place named more than she wants rescue.
+**WIRE/तार, who is Noor/नूर, 58.** Until Vahida says her name in Ch7, the label is WIRE and no log, line or character names her. (The glove marked N stays; so does "HELLO, CLERK".) Playful, daring, vain about biscuits.
 - "I AM NOT A FAULT. I HAVE BISCUITS." / "मैं ख़राबी नहीं हूँ। मेरे पास बिस्कुट हैं।"
-- "TOO FAR. RUDE." / "बहुत आगे निकल गए। हद है।"
+- "You are late. Sit." / "देर कर दी। बैठो।" (Ch9, to the apology)
 
-**Baaki (बाक़ी, "what is left over"), a goat.** Silent. Eats anything left over; refuses any bridge with a gap. *Fault:* gets blamed. Keeps still during maths. Her "lines" are captions: "Baaki studies the leftover. / बाक़ी बचे हुए को ग़ौर से देखती है।"
+**Baaki/बाक़ी, a goat; the name means "what is left over".** Silent. Eats leftovers, refuses gaps, gets blamed, gets an apology. Keeps still during maths.
+- "Baaki studies the leftover." / "बाक़ी ग़ौर से देखती है कि क्या बचा है।"
 
-Hindi: crew and learner use **तुम**; buttons and instructions use polite **आप** forms. No gendered verbs for the learner.
+**Hindi address.** Pakka says आप to Vahida and Noor. Noor calls Vahida आपा. Vahida and Noor say तुम to Pakka and the learner. Buttons, narration and feedback use आप forms. No gendered verbs for the learner.
 
-## 3. First 60 seconds and the entry check
+## 3. First 60 seconds and the doors
 
 |Time|Screen and action|
 |---|---|
-|0–4 s|Black. One amber light blinks. No logo. "Someone is out there. / वहाँ कोई है।" Language switch in the corner; sound off.|
-|4–12 s|The Line draws itself: 0, 1, 2. "Drag the map pin to the light. / पिन को रोशनी तक ले जाइए।" The pin locks only at 1 or 2.|
-|12–20 s|Pakka: "Lamp 1. Lamp 2. Nothing between. PAKKA!" Vahida: "It is a fault."|
-|20–26 s|"Tap the light. / रोशनी को छूइए।" Tap twice: it blinks twice. Three: three. Vahida: "Faults do not answer back."|
-|26–34 s|"You are the new Night Engineer. Find it." Three doors: **From the start/शुरू से**, **Find my starting job/मेरा पहला काम ढूँढें**, **Just give me a puzzle/सीधे पहेली दें**.|
-|34–60 s|First real move. "Find my job" asks: place 3/4 on a 0–2 line. Commit, then see where it landed.|
+|0–4 s|Night, one amber light far off in fog. **"Someone is signalling to us. / कोई हमें इशारा कर रहा है।"** By second 4: the warm Depot window, a kettle steaming, two mugs set out. Big button **Read to me/पढ़कर सुनाइए**; language switch; sound starts off.|
+|4–14 s|"Tap the light. / रोशनी को छूइए।" Tap twice: two blinks. Three: three. Vahida: "In forty-five years, it has never answered back. / पैंतालीस साल में इसने कभी जवाब नहीं दिया।"|
+|14–24 s|The Line runs away from the camera, its lamps dark and unnumbered. A paper map unrolls. "Drag the pin to the light. / पिन को रोशनी तक ले जाइए।" The pin slides off, wherever it is put: **"Not your hand. The map has no such place. / गड़बड़ आपके हाथ की नहीं। नक्शे में ही ऐसी जगह नहीं है।"** Pakka: "Not on the map, so not there."|
+|24–32 s|Vahida gives you the lantern: "Tonight you are the Night Engineer. Find it. / आज रात नाइट इंजीनियर की ड्यूटी तुम्हारी। ढूँढो उसे।" Then the doors.|
+|32–60 s|The chosen door opens straight into a move.|
 
-**Finding a job:** the plan's seven checks appear as "seven dials to test". Untimed, unmarked; "Not sure / पता नहीं" always offered. Stop after two unsure. The result names a problem, never a level or age: "Your first job: a bridge came out too short. / आपका पहला काम: एक पुल छोटा पड़ गया।"
+Never show or hint "between 1 and 2" or the side of zero here: Ch1 and Ch2 discover them.
 
-**Grown-up door ("Just give me a puzzle"):** a plain list, no characters: "₹500 item: 30% off, or 20% then 10% off?", "Is 0.999… really 1?", "Why does the copier say 141%?" Solve first; then an invitation into the story. **Skip story** is always available.
+**Four doors, one size, no ages**
+1. **From the start/शुरू से:** Ch1.
+2. **Find my starting job/मेरा पहला काम ढूँढें:** seven quick moves. It begins with a sure win: which of two numbered lamps is further from the Depot? Then 3/4 on a 0–2 line, and the plan's other checks. Untimed, unmarked, "Not sure/पता नहीं" always there. Stop after two unsure. All seven right: Ch8, with a recap of the rescue. The result names a problem, never a level: "Your first job: a bridge came out too short. / आपका पहला काम: एक पुल छोटा पड़ गया।"
+3. **Give me a puzzle/पहेली दीजिए:** a real game level at once: The Cage, level 4; then Goat Bridge; then "Light all ten. One refuses."
+4. **Questions from daily life/रोज़मर्रा के सवाल:** plain look, no characters: the ₹500 discount, "Is 0.999… really 1?", "Why does the copier say 141%?"
+
+**Skip story/कहानी छोड़ें** and **Practise only/सिर्फ़ अभ्यास** sit side by side, always available.
 
 ## 4. Chain
 
-**Order rule:** each chapter opens with a "Shift log": two lines on what the crew knows, plus the Strip. Never write "as you learnt before"; earlier work belongs to "the crew". End on one question.
+**Order rule.** Each chapter opens with a two-line Shift log and the Strip, and makes sense to someone who starts there. Earlier work belongs to "the crew". Logs before Ch8 say "whoever it is". End on one question.
 
-|Ch|Title|State at start → impossible problem|What changes; Address Strip after|Handover hook|
-|---|---|---|---|---|
-|1|The Silence in 304 / 304 की चुप्पी|The light taps 3, long silence, 4. Pakka opens crate 34 and finds a goat. How do you write 304 when there are no loose tens?|Crate 304 holds the Finder; 304 light-cubes wake it, start-up burns 6 (298). It locks only at whole lamps. **Between 1 and 2 away from 0**|Lamps run both ways from the Depot. "Which side?"|
-|2|The Floor Under Zero/शून्य के नीचे की मंज़िल|The wire printer is in the shut workshop below. The lift at 3 goes down 5. Where is it?|Printer won. Noor: "I AM MORE THAN −1." Pakka picks the minus side; wrong. **Between +1 and +2**|"RIGHT SIDE. NOW STOP POINTING AT LAMPS. I AM NOT AT ONE OF YOURS."|
-|3|Three Rotis, Four Plates/तीन रोटी, चार थालियाँ|Night meal: you, Vahida, Baaki, and a plate Vahida sets "for nobody". 3 rotis, 4 plates. How much each?|The Finder gets two knobs: cut, and steps. **5/4 ahead, 6/4 behind**|To shine finer, the Finder must roll onto the rail. The rail outside is broken.|
-|4|The Bridge That Fell Short/छोटा पड़ गया पुल|Pakka swaps planks of 1/2 m and 1/3 m for one of 2/5 m. The gap wins. How long are they really?|5/6 m bridge built. The same recutting joins 1 + 1/4 + 1/6. **16/12 ahead, 17/12 behind**|"SO CLOSE. BUT YOUR BEAM IS FAT." It needs a lens.|
-|5|A Piece of a Piece/टुकड़े का टुकड़ा|The grinder is set to 8 × 1/2 and Pakka hides from the "huge" result. What is 8 taken half a time?|Lens cut to 1/4 of a block. Clue: "A SQUARE WITH MY ADDRESS AS ITS SIDE HAS AREA 2." Vahida goes quiet. **7/5 ahead, 17/12 behind**|The cart's dial has only rings of ten digits, no fraction knobs. How do you dial "less than one"?|
-|6|Ten Times Closer/दस गुना पास|A gap needs a rail over 0.4 m. Pakka sends 0.35, not 0.5. Can the ten-rule write lengths under 1?|Places continue past the point. Three dives. **1.414 ahead, 1.415 behind**: one metre of dark|"ONE METRE. COME AND GET ME. BRING FUEL."|
-|7|Percent of What?/किसका प्रतिशत?|North road: 18 of 24 lamps lit. South: 21 of 30. Which is better lit? Fuel: 80 L and 200 L tanks, both 25% full|20 L + 50 L = 70 L drives 1400 m. Needs 1% more: of what? Of 70: 0.7 L, reaching 1414 m. Noor steps aboard. **You are at 1.414, 21 cm short**|Noor: "For a rescue, close enough. For a map, false. What do we paint on the post?"|
-|8|No Next Number/अगली संख्या कोई नहीं|Pakka prints every address in order and jams after 1/2. What comes next?|Fractions crowd in without end; none fits. 99/70 is 7 cm past, 577/408 is 2 mm past. **Just before 577/408; no name**|Noor's five best tries: p² misses 2q² by exactly one, every time. "Can any fraction miss by zero?"|
-|9|The Missing Point/वह जगह, जो नक्शे में नहीं थी|The post stands bare. How long is the diagonal of a 1×1 square?|Swing, trap, prove. Vahida confesses; you paint. **√2**|Finale, below|
+|Ch|Title|Starts with → impossible problem|What changes|Strip after (metres large; fractions on a tap)|Hook|
+|---|---|---|---|---|---|
+|1|The Silence in 304/304 की चुप्पी|The light taps 3, long silence, 4. Pakka opens crate 34: corn cobs and a goat. How do you write 304 with no loose tens?|Crate 304 gives the Finder. 304 light-cubes wake it; start-up burns 6 (298). Vahida pockets a skipping rope with two knots|Between 1 and 2 away from 0|"Lamps run both ways. Which side?"|
+|2|The Floor Under Zero/शून्य के नीचे की मंज़िल|The wire printer is in the shut workshop. The cage at 3 goes down 5. Where is it?|Printer won. Biscuits wire, then belt wire: "BOTH HOOKS. WARM. NO HURRY." "I AM MORE THAN −1"|Between +1 and +2: 1,000 m|"RIGHT SIDE. I AM NOT AT ONE OF YOUR LAMPS."|
+|3|Three Rotis, Four Plates/तीन रोटी, चार थालियाँ|3 rotis; plates for you, Vahida, Baaki and "nobody". How much each?|Finder gets knobs CUT and STEPS|5/4 ahead, 6/4 behind: **250 m**|To aim finer, the Finder must roll out. The rail outside is broken|
+|4|The Bridge That Fell Short/छोटा पड़ गया पुल|Pakka swaps planks of 1/2 m and 1/3 m for one of 2/5 m. How long are they together?|A 5/6 m bridge; CUT 12|16/12 ahead, 17/12 behind: **83 m**|"SO CLOSE. BUT YOUR BEAM IS FAT."|
+|5|A Piece of a Piece/टुकड़े का टुकड़ा|Grinder set to 8 × 1/2; Pakka hides. What is 8 taken half a time?|Four identical lenses from one block. Wire: "I KNOW HOW THIS LAMP GOT HERE. I PROMISED YOUR CHIEF I WOULD NOT TELL. SO, A CLUE: A SQUARE WITH MY ADDRESS AS ITS SIDE HAS AREA 2." Optional sealed envelope|7/5 ahead, 17/12 behind: **17 m**|The cart's dial has only rings of ten digits. How do you dial "less than one"?|
+|6|Ten Times Closer/दस गुना पास|The cart's loading ramp is broken: a gap needs over 0.4 m. 0.35 or 0.5?|Places go on past the point; three dives|1.414 ahead, 1.415 behind: **1 m**|"ONE METRE. COME AND GET ME. BRING FUEL." Then: she is safe, rest if you like|
+|7|Percent of What?/किसका प्रतिशत?|Two tracks: 18 of 24 lamps lit, 21 of 30 lit. Which is better lit?|70 L (25% of 80 and of 200) reaches 1400 m; 1% **of 70** reaches 1414 m. Vahida says her name. Belt, plate, hand. Riding home: Baaki's trial, the hook shop|You are at 1.414, **21 cm short**|"Ask her who hung the lamp." No address, no power|
+|8|No Next Number/अगली संख्या कोई नहीं|Yard, blank nameplate. Noor: "Why did you leave me off the map?" Vahida stands on the scratched corner. Pakka prints: after 1/2 comes ___?|Always one between; every logbook try misses by one tile|Nearest try: **2 mm past**. Not found yet|"Can any fraction miss by zero?"|
+|9|The Missing Point/वह जगह, जो नक्शे में नहीं थी|How long is the diagonal of a 1×1 square?|Four yards, swing, apology, proof, paint|**√2**|Finale, then an optional second light|
 
-Ch7's trip is one way: the road home slopes downhill. The cart runs 20 metres per litre.
+Ch8's 2 mm is the nearest try's miss, not the trap's width (about 22 cm); label it so. The cart runs 20 m per litre; the track home slopes down.
 
-**Games and simulations** (the game never repeats the simulation)
+**Younger children can happily finish at Ch7.** Say so there.
 
-|Ch|Game: core action, feel|3D simulation|
+## 5. Games
+
+At most one copy-the-label level per game, as warm-up. After it, every level needs a choice, a search or a plan. Exact numbers, script-checked; say if the solution is unique. Instant retries, camera locked, one thumb, 360 px wide.
+
+|Ch|Game: core action|3D simulation|
 |---|---|---|
-|1|**Night Loader/रात की लदाई**: sweep ten to pack, tap to open|Cube, rod, slab, block at true size; pull out the 0 plate and the number lies while the cubes stay|
-|2|**The Cage/पिंजरा**: hang or remove balloons and stones|Shaft through zero, then the whole shaft turns on its side and becomes the Line|
-|3|**Stride/क़दम**: choose a stride, choose a count, watch the walker land|Block cut into four quarters of different shape; a scale balances them. Lengths stay on a flat line|
-|4|**Goat Bridge/बकरी का पुल**: recut planks, bolt equal pieces, let Baaki judge|Cut a plank a second way: more pieces, same weight|
-|5|**Lens Cutter/लेंस की कटाई**: slide cutting sheets through glass along three directions|2×3×4 block: keep 1/2, 2/3, 3/4; 6 of 24 cells stay|
-|6|**Tenth Dive/दसवाँ गोता**: pick one of ten gaps and fall into it; no clock|The Ch1 block renamed 1: slab 0.1, rod 0.01, cube 0.001|
-|7|**Last Drop/आख़िरी बूँद**: pull one level line across unequal tanks, pour, drive|Same height, different width; then the 100% ruler re-fits after a change|
-|8|**Loop Home/घर वापसी**: choose a turn, predict the jump that lands above the start|Spiral Tower: 3/8 turn per jump, home after 8 jumps|
-|9|**Thread & Trap/धागा और फंदा**: stretch thread between corners, pull it onto the Line, trap its length|√3 thread through a unit cube; √2 square stays flat|
+|1|**Night Loader/रात की लदाई**: choose the order of job cards; fewest packs opened|Cube, rod, slab, block at true size|
+|2|**The Cage/पिंजरा**, *big three*: hang and remove balloons (+1), stones (−1), bags|Shaft through zero turns on its side and becomes the Line|
+|3|**Stride/क़दम**: choose a stride that lands and stays dry|Differently shaped quarters balance|
+|4|**Goat Bridge/बकरी का पुल**, *big three*: set the dial, recut, bolt; Baaki judges|Cut a second way: more pieces, same amount|
+|5|**Lens Cutter/लेंस की कटाई**: cut glass in three directions; peak: four identical lenses|2×3×4 block, 6 of 24 cells|
+|6|**Tenth Dive/दसवाँ गोता**: choose one gap in ten and fall in; AHEAD/BEHIND, question count shown|The Ch1 block, new colour, its "1,000" label peeled off, renamed 1|
+|7|**Last Drop/आख़िरी बूँद**: two carts, one level line; choose the tanks, then pull|Same height, different width; the 100% tape re-fits|
+|8|**The Gap Game/बीच का खेल**: a flag duel, always one more between; pass the phone|Optional **Loop Room/चक्कर घर**: Spiral Tower and Loop Home|
+|9|**Thread & Squeeze/धागा और शिकंजा**, *big three*: stretch, pull straight, squeeze in the clamp|Epilogue: thread through a cube, √3|
 
-**3D honesty:** in Ch2, Ch3 and the dividing, joining and √2 scenes, a flat view shows the maths better. The camera snaps square-on: "Flat view: judge here. / सपाट दृश्य: यहाँ नापिए।"
+**Big three:** 10 levels, always open from the map. The others: 3 or 4 strong ones.
 
-## 5. Shared rules
+**3D honesty.** Where flat shows the maths better (Ch2, Ch3, Ch8's flags, joining, dividing, √2), snap square-on: "Flat view: judge here. / सपाट दृश्य: यहाँ नापिए।"
 
-**Look.** Deep blue-black, amber light, chalk-white lines, one accent (teal). Simple solids, large type. A night workshop, not a nursery: no eyes on numbers, no confetti. Never signal by colour alone.
+## 6. Shared rules
 
-**Controls, the same everywhere.** Drag an object: it acts. Drag empty space: camera turns on one axis and snaps. Small **Undo**. Big button **Go/चलाइए** commits. Before Go, the learner may mark **Maybe/शायद** or **Sure/पक्का**; no score attached. Targets at least 48 px, above the thumb. No pinch or tilt.
+**Look.** Deep blue-black, amber light, chalk lines, teal accent. A night workshop, not a nursery: no eyes on numbers, no confetti. Never signal by colour alone.
 
-**Phone and reduced motion.** At most 300 KB first load, 30,000 triangles, 50 draw calls. Fallback: flat SVG, same action, same numbers; camera moves become cuts.
+**Controls.** Drag an object: it acts. Outside games, drag empty space: camera turns on one axis. **Undo**. **Go/चलाइए** commits. Targets 48 px or more. No pinch or tilt.
 
-**Three depths, switch any time.** Easy / आसान: see and move, all spoken. Normal / सामान्य: predict, do, write symbols. Pro / प्रो: work backwards, explain, break the rule. Easy never states a false rule.
+**Depths, switch any time:** **See it/देखिए** (move it; the whole story, one idea and 2–3 numbers per screen) · **Work it/कीजिए** (predict, do, write symbols) · **Break it/तोड़िए** (work backwards; proof tiles with one false tile). *Read to me* works at every depth.
 
-**Reward.** Tools, not coins: a new knob on the Finder, a tighter Strip. Replays: new numbers, or hide a light for a friend. No streaks, lives, timers or random prizes. Each chapter ends: "Good place to rest. / रुकने की अच्छी जगह।"
+**Commit first.** The learner always chooses before Pakka speaks. Once per new idea, ask **Maybe/शायद** or **Confident/भरोसा है**. If the learner chose what Pakka chose, nobody jokes and nothing goes CLANG at them. Vahida gives the good reason first ("That rule has worked on every whole number you ever met. / यह नियम अब तक हर पूर्ण संख्या पर चला है।"), then the same physical test.
 
-**Mistakes.** Commit, see where the answer really sits, hear why, fix it, get a different one. Pattern: *what that rule is good for* → *where it breaks here* → *one thing to do*. Three short sentences at most. Right answers show why too. Hints are free: point, move one step, similar solved example.
+**Help ladder (global).** Miss 1: point. Miss 2: one step together. Miss 3: Vahida does it aloud, the learner makes the last move, the story goes on: "We did that one together. It will come back. / यह हमने साथ किया। यह फिर आएगा।" No rescue ever waits on a score.
+
+**Feedback.** Where the rule is good, where it breaks here, one thing to do. Three short sentences at most. Right answers show why too. English and Hindi for every wrong-answer line, aha, proof step and joke; spoken Hindi, not word for word.
+
+**Reasons.** Cards of equal length, all with numbers, shuffled, chosen *before* the evidence. Then one fresh question without a picture.
+
+**Return questions** come after the chapter's first action, with fresh numbers, a movable picture and **Show me again/फिर से दिखाइए**.
+
+**I know this/मुझे आता है** opens every chapter: one hard problem, one go. Solved: the tool, the Strip, a 20-second recap. Missed: the chapter opens, no comment.
+
+**Address Strip.** A dark gap that visibly shrinks, width in metres, units always shown.
+
+**Rewards.** Tools, a shrinking gap, replays with new numbers. No streaks, coins, lives, timers or random prizes. Each chapter ends: "Good place to rest. / रुकने की अच्छी जगह।"
+
+**Phone.** 300 KB first load, 30,000 triangles, 50 draw calls, all to be tested on real phones. Fallback: flat SVG, same action and numbers.
 
 **Say/avoid**
 
 |Say|Avoid|
 |---|---|
-|"zero point three five" / शून्य दशमलव तीन पाँच|"point thirty-five" / दशमलव पैंतीस (except Pakka, corrected at once)|
-|greater, further from zero / बड़ी, शून्य से ज़्यादा दूर|"bigger negative"|
-|percent of ___ / ___ का प्रतिशत|a bare percent|
-|"Look where it landed"|wrong!, easy, silly, weak / ग़लत!, आसान है, कमज़ोर|
+|zero point three five/शून्य दशमलव तीन पाँच|point thirty-five/दशमलव पैंतीस|
+|greater; further from zero/बड़ी; शून्य से ज़्यादा दूर|"bigger negative"|
+|percent of ___/___ का प्रतिशत|a bare percent|
+|tracks; Model Yard|roads; a 1 km yard|
+|"Look where it landed. / देखिए, यह कहाँ पहुँचा।"|wrong!, easy, Pro, weak/ग़लत!, आसान, कमज़ोर|
+|"suggests"; "proves" only for a proof|"zooming proves"|
 
-Standard Hindi terms: स्थानीय मान, ऋणात्मक, भिन्न, अंश, हर, समतुल्य भिन्न, दशमलव, प्रतिशत, परिमेय, अपरिमेय, वास्तविक संख्या, विकर्ण, वर्गमूल, शेष.
+**Terms:** पूर्ण संख्या whole number · पूर्णांक integer · स्थानीय मान place value · ऋणात्मक negative · भिन्न, अंश, हर fraction, numerator, denominator · समतुल्य भिन्न equivalent fraction · ल.स., म.स. LCM, HCF · दशमलव, दशांश, शतांश decimal, tenth, hundredth · प्रतिशत percent · परिमेय rational · अपरिमेय irrational · वास्तविक real · विकर्ण diagonal · वर्गमूल square root · सिद्ध proved.
 
-**Finale (Ch9 owns it).** Vahida: "I could not name it. So I said it was not there./मैं इसे नाम नहीं दे पाई। इसलिए कह दिया कि यह है ही नहीं।" The learner swings the diagonal; it lands under the lamp. Pakka pauses his stamp: "शायद?" The learner completes the proof; he stamps **साबित (PROVED)**. The learner paints √2. A second light blinks at √3, then others, then the whole Line glows: rationals and irrationals together, the reals. The learner keeps the map of every address they built. Last wire, from *off* the Line: "FIND A NUMBER THAT TIMES ITSELF MAKES −1." Vahida: "Not tonight." (True: no number on the Line does that.)
+## 7. Finale (Ch9 owns it)
 
-## 6. Template for every chapter (900–1200 words, then answer key)
+1. **Four yards** make a 2 × 2 square; the four diagonals make a square of area 2.
+2. **The swing.** The learner pins the skipping rope at the V, N corner and swings the diagonal onto the brass strip. The Finder copies the mark out to the Line, onto the lamp. Noor, in the yard: "Here. / यहीं।" (Say once: a drawn mark has thickness, a point has none. At 1,000 times, a 1 mm scratch is a metre wide. The diagonal is exact; the scratch only shows it.)
+3. **The logbook.** Forty-five years of crossed-out fractions, all Vahida's. "I could not name it. So I said it was not there. / मैं इसे नाम नहीं दे पाई। इसलिए कह दिया कि यह है ही नहीं।" To Noor: "I should have come the first time it blinked. I am sorry. / पहली बार टिमटिमाई, तभी आना चाहिए था। माफ़ करना।" "You are late. Sit."
+4. **Proof.** Pakka's stamp stops: "Maybe? / शायद?" The learner completes the proof. He turns the stamp over: **सिद्ध (PROVED)**. The Ch5 envelope is opened; the log changes from "Not found yet" to **"Never"**.
+5. **Paint.** At the Depot the learner paints √2 on the nameplate. The map's stamp COMPLETE becomes SO FAR. The whole Line glows: rationals and irrationals together, the reals. The learner keeps their map.
 
-Save as `chapters/chN.md`. Same headings and order; key lines also in Devanagari:
+**Optional epilogue, "The second light / दूसरी रोशनी":** the flat 1-by-2 triangle, the cube, √3, the game. The last wire, from *off* the Line, waits after either ending: "FIND A NUMBER THAT TIMES ITSELF MAKES −1." Vahida: "Not tonight. / आज रात नहीं।" (True: no number on the Line does that.)
 
-1. **Title** (English, Hindi), idea in one line, time (sittings of 3–6 min).
-2. **Shift log:** two lines, Address Strip, two return questions (one recent idea, one older; Ch1 has none).
-3. **Impossible problem:** Pakka's confident error, then the question.
-4. **Story:** 3–5 scenes. Each: place, 2–3 spoken lines at a time, *what the learner does*, what changes. If a scene works without the maths, cut it.
-5. **3D simulation:** what is on screen, what one finger does, exact numbers, what the learner notices, any flat view and why.
-6. **3D game:** goal, core action, why the action is the maths, 3–5 levels in a table (start, target, solution), how it gets harder, why replay, length, last screen writing the move in symbols.
-7. **Common wrong answers:** at least three, including the plan's *paired* questions. Exact feedback in English; the main one also in Hindi.
-8. **Aha line:** English, Hindi.
-9. **Proof-of-understanding task:** the plan's task, plus how a reason is given without typing (choose or build one for Pakka).
-10. **Easy/Normal / Pro.**
-11. **Ending hook:** as in the chain table.
-12. **Phone and reduced motion.**
-13. **Answer key:** every number, solved and checked.
+## 8. Site features (for the build; not in the story)
 
-Do not change Strip values, character facts or game names. Put requests under "Notes to lead" after the key.
+- **Whose shift?/किसकी पाली?** Up to four picture marks, no names, saved on this phone only. Shown first to returning learners; to new ones after the first door.
+- On the start page: "No ads, no chat, no names. Nothing leaves this phone. / न विज्ञापन, न चैट, न नाम। कुछ भी इस फ़ोन से बाहर नहीं जाता।"
+- **For the family/घर वालों के लिए:** one card per chapter: what was done, one question to ask, the answer, what a mix-up sounds like.
+- **Square Shop/वर्ग की दुकान:** a two-minute warm-up on area, offered just before Ch8 Scene 3 and always open on the map. Cover a square of side 2, then 3, with tiles 1 m a side: 4, then 9. Then use half-metre tiles on a 1 m square: 4 fit. That is all Ch8's biscuits need.
+- **Practice Room/अभ्यास कक्ष:** separate, no characters; paper-style sums.
+- **Friend challenge:** a short code read aloud, or pass the phone. Never a message box.
+
+## 9. Chapter file
+
+Follow decisions section D: **Part 1**, the chapter, 1,200 English words at most (idea, shift log, impossible problem, scenes, simulation, game, wrong answers, aha, proof task, hook). **Part 2**, 600 at most (See it path, Break it, I know this, In your textbook/आपकी किताब में, For the family, Class view). **Part 3**, answer key, phone and reduced-motion notes, notes to lead. If a scene works without the maths, cut it.
