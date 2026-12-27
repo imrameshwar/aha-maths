@@ -8,6 +8,7 @@ Working draft for the new number system site. Not built yet, and not linked from
 - `checks/`: one script per chapter that checks its numbers and game levels (`python3 docs/number-system/checks/ch1.py`).
 
 - `reviews/round-1/`: ten reviews of draft 1, by AI reviewers playing different roles.
-- `decisions-draft-2.md`: what changes in draft 2, and why.
+- `reviews/round-2/`: the same ten reviewers on draft 2.
+- `decisions-draft-2.md`, `decisions-draft-3.md`: what changes in each draft, and why.
 
-**Status:** draft 2 of all nine chapters is written; its second review is under way. Draft 1 scored 5.5 to 7 out of 10. No real learner has tested it yet, and the Hindi still needs a native speaker.
+**Status:** draft 2 reviewed (scores 7 to 8 out of 10; draft 1 scored 5.5 to 7). The chapters here are draft 2; draft 3 is being written. No real learner has tested it yet, and the Hindi still needs a native speaker.
