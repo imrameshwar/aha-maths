@@ -3,7 +3,7 @@
 # PART 1. THE CHAPTER
 
 **Idea:** A number can sit below zero. Taking away a downward pull sends you up.
-**Time:** three sittings of about 5 minutes: Scenes 1–2; Scene 3 and game; Scene 4 and task.
+**Time:** three sittings. Stop 1: Scenes 1–2. Stop 2: Scene 3 and game. Stop 3: Scene 4, task, simulation.
 
 ## Shift log
 - The Finder is awake on 298 light-cubes. It locks only at whole lamps.
@@ -43,7 +43,7 @@ Beside us is a rail. Each balloon on it winds the cage up one floor; each stone 
 
 *Changes:* the learner chalks −1, −3, −4, −5 on the other doors.
 
-**Return questions** (movable trays; "Show me again / फिर से दिखाइए"): (1) 604 cubes, 9 burnt: how many left? (595) (2) Is 706 the same as 76? Is 076? (No. Yes.)
+**Return questions** (movable trays; "Show me again / फिर से दिखाइए"). *Work it:* (1) 604 cubes, 9 burnt: how many left? (595) (2) Is 706 the same as 76? Is 076? (No. Yes.) *See it:* Which tray has more cubes, 9 loose ones or 1 rod? / किस ट्रे में ज़्यादा घन हैं: 9 खुले घन, या 1 छड़? (1 rod.)
 
 ### Scene 2. The empty balloon box
 The printer is aboard. It needs ink (−5) and paper (−3). *Learner* hangs 3 stones: −5. Ink. Now up 2. The balloon box is empty. *Learner* tries things.
@@ -55,7 +55,7 @@ Wall: **−5 − (−2) = −3**. The brackets glow.
 **Vahida:** "The brackets hold one thing: two stones." / "कोष्ठक में एक ही चीज़ है: दो पत्थर।"
 Card one goes up: **Take away stones: up. / पत्थर हटाओ: ऊपर।**
 
-"Good place to rest. / रुकने की अच्छी जगह।"
+"Good place to rest: stop 1 of 3. The light is not going anywhere. / रुकने की अच्छी जगह: पड़ाव 1, कुल 3। रोशनी कहीं नहीं जा रही। आराम से।"
 
 ### Scene 3. The goat on the roof
 Paper loaded. A goat bell rings: Baaki took the stairs, and she is two floors *below* the cage. The wall asks −3 − 2. *Learner* chalks a floor.
@@ -66,24 +66,30 @@ Paper loaded. A goat bell rings: Baaki took the stairs, and she is two floors *b
 
 *Learner* hangs 2 stones. The cage drops to **−5**.
 **Pakka:** "I was wrong at great speed. Downwards." / "मैं ग़लत था, पर तेज़ी से। वह भी नीचे की ओर।"
-*Baaki studies the leftover straw. There is no leftover straw. / बाक़ी बचे हुए पुआल को ग़ौर से देखती है। पुआल बचा ही नहीं।* She walks home by the stairs.
+*Baaki studies the leftover straw. There is no leftover straw. / बाक़ी ग़ौर से देखती है कि कितना पुआल बचा है। कुछ नहीं बचा।* She walks home by the stairs.
 Card two: **Add stones: down. / पत्थर जोड़ो: नीचे।**
 
-**Pakka,** carefully: "Now 4 stones off. That is −1." / "अब 4 पत्थर हटे। यानी −1।" He offers the stamp. *Learner* decides: stamp, or send it back? (Stamp. He is right: −5 − (−4) = −1.)
+**Pakka,** carefully: "Now 4 stones off. That is −1." / "अब 4 पत्थर हटे। यानी −1।" *Learner* chooses **Stamp / मुहर** or **Send back / लौटाइए**, then pulls off 4 and sees.
+
+(Game here.)
+"Good place to rest: stop 2 of 3. The light is not going anywhere. / रुकने की अच्छी जगह: पड़ाव 2, कुल 3। रोशनी कहीं नहीं जा रही। आराम से।"
 
 ### Scene 4. Home, then sideways
-The proof task (below) brings the printer up to 3. It wakes:
+Two quick ones and the proof task (below) bring the printer up to 3. It wakes:
 
 **WIRE / तार:** "I AM NOT A FAULT. I HAVE BISCUITS." / "मैं ख़राबी नहीं हूँ। मेरे पास बिस्कुट हैं।"
 **Vahida,** too quickly: "Ask if its belt is clipped." / "पूछो, पेटी बँधी है?"
 **WIRE:** "BOTH HOOKS. WARM. NO HURRY." / "दोनों हुक लगे हैं। ठंड भी नहीं। कोई जल्दी नहीं।"
+*Learner* sends a wire back: **"WE ARE COMING." / "हम आ रहे हैं।"**
 **Pakka:** "Since when do faults wear belts?" / "ख़राबी पेटी कब से पहनने लगी?"
 Vahida folds the paper into her pocket. "Paperwork." / "काग़ज़ी कार्रवाई।"
 **WIRE:** "WHICH SIDE? WORK IT OUT. I AM MORE THAN −1." / "किस तरफ़? ख़ुद पता करो। मैं −1 से ज़्यादा हूँ।"
 
-*Learner* turns the shaft on its side (simulation). The chalked − signs land on the lamps beyond 0. *Learner* picks a side.
+*Learner* turns the shaft on its side (simulation). The chalked − signs land on the lamps beyond 0. *Caption:* 0, the lamps on this side and their twins on that side: together, the **integers / पूर्णांक**.
+*Learner* picks a side.
 
 **Pakka:** "Two is more than one. So, near −2. PAKKA!" / "दो एक से ज़्यादा है। तो −2 के पास। पक्का!"
+*If the learner chose that side too:* **Vahida:** "On the 1, 2, 3 side, that is how it goes. Which way was *up* in the shaft?" / "1, 2, 3 वाली तरफ़ ऐसा ही होता है। सुरंग में *ऊपर* किधर था?"
 
 *Learner* drags light over every place greater than −1. From −2 to −1 stays dark; from 1 to 2 is lit.
 *Vahida was already looking that way. / वहीदा पहले से उसी तरफ़ देख रही थी।*
@@ -103,20 +109,23 @@ Vahida folds the paper into her pocket. "Paperwork." / "काग़ज़ी �
 **Core action:** hang or pull off balloons and stones, chalk the landing floor, press **Go / चलाइए**. Balloons squeak, stones thud, the cage lurches. Pakka rides, complaining.
 **Why the action is the maths:** floor = balloons − stones. Hanging adds; pulling off subtracts.
 **Miss the door?** The door you reach still opens. −4: Pakka's 61 lost umbrellas / पक्का की 61 खोई छतरियाँ. 1: Vahida's secret swing / वहीदा का छुपा झूला. Retry at once, or carry on from there.
-**Levels:** ten, in Part 2. Levels 1–3 now; the rest stay open on the map.
-**Level 7, for everyone who works it:** 3 bags of 2 stones come *off*: up 6. **(−3) × (−2) = +6**. One bag of one stone comes off once: up 1. **(−1) × (−1) = 1**. / "2-2 पत्थर की 3 थैलियाँ हटीं: 6 ऊपर। 1 पत्थर की 1 थैली हटी: 1 ऊपर।"
-**Length:** 4–5 minutes. No clock.
+**Levels:** ten, in Part 2, always open on the map. This chapter plays **1, 2, 4 and 7**. Coming in by the puzzle door, you first hang one balloon, then one stone, no words; then Level 4.
+**Level 7 is a story step, never skipped:** hang 3 bags of 2 stones: down 6. **3 × (−2) = −6**. Then 3 bags come *off*: up 6. **(−3) × (−2) = +6**. One bag of one stone comes off once: up 1. **(−1) × (−1) = 1**. / "2-2 पत्थर की 3 थैलियाँ टाँगीं: 6 नीचे। 3 थैलियाँ हटीं: 6 ऊपर। 1 पत्थर की 1 थैली हटी: 1 ऊपर।"
+No clock.
 **Last screen:** your own moves in symbols, always as a pair: "3 stones off: −4 − (−3) = −1. / 2 stones on: −3 − 2 = −5."
 
 ## Common wrong answers
-1. **3 − 5 = 2.** "Swapping works when you add: 3 + 5 is 5 + 3. Taking away has an order. Start at 3 and step down 5." / "जोड़ में अदला-बदली चलती है: 3 + 5 और 5 + 3 बराबर हैं। घटाने में क्रम मायने रखता है। 3 से शुरू कीजिए और 5 क़दम नीचे जाइए।"
-2. **−5 is greater than −3.** "Above zero, further is greater. Below zero, further is lower. Look which door is higher." / "शून्य के ऊपर, जितना दूर उतना बड़ा। शून्य के नीचे, जितना दूर उतना छोटा। देखिए, कौन-सा दरवाज़ा ऊपर है।"
-3. **−3 − 2 = 5.** "Two minus signs sent you up when stones came off. Here nothing comes off. Hang 2 stones and look." / "पत्थर हटे थे, तब दो माइनस ने ऊपर भेजा था। यहाँ कुछ हट नहीं रहा। 2 पत्थर टाँगिए और देखिए।"
-4. **3 − (−2) = 1.** "Taking away makes less when the thing was pulling up. Stones pull down. Pull off 2 and watch." / "ऊपर खींचने वाली चीज़ हटे, तो संख्या घटती है। पत्थर नीचे खींचते हैं। 2 पत्थर हटाइए और देखिए।"
+1. **3 − 5 = 2** (opening). "Swapping works when you add: 3 + 5 is 5 + 3. Taking away has an order. Start at 3 and step down 5." / "जोड़ में अदला-बदली चलती है: 3 + 5 और 5 + 3 बराबर हैं। घटाने में क्रम मायने रखता है। 3 से शुरू कीजिए और 5 क़दम नीचे जाइए।"
+2. **−5 is greater than −3** (simulation). "Above zero, further is greater. Below zero, further is lower. Look which door is higher." / "शून्य के ऊपर, जितना दूर उतना बड़ा। शून्य के नीचे, जितना दूर उतना छोटा। देखिए, कौन-सा दरवाज़ा ऊपर है।"
+3. **−3 − 2 = 5** (Scene 3), **−2 − 4 = 6** (quick ones). "Two minus signs sent you up when stones came off. Here nothing comes off. Hang the stones and look." / "पत्थर हटे थे, तब दो माइनस ने ऊपर भेजा था। यहाँ कुछ हट नहीं रहा। पत्थर टाँगिए और देखिए।"
+4. **2 − (−4) = −2** (quick ones). "Taking away makes less when the thing was pulling up. Stones pull down. Pull off 4 and watch." / "ऊपर खींचने वाली चीज़ हटे, तो संख्या घटती है। पत्थर नीचे खींचते हैं। 4 पत्थर हटाइए और देखिए।"
 
 ## Aha line
 **"A minus on a number is its side. A minus between numbers says take away. Take away a stone, and you rise."**
 **"संख्या पर लगा माइनस उसकी तरफ़ बताता है। दो संख्याओं के बीच का माइनस कहता है: हटाओ। पत्थर हटा, तो पिंजरा ऊपर।"**
+
+## Two quick ones / दो झटपट सवाल
+Together, then commit: **2 − (−4)** and **−2 − 4**. (6, −6.) The bench model plays both.
 
 ## Proof-of-understanding task
 Cage at −1: **3 balloons, 4 stones**. Bring the printer to 3. The balloon box is still empty. (Pull off 4 stones.)
@@ -126,14 +135,14 @@ Cage at −1: **3 balloons, 4 stones**. Bring the printer to 3. The balloon box 
 - "4 stones off. Each pulled down 1, so up 4." / "4 पत्थर हटे। हर एक 1 नीचे खींचता था, तो 4 ऊपर।"
 - "4 things off. Fewer things hanging is always higher." / "4 चीज़ें हटीं। जितनी कम चीज़ें, उतना ऊपर।"
 
-He runs it on a bench model. The first sends him to 5 for −3 − 2; the model lands at −5. The third makes him pull off a balloon; it sinks. The second survives both. Swap freely.
+He runs it on a bench model. The first sends him to 5 for −3 − 2; the model lands at −5. The third makes him pull off a balloon; it sinks. The second survives both.
 
 *Then, no picture, dial both:* −6 − (−4) and −6 − 4. (−2, −10.)
 
 ## Ending hook
 **WIRE:** "RIGHT SIDE. NOW STOP POINTING AT LAMPS. I AM NOT AT ONE OF YOURS." / "तरफ़ सही है। अब लैंपों की ओर इशारा करना बंद करो। मैं तुम्हारे किसी लैंप पर नहीं हूँ।"
 Between Lamp 1 and Lamp 2 there are no doors and no numbers. What do you call a place in between? / बीच की जगह को क्या कहें?
-"Good place to rest. / रुकने की अच्छी जगह।"
+"Good place to rest: stop 3 of 3. The light is not going anywhere. / रुकने की अच्छी जगह: पड़ाव 3, कुल 3। रोशनी कहीं नहीं जा रही। आराम से।"
 
 # PART 2. PATHS AND CARDS
 
@@ -143,14 +152,15 @@ Between Lamp 1 and Lamp 2 there are no doors and no numbers. What do you call a 
 |---|---|---|---|---|
 |1|Cage at 3, five stones beside you|Hang one stone; Vahida counts with you; repeat. Then drag − onto the lower door 2|3, 0, −2|"Two floors under zero. We write −2." / "शून्य से दो मंज़िल नीचे। हम लिखते हैं −2।"|
 |2|Cage at −5, no balloons left. Paper door lit, above|Pull off one stone. Up! One more|−5, −3|"The stone was pulling down. Now it is gone." / "पत्थर नीचे खींच रहा था। अब वह नहीं है।"|
-|3|Bell rings two floors lower|Hang one stone, then one more|−3, −5|"Stones on: down. Stones off: up." / "पत्थर जोड़ो: नीचे। हटाओ: ऊपर।"|
+|3|Goat bell rings two floors lower|Hang one stone, then one more|−3, −5|Pakka: "The goat is on the roof. PAKKA!" / "बकरी छत पर है। पक्का!" The cage lands beside her. Straw: all gone. / पुआल: सफ़ाचट। "Stones on: down. Stones off: up." / "पत्थर जोड़ो: नीचे। हटाओ: ऊपर।"|
 |4a|Cage at −1, four stones, door 3 lit|Pull off stones until it arrives|−1, 0, 3|"You brought the printer home." / "प्रिंटर तुम्हारी वजह से घर पहुँचा।"|
-|4b|Shaft lies flat; a lamp at −1|Drag light the way that was *up*|−1, 0, 1|"More than −1 is this way. So is our light." / "−1 से ज़्यादा इस तरफ़ है। हमारी रोशनी भी।"|
+|4b|The biscuits wire, then "NO HURRY"|Tap to send|none|"WE ARE COMING." / "हम आ रहे हैं।"|
+|4c|Shaft lies flat; a lamp at −1|Drag light the way that was *up*|−1, 0, 1|"More than −1 is this way. So is our light." / "−1 से ज़्यादा इस तरफ़ है। हमारी रोशनी भी।"|
 
-Game: Levels 1–3. Task: chalk where the cage stops, then pull.
+Game: Levels 1 and 2. Two quick ones: cage at 1; one stone *off*, one stone *on*: which goes up? Task: chalk where the cage stops, then pull.
 
 ## Work it / कीजिए
-The chapter as written, and Levels 1–8.
+The chapter as written. Levels 3, 5, 6 and 8 wait on the map.
 
 ## The Cage: ten levels
 The right door is enough. The fewest possible moves appear afterwards, as a dare. A *move* hangs or pulls off one thing (a tied pair or a bag is one thing).
@@ -164,9 +174,9 @@ The right door is enough. The fewest possible moves appear afterwards, as a dare
 |4 Nothing to pull|3 balloons, no stones (3)|5; box has only tied pairs, 1 balloon + 1 stone|Hang 2 pairs (still 3), pull off their stones: 3 − (−2) = 5. Fewest: 4|
 |5 The other way|3 stones, no balloons (−3)|−5; tied pairs only|Hang 2 pairs (still −3), pull off their balloons: −3 − 2 = −5. Fewest: 4|
 |6 Three doors|2 balloons, 2 stones (0); stones in the box, no balloons|Parcels for −4, 2, −1, any order; shortest trip|2, −1, −4: 2 + 3 + 3 = 8 floors. Next best: 10|
-|7 Bags|1 balloon, 4 bags of 2 stones (−7)|−1; bags only|Pull off 3 bags: (−3) × (−2) = +6; −7 + 6 = −1. Only answer|
+|7 Bags|1 balloon (1); bags of 2 stones only|First −5. Then Vahida hangs one more bag (−7): now −1|Hang 3 bags: 3 × (−2) = −6; 1 − 6 = −5. Then pull off 3: (−3) × (−2) = +6; −7 + 6 = −1. Only answers|
 |8 Mixed bags|4 balloons, 3 bags of 2, 2 bags of 3 (−8)|−1; bags only|Rise 7 = 2 + 2 + 3: two small bags, one big. Only answer|
-|9 Twin sacks (Break it)|3 balloons, 2 sealed sacks, both alike (−5)|Chalk where it stops when *one* sack comes off|The sacks pull down 8, so 4 each: −5 + 4 = −1. Only answer|
+|9 Two sacks (Break it)|2 balloons, a small sealed sack and a big one (−5)|Small sack off: it stops at −2. Put it back. Chalk where it stops with the *big* one off|Small: up 3, so 3 stones. Together 7, so big is 4: −5 + 4 = −1. Only answer|
 |10 Bunches (Break it)|Empty rail (0); box: 4 bunches of 3 balloons, 3 bags of 5 stones|−1; bunches and bags only|3 bunches, 2 bags: 9 − 10 = −1. Only answer. Bonus: door 1 (2 bunches, 1 bag)|
 
 **Gets harder:** hang; pull off; balance; make something to pull; plan a trip; groups; the unknown.
@@ -176,7 +186,7 @@ The right door is enough. The fewest possible moves appear afterwards, as a dare
 ## Break it / तोड़िए
 Levels 9 and 10, then:
 
-**Right answer, bad reason.** Pakka: "3 − (−2) = 5, because two minuses always make a plus." / "3 − (−2) = 5, क्योंकि दो माइनस हमेशा प्लस बनाते हैं।" Stamp the answer? (Yes.) Stamp the reason? (No: −3 − 2.)
+**Pakka's reason / पक्का की वजह.** Pakka: "3 − (−2) = 5, because two minuses always make a plus." / "3 − (−2) = 5, क्योंकि दो माइनस हमेशा प्लस बनाते हैं।" Two stamps: one for the answer, one for the reason.
 
 **Build the proof:** *from any floor, taking away 2 stones goes up 2.* One tile is false.
 1. "A tied pair is +1 and −1, worth 0." / "एक बँधी जोड़ी यानी +1 और −1, कुल 0।"
@@ -187,9 +197,10 @@ Levels 9 and 10, then:
 
 Pakka runs the chain from 3, −40 and 1,000. With the false tile he also runs −3 − 2, and sinks.
 
-## I know this / मुझे आता है
+## Jump ahead / सीधे आगे
+One problem, one go. On See it, only a small link.
 "4 balloons and three sealed sacks, all alike, sit at −5. One sack comes off. Where does the cage stop?" / "4 गुब्बारे और एक जैसी तीन बंद बोरियाँ: पिंजरा −5 पर है। एक बोरी हटी। पिंजरा कहाँ रुकेगा?" (−2: the sacks pull down 9, so 3 each.)
-Solved: printer, Strip, 20-second recap.
+Solved: printer, Strip, 20-second recap, then **Next chapter / अगला अध्याय · Break it / तोड़िए · Show me the story / कहानी दिखाइए**. "The crew has this. Want the hard cards?" / "यह हम कर लेंगे। मुश्किल वाले कार्ड चाहिए?" (Levels 8–10.)
 
 ## In your textbook / आपकी किताब में
 - **Negative number / ऋणात्मक संख्या:** less than 0, like −2.
@@ -197,9 +208,10 @@ Solved: printer, Strip, 20-second recap.
 - **Additive inverse / योज्य प्रतिलोम:** the twin that cancels: 3 + (−3) = 0.
 
 ## For the family / घर वालों के लिए
+**Topic:** numbers below zero. / **विषय:** शून्य से नीचे की संख्याएँ।
 **Done:** Went below zero, and found that taking away a downward pull sends you up. / शून्य से नीचे गए, और देखा कि नीचे खींचने वाली चीज़ हटे तो ऊपर जाते हैं।
-**Ask:** "One town is at −5 °C, another at −3 °C. Which is warmer?" / "एक शहर में −5 °C है, दूसरे में −3 °C। ज़्यादा गर्म कौन-सा?"
-**Answer:** −3 °C. / −3 °C वाला।
+**Ask (See it):** "A lift at floor 1 goes down 2 floors. Where is it?" / "लिफ़्ट मंज़िल 1 पर है और 2 मंज़िल नीचे जाती है। अब कहाँ है?" **Answer:** −1.
+**Ask (Work it, Break it):** "One town is at −5 °C, another at −3 °C. Which is warmer?" / "एक शहर में −5 °C है, दूसरे में −3 °C। ज़्यादा गर्म कौन-सा?" **Answer:** −3 °C. / −3 °C वाला।
 **If you hear "−5, because 5 is bigger":** that rule works above zero. Say nothing yet; draw a staircase with 0 in the middle and find both steps together. / **अगर जवाब मिले "−5, क्योंकि 5 बड़ा है":** यह नियम शून्य के ऊपर चलता है। टोकिए मत; एक सीढ़ी बनाइए, बीच में 0 लिखिए, और दोनों पायदान साथ ढूँढिए।
 
 ## Class view
@@ -211,14 +223,16 @@ Checked by `checks/ch2.py`.
 - **Opening:** 3 − 5 = −2 (3, 2, 1, 0, −1, −2).
 - **Return:** 604 − 9 = 595. 706 ≠ 76; 076 = 76.
 - **Ride, 3 balloons throughout** (stones: floor): 0: 3. 5: −2. 8: −5. 6: −3, so −5 − (−2) = −3. 8: −5, so −3 − 2 = −5. 4: −1, so −5 − (−4) = −1. 0: 3, so −1 − (−4) = 3.
-- **Pakka's right one:** −5 − (−4) = −1. Stamp it.
+- **Stamp (Scene 3):** −5 − (−4) = −1: stamp. **Pakka's reason (Break it):** stamp the answer, 5; send the reason back (−3 − 2 = −5 breaks it).
 - **Slates:** −3 − 2 = −5, not 5. Pull a balloon off at −1: 2 − 4 = −2, lower.
+- **Quick ones:** 2 − (−4) = 6; −2 − 4 = −6. See it: stone off, 1 to 2; stone on, 1 to 0.
 - **Fresh pair:** −6 − (−4) = −2; −6 − 4 = −10.
 - **Light:** between 1 and 2 away means from 1 to 2, or from −2 to −1. Everything between −2 and −1 is less than −1, so only the first fits.
 - **Level 2 trap:** each balloon pulled off costs one more stone (1 balloon, 4 stones also works, in 5 moves).
-- **Level 7:** 1 − 8 = −7; 1 − 2 = −1. "−3" means three bags *taken off*; "−2" is one bag's pull. +6 is the rise, not the floor. Same reading for (−1) × (−1) = 1: from −1, up to 0.
+- **Level 7:** 1 − 6 = −5; 1 − 8 = −7; 1 − 2 = −1. "−3" means three bags *taken off*; "−2" is one bag's pull. +6 is the rise, not the floor. Same reading for (−1) × (−1) = 1: from −1, up to 0.
 - **Level 8:** 4 − 12 = −8; (−2) × (−2) + (−1) × (−3) = 4 + 3 = 7.
-- **Level 9:** 3 − 8 = −5. **I know this:** 4 − 9 = −5; 4 − 6 = −2.
+- **Level 9:** 2 − 3 − 4 = −5; small off, 2 − 4 = −2; big off, 2 − 3 = −1. **Jump ahead:** 4 − 9 = −5; 4 − 6 = −2.
+- **Family:** 1 − 2 = −1; −3 is greater than −5.
 - **Class vote:** −5. Samples: 3 − (−2) = 5 goes up; −3 − 2 = −5 goes down.
 
 **Phone and reduced motion.** One cage, one shaft (floors 5 to −8), at most 12 things on the rail, one light. Balloons are round, marked +1; stones square, marked −1. In games the camera is locked and the view flat; big − and + thumb targets beside the rail. Fallback: flat SVG, same taps and numbers; rides become cuts, the turn two pictures.

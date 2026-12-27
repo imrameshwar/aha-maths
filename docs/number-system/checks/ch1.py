@@ -36,10 +36,16 @@ if __name__=='__main__':
     assert run(502,[-7])==(2,0,495)
     assert all(3+9*k!=10 for k in range(99))
     L=[]
-    level('See it',12,(-5,4)); level('L1',304,(-6,2)); level('L2',1000,(-1,1)); level('L3',1002,(-8,-4,7,5))
+    level('See it',12,(-5,4)); level('L1',304,(-6,2)); level('L2 old',1000,(-1,1)); level('L3',1002,(-8,-4,7,5))
     assert level('L4',103,(9,8,-5,-12))[1]==[(9,-12,8,-5)]
     assert level('L3',1002,(-8,-4,7,5))[1]==[(7,-8,5,-4)]
     # Break it: every pile of 120 as slabs+rods+cubes has 3+9k pieces, and 10 never occurs
     P=sorted({s+r+c for s in range(2) for r in range(13) for c in [120-100*s-10*r] if c>=0})
     assert all(p%9==3 for p in P) and 10 not in P; print('pieces for 120:',P)
+    # Level 2: most opens wins, one order only
+    r=level('L2',1000,(-1,-2,1)); assert r[2]==6 and r[3]==[(-1,1,-2)]
+    assert run(1000,(-1,1,-2))==(6,3,998)
+    assert 4003-1267==2736
+    assert 508-58==450 and int('058')==58
+    assert 100//10==10 and 58==5*10+8
     print('all checks passed')

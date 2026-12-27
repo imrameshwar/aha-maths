@@ -1,4 +1,4 @@
-"""Ch4 draft 2: every number, and every game level searched for ALL solutions."""
+"""Ch4 draft 3: every number, and every game level searched for ALL solutions."""
 from fractions import Fraction as F
 from itertools import combinations
 from math import gcd, lcm
@@ -41,12 +41,24 @@ print('   L10 near misses',sorted([(abs(sum(c)-1),str(sum(c)),S([c])[0]) for k i
 # task, cards, pair
 ok('task 5/12; 2/12 would leave 3/12',F(3,4)-F(1,3)==F(5,12) and F(1,3)+F(2,12)==F(1,2))
 ok('fresh 5/6-1/4=7/12; later 4/5-1/2=3/10',F(5,6)-F(1,4)==F(7,12) and F(4,5)-F(1,2)==F(3,10))
-ok('pair',F(1,5)+F(2,5)==F(3,5))
+ok('two quick ones 3/5, 7/10',F(1,5)+F(2,5)==F(3,5) and F(1,2)+F(1,5)==F(5,10)+F(2,10)==F(7,10))
+ok('2/7 is shorter than the 1/2 plank; 1/2 is five tenths; CUT 10 first fits both',F(2,7)<F(1,2)==F(5,10) and dials(F(1,2),F(1,5))[0]==10)
 # I know this
 ok('I know: 1-3/10-1/6=16/30=8/15',1-F(3,10)-F(1,6)==F(8,15)==F(16,30) and lcm(10,6)==30)
 # break it
 r=[(a,b) for a in range(2,400) for b in range(a+1,400) if F(1,a)+F(1,b)==F(1,2)]; print('1/2 =',r); ok('only 3,6',r==[(3,6)])
-ok('4 and 8 give 3/8',F(1,4)+F(1,8)==F(3,8)); ok('two different planks never 1',max(F(1,a)+F(1,b) for a in range(2,99) for b in range(a+1,99))==F(5,6))
+
 # see it
 ok('see it: gap 3/4 with a half in it needs one quarter',F(3,4)-F(1,2)==F(1,4))
+ok('see it return 5/4 > 1; 2b: six pieces make 1 m, five = 5/6',5*F(1,4)>1 and 6*F(1,6)==1 and F(1,2)+F(1,3)==5*F(1,6))
+# draft 3: the stamps
+ok('stamp 1: 24 fits; stamp 2 false: 12 fits too',{12,24}<=set(dials(F(1,4),F(1,6))))
+ok("Pakka's reason (Break it)",F(1,3)==F(2,6) and F(2,6)+F(1,6)==F(3,6)==F(1,2))
+ok('scores',(1+1,2+3)==(2,5) and (1+2,2+3)==(3,5))
+# draft 3: proof tiles for 1/a + 1/b = 1/2, a < b
+t1=all(F(1,a)<F(1,2) for a,b in r); t2=all(F(1,a)>F(1,4) for a,b in r)
+ok('tiles 1, 2 hold for every solution',t1 and t2)
+ok('tile 2 in general: longer part of 1/2 is over 1/4',all(x>F(1,4) for x in (F(k,1000) for k in range(1,500)) if x>F(1,2)-x))
+ok('tile 3: only 1/3 lies between',[a for a in range(1,1000) if F(1,4)<F(1,a)<F(1,2)]==[3])
+ok('tile 4',F(1,2)-F(1,3)==F(1,6)); ok('false tile gives equal planks',F(1,2)-F(1,4)==F(1,4))
 print('ALL OK' if not bad else ('FAILED',bad))

@@ -1,4 +1,4 @@
-"""Checks every number and level in chapters/ch7.md (draft 2). Run: python3 checks/ch7.py"""
+"""Checks every number and level in chapters/ch7.md (draft 3). Run: python3 checks/ch7.py"""
 from fractions import Fraction as F
 from itertools import permutations
 from math import isqrt
@@ -34,8 +34,13 @@ eq('96 back', F(96)/P(120), 80); eq('125 to 100', F(25,125), P(20)); eq('trap: 2
 # Game levels: one line p% (whole percents 1..100), one tank per cart, carts need given litres
 def solve(tanks, needs):
     return [(p, c) for p in range(1, 101) for c in permutations(tanks, len(needs)) if all(P(p)*t == n for t, n in zip(c, needs))]
-LEVELS = [((60,), (15,), 1), ((50,90,120,150), (15,45), 1), ((40,60,90,100,150,160), (24,36,60), 2)]
+LEVELS = [((60,), (15,), 1), ((40,60,150), (12,30), 1), ((50,90,120,150), (15,45), 1), ((40,60,90,100,150,160), (24,36,60), 2)]
 for tanks, needs, n in LEVELS:
     s = solve(tanks, needs); print('level', tanks, needs, s); assert len(s) == n
 eq('trap 20% off 96', F(96)*P(80), F(768,10))
+eq('family', 200*P(150)*P(50), 150)
+assert F(5,10) > F(45,100)
+for a in range(5, 400, 5):
+    for b in range(5, 400, 5): assert P(25)*a + P(25)*b == P(25)*(a+b)
+eq('two quarters of one tank', 2*P(25)*80, 40)
 print('ALL CHECKS PASSED')

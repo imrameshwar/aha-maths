@@ -87,6 +87,37 @@ ok('ten enough, nine not, for 1000 gaps', worst(1000)==10 and 2**9<1000)
 ok('nine posts', [k for k in range(401,410)]==list(range(401,410)) and len(range(401,410))==9)
 ok('fresh', F('1.2')<F('1.205')<F('1.21'))
 
+# draft 3 ---------------------------------------------------------------
+ok('1/7 leftovers and digits', [1]+[r for _,r in share(1,7,6)]==[1,3,2,6,4,5,1] and [d for d,_ in share(1,7,6)]==[1,4,2,8,5,7])
+def ends_or_loops(p,q):                     # leftovers 0..q-1: a 0 or a repeat within q steps
+    seen=[p%q]
+    for _,r in share(p,q,q):
+        if r==0 or r in seen: return True
+        seen.append(r)
+    return False
+ok('every p/q ends or loops within q steps (q<200)', all(ends_or_loops(a,b) for b in range(2,200) for a in range(1,b)))
+ok('stamps', F('.50')==F('.5')!=F('.05') and (F('.5')-F('.05'))*1000==450)
+ok('two quick ones', F('.7')>F('.65') and F('.46')>F('.3'))
+ok('side rail', F('.4')+F('.35')==F('.75') and F('.39')<F('.4'))
+ok('Pakka reason: third place 2 beats 0', '0.482'[4]=='2' and F('.482')-F('.480')==F(2,1000))
+# hard hunt B: the light sits ON one of the posts, FOUND ends the hunt
+def posts_needed(n):                        # n posts could hold it; last one left is known unasked
+    @lru_cache(None)
+    def g(k): return 0 if k<=1 else 1+max(g((k-1)//2),g(k-1-(k-1)//2))
+    return g(n)
+@lru_cache(None)
+def best(k): return 0 if k<=1 else 1+min(max(best(m-1),best(k-m)) for m in range(1,k+1))
+for _n in range(1,1101): best(_n)
+ok('on a post: 999 posts, 9 enough, 8 not', best(999)==9==posts_needed(999))
+ok('limits: 8 questions 511 posts, 9 questions 1023', max(k for k in range(1,1101) if best(k)<=8)==511 and best(1023)==9 and best(1024)==10)
+ok('9 questions: 511 FOUND + 512 left over = 1023', 2**9-1==511 and 511+512==1023)
+# glove hides afresh: any three-digit post where the middle way beats Pakka by 3 or more
+P=[F(k,1000) for k in range(1,1000) if k%10]
+fair=[t for t in P if inorder(t)-halving(t)>=3]
+print('fresh glove posts:',len(fair),'of',len(P),' first',[float(x) for x in fair[:3]])
+allbig=[t for t in P if min(int(c) for c in '%03d'%(t*1000))>=3]
+print('all digits 3 or more:',len(allbig),'min gain',min(inorder(t)-halving(t) for t in allbig),'halving',min(map(halving,allbig)),max(map(halving,allbig)))
+
 # length: English words only
 p=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','chapters','ch6.md')
 t=open(p).read()

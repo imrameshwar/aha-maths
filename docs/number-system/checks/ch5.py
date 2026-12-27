@@ -47,4 +47,9 @@ assert F(7,5)**2<2<F(17,12)**2
 assert F(1,2)*F(3,4)==F(3,8) and 1-F(1,2)-F(1,4)==F(2,8) and F(2,3)*F(1,4)==F(1,6)
 assert 12*F(3,4)==9 and 12/F(3,4)==16
 assert F(3,4)/F(2,3)==F(9,8)==F(3,4)*F(3,2) and F(3,4)-F(2,3)==F(1,12) and F(1,12)/F(2,3)==F(1,8)
+# draft 3
+assert F(3,4)/F(3,8)==F(3,4)*F(8,3)==2 and F(3,8)==3*F(1,8) and F(6,3)==2 and F(3,8)*F(8,3)==1
+assert F(2,3)/F(4,9)==F(2,3)*F(9,4)==F(3,2) and 12*F(4,3)==16
+assert F(1,2)*F(1,2)==F(1,4) and 3/F(1,2)==6 and F(1,2)/F(1,4)==2 and 2*F(1,2)==1
+assert 6*(1-F(1,2)-F(1,3))==1   # 'both bits off the whole layer' leaves 1 of 6
 print('ch5: all checks pass')

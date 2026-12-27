@@ -46,4 +46,20 @@ t([n for n in range(11,17) if not th(n)]==[15],'L10 11-16: only 15 refuses')
 for n in list(range(1,7))+[8,9,10,11,12,13,14,16]: print('     ',n,th(n))
 t([n for n in range(1,17) if not th(n,10)]==[7,15],'still refuse with longer sliders')
 t(isqrt(24)**2!=24 and all(p*p!=2*q*q for q in range(1,2000) for p in (isqrt(2*q*q),isqrt(2*q*q)+1)),'no small counterexample')
+# draft 3
+t([n for n in range(1,29) if not th(n)]==[7,15,23,28],'sliders 0-4, lamps 1-28: refuse 7,15,23,28')
+t([n for n in range(1,40) if not th(n,10)][:5]==[7,15,23,28,31],'any length: 7,15,23,28,31')
+def two(top): return {a*a+b*b for a in range(top+1) for b in range(top+1)}
+t(6 not in two(2) and 7 not in two(4) and 14 not in two(3) and 3 not in two(5) and 12 not in two(4),'reasons for 15,23,28')
+for n in range(11,29): print('     ',n,th(n))
+t(4*4==16 and 8*8==64 and 2*2==4,'quick ones')
+r,L=1,[1]
+for _ in range(6): r=r*10%7; L.append(r)
+t(L==[1,3,2,6,4,5,1],'leftovers of 1/7')
+t(sorted([-3,.25,1/3,.1010010001,3,sqrt(2)])==[-3,.1010010001,.25,1/3,sqrt(2),3],'sort order')
+m=[(a,b) for a in range(10) for b in range(10) if S[a]==W(2)[b]]
+t({a for a,b in m}=={0} and all(b%5==0 for a,b in m),'jump ahead: top ends 0; 5 divides both')
+t(all((a%2==0)==(a*a%2==0) for a in range(100)),'p even iff p^2 even, so 2 and 10 too')
+t(W(3)==[0,3,2,7,8,5,8,7,2,3] and set(W(3))&set(S)=={0,5},'3x row shares 0 and 5')
+t(th(14)!=[] and 6+1==7 and 14+1==15,'root 6 to 7, root 14 to 15')
 print('ALL OK' if all(allok) else 'SOMETHING FAILED')

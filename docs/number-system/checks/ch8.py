@@ -1,4 +1,4 @@
-"""Checks every number in chapters/ch8.md (draft 2). Run: python3 checks/ch8.py"""
+"""Checks every number in chapters/ch8.md (draft 3). Run: python3 checks/ch8.py"""
 from fractions import Fraction as F
 from functools import lru_cache
 from math import gcd, sqrt
@@ -28,7 +28,7 @@ assert (ins(6), ins(12), ins(18), ins(24)) == ([], [-5], [-8,-7], [-11,-10,-9])
 assert F(-3,5) < F(-1,2) < F(-2,5) and F(1,5) == F('0.2') and F(2,5) == F('0.4')
 # ---- 3. biscuits, and where each try lands ----
 for p, q in [(3,2),(7,5),(17,12),(41,29),(99,70),(577,408),(707,500)]:
-    print(f'{p}/{q}: {p*p} v {2*q*q}, miss {p*p-2*q*q:+d}, lands {(p/q-R2)*1000:+.4f} m from lamp')
+    print(f'{p}/{q}: {p*p} v {2*q*q}, miss {p*p-2*q*q:+d}, lands {(p/q-R2)*1000:+.4f} m from the exact place (calculated)')
 p, q, m = 3, 2, 1
 for _ in range(12):                                                   # Break it rule
     p2, q2 = p + 2*q, p + q
@@ -53,13 +53,41 @@ def pakka(g, r, me):                                                  # Pakka pl
     if me: return any(pakka(m[2], m[3], False) for m in ms)
     m = max(ms, key=lambda m: (m[1], -m[0])); return pakka(m[2], m[3], True)
 H = F(3,2)
-for name, a, b, r in [('1',F(1),F(2),(2,3,4)),('2',F(1),F(2),(2,3,4,5)),('3',F(1),F(2),(2,3,4,5,6)),('4',F(1),H,(3,4,5,6)),('Break it',F(1),H,(3,4,5,6,7)),('pass',F(1),F(2),(2,3,4,5,6,7,8))]:
+for name, a, b, r in [('1',F(1),F(2),(2,3,4)),('2',F(1),F(2),(2,3,4,5)),('3 small',F(1),H,(3,4,5,6)),('4 big',F(1),F(2),(2,3,4,5,6)),('Break it',F(1),H,(3,4,5,6,7)),('pass',F(1),F(2),(2,3,4,5,6,7,8))]:
     g = ((a,b),); good = [f'{x} with {n}ths' for n,x,gg,rr in moves(g,r) if not win(gg,rr)]
     print(f'Level {name}: {a}-{b} rack {r}:', 'starter' if win(g,r) else 'second player', 'can force it;', len(good), 'of', len(moves(g,r)), 'openings', good, 'turns', turns(g,r))
 g = ((F(1),F(2)),)
 print('L1 v Pakka, openings that can win:', [f'{x} with {n}' for n,x,gg,rr in moves(g,(2,3,4)) if pakka(gg,rr,False)])
-print('L3 replies to 3/2 by halves:', [(n,str(x)) for n,x,gg,rr in moves(g,(2,3,4,5,6)) if (n,x)==(2,H) for n,x,g2,r2 in moves(gg,rr) if not win(g2,r2)])
-print('L4 after 5/4 with quarters:', [(n,str(x),[(k,str(y)) for k,y,_,_ in moves(gg2,r2)]) for n,x,gg,rr in moves(((F(1),H),),(3,4,5,6)) if x==F(5,4) for n,x,gg2,r2 in moves(gg,rr)])
+print('L4 replies to 3/2 by halves:', [(n,str(x)) for n,x,gg,rr in moves(g,(2,3,4,5,6)) if (n,x)==(2,H) for n,x,g2,r2 in moves(gg,rr) if not win(g2,r2)])
+print('L3 after 5/4 with quarters:', [(n,str(x),[(k,str(y)) for k,y,_,_ in moves(gg2,r2)]) for n,x,gg,rr in moves(((F(1),H),),(3,4,5,6)) if x==F(5,4) for n,x,gg2,r2 in moves(gg,rr)])
+# expected results, as printed in the chapter
+W = lambda a,b,r: sorted((n,str(x)) for n,x,gg,rr in moves(((a,b),),r) if not win(gg,rr))
+assert W(F(1),F(2),(2,3,4,5)) == [(3,'4/3'),(3,'5/3'),(4,'3/2')] and W(F(1),H,(3,4,5,6)) == [(4,'5/4')]
+assert W(F(1),F(2),(2,3,4,5,6)) == [] == W(F(1),H,(3,4,5,6,7)) and W(F(1),F(2),(2,3,4,5,6,7,8)) == [(8,'3/2')]
+assert (3,F(4,3)) in [(n,x) for n,x,gg,rr in moves(g,(2,3,4)) if pakka(gg,rr,False)]
+# Level 1: if Pakka started (7/4) the learner could not force it, so the learner always starts
+s = max(moves(g,(2,3,4)), key=lambda m: (m[1], -m[0])); assert s[1] == F(7,4) and not win(s[2],s[3])
+# Level 4: 3/2 by halves, then 5/4 by quarters, is exactly Level 3 after 5/4
+a = [m for m in moves(g,(2,3,4,5,6)) if m[:2]==(2,H)][0]; b = [m for m in moves(a[2],a[3]) if m[:2]==(4,F(5,4))][0]
+c = [m for m in moves(((F(1),H),),(3,4,5,6)) if m[:2]==(4,F(5,4))][0]; assert b[2:] == c[2:]
+# Level 2: learner plants at random; Noor's first flag blind, then perfect
+def rate(blind, N=20000):
+    w = 0
+    for _ in range(N):
+        G, r, me, first = g, (2,3,4,5), True, True
+        while True:
+            ms = moves(G, r)
+            if not ms: w += not me; break
+            if not me and not (blind and first): ms = [m for m in ms if not win(m[2],m[3])] or ms
+            if not me: first = False
+            m = random.choice(ms); G, r, me = m[2], m[3], not me
+    return 100*w/N
+x, y = rate(True), rate(False); print(f'L2 random learner wins {x:.1f}% (Noor blind once), {y:.1f}% (Noor perfect)')
+assert abs(x-47) < 1.5 and abs(y-22.5) < 1.5
+# the list by top + bottom, repeats counted
+order = [(k, s-k) for s in range(2, 30) for k in range(1, s)]
+assert order[:6] == [(1,1),(1,2),(2,1),(1,3),(2,2),(3,1)] and order[6:10] == [(1,4),(2,3),(3,2),(4,1)] and order.index((3,5)) + 1 == 24
+assert F(100)/2/2 == 25 and F(1,5) < F(1,4) < F(3,10) < F(31,100) < F(2,5)
 # ---- 5. Loop Room ----
 home = lambda k,n: next(j for j in range(1,99) if j*k % n == 0)
 assert home(3,8) == 8 and home(6,8) == 4 and home(2,5) == 5

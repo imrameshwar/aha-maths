@@ -32,3 +32,8 @@ assert 1-F(3,4)==F(5,4)-1==F(1,4); assert 1-F(5,6)==F(1,6)>F(9,8)-1==F(1,8)
 assert all(f<F(1,2) and f.numerator>1 and f.denominator>2 for f in (F(2,5),F(3,7),F(3,8),F(4,9)))
 assert F(5,3)/5*3==1 and F(2)/3==F(2,3) and F(12,3)==4 and -4>-7
 print('ch3 all ok')
+# draft 3
+assert F(6,4)==F(3,2) and not F(6,4)>F(3,2)              # stamp offer: send back
+marks=[F(k,4) for k in range(5)]; assert marks[3]==F(3,4) and marks[2]==F(2,4)  # tap, and the 'count 0 as one' slip
+assert 8*10==80 and F(80,2)==40 and F(160,2)==80         # small slab
+print('draft 3 ok')

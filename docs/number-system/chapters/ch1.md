@@ -1,7 +1,7 @@
 # 1. The Silence in 304 / 304 की चुप्पी
 
 **Idea:** Each place is worth ten of the place to its right. 0 holds an empty place, and is a number too.
-**Time:** two or three sittings of 3–6 minutes.
+**Order:** Scenes 1–2 · Scene 3, game · simulation, Scene 4, hook. Three sittings, one stop after each.
 
 # Part 1: The chapter
 
@@ -43,7 +43,7 @@ Caption: *Baaki: what is left over.* Now it is her name.
 
 - Vahida: "Packing material." / "पैकिंग का सामान।" Then, quietly: "How does a fault know my crate numbers?" / "ख़राबी को मेरे बक्सों के नंबर कैसे पता?"
 
-**The way ahead.** A card: *304 light-cubes wake it. Start-up burns 6. How many are left?* Dial it; mark **Maybe / शायद** or **Confident / भरोसा है**. Right and confident: "The crew packs the rest. Come and aim." / "बाक़ी काम हम कर लेंगे। चलो, निशाना लगाओ।" Go to Scene 4. Anything else: "Let us load it and see. / चलो, लादकर देखते हैं।"
+**The way ahead.** A card: *304 light-cubes wake it. Start-up burns 6. How many are left?* Dial it; mark **Maybe / शायद** or **Confident / भरोसा है**. Right, with either button: "That is it. Aim now, or load it and see why?" / "यही है। अभी निशाना लगाना है, या लादकर देखना है कि क्यों?" Load goes to Scene 2. Aim first brings: "The crew has this. Want the hard cards?" / "यह हम कर लेंगे। मुश्किल वाले कार्ड चाहिए?" Yes opens game level 3; **Not now / अभी नहीं** goes to Scene 4. Any other number: "Let us load it and see." / "चलो, लादकर देखते हैं।"
 
 **Scene 2. Three-goat-four.** *Three bays: सैकड़ा hundreds, दहाई tens, इकाई ones. In them: 2 slabs, 10 rods, 4 cubes. The lid jams. A bay holds nine at most.*
 
@@ -52,13 +52,15 @@ Caption: *Baaki: what is left over.* Now it is her name.
 - Pakka: "Three-goat-four. PAKKA!" / "तीन-बकरी-चार। पक्का!"
 - Vahida: "A goat is not a digit." / "बकरी कोई अंक नहीं है।"
 
-*Learner* picks a plate for her bay, 0 to 9. A wrong plate lights ghost rods that are not there. The **0 plate** fits. Baaki leaves. The lid shuts.
+*Learner* picks a plate for her bay, 0 to 9. A wrong plate lights ghost rods that are not there. The **0 plate** fits. Baaki leaves. The lid shuts. The learner's very first dial now lies beside the tray: if it was 34, 340 or 3004, its line from the table speaks here.
 
-Pakka reads the goat's old crate: **034**. "This front 0 changes nothing. Still 34. Stamp it?" / "आगे का यह 0 कुछ नहीं बदलता। अब भी 34। मुहर लगाऊँ?" *Learner* chooses **Stamp** or **Wait**, then pulls the 0 off: a tray set to match shows 3 rods, 4 cubes both times. He is right.
+Pakka reads the goat's old crate: **034**. "This front 0 changes nothing. Still 34." / "आगे का यह 0 कुछ नहीं बदलता। अब भी 34।" *Learner* chooses **Stamp / मुहर** or **Send back / लौटाइए**, then pulls the 0 off: a tray set to match shows 3 rods, 4 cubes both times. Stamped.
 
-**Scene 3. Six for breakfast.** *The Finder coughs. START-UP BURNS 6. Four cubes are loose.* The proof task happens here. **298** remain; a white beam leaps out.
+*Good place to rest. Stop 1 of 3. / रुकने की अच्छी जगह। पड़ाव 1, कुल 3।*
 
-*(Game: crates go out while the lens warms.)*
+**Scene 3. Six for breakfast.** *The Finder coughs. START-UP BURNS 6. Four cubes are loose.* Two quick ones and the proof task happen here. **298** remain; a white beam leaps out.
+
+*(Game: crates go out while the lens warms. Stop 2 of 3 / पड़ाव 2, कुल 3. Then the simulation.)*
 
 **Scene 4. One tap, two taps.** *A dial of lamp numbers. The Depot's own lamp is 0.*
 
@@ -75,7 +77,7 @@ One tap comes back. Try other lamps. At 0 and 1: one tap. At 2, 3, 9: two. *Lear
 
 ## 3D simulation: The View from the Side / बग़ल से देखो
 
-*After Scene 2.* **On screen:** the 304 tray, edge-on; a number display; a spare tray.
+*After the game: a fresh 304 tray rolls past, side on.* **On screen:** the tray, edge-on; a number display; a spare tray.
 
 1. Three sticks, four cubes. How many in all? Commit.
 2. Drag empty space. The tray turns: each "stick" is a slab of 100.
@@ -88,14 +90,14 @@ One tap comes back. Try other lamps. At 0 and 1: one tap. At 2, 3, 9: two. *Lear
 
 **Goal:** finish every job card, in the order *you* choose, with the fewest opens. After each job the lid must shut.
 
-**Core action:** drag a card to the tray. Receiving: sweep up ten; they stick to your thumb, clicks climb, *thunk*. Shipping: if a bay is short, tap a bigger piece and it bursts into ten.
+**Core action:** drag a card to the tray. Receiving: sweep up ten; they stick to your thumb, clicks climb, *thunk*. Shipping: if a bay is short, tap a bigger piece and it bursts into ten. A ghost thumb shows both once, at whichever level you enter.
 
 **Why the action is the maths:** the sweep *is* carrying, the tap *is* borrowing, and you plan around both.
 
 |Level|Tray|Cards|Solution|
 |---|---|---|---|
 |1. Again, but clever|304|ship 6, receive 2|Ship first: 2 opens. Receive first: **0**|
-|2. Biggest bang|1,000|ship 1, receive 1. *Most* opens wins|Ship first: **3** opens, 999, then three packs home|
+|2. Biggest bang|1,000|ship 1, ship 2, receive 1. *Most* opens wins|Only −1, +1, −2: burst, rebuild, burst again. **6** opens|
 |3. Four cards|1,002|ship 8, ship 4, receive 7, receive 5|Only +7, −8, +5, −4 needs 0|
 |4. The bare bay|103|ship 12, ship 5, receive 9, receive 8|Only +9, −12, +8, −5 needs 0|
 
@@ -105,18 +107,22 @@ One tap comes back. Try other lamps. At 0 and 1: one tap. At 2, 3, 9: two. *Lear
 
 ## Common wrong answers
 
-|Answer|English|हिन्दी|
+|Answer, and where|English|हिन्दी|
 |---|---|---|
-|34|"Dropping a 0 works at the front: 034 is 34. In the middle it holds the tens bay. Without it, 270 cubes vanish from the page, not the tray."|"आगे का 0 हटाने से फ़र्क़ नहीं पड़ता: 034 यानी 34। बीच का 0 दहाई की जगह सँभालता है। उसे हटाया, तो 270 घन काग़ज़ से ग़ायब हो गए, ट्रे से नहीं। 0 वापस लगाइए।"|
-|3004|"300, then 4: that is how we say it. But only one bay is bare. Remove one 0."|"बोलते ऐसे ही हैं: तीन सौ, चार। पर ख़ाना एक ही ख़ाली है। एक 0 हटाइए।"|
-|340|"The 0 does hold a bay. But here the 4 sits with the rods. Move it to the ones."|"0 जगह तो सँभाल रहा है। पर यहाँ 4 दहाई में बैठा है। उसे इकाई में लाइए।"|
-|302, for 304 − 6|"Swapping works for adding: 4 + 6 is 6 + 4. Here the Finder needs 6 and got 2. Open a bigger piece."|"जोड़ में अदला-बदली चलती है: 4 + 6 और 6 + 4 एक ही हैं। यहाँ 6 चाहिए थे, मिले 2। कोई बड़ा टुकड़ा खोलिए।"|
-|**Pair:** 304 = 34? (No.) 034 = 34? (Yes.)|"Pull out each 0. Which time does the 3 change bays?"|"दोनों बार 0 हटाकर देखिए। 3 की जगह कब बदलती है?"|
+|34 (first dial)|"Dropping a 0 works at the front: 034 is 34. In the middle it holds the tens bay. Without it, 270 cubes vanish from the page, not the tray."|"आगे का 0 हटाने से फ़र्क़ नहीं पड़ता: 034 यानी 34। बीच का 0 दहाई की जगह सँभालता है। उसे हटाया, तो 270 घन काग़ज़ से ग़ायब हो गए, ट्रे से नहीं। 0 वापस लगाइए।"|
+|3004 (first dial)|"300, then 4: that is how we say it. But only one bay is bare. Remove one 0."|"बोलते ऐसे ही हैं: तीन सौ, चार। पर ख़ाना एक ही ख़ाली है। एक 0 हटाइए।"|
+|340 (first dial)|"The 0 does hold a bay. But here the 4 sits with the rods. Move it to the ones."|"0 जगह तो सँभाल रहा है। पर यहाँ 4 दहाई में बैठा है। उसे इकाई में लाइए।"|
+|302, for 304 − 6 (proof task)|"Swapping works for adding: 4 + 6 is 6 + 4. Here the Finder needs 6 and got 2. Open a bigger piece."|"जोड़ में अदला-बदली चलती है: 4 + 6 और 6 + 4 एक ही हैं। यहाँ 6 चाहिए थे, मिले 2। कोई बड़ा टुकड़ा खोलिए।"|
+|**Pair** (two quick ones)|"Pull out each 0. Which time does the 5 change bays?"|"दोनों बार 0 हटाकर देखिए। 5 का ख़ाना कब बदलता है?"|
 
 ## Aha line
 
 **The silence was not nothing. It was a place, with nothing in it.**
 **वह चुप्पी बेमतलब नहीं थी। वह एक जगह थी, जो ख़ाली थी।**
+
+## Two quick ones / दो झटपट सवाल
+
+Asked together, before the proof task: **Is 508 the same as 58? Is 058 the same as 58? / क्या 508 और 58 एक ही हैं? क्या 058 और 58 एक ही हैं?** Answer both, then press **Go**. (No. Yes.) Then both trays appear.
 
 ## Proof-of-understanding task
 
@@ -139,7 +145,7 @@ Then Pakka speaks: "Six take away four. Two! 302. PAKKA!" / "छह में �
 
 **Which side? / कौन-सी तरफ़?**
 
-*"The light is steady. It can wait. This night lasts as long as you need." / "रोशनी टिकी हुई है। रुक सकती है। यह रात उतनी लंबी है, जितनी तुम्हें चाहिए।"*
+*Stop 3 of 3 / पड़ाव 3, कुल 3. "The light is steady. It can wait. This night lasts as long as you need." / "रोशनी कहीं नहीं जा रही। आराम से। यह रात उतनी लंबी है, जितनी आपको चाहिए।"*
 
 # Part 2: Paths and cards
 
@@ -149,18 +155,23 @@ Then Pakka speaks: "Six take away four. Two! 302. PAKKA!" / "छह में �
 
 |Scene|The learner sees|One thing to do|Numbers|Spoken|
 |---|---|---|---|---|
+|Crate 34|Corn cobs, chewing noises|Open the crate|1 goat|"Left over: one goat!" / "बाक़ी: एक बकरी!"|
 |1. Tape|Three dots, a box on the floor, four dots|Put the empty box back|3, 0, 4|"Three. Nothing here. Four." / "तीन। यहाँ कुछ नहीं। चार।"|
+|Crate 304|The Finder, and a skipping rope|Lift the Finder out. Vahida pockets the rope|304, read aloud|"How does a fault know my crate numbers?" / "ख़राबी को मेरे बक्सों के नंबर कैसे पता?"|
 |2. Tray|Ten rods, spilling out|Sweep them together|10, 1|"Ten small ones make one big one." / "दस छोटे मिलकर एक बड़ा।"|
-|2. Goat|A goat in an empty bay|Slide in the 0 plate|0|"Zero says: nobody home." / "शून्य कहता है: घर में कोई नहीं।"|
-|Simulation|A stick that is not a stick|Turn the tray|1 slab|"Look from the front!" / "सामने से देखो!"|
+|2. Goat|A goat in an empty bay. "Three-goat-four!"|Slide in the 0 plate|0|"A goat is not a digit." / "बकरी कोई अंक नहीं है।"|
 |3. Finder|It wants 6. There are 4|Tap a rod (Vahida has opened a slab), then feed six|4, 6, 10|"Not enough? Open a bigger one." / "कम पड़ गए? बड़ा वाला खोलो।"|
 |Game|1 rod, 2 cubes. Cards: ship 5, receive 4|Choose which goes first|12, 5, 4|"Which way opens nothing?" / "किससे कुछ खोलना न पड़े?"|
+|Simulation|A stick that is not a stick|Turn the tray|1 slab|"Look from the front!" / "सामने से देखो!"|
+|Remember?|Ten rods again|Tap what they make: a slab, a cube, a goat|10, 1|"Ten of these make...?" / "ऐसे दस मिलकर क्या बनाते हैं?"|
 |4. Lamps|The dial at 0, 1, 2|Turn it, listen, pin the light in the gap|0, 1, 2|"One tap: go on. Two: come back." / "एक बार: आगे। दो बार: पीछे।"|
 |Map|A folded edge|Pull it open|1, 1|"Which side?" / "कौन-सी तरफ़?"|
 
 ## Break it / तोड़िए
 
-**Good answer, bad reason.** Pakka: "034 is 34, because zero is nothing." / "034 यानी 34, क्योंकि शून्य कुछ नहीं होता।" Stamp the answer? (Yes.) Stamp the reason? (No.) Choose the crate that breaks it: 034, 045 or **304**.
+**Pakka's reason / पक्का की वजह.** Pakka: "034 is 34, because zero is nothing." / "034 यानी 34, क्योंकि शून्य कुछ नहीं होता।" Two stamps: the answer (stamp), the reason (send back). If the learner stamps both, Vahida: "At the front it does do nothing. A fair guess." / "आगे तो वह सच में कुछ नहीं करता। अंदाज़ा ठीक था।" Then choose the crate that breaks the reason: 034, 045 or **304**.
+
+**The crate of fives.** "This depot packs in fives. The label says 304. How many cubes?" / "इस डिपो में पाँच-पाँच के बंडल बनते हैं। लेबल पर 304 है। घन कितने?" (**79**: 3 slabs of 25, no rods of 5, 4 cubes.)
 
 **The impossible crate.** 120 packs into 3 pieces: 1 slab, 2 rods. Make it exactly **10** pieces. Try. Then build the proof that you cannot. One tile is false; Pakka acts out your chain.
 
@@ -170,9 +181,9 @@ Then Pakka speaks: "Six take away four. Two! 302. PAKKA!" / "छह में �
 - 10 is not there. / इसमें 10 है ही नहीं।
 - **False:** One open gives 10, so the count grows by 10. / एक बार खोलो: 10 आए, यानी 10 बढ़े। *(Pakka opens one: 3 becomes 12, not 13.)*
 
-## I know this / मुझे आता है
+## Jump ahead / सीधे आगे
 
-"This crate comes from a depot that packs in **fives**. Its label says 304. How many cubes?" / "इस डिपो में पाँच-पाँच के बंडल बनते हैं। लेबल पर 304 है। घन कितने?" **79.** You get the Finder, the Strip and the recap, rope included.
+**4,003 − 1,267.** One go. (2,736.) Solved: you get the Finder, the Strip and the recap, rope included. "The crew has this. Want the hard cards?" / "यह हम कर लेंगे। मुश्किल वाले कार्ड चाहिए?" (Level 3.) Then **Next chapter / अगला अध्याय · Break it / तोड़िए · Show me the story / कहानी दिखाइए**.
 
 ## In your textbook / आपकी किताब में
 
@@ -183,9 +194,13 @@ Then Pakka speaks: "Six take away four. Two! 302. PAKKA!" / "छह में �
 
 ## For the family / घर वालों के लिए
 
-**Done today:** packing tens, and finding out why 304 needs its 0. **Ask at home:** "I have three ₹100 notes and four ₹1 coins. I must pay ₹6. What do I change?" (A ₹100 note, then one of the tens; ₹298 is left.) **If you hear "302":** 4 was taken from 6. Do not correct it; lay out the money and pay.
+**Topic: tens, hundreds and zero.** Today we packed tens, and found out why 304 needs its 0.
+- *After See it:* "How many ₹10 notes make one ₹100 note?" (Ten.) Not sure? Count them out together.
+- *After the other paths:* "I have three ₹100 notes and four ₹1 coins. I must pay ₹6. What do I change?" (A ₹100 note, then one of the tens; ₹298 is left.) **If you hear "302":** 4 was taken from 6. Do not correct it; lay out the money and pay.
 
-**आज क्या किया:** दस-दस के बंडल बनाए, और देखा कि 304 में 0 क्यों ज़रूरी है। **घर पर पूछिए:** "मेरे पास सौ-सौ के 3 नोट और एक-एक के 4 सिक्के हैं। 6 रुपये देने हैं। क्या तुड़वाना पड़ेगा?" (सौ का एक नोट, फिर दस का एक। बचे 298।) **अगर जवाब "302" आए:** 6 में से 4 घटा दिए गए हैं। टोकिए मत; पैसे सामने रखकर सच में दीजिए।
+**विषय: दहाई, सैकड़ा और शून्य।** आज दस-दस के बंडल बनाए, और देखा कि 304 में 0 क्यों ज़रूरी है।
+- *"देखिए" के बाद:* "सौ के एक नोट के बदले दस-दस के कितने नोट मिलेंगे?" (दस।) यक़ीन न हो, तो साथ बैठकर गिनिए।
+- *बाक़ी रास्तों के बाद:* "मेरे पास सौ-सौ के 3 नोट और एक-एक के 4 सिक्के हैं। 6 रुपये देने हैं। क्या तुड़वाना पड़ेगा?" (सौ का एक नोट, फिर दस का एक। बचे 298।) **अगर जवाब "302" आए:** 6 में से 4 घटा दिए गए हैं। टोकिए मत; पैसे सामने रखकर सच में दीजिए।
 
 ## Class view
 
@@ -204,7 +219,9 @@ Script: `checks/ch1.py` (tries every order of every level; the lid shuts after e
 |302|6 − 4 = 2; 304 − 2 = 302|
 |Fresh|502 − 7 = 495; 2 opens|
 |Level 1|−6, +2: 2 opens. +2, −6: 306 → 300, 0 opens|
-|Level 2|−1, +1: 3 opens, 999, then 3 packs to 1,000. +1, −1: 0 opens|
+|Level 2|1,000 → 999 (3 opens) → 1,000 (3 packs) → 998 (3 opens): 6. The only one of 6 orders that opens 6|
+|Pair|508 = 5 slabs, 8 cubes; 58 = 058 = 5 rods, 8 cubes|
+|Jump ahead|4,003 − 1,267 = 2,736|
 |Level 3|1,002 → 1,009 → 1,001 → 1,006 → 1,002. Only this one of 24 orders needs 0; the worst need 6|
 |Level 4|103 → 112 (1 pack) → 100 → 108 → 103. Only this one of 24 orders needs 0; the worst need 3|
 |See it game|12: +4, −5 is 16 → 11, 0 opens. −5 first: 1 open|
@@ -215,6 +232,6 @@ Script: `checks/ch1.py` (tries every order of every level; the lid shuts after e
 **Phone and reduced motion:** a slab or block is one gridded solid; loose cubes are instanced, 40 at most. Camera locked in the game. Camera moves become cuts; flat version: squares, strips, dots, same sweep; the simulation shows side and front together. Instead of sweeping: tap the first piece, then the tenth. Clicks also pulse and count 1 to 10; light taps also print on the tape.
 
 **Notes to lead**
-- The learner who skips to Scene 4 still sees the crate open, so the rope is never missed.
+- The learner who aims early still sees the crate open, so the rope is never missed.
 - The Finder lights both sides at once until Ch2, so its answers cannot give away the side.
 - The game moved after Scene 3, because Scene 3 teaches opening. Level 1 then asks: could you have avoided those 2 opens?
