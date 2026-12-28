@@ -47,7 +47,7 @@ export async function look3d(host, { top, bottom, kinds }) {
       here.set(hint ? { at: [hint[0], hint[1], 0.8], power: 0.34 + 0.24 * Math.sin(t * 4.2), size: 1.4 } : { power: 0 });
       // what is behind the door
       const open = sim.openDoor; if (shown !== null && shown !== open) { sh.secret(shown).show(0); shown = null; }
-      if (open !== null && open !== undefined && open >= bottom && open <= top) { const s = sh.secret(open), k = Math.max(0, Math.min(1, sim.floors.get(open)?.open.at || 0)); shown = open; s.show(k); const u = sim.show.door === open ? sim.show.t : 0; if (open === -4) { s.pop(pops(u)); s.group.scale.setScalar(1 + 0.45 * pops(u)); } if (open === 1) s.swing(swings(u)); S.lamp(5, { at: [X.door + 0.1, open + 0.75, 0.75], power: open === lit ? 0 : 1.25 * k, reach: 2.2 }); } else S.lamp(5, { power: 0 });
+      if (open !== null && open !== undefined && open >= bottom && open <= top) { const s = sh.secret(open), k = Math.max(0, Math.min(1, sim.floors.get(open)?.open.at || 0)); shown = open; s.show(k); const u = sim.show.door === open ? sim.show.t : 0; if (open === -4) { s.pop(pops(u)); const k2 = pops(u); s.group.scale.setScalar(1 + 0.3 * k2); s.group.position.x = X.door + 0.34 * k2; } if (open === 1) s.swing(swings(u)); S.lamp(5, { at: [X.door + 0.1, open + 0.75, 0.75], power: open === lit ? 0 : 1.25 * k, reach: 2.2 }); } else S.lamp(5, { power: 0 });
     },
   };
 }
@@ -90,7 +90,7 @@ export async function lookFlat(host, { top, bottom, kinds }) {
       cords.innerHTML = `<path d="${d}"/><path d="${tie}" stroke="${C.vermilion}" stroke-width="7"/>`;
       hint.style.display = at ? '' : 'none'; if (at) { hint.setAttribute('cx', N(at[0])); hint.setAttribute('cy', N(-at[1])); hint.setAttribute('r', 52 + 8 * Math.sin(t * 4.2)); }
       flood.setAttribute('opacity', 0.8 * sim.win.at); flood.setAttribute('cx', N(X.door)); flood.setAttribute('cy', N(-(sim.goal ?? 0) - 0.45));
-      const door = sim.openDoor ?? null; if (door !== shown) open(door); if (door !== null) { const k = Math.max(0, Math.min(1, sim.floors.get(door)?.open.at || 0)), u = sim.show.door === door ? sim.show.t : 0; behind.style.opacity = k; behind.setAttribute('transform', `translate(${N(X.door)} ${N(-door)}) scale(${door === -4 ? 1 + 0.45 * pops(u) : 1})`);
+      const door = sim.openDoor ?? null; if (door !== shown) open(door); if (door !== null) { const k = Math.max(0, Math.min(1, sim.floors.get(door)?.open.at || 0)), u = sim.show.door === door ? sim.show.t : 0; behind.style.opacity = k; behind.setAttribute('transform', `translate(${N(X.door + (door === -4 ? 0.34 * pops(u) : 0))} ${N(-door)}) scale(${door === -4 ? 1 + 0.25 * pops(u) : 1})`);
         if (door === -4) { const n = pops(u) * 61; pick('.um').forEach((e, i) => { const on = i < n; e.children[0].setAttribute('visibility', on ? 'hidden' : 'visible'); e.children[1].setAttribute('visibility', on ? 'visible' : 'hidden'); }); }
         if (door === 1) { const a = swings(u); pick('.sw')[0].setAttribute('transform', `translate(0 -76) scale(${1 + a * 0.25} ${Math.cos(a)}) translate(0 76)`); } }
     },

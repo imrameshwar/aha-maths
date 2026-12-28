@@ -8,7 +8,7 @@ export const TASK = {
   3: [['Reach door 2 with exactly 4 things on the rail.', 'दरवाज़े 2 तक पहुँचिए। रेल पर ठीक 4 चीज़ें रहें।']],
   4: [['Reach door 5. The box has only tied pairs.', 'दरवाज़े 5 तक पहुँचिए। डिब्बे में सिर्फ़ बँधी जोड़ियाँ हैं।']],
   5: [['Reach door −5. The box has only tied pairs.', 'दरवाज़े −5 तक पहुँचिए। डिब्बे में सिर्फ़ बँधी जोड़ियाँ हैं।']],
-  6: [['Three parcels: doors −4, 2 and −1, in any order. Take the shortest trip.', 'तीन पार्सल: दरवाज़े −4, 2 और −1, किसी भी क्रम में। सबसे छोटा रास्ता चुनिए।']],
+  6: [['Parcels for −4, 2 and −1, in any order. Shortest trip?', 'पार्सल: −4, 2 और −1, किसी भी क्रम में। सबसे छोटा रास्ता?']],
   7: [['Take the cage down to door −5.', 'पिंजरे को दरवाज़े −5 तक उतारिए।'],
     ['Vahida hangs one more bag: −7. Now reach door −1.', 'वहीदा ने एक थैली और टाँग दी: −7। अब दरवाज़े −1 तक पहुँचिए।'],
     ['One bag, one stone. Reach door 0.', 'एक थैली, एक पत्थर। दरवाज़े 0 तक पहुँचिए।']],

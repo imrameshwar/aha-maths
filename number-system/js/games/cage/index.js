@@ -21,7 +21,7 @@ export default async function mountGame(root, { level = 1, door = false, story =
   let alive = true, turn = get('cage-sacks', 0), sacks = SACKS[turn % SACKS.length], intro = door;
   let no = 0, st, base, state, from, plan = [], rides = [], sums = [], given = [], trip = 0, used = 0, chalk = null, asked = false, busy = false, won = false, dead = false, misses = 0, hintAt = null, hintT = 0, zoom = null, restT = 0;
   const railOf = s => (L.sacks ? { ...s.rail, b: sacks.b } : { ...s.rail }), reaches = L.stages.map(s => reach({ ...s, rail: railOf(s) }, L.sacks ? { small: 3, big: 6 } : sacks));
-  const top = Math.min(7, Math.max(5, ...reaches.map(r => r[1]))), bottom = -8, kinds = [...new Set(['b', 's', ...L.stages.flatMap(s => [...Object.keys(s.rail), ...Object.keys(s.box)])])].filter(k => k !== 'pair');
+  const top = Math.min(7, Math.max(5, ...reaches.map(r => r[1]))), bottom = Math.max(-8, Math.min(-5, ...reaches.map(r => r[0]))), kinds = [...new Set(['b', 's', ...L.stages.flatMap(s => [...Object.keys(s.rail), ...Object.keys(s.box)])])].filter(k => k !== 'pair');
 
   const flat = get('flat', false) || calm(), view = (flat ? null : await look3d(f.host, { top, bottom, kinds })) || await lookFlat(f.host, { top, bottom, kinds });
   if (!f.host.isConnected) { view.dispose(); return { dispose() {} }; }
@@ -75,7 +75,7 @@ export default async function mountGame(root, { level = 1, door = false, story =
     controls(); run(); stir();
   }
   const total = () => floorOf(state.rail, sacks);
-  const sumNow = () => { if (!plan.length || intro) return null; const [a] = asSum(from, plan, total(), sacks).split(' = '); return [`${L.sacks ? `${num(from)}${plan.map(m => (m.kind === 'small' || m.kind === 'big' ? ' − (?)' : '')).join('')}` : a} = `, { mine: chalk === null ? '?' : num(chalk) }]; };
+  const sumNow = () => { if (intro || st.watch) return null; if (!plan.length) return rides.length ? chalked(sums.at(-1)) : null; const [a] = asSum(from, plan, total(), sacks).split(' = '); return [`${L.sacks ? `${num(from)}${plan.map(m => (m.kind === 'small' || m.kind === 'big' ? ' − (?)' : '')).join('')}` : a} = `, { mine: chalk === null ? '?' : num(chalk) }]; };
 
   function controls() {
     const list = [];
