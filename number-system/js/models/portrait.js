@@ -7,7 +7,7 @@ const lin = c => rgb(c).map(v => v ** 2.2);
 const LIGHT = { up: lin('#5f7f9f'), down: lin('#141c2b'), moonD: unit([-0.45, 0.6, 0.66]), moon: lin('#4d6a88'), rim: lin('#5b87a8') };
 
 export function portrait(name, { move, key = 0, pose, turn = name === 'baaki' ? -0.35 : 0.3, ...o } = {}) {
-  const P = people(name), k = move ? P.moves[move][key][1] : pose || {}, id = `${name}|${move}|${key}|${turn}|${JSON.stringify(o)}`;
+  const P = people(name), k = move ? P.moves[move][key][1] : pose || {}, id = `${name}|${move}|${key}|${turn}|${JSON.stringify([pose, o])}`;
   return pictureOf(P.shape, { bones: bend(P.rig, poseOf(P, k, 0.4)), turn, id, ...o });
 }
 const TONE = Uint8Array.from({ length: 4096 }, (_, i) => { const o = (i / 1448) ** 2; return Math.min(255, Math.round(255 * (o * (1 + o * 0.12) / (1 + o * 0.72)) ** 0.4545)); });
