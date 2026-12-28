@@ -5,15 +5,16 @@ export const NAMES = [['Warm-up', 'शुरुआत'], ['Pick two', 'दो �
 export const TASK = {
   1: ['The gap is 1/2 m. Lay planks for Baaki.', 'खाई 1/2 मीटर की है। बाक़ी के लिए तख़्ते बिछाइए।'],
   2: ['The gap is 3/4 m. Which planks just reach?', 'खाई 3/4 मीटर की है। कौन-से तख़्ते ठीक पहुँचेंगे?'],
-  3: ['Gap 11/12 m. Which numbers do 3 and 4 both divide? Set CUT.', 'खाई 11/12 मीटर। 3 और 4, दोनों किन संख्याओं को बाँटते हैं? काट घुमाइए।'],
+  3: ['Which numbers do 3 and 4 both divide? Set CUT.', '3 और 4, दोनों किन संख्याओं को बाँटते हैं? काट घुमाइए।'],
   4: ['Plank 5/6 m, gap only 7/12 m. Saw off whole pieces.', 'तख़्ता 5/6 मीटर, खाई सिर्फ़ 7/12 मीटर। पूरे-पूरे टुकड़े काटिए।'],
   5: ['The gap is 3/4 m. Build it in two different ways.', 'खाई 3/4 मीटर की है। दो अलग तरीक़ों से पुल बनाइए।'],
   6: ['6 pieces, but only 4 bolts. Glue equal groups.', 'टुकड़े 6, पर बोल्ट सिर्फ़ 4। बराबर समूह चिपकाइए।'],
   7: ['12 pieces, glue for one go only. Make the fewest pieces.', 'टुकड़े 12, गोंद बस एक बार का। सबसे कम टुकड़े बनाइए।'],
-  8: ['Gaps of 2/3 m and 7/12 m. Both bridges must stand at once.', 'खाइयाँ 2/3 और 7/12 मीटर की। दोनों पुल एक साथ खड़े रहें।'],
+  8: ['Two gaps. Both bridges must stand at once.', 'दो खाइयाँ। दोनों पुल एक साथ खड़े रहने चाहिए।'],
   9: ['The gap is 1 m. Use exactly three planks.', 'खाई 1 मीटर की है। ठीक तीन तख़्ते लगाइए।'],
   10: ['Baaki has eaten the 1/3 plank. Bridge 1 m without it.', 'बाक़ी 1/3 वाला तख़्ता खा गई। उसके बिना 1 मीटर का पुल बनाइए।'],
 };
+for (const k in TASK) TASK[k] = TASK[k].map(t => t.replace(/(\d) (m\b|मीटर)/g, '$1\u00a0$2'));   // a number never loses its unit at the end of a line
 export const HINTS = {
   1: [['How many quarters make a half?', 'आधे में कितने चौथाई?'], ['CUT 4 fits every plank here.', 'काट 4 यहाँ हर तख़्ते पर बैठती है।'], ['Two planks of 1/4, CUT 4.', '1/4 के दो तख़्ते, काट 4।']],
   2: [['Think of 3/4 as quarters: how many?', '3/4 में कितने चौथाई हैं?'], ['A half is 2 quarters.', 'आधा यानी 2 चौथाई।'], ['1/2 and 1/4, CUT 4.', '1/2 और 1/4, काट 4।']],

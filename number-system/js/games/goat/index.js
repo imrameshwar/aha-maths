@@ -46,7 +46,7 @@ export default async function mountGame(root, { level = 1, door = false, story =
   function tags() {
     if (!st) return; const r = f.host.getBoundingClientRect(), low = -0.285;
     sim.gaps.forEach((G, i) => { line(dims[i], G.x, G.end, low, r); dims[i].classList.toggle('idle', two && i !== st.now && !won); dims[i].classList.toggle('quiet', !!rest || !!spareAt); if (metre[i]) metre[i].hidden = !!rest || !!spareAt; if (metre[i]) line(metre[i], G.end, G.x + 1, low, r); });
-    lack.hidden = !rest; if (rest) line(lack, rest.x0, rest.x1, low, r); spare.forEach((e, i) => { const s = spareAt?.[i]; e.hidden = !s; if (s) { line(e, s.x0, s.x1, s.y, r); e.firstChild.textContent = s.n; } });
+    lack.hidden = !rest; if (rest) line(lack, rest.x0, rest.x1, low, r); spare.forEach((e, i) => { const s = spareAt?.[i]; e.hidden = !s; if (s) { line(e, s.x0, s.x1, s.y, r); e.firstChild.textContent = s.n; e.classList.toggle('up', i === 0); } });
     const ends = [-99, -99], seen = new Set();
     for (const p of sim.planks.filter(p => p.f && p.phase !== 'out').sort((a, b) => a.x.at - b.x.at)) {
       let e = names.get(p); if (!e) { names.set(p, e = el('div.chk.part', {}, el('i'), el('i'))); chalk.append(e); } seen.add(p); const [n, d, ok] = faceOf(p); if (e.lastChild.textContent !== `${d}` || e.firstChild.textContent !== `${n}`) { e.firstChild.textContent = n; e.lastChild.textContent = d; if (ok) { e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop'); } }
@@ -111,7 +111,7 @@ export default async function mountGame(root, { level = 1, door = false, story =
   function chalkSum() {
     if (intro) return null; const g = st.now, ps = onGap(g), c = st.cuts[g]; if (kind === 'glue') return st.glued || st.bridge.d !== L.start.d ? [`${L.start.n}/${L.start.d} = `, { mine: `${st.bridge.n}/${st.bridge.d}` }] : null; if (!ps.length) return found.length ? found.at(-1).short : null;
     if (kind === 'saw') { if (!st.ate.length) return null; const k = sawn(); return [`${k.join(' − ')} = `, { mine: fits(st.plank, c) ? `${pieces(st.plank, c)}/${c}` : strF(st.plank) }]; }
-    if (!st.bolted[g]) return ps.length > 1 ? [ps.map(strF).join(' + ')] : null; const n = count(g); return [ps.length > 1 ? `${ps.map(p => `${pieces(p, c)}/${c}`).join(' + ')} = ` : `${strF(ps[0])} = `, { mine: `${n}/${c}` }];
+    if (!st.bolted[g]) return ps.length > 1 ? [ps.map(strF).join(' + ')] : null; const n = count(g), long = ps.map(p => `${pieces(p, c)}/${c}`).join(' + '); return [long.length > 28 ? `${ps.map(strF).join(' + ')} = ` : ps.length > 1 ? `${long} = ` : `${strF(ps[0])} = `, { mine: `${n}/${c}` }];
   }
   const sawn = () => { const c = st.cuts[0], m = new Map(); for (const a of st.ate) m.set(a.d, (m.get(a.d) || 0) + a.n); const one = m.size === 1 && m.has(c); return [one ? `${pieces(L.plank, c)}/${c}` : strF(L.plank), ...[...m].map(([d, n]) => `${n}/${d}`)]; };
 
@@ -134,7 +134,7 @@ export default async function mountGame(root, { level = 1, door = false, story =
     if (busy || won) return; awake(); if (L.once && st.glued) { f.nudge(f.plate('glue')); play.tick(); return f.say(SAY.dry); } const { n, d } = st.bridge, g = st.group, next = glue(st.bridge, g);
     if (!next) { play.squeak({ pitch: 0.7, vol: 0.6 }); feel('soft'); sim.gaps[0].dip.v -= 0.4; groups(); f.say(n % g ? SAY.left(n, g, n % g) : SAY.noname(g, d, d % g)); return run(); }
     save(); changed(0); busy = true; controls(); const G = sim.gaps[0], p = sim.on(0)[0]; for (let i = 0; i < next.n; i++) { G.spark = 1; G.dip.v -= 0.35; sim.dust((i + 0.5) * g / d, -T * 0.4, 3, '#ffb648', { up: 0.3, wide: 0.3, size: 0.01 }); play.squeak({ pitch: 0.8 + i * 0.08, vol: 0.55 }); play.thud({ vol: 0.35, pitch: 1.3 + i * 0.06 }); feel('soft'); run(); await wait(Math.min(150, 700 / next.n)); if (!alive) return; }
-    st.bridge = next; st.glued = true; st.cuts[0] = next.d; busy = false; p.hit = 1; sync(); groups(); controls(); run(); if (next.n <= L.bolts) f.point(f.words.parentNode.querySelector('[data-act="bolt"]'), 600);
+    st.bridge = next; st.glued = true; st.cuts[0] = next.d; busy = false; p.hit = 1; sync(); spareAt = null; controls(); run(); if (next.n <= L.bolts) f.point(f.words.parentNode.querySelector('[data-act="bolt"]'), 600);
   }
   async function saw() {
     if (busy || won) return; awake(); const c = st.cuts[0], next = sawOff(st.plank, c), p = sim.on(0)[0]; if (!next) { f.nudge(f.plate('saw')); const one1 = fits(st.plank, c); if (!one1) { sim.skid(p, Math.max(0.03, p.len - 0.03)); f.point(dial.wheel, 500); } run(); return f.say(one1 ? SAY.last : SAY.whole(c)); }
