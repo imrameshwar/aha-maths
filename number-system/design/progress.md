@@ -2,7 +2,9 @@
 
 **THE OWNER CHANGED THE PLAN (28 Dec, 18:55).** Phase 1 = the opening, Chapters 1 and 2, their games, then the ten reviewers and fixes (up to four rounds, all ten at 8/10 or more, no serious problem). Chapters 3 to 9, the other games, Practice Room and daily pages wait for the next phase: **do not start them** until the owner says so. Goat Bridge and The Gap Game are finished already and stay on the site.
 
-**Chapter 1: played by the lead** (See it with its game in 3D English, Work it with games and misses in flat Hindi, Break it): all well, looks good. `#ch1` first load 289 KB English, 345 KB Hindi. Not yet inspected by the design leads.
+**Chapter 1: played by the lead** (See it with its game in 3D English, Work it with games and misses in flat Hindi, Break it): all well, looks good. `#ch1` first load 289 KB English, 345 KB Hindi. Inspected by `inspect-ch1` (6c81441, 2f3ec80, 65d7cc1): six serious faults fixed, none known left. Lead re-ran npm test, ch1 see, and 260 random taps on ch1 twice and loader 1, 3, 4: all well.
+
+**NEXT (after 21:30):** step 4, the ten reviewers, at most five at a time, on the real site at 127.0.0.1:8080; notes in `docs/number-system/reviews/site-round-1/`. Tell them the scope is the opening, Chapters 1 and 2 and the four games, and that later chapters are for the next phase. Small things left in Chapter 1: rivets behind the digits of the 0 to 9 plates at 200% text; the flat beam crosses Vahida and Pakka; 'a slab / a cube / a goat' have words only; crate labels blank for a second between 34 and 304; tablet, wide and Hindi pictures not looked at again after the fixes; the lorry not looked at frame by frame.
 
 **Night Loader: accepted by the lead** (levels 1-4, and 5 for Chapter 1's See it path; 3D English, flat Hindi, calm re-run). Chapter 1 by `3d-dev-a` still being built. Then: design leads inspect Chapter 1 and Night Loader (fresh agents, one pass), then ten reviewers (max five at a time; notes in docs/number-system/reviews/site-round-1/).
 
