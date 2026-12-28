@@ -26,7 +26,7 @@ export const words = {
   shiftLog: ['Shift log', 'पाली की डायरी'], strip: ['Where the light can be', 'रोशनी कहाँ हो सकती है'],
   start: ['Start', 'शुरू कीजिए'], carryOn: ['Carry on', 'आगे बढ़िए'], fromTop: ['From the beginning', 'शुरुआत से'],
   jumpHow: ['One hard problem, one go.', 'एक मुश्किल सवाल, एक मौक़ा।'], jumpSmall: ['One hard problem instead', 'सीधे एक मुश्किल सवाल'],
-  check: ['Check', 'जाँचिए'], howSure: ['How sure are you?', 'कितना भरोसा है?'], help: ['Show me how', 'तरीक़ा दिखाइए'],
+  check: ['Check', 'जाँचिए'], howSure: ['How sure are you?', 'कितना भरोसा है?'], help: ['Hint: show me how', 'इशारा: तरीक़ा दिखाइए'], hint: ['Hint', 'इशारा'], undoShort: ['Undo', 'वापस'],
   yes: ['Yes', 'हाँ'], no: ['No', 'नहीं'], notNow: ['No, carry on', 'नहीं, ऐसे ही ठीक है'],
   hang: ['Hang', 'टाँगिए'], pull: ['Pull off', 'हटाइए'], stone: ['stone', 'पत्थर'], balloon: ['balloon', 'गुब्बारा'],
   less: ['Less', 'कम'], more: ['More', 'ज़्यादा'], down: ['Down', 'नीचे'], up: ['Up', 'ऊपर'], left: ['Left', 'बाएँ'], right: ['Right', 'दाएँ'],

@@ -11,8 +11,9 @@ export function button({ text, kind = 'main', act, icon, iconAfter, wide, disabl
   b.busy = on => { b.classList.toggle('is-busy', on); b.setAttribute('aria-busy', on); };
   return b;
 }
-export function iconButton({ icon, label, act, onPic, pressed, disabled = false, onclick }) {
-  const b = el('button.btn-icon' + (onPic ? '.on-pic' : ''), { type: 'button', disabled, onclick, title: tx(label) }, ico(icon));
+// word: a short word under the picture, for tools whose picture alone could puzzle somebody
+export function iconButton({ icon, label, word, act, onPic, pressed, disabled = false, onclick }) {
+  const b = el('button.btn-icon' + (onPic ? '.on-pic' : '') + (word ? '.worded' : ''), { type: 'button', disabled, onclick, title: tx(label) }, ico(icon), word && el('span', { ariaHidden: 'true' }, tx(word)));
   b.setAttribute('aria-label', tx(label));
   if (act) b.dataset.act = act;
   if (pressed !== undefined) b.setAttribute('aria-pressed', pressed);

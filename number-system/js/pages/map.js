@@ -16,7 +16,7 @@ export default async function (root, params, app) {
     art.innerHTML = gameArt[id]; const here = el('span.here-pin', { title: tx(M.you) }); here.innerHTML = PIN;
     return el('li' + (ok ? '' : '.pencil') + (done.includes(n) ? '.done' : ''), {},
       link('ch' + n, 'ch:' + n, '.map-chap', el('span.map-lamp', {}, `${n}`), el('span.t', {}, tx(c)), last === n && here, last === n && el('span.sr', {}, tx(M.you)), !ok && el('span.sr', {}, tx(M.pencil))),
-      open || !g ? link(id, 'game:' + id, '.map-game' + (g ? '' : '.pencil'), art, el('span', {}, tx(name))) : el('p.map-game.map-later', {}, art, el('span', {}, tx(name), el('small', {}, `${tx(M.opens)} ${n}`))));
+      open || !g ? link(id, 'game:' + id, '.map-game' + (g ? '' : '.pencil'), art, el('span', {}, tx(name))) : el('p.map-game.map-later', {}, art, el('span', {}, tx(name), el('small', {}, tx(M.opens).replace('{n}', n)))));
   };
   const place = (id, hash, ok = true) => link(hash, id, '.map-place' + (ok ? '' : '.pencil'), tx(M[id]));
   root.append(el('section.map-page', {}, top(app, { title: M.title }), el('div.map-night', { ariaHidden: 'true' }), el('div.chart', {}, el('p.map-key', {}, tx(M.pencil)), el('ol.map-line', { ariaLabel: tx(M.chapters) }, CHAPTERS.map(stop)),

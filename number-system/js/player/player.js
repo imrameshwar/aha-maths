@@ -84,7 +84,7 @@ export async function playChapter(root, chapter, { scene, app }) {
   const backButton = () => iconButton({ icon: 'back', label: W.back, act: 'back', onclick: back });
   const nextRow = (text, more) => row(backButton(), more || null, el('div.grow', {}, button({ text: text || W.next, act: 'next', iconAfter: text ? undefined : 'next', wide: true, onclick: next })));
   const tip = () => el('p.keys-tip', { ariaHidden: 'true' }, el('kbd', {}, '←'), el('kbd', {}, '→'), T('or the space bar', 'या स्पेस बार'));
-  const helpButton = () => iconButton({ icon: 'hint', label: W.help, act: 'help', onclick: () => { m.help(); after(); } });
+  const helpButton = () => iconButton({ icon: 'hint', label: W.help, word: W.hint, act: 'help', onclick: () => { m.help(); after(); } });
   const pair = x => (Array.isArray(x) && typeof x[0] === 'string' && x.length === 2 ? x : null);
   const small = l => { const e = say(l); e.classList.add('reply'); return e; };
   const notes = v => (v.note.length ? el('div.note', {}, v.note.map(small)) : null);
@@ -102,7 +102,7 @@ export async function playChapter(root, chapter, { scene, app }) {
       const fill = x => { wall.replaceChildren(...[s.live && sum(s.live(x.state)), readouts(x)].filter(Boolean)); said.replaceChildren(...[notes(x)].filter(Boolean)); };
       fill(v);
       if (v.solved) return put([task(s.task), wall, said], [nextRow(), tip()]);
-      const tools = [backButton(), v.step.hints && helpButton(), v.point !== 'undo' && (s.can.length > 1 || v.undo) ? iconButton({ icon: 'undo', label: W.undo, act: 'undo', disabled: !v.undo, onclick: () => { m.undo(); after(); } }) : null];
+      const tools = [backButton(), v.step.hints && helpButton(), v.point !== 'undo' && (s.can.length > 1 || v.undo) ? iconButton({ icon: 'undo', label: W.undo, word: W.undoShort, act: 'undo', disabled: !v.undo, onclick: () => { m.undo(); after(); } }) : null];
       const goOn = v.canNext && el('div.grow', {}, button({ text: W.next, kind: 'quiet', act: 'next', wide: true, onclick: next }));
       let hand, drag;
       if (v.point === 'undo') hand = button({ text: W.undo, icon: 'undo', act: 'undo', wide: true, onclick: () => { m.undo(); after(); } });
@@ -259,7 +259,7 @@ export async function playChapter(root, chapter, { scene, app }) {
     if (now !== sig) {
       if (JSON.parse(sig || '[0]')[0] !== v.id && v.step) delete v.step.opened;
       sig = now; live = () => {};
-      box.dataset.kind = v.kind; box.classList.toggle('much', v.kind === 'build' || v.kind === 'door' && doorPage === 1 || v.kind === 'stamp' && v.rows.length > 1);
+      box.dataset.kind = v.kind; box.classList.toggle('much', v.kind === 'build' || v.kind === 'stamp' && v.rows.length > 1);
       (kinds[v.kind] || kinds.say)(v); stillLife(v); history2();
       if (wirePath !== v.path && v.id) { const w = ui.progress({ stops: stops(v.path).map(s => s.kind) }); wire.replaceWith(w); wire = w; wirePath = v.path; }
       wire.style.visibility = v.id ? '' : 'hidden';

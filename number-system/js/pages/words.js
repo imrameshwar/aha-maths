@@ -22,9 +22,9 @@ export const checks = {
   more: own('Which is more?', 'ज़्यादा कौन-सा है?'), of: (p, n) => [`${p}% of ${n}`, `${n} का ${p}%`],
 };
 const Q34 = own('Put 3/4 on this line.', '3/4 को इस लाइन पर रखिए।'), Q54 = own('Put 5/4 on this line.', '5/4 को इस लाइन पर रखिए।'), LESS = { 8: [own('Less than 8', '8 से कम'), own('Exactly 8', 'ठीक 8'), own('More than 8', '8 से ज़्यादा')], 6: [own('Less than 6', '6 से कम'), own('Exactly 6', 'ठीक 6'), own('More than 6', '6 से ज़्यादा')] };
-export const soon = { title: own('This part is still being built.', 'यह हिस्सा अभी बन रहा है।'), open: own('Open now', 'अभी खुला है'), home: own('Back to the start', 'शुरुआत पर लौटिए') };
+export const soon = { title: own('This part is still being built.', 'यह हिस्सा अभी बन रहा है।'), open: own('Open now', 'अभी खुला है') };
 export const map = {
-  title: own('Map', 'नक्शा'), pencil: own('In pencil: still being built.', 'पेंसिल वाले हिस्से अभी बन रहे हैं।'), you: own('You are here', 'आप यहाँ हैं'), opens: own('Opens with chapter', 'खुलेगा अध्याय के साथ:'),
+  title: own('Map', 'नक्शा'), pencil: own('In pencil: still being built.', 'पेंसिल वाले हिस्से अभी बन रहे हैं।'), you: own('You are here', 'आप यहाँ हैं'), opens: own('Opens with chapter {n}', 'अध्याय {n} के साथ खुलेगा'),
   practice: s('Practice Room', 'अभ्यास कक्ष'), shop: s('Square Shop', 'वर्ग की दुकान'), daily: doors.daily, family: s('For the family', 'घर वालों के लिए'), again: own('Watch the beginning again', 'शुरुआत फिर से देखिए'), ways: opening.other, settings: own('Settings', 'सेटिंग'), chapters: own('Chapters', 'अध्याय'), more: own('Other places', 'और जगहें'),
 };
 export const settings = {

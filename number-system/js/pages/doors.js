@@ -2,6 +2,7 @@
 import { el, T, get, set, num, calm } from '../core.js';
 import { button, tx } from '../ui/buttons.js';
 import { choices } from '../ui/choose.js';
+import { ask as question } from '../ui/words.js';
 import { progress } from '../ui/where.js';
 import { ico } from '../ui/icons.js';
 import { CHAPTERS } from './start.js';
@@ -45,15 +46,15 @@ async function check(root, app) {
   const settle = ok => { base.querySelectorAll('button').forEach(b => { b.disabled = true; }); timer = setTimeout(() => { run.answer(ok); draw(); }, calm() ? 0 : 420); };
   function draw() {
     window.__aha.step = run.id; picks = []; if (run.job) return result(); const q = run.q; wire.set(run.at);
-    const ask = el('h2.ask', { tabIndex: -1 }, tx(q.ask)), unsure = button({ text: J.sure, kind: 'text', act: 'not-sure', onclick: () => settle(null) });
-    words.replaceChildren(ask); pic.classList.toggle('bare', !q.pic && q.line === undefined);
+    const ask = question(q.ask), unsure = button({ text: J.sure, kind: 'text', act: 'not-sure', onclick: () => settle(null) });
+    ask.tabIndex = -1; words.replaceChildren(ask); pic.classList.toggle('bare', !q.pic && q.line === undefined);
     if (q.line !== undefined) {
       value = 0.2; pic.innerHTML = '<div class="line2"><span class="mk"></span><i></i><b>0</b><b>2</b></div>';
-      const mk = pic.querySelector('.mk'), sl = el('input', { type: 'range', min: 0, max: 2, step: 0.01, value }), move = v => { value = +v; mk.style.left = v * 50 + '%'; sl.style.setProperty('--p', v * 50 + '%'); };
+      const mk = pic.querySelector('.mk'), sl = el('input', { type: 'range', min: 0, max: 2, step: 0.01, value }), move = v => { value = +v; mk.style.left = v * 50 + '%'; };
       sl.dataset.act = 'mark'; sl.setAttribute('aria-label', tx(J.mark)); sl.oninput = () => move(sl.value); move(value);
-      const track = pic.querySelector('.line2'); let on = false; const at = e => { const r = track.getBoundingClientRect(); sl.value = Math.max(0, Math.min(2, (e.clientX - r.left) / r.width * 2)); move(sl.value); };
+      const track = pic.querySelector('.line2'); track.prepend(sl); let on = false; const at = e => { const r = track.getBoundingClientRect(); sl.value = Math.max(0, Math.min(2, (e.clientX - r.left) / r.width * 2)); move(sl.value); };
       track.onpointerdown = e => { on = true; track.setPointerCapture(e.pointerId); at(e); }; track.onpointermove = e => on && at(e); track.onpointerup = track.onpointercancel = () => { on = false; };
-      base.replaceChildren(el('div.slider', {}, sl), button({ text: J.here, act: 'here', wide: true, onclick: () => settle(Math.abs(value - q.line) <= 0.14) }), unsure);
+      base.replaceChildren(button({ text: J.here, act: 'here', wide: true, onclick: () => settle(Math.abs(value - q.line) <= 0.14) }), unsure);
     } else {
       pic.innerHTML = q.pic || '';
       const rows = q.rows.map((r, k) => { const c = choices({ items: r.cards, across: r.across, label: q.ask, onpick: i => { if (!q.rows[1]) play.tick?.(); picks[k] = i; if (q.rows.every((_, n) => picks[n] !== undefined)) settle(q.rows.every((x, n) => picks[n] === x.answer)); } });
