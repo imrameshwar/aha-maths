@@ -30,7 +30,7 @@ export default async function mountGame(root, { level = 1, story = false, solved
 
   // ---- the board ----
   const style = who => (who === 'you' ? 'you' : rival || 'them'), lastFlag = () => hist.at(-1)?.fl ?? null;
-  const look = now => { const a = s.gaps[0][0], b = s.gaps.at(-1)[1]; sim.see(a, b, now); sim.fence(a, b, now); };
+  const ends = () => [s.gaps[0][0], s.gaps.at(-1)[1]], look = now => { const [a, b] = ends(); sim.aim(a, b); sim.see(a, b, now); sim.fence(a, b, now); };
   function lay(fresh) {
     sim.reset(L.a, L.b); held = null; const posts = [L.a, L.b].map(v => { const p = sim.flag(v, F(v), 'post', fresh && !calm() ? 'drop' : 'on'); p.tall.set(0); return p; }); if (fresh) posts[1].y.set(8.5);
     for (const h of hist) h.fl = sim.flag(h.m.v, F(h.m.v), style(h.by)); sim.last(lastFlag()); for (const x of sim.flags) x.tall.set(x.tall.goal); look(true);
@@ -96,8 +96,10 @@ export default async function mountGame(root, { level = 1, story = false, solved
   const commit = (m, by, fl) => { hist.push({ s, m, by, fl }); s = put(s, m); tile = mark = null; };
   async function go() {
     if (busy || !mark) return; lock(true); const m = mark, fl = held, who = seat; held = null; hintAt = null; f.point(null); slide(m.n); sim.mark([], 0); sim.drop(fl); commit(m, who, fl); if (phase === 'open') phase = 'play'; controls(); run();
-    await pause(440); if (!alive) return; sim.last(fl); look(); run(); await pause(430); if (alive) turn(other(who));
+    await pause(440); if (!alive) return; sim.last(fl); await beside(); if (alive) turn(other(who));
   }
+  // The rule, seen: both sides of the new flag light up, the rest goes dark, and only then the open part fills the table.
+  async function beside() { sim.aim(...ends()); run(); if (sim.dark.goal) await pause(hist.length < 4 ? 620 : 380); if (!alive) return; look(); run(); await pause(430); }
   function slide(n) {   // the tile leaves the table, for both
     if (calm()) return; const p = f.plate(`tile:${n}`), r = rel(p), g = el('div.gap-ghost'); g.innerHTML = tileArt(n); box.append(g); const x = r.x - 27, y = r.y + 4, d = r.x > r.w / 2 ? 1 : -1;
     g.animate([{ transform: `translate(${x}px,${y}px)` }, { transform: `translate(${x + d * 26}px,${y - 16}px) rotate(${d * 9}deg)`, offset: 0.25 }, { transform: `translate(${d > 0 ? r.w + 40 : -90}px,${y + 46}px) rotate(${d * 70}deg)` }], { duration: 420, easing: 'cubic-bezier(.4,.1,.8,.6)' }).finished.finally(() => g.remove());
@@ -116,12 +118,12 @@ export default async function mountGame(root, { level = 1, story = false, solved
       const g = el('div.gap-ghost'); g.innerHTML = tileArt(n); H.append(g); p.querySelector('.art').style.opacity = 0; move(d, home, 260, 'cubic-bezier(.5,0,.8,.5)').then(() => { H.remove(); p.querySelector('.art').style.opacity = ''; }); await pause(170); }
     else H.remove();
   }
-  async function plant(m, by) { const fl = sim.flag(m.v, F(m.v), style(by), 'drop'); commit(m, by, fl); controls(); run(); await pause(520); if (!alive) return; sim.last(fl); look(); run(); await pause(430); }
+  async function plant(m, by) { const fl = sim.flag(m.v, F(m.v), style(by), 'drop'); commit(m, by, fl); controls(); run(); await pause(520); if (!alive) return; sim.last(fl); await beside(); }
   async function rivalTurn() {
     lock(true); phase = 'think'; controls(); const first = !hist.some(h => h.by === 'them'), blind = eating && first, m = rivalMove(L.rival, s, first), rest = s.rack.filter(n => n !== m.n);
     f.say(SAY.myTurn, rival); if (blind) view.react('biscuit'); else view.mood('think'); run(); await pause(blind ? 420 : 160);
     if (alive) await reach(m.n, rival === 'pakka' || blind || !rest.length ? null : rest[Math.floor(Math.random() * rest.length)]); if (!alive) return; await plant(m, 'them'); if (!alive) return; view.mood(null); if (rival === 'pakka') view.react('stamp');
-    const v = F(m.v), n = m.n; turn('you', rival === 'pakka' ? [`The biggest: ${v}. PAKKA!`, `सबसे बड़ी: ${v}। पक्का!`] : blind ? [`Mmm. ${v}, with ${word(n)[0]}. Your turn.`, `म्म। ${v}, ${word(n)[1]} से। तुम्हारी बारी।`] : [`${v}, with ${word(n)[0]}. Your turn.`, `${v}, ${word(n)[1]} से। तुम्हारी बारी।`]);
+    const v = F(m.v), n = m.n; turn('you', rival === 'pakka' ? [`The biggest: ${v}. PAKKA! Now you, beside ${v}.`, `सबसे बड़ी: ${v}। पक्का! अब आप, ${v} के बग़ल में।`] : blind ? [`Mmm. ${v}, with ${word(n)[0]}. Your turn, beside it.`, `म्म। ${v}, ${word(n)[1]} से। तुम्हारी बारी, इसी के बग़ल में।`] : [`${v}, with ${word(n)[0]}. Your turn, beside it.`, `${v}, ${word(n)[1]} से। तुम्हारी बारी, इसी के बग़ल में।`]);
   }
 
   // ---- no tile fits ----
@@ -130,12 +132,13 @@ export default async function mountGame(root, { level = 1, story = false, solved
   }
   async function stuck() {
     lock(true); phase = 'search'; controls(); if (two) f.task([`${SEAT[seat][0]}: is there a tile that fits?`, `${SEAT[seat][1]}: कोई टाइल आएगी?`]); else if (seat === 'them') f.say(SAY.myTurn, rival); if (!two && seat === 'them') view.mood('think'); await search(); if (!alive) return; view.mood(null);
-    if (seat === 'them' && !two) return win(); loser = seat; phase = 'stuck'; lock(false); f.say(s.rack.length ? SAY.noFit : SAY.rackEmpty); controls(); f.point(box.querySelector('[data-act="halve"]'), 400); if (!two) view.react(rival === 'pakka' ? 'stamp' : 'laugh'); run();
+    if (seat === 'them' && !two) return win(); loser = seat; phase = 'stuck'; lock(false); f.say(lostWords()); controls(); f.point(box.querySelector('[data-act="halve"]'), 400); if (!two) view.react(rival === 'pakka' ? 'stamp' : 'laugh'); run();
   }
+  const lostWords = () => { const v = lastFlag() && F(hist.at(-1).m.v), w = two ? SEAT[other(seat)] : PERSON[rival]; return s.rack.length ? SAY.noFit(v, w) : SAY.rackEmpty(w); };
   let half = null;
   async function halve() {
     if (busy) return; lock(true); phase = 'halved'; f.point(null); f.row({}); const [a, b] = [...s.gaps].sort((p, q) => (q[1] - q[0]) - (p[1] - p[0]))[0], name = strF(frac(a + b, 2 * U)); sim.halve(a, b); play.chalk(); run(); await pause(480); if (!alive) return;
-    const fl = half = sim.flag((a + b) / 2, name, style(seat), 'drop'); sim.last(fl); const line = half.sum = [`${F(a)} < `, { mine: name }, ` < ${F(b)}`]; f.sum(line); f.say(SAY.ranOut); run(); await pause(two ? 1600 : 3400, true); if (!alive) return;
+    const fl = half = sim.flag((a + b) / 2, name, style(seat), 'drop'); sim.last(fl); sim.aim(a, b); const line = half.sum = [`${F(a)} < `, { mine: name }, ` < ${F(b)}`]; f.sum(line); f.say(SAY.ranOut); run(); await pause(two ? 1600 : 3400, true); if (!alive) return;
     if (two) return finish(); await rewind();
   }
   async function runBack(to, ms = 300) {   // the board runs back; the tiles come home
@@ -159,11 +162,11 @@ export default async function mountGame(root, { level = 1, story = false, solved
   async function win() {
     phase = 'won'; lock(true); const mineAll = hist.filter(h => h.by === 'you'), fl = mineAll.at(-1).fl; sim.last(fl); fl.lamp.goal = 1; sim.glow(fl.at); play.lamp(); feel('lamp'); f.say(rival === 'pakka' ? SAY.noneForPakka : SAY.noneForThem, rival); f.row({}); run(); view.react(rival === 'pakka' ? 'self' : 'laugh'); await pause(1500, true); if (!alive) return;
     const now = s, sums = mineAll.slice(-2).map(h => { s = h.s; return chalk(h.m); }); s = now; const one = sureOpenings(L.rival, start(L)), h0 = hist[0], sure = h0.by === 'you' && one.some(m => m.v === h0.m.v && m.n === h0.m.n);
-    const dare = level === 3 ? DARE.only : level > 3 ? DARE.first : sure ? DARE.count(one.length) : level === 2 ? DARE.lucky : null; lock(false); solved(mineAll.length); kept.delete(level); f.done({ sums: [...sums, general], line: SAY.ranOut, dare, again: () => begin() });
+    const dare = level === 3 ? DARE.only : level > 3 ? DARE.first : sure ? DARE.count(one.length) : level === 2 ? DARE.lucky : null; lock(false); solved(mineAll.length); kept.delete(level); f.done({ sums: [...sums, general], line: SAY.ranOut, dare, again: () => begin() }); f.words.prepend(el('p.why.gap-winner', {}, T(...SAY.youWin(PERSON[rival]))));
   }
   function finish() {   // two people: the other one's flag is the lamp; the loser chooses who starts next
     phase = 'won'; lock(false); const w = [...hist].reverse().find(h => h.by !== loser); if (w) { w.fl.lamp.goal = 1; sim.last(w.fl); sim.glow(w.fl.at); play.lamp(); feel('lamp'); } run(); const lost = loser, name = SEAT[other(lost)]; solved(hist.length); kept.delete(level);
-    f.done({ sums: [half.sum, general], line: SAY.ranOut, dare: [`${name[0]} planted the last flag that fits.`, `टाइल वाला आख़िरी झंडा: ${name[1]}।`], again: () => { half = null; begin(); ask(SAY.loserAsks); } });
+    f.done({ sums: [half.sum, general], line: SAY.ranOut, again: () => { half = null; begin(); ask(SAY.loserAsks); } }); f.words.prepend(el('p.why.gap-winner', {}, T(...SAY.wins(name))));
   }
 
   // ---- undo and hints: only when asked ----
@@ -171,8 +174,8 @@ export default async function mountGame(root, { level = 1, story = false, solved
   function hint() { if (busy) return; f.hint(); }
   function plan() {
     if (two) return; const b = best(L.rival, s), can = hist.some(h => h.by === 'you' && open(L.rival, h.s)), goBtn = () => box.querySelector('[data-act="go"]');
-    if (!b) return f.hints([can ? { text: rival === 'pakka' ? HINT.backPakka : HINT.back, do: () => { if (tile !== null) putBack(); f.point(box.querySelector('[data-act="undo"]')); } } : { text: SAY.swap, do: offerSwap }]);
-    const name = F(b.v); f.hints([{ text: rival === 'pakka' ? HINT[1] : HINT.any, do: () => f.point(f.plate(`tile:${b.n}`)) },
+    if (!b) return f.hints(can ? [{ text: rival === 'pakka' ? HINT.backPakka : HINT.back, do: () => { if (tile !== null) putBack(); f.point(box.querySelector('[data-act="undo"]')); } }] : [...HINT.first.map(text => ({ text })), { text: SAY.swap, do: offerSwap }]);
+    const name = F(b.v); f.hints([{ text: b.length === 1 ? HINT.last : rival === 'pakka' ? HINT[1] : HINT.any, do: () => f.point(f.plate(`tile:${b.n}`)) },
       { text: moves(s).filter(m => m.n === b.n).length < 2 ? [`The ${word(b.n)[0]} have one mark here, and it is a good one.`, `यहाँ ${word(b.n)[1]} का एक ही निशान है, और वही अच्छा है।`] : [`These are the ${word(b.n)[0]}. Try the mark that glows.`, `ये रहे ${word(b.n)[1]} के निशान। जो चमक रहा है, उसे दबाइए।`], do: () => { f.point(null); pick(b.n, true); if (mark?.v !== b.v) { hintAt = b.v; hintT = 0; run(); } } },
       { text: [`Plant at ${name}, then press Go.`, `${name} पर लगाइए, फिर चलाइए।`], do: () => { pick(b.n, true); choose(b); f.point(goBtn()); } }]);
   }

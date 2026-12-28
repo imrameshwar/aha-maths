@@ -3,6 +3,9 @@ body:has(.game[data-game=gap]){overflow-x:clip}
 .game[data-game=gap]{position:relative} .game[data-game=gap] .plates{flex-wrap:wrap;gap:.35rem} .game[data-game=gap] .plates[hidden]{display:none}
 .game[data-game=gap] .plate{padding-inline:.1rem;column-gap:0} .game[data-game=gap] .plate .art{grid-column:1/-1} .game[data-game=gap] .thumb>.row{min-height:calc(3.5rem + 4px)} .game[data-game=gap] .plate .word{white-space:nowrap;text-align:center}
 .game[data-game=gap].many .plate{flex:1 1 calc(25% - .35rem);max-width:calc(25% - .27rem);min-height:3.5rem;padding-block:.25rem} .many .plates{justify-content:center} .many .plate .art{height:2.1rem} .many .plate .word{display:none}
+/* a hint points at a tile: a ring that stays, under the breath of light */
+.game[data-game=gap] .plate.here:not([aria-pressed=true]){box-shadow:inset 0 0 0 2px var(--amber),0 4px 0 var(--night0)}
+.game .why.gap-winner{font:400 1.25rem/var(--lh-tight) var(--sign);color:var(--lampcore)}
 /* the tile in the hand stands up out of the rack; the one the rival looks at leans towards her */
 .game[data-game=gap] .plate[aria-pressed=true]{transform:translateY(-9px);box-shadow:inset 0 0 0 2px var(--teal),0 13px 0 var(--night0);background:var(--night2-hi)}
 .game[data-game=gap] .plate.eyed{transform:translateY(-3px) rotate(-2deg);box-shadow:inset 0 0 0 2px var(--rust),0 7px 0 var(--night0)} .game[data-game=gap] .plate.taken{transform:translateY(3px);box-shadow:0 1px 0 var(--night0)}

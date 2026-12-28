@@ -4,3 +4,6 @@
 [data-calm] .stub.hop{animation:none}
 .no-words .plate .word{display:none}
 .game[data-game=cage] .wall{padding-right:3.2rem;padding-left:.4rem}
+/* level 9: chalk beside the door where the cage stopped; and the three sums after a guess */
+.noted{position:absolute;left:0;top:0;translate:0 -50%;margin:0;white-space:nowrap;pointer-events:none;font:400 1rem/1.2 var(--sign);color:var(--chalk);text-shadow:0 0 4px var(--night0),0 0 8px var(--night0)} .noted::before{content:"";display:inline-block;width:.9rem;margin-right:.3rem;border-top:2px solid;vertical-align:.3em;rotate:-4deg} .noted[hidden]{display:none}
+.proofs{display:grid;gap:.1rem;padding-top:.2rem} .proof{display:grid;grid-template-columns:7rem 1fr;align-items:baseline;font:400 1.0625rem/1.3 var(--sign);color:var(--chalk2)}

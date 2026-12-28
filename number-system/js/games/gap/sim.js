@@ -15,7 +15,7 @@ export class GapSim {
   constructor(a, b) { this.beat = () => {}; this.reset(a, b); }
   reset(a, b) {
     this.k = new Soft(1, 150, 0.8); this.from = this.to = [a, b]; this.flags = []; this.marks = []; this.specks = []; this.bands = [new Soft(0), new Soft(0)]; this.split = null;
-    this.thump = new Soft(0, 520, 0.35); this.win = new Soft(0, 26, 1); this.source = 0; this.run = null; this.dust = []; this.grain(1);
+    this.thump = new Soft(0, 520, 0.35); this.win = new Soft(0, 26, 1); this.source = 0; this.run = null; this.dust = []; this.ends = [a, b]; this.rest = 0; this.dark = new Soft(0, 90, 1); this.grain(1);
   }
   // ---- the view: which part of the Line fills the table ----
   get lo() { return this.from[0] + (this.to[0] - this.from[0]) * this.zoom; }
@@ -27,7 +27,7 @@ export class GapSim {
   xOf(f) { return this.X(f.v.at) + f.out.at; }                               // a flag outside the open gap is pushed right off the table: no half numbers at the edge
   fence(a, b, now) { for (const f of this.flags) { f.out.goal = f.at < a ? -1.7 : f.at > b ? 1.7 : 0; if (now) f.out.set(f.out.goal); } }
   see(a, b, now) {
-    if (this.to[0] === a && this.to[1] === b) { if (now) this.k.set(1); return; }
+    if (this.to[0] === a && this.to[1] === b) { if (now) this.k.set(1); return; } this.dark.goal = 0;
     const q = [this.lo, this.hi], out = b - a > q[1] - q[0]; this.from = q; this.to = [a, b]; this.k.set(0); this.k.goal = 1; if (now) this.k.set(1);
     this.specks = this.specks.filter(s => s.v > Math.min(a, q[0]) - 40 && s.v < Math.max(b, q[1]) + 40); if (!out || this.specks.length < 12) this.grain(out ? 1 : 0); for (const s of this.specks) if (s.w < (b - a) * 0.55) s.size.goal = 0;
   }
@@ -35,6 +35,8 @@ export class GapSim {
     const [a, b] = this.to, w = b - a; for (let i = 0; i < 15; i++) this.specks.push({ w, v: a - w * 0.35 + rnd() * w * 1.7, z: rnd(), kind: Math.floor(rnd() * 3), turn: rnd() * 6, big: 0.6 + rnd() * 0.6, size: Object.assign(new Soft(size, 60, 0.9), { goal: 1 }) });
     if (this.specks.length > 44) this.specks.splice(0, this.specks.length - 44);
   }
+  // The open sides are the ones beside the last flag. They glow; whatever is no longer in play goes dark (and then off the table).
+  aim(a, b) { this.ends = [a, b]; this.rest = this.split === null ? 0 : 0.6; this.dark.goal = a > this.to[0] || b < this.to[1] ? 1 : 0; for (const s of this.bands) s.goal = this.rest; }
   // ---- flags ----
   flag(v, name, by, how = 'on') {   // how: 'on' stands · 'held' hangs over its place · 'drop' comes from above
     const f = { v: new Soft(v, 420, 0.8), at: v, name, by, how, t: 0, y: new Soft(how === 'on' ? 0 : how === 'drop' ? 5 : HELD + 0.5, 260, 0.6), tall: new Soft(1, 150, 0.7), open: new Soft(how === 'on' ? 1 : how === 'held' ? 0.2 : 0.16, 170, 0.36), lamp: new Soft(0, 60, 0.8), sway: new Soft(0, 70, 0.12), out: new Soft(0, 90, 1) };
@@ -54,14 +56,14 @@ export class GapSim {
   mark(list, from) {
     const d = v => Math.abs(v - from), vs = list.map(m => m.v).sort((a, b) => a - b), w = this.to[1] - this.to[0], tight = vs.some((v, i) => i && (v - vs[i - 1]) / w * SPAN < 1.5);   // close together: their numbers stand in two rows
     this.marks = [...list].sort((a, b) => d(a.v) - d(b.v)).map((m, i) => ({ ...m, row: tight ? vs.indexOf(m.v) % 2 : 0, wait: i * 0.03 + 0.001, grow: new Soft(0, 330, 0.5), lit: new Soft(0, 200, 0.7) }));
-    this.bands.forEach((b, i) => { b.goal = list.some(m => m.side === i && !m.out) ? 1 : 0; });
+    this.bands.forEach((b, i) => { b.goal = list.some(m => m.side === i && !m.out) ? 1 : list.length ? 0 : this.rest; });
   }
   light(v) { for (const m of this.marks) m.lit.goal = m.v === v ? 1 : 0; }
   halve(a, b) { this.run = { a, b, t: 0 }; }                                  // two lights run in from both ends and meet in the middle
   glow(v) { this.source = v; this.win.goal = 1; }
 
   step(dt) {
-    let on = this.k.step(dt) | this.thump.step(dt) | this.win.step(dt) | this.bands[0].step(dt) | this.bands[1].step(dt);
+    let on = this.k.step(dt) | this.thump.step(dt) | this.win.step(dt) | this.dark.step(dt) | this.bands[0].step(dt) | this.bands[1].step(dt);
     for (const f of [...this.flags]) {
       f.t += dt; on |= f.v.step(dt) | f.tall.step(dt) | f.open.step(dt) | f.lamp.step(dt) | f.sway.step(dt) | f.out.step(dt);
       if (f.how === 'held') on |= f.y.step(dt);
@@ -77,7 +79,7 @@ export class GapSim {
   }
   jump() {   // everything at its end at once
     for (const f of [...this.flags]) { if (f.how === 'up') this.gone(f); else if (f.how === 'fall' || f.how === 'drop') this.land(f); }
-    for (const x of [this.k, this.thump, this.win, ...this.bands, ...this.marks.flatMap(m => [m.lit]), ...this.specks.map(s => s.size), ...this.flags.flatMap(f => [f.v, f.tall, f.open, f.lamp, f.sway, f.out, f.y])]) x.set(x.goal);
+    for (const x of [this.k, this.thump, this.win, this.dark, ...this.bands, ...this.marks.flatMap(m => [m.lit]), ...this.specks.map(s => s.size), ...this.flags.flatMap(f => [f.v, f.tall, f.open, f.lamp, f.sway, f.out, f.y])]) x.set(x.goal);
     for (const m of this.marks) { m.wait = 0; m.grow.set(1); } this.dust = []; this.run = null;
   }
 }

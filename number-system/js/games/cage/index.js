@@ -1,12 +1,12 @@
 // The Cage. The rules are in cage-rules.js, the movement in sim.js, the picture in look.js; here the hand meets them.
 import { el, T, get, set, num, calm } from '../../core.js';
-import { stoneArt, balloonArt } from '../../ui/index.js';
+import { stoneArt, balloonArt, sum as sumLine } from '../../ui/index.js';
 import { LEVELS, KINDS, SACKS, floorOf, weigh, move, asSum, reach, things } from '../../cage-rules.js';
 import { makeFrame, drag, play, feel } from '../frame.js';
 import { CageSim, X, MID, isUp } from './sim.js';
 import { look3d, lookFlat, seesYard } from './look.js';
 import { solve } from './solve.js';
-import { TITLE, NAMES, TASK, HINTS, WHY, THING, DOOR } from './text.js';
+import { TITLE, NAMES, TASK, HINTS, WHY, SACK, THING, DOOR } from './text.js';
 
 const sackArt = (t, seal, k = 1) => `<svg viewBox="0 0 44 40"><g transform="translate(22 1) scale(${0.62 * k})"><path d="M-7 4Q0-4 7 4L6 9H-6Z" fill="#8a6843"/><path d="M-6 9C-18 18-30 30-29 43-28 57-16 61 0 61S28 57 29 43C30 30 18 18 6 9Z" fill="${seal ? '#8d6e4e' : '#c69a5b'}"/><path d="M-7 9H7" stroke="${seal ? '#E8674B' : '#e8d3a4'}" stroke-width="5"/><rect x="-19" y="25" width="38" height="29" rx="2" fill="${seal ? '#a98559' : '#f1e3c2'}"/><text y="48" text-anchor="middle" font-family="Yatra One" font-size="26" fill="#2a1c12">${t}</text></g></svg>`;
 const small = (cx, cy, r, t = '') => `<path d="M${cx} ${cy + r}L22 39" stroke="#B8BCBC" stroke-width="1.500"/><ellipse cx="${cx}" cy="${cy}" rx="${r * 0.92}" ry="${r}" fill="#F08A5D"/><text x="${cx}" y="${cy + 5}" font-family="Yatra One" font-size="13" text-anchor="middle" fill="#2A1108">${t}</text>`;
@@ -28,21 +28,26 @@ export default async function mountGame(root, { level = 1, door = false, story =
   if (!f.host.isConnected) { view.dispose(); return { dispose() {} }; }
   view.lost(() => app?.redraw());
 
+  // level 9: where the cage stopped without the small sack stays written beside that door
+  const noted = el('p.noted', { hidden: true }, T(...SACK.small)); f.over.append(noted);
+
   // ---- time: one step of the numbers, one drawing ----
+  let stopped = null, missed = false;                                        // level 9: the door where the cage stopped without the small sack
   let W = 1, H = 1, running = false, sized = false; const free = () => { const i = f.inset; return [Math.max(40, W - i.left - i.right), Math.max(40, H - i.top - i.bottom)]; };
   function frame() {
     if (zoom === 'door') { const n = sim.show.door ?? from; return { box: [-4.4, n - 0.22, -1.3, n + 1.35], yaw: 0.13, pitch: 0.05, fov: 22 }; }
     const [w, h] = free(), high = across * h / w, doors = intro ? [0, 1] : st.doors || [], see = [from, ...doors, ...(L.sacks ? [2] : [])],   // level 9 has no lit door: show every door it could reach
-      y = sim.ride ? sim.ride.to : sim.base;
+      y = sim.ride ? sim.ride.to : sim.base, bound = total(); if (plan.length && !busy && !L.sacks && bound >= bottom && bound <= top) see.push(bound);   // the door the cage would stop at can always be chalked
     if (zoom === 'win') { const g = sim.goal ?? from, m = high / 2, c = Math.max(bottom + m - 0.8, g + 0.6); return { box: [-4.5, c - m, right, c + m] }; }
     let y0 = Math.min(Math.min(...see) - 0.2, y + sim.reach(false) - 0.25), y1 = Math.max(Math.max(...see) + 1.05, y + Math.max(1.45, sim.reach(true)));   // as near as the doors and the hanging things allow
     const more = high - (y1 - y0); if (more > 0) { y0 -= more * 0.5; y1 += more * 0.5; const lift = Math.max(0, bottom - 0.4 - y0); y0 += lift; y1 += lift; } return { box: [-4.5, y0, right, y1] };
   }
   function step(dt) {
     if (!alive) return false; let on = false; for (let i = 0; i < f.speed; i++) on = sim.step(dt) || on; sim.look(frame()); hintT += dt; const s = sim.openDoor; if (s !== null && s !== undefined && !sim.floor(s).open.goal && sim.floor(s).open.at < 0.04) sim.openDoor = null;
-    view.draw(sim, { hint: hintAt && spot(hintAt), t: hintT }); running = on || (hintAt && hintT < 9); return running;
+    view.draw(sim, { hint: hintAt && spot(hintAt), t: hintT }); noteDoor(); running = on || (hintAt && hintT < 9); return running;
   }
-  const run = () => { if (!alive) return; if (calm()) { sim.jump(); sim.look(frame(), true); view.draw(sim, { hint: hintAt && spot(hintAt), t: 0.4 }); view.redraw(); } else if (!running) { running = true; view.run(step); } };
+  function noteDoor() { if (stopped === null || no !== 1) { noted.hidden = true; return; } const [x, y] = view.toPage(X.door + 0.45, stopped + MID), r = f.pic.getBoundingClientRect(); noted.hidden = false; noted.style.transform = `translate(${(x - r.left).toFixed(1)}px,${(y - r.top).toFixed(1)}px)`; }
+  const run = () => { if (!alive) return; if (calm()) { sim.jump(); sim.look(frame(), true); view.draw(sim, { hint: hintAt && spot(hintAt), t: 0.4 }); view.redraw(); noteDoor(); } else if (!running) { running = true; view.run(step); } };
   const size = () => { const w = f.host.clientWidth, h = f.host.clientHeight; if (!w || !h) return; if (view.three && yard !== seesYard()) return app?.redraw(); W = w; H = h; view.size(w, h, f.inset); if (st) { sim.look(frame(), !sized); sized = true; running = false; run(); } };
 
   // ---- sound, and small answers from the crew ----
@@ -69,12 +74,14 @@ export default async function mountGame(root, { level = 1, door = false, story =
   }
   const weights = () => sim.load(floorOf(state.rail, sacks), floorOf(state.rail, sacks));
   const lock = on => { busy = on; if (on) f.hold(); else f.free(); };      // while it is shut, any touch hurries
+  const hintsOf = n => (Array.isArray(HINTS[level][0][0]) ? HINTS[level][n] : HINTS[level]);
   function begin(n, note, sameHints) {
+    if (!n) stopped = null; missed = false;
     if (n !== no) firstSum = sums.length; else if (n) sums.length = Math.min(sums.length, firstSum);
     no = n; st = intro ? [{ rail: {}, box: { b: 1 }, pull: [], doors: [1] }, { rail: { b: 1 }, box: { s: 1 }, pull: [], doors: [0] }][n] : L.stages[n];
     base = state = { rail: intro ? { ...st.rail } : railOf(st), box: { ...st.box } }; from = floorOf(base.rail, sacks); plan = []; rides = []; given = []; trip = used = 0; asked = won = dead = false; lock(false); auto++; misses = 0; if (!n) { sums = []; firstSum = 0; }
-    f.fresh(); lay(); ring(null); sim.look(frame(), n === 0); if (!sameHints) f.hints(intro ? [] : HINTS[level].map((text, i) => ({ text, do: [point, one, all][i] })));
-    root.querySelector('.game').classList.toggle('no-words', intro); if (intro) f.words.replaceChildren(); else { f.task(TASK[level][n]); if (note) f.say(note); }
+    f.fresh(); lay(); ring(null); sim.look(frame(), n === 0); if (!sameHints) f.hints(intro ? [] : hintsOf(n).map((text, i, l) => ({ text, do: i === l.length - 1 ? all : [point, one][i] })));
+    root.querySelector('.game').classList.toggle('no-words', intro); if (intro) f.words.replaceChildren(); else { f.words.style.minHeight = ''; f.task(TASK[level][n]); f.words.style.minHeight = `${f.words.offsetHeight}px`; if (note) f.say(note); }   // a shorter line keeps the room of the task: nothing jumps
     controls(); run(); stir();
   }
   const total = () => floorOf(state.rail, sacks);
@@ -138,12 +145,17 @@ export default async function mountGame(root, { level = 1, door = false, story =
   async function arrive(to, sum, called, dist) {
     if (intro) { lock(true); shine(to, false); await f.pause(850); if (!alive) return; if (no === 0) return begin(1); intro = false; sim.win.goal = 0; return begin(0); }
     const note = called === null || called === to ? null : [`You chalked ${num(called)}. It stopped at ${num(to)}.`, `आपने ${num(called)} पर चॉक लगाई थी। यह ${num(to)} पर रुका।`];
-    if (st.watch) { sums = []; lock(true); controls(); f.say([`Small sack off: it stopped at ${num(to)}.`, `छोटी बोरी हटी: पिंजरा ${num(to)} पर रुका।`]); await f.pause(1500, true); return alive && begin(1); }
-    if (st.predict) { if (called === to) { sim.goal = to; return win(to, sum); } set('cage-sacks', ++turn); sacks = SACKS[turn % SACKS.length]; play.hm(); lock(true); controls(); f.say(note); await f.pause(2400, true); return alive && begin(0, ['Here are two new sacks. Watch the small one first.', 'लीजिए, दो नई बोरियाँ। पहले छोटी को देखिए।']); }
+    if (st.watch) { sums = []; stopped = to; f.say([`Small sack off: it stopped at ${num(to)}.`, `छोटी बोरी हटी: पिंजरा ${num(to)} पर रुका।`]); return hold({ text: ['Put it back', 'वापस टाँगिए'], act: 'back', onclick: () => begin(1) }); }
+    if (st.predict) { if (called === to) { sim.goal = to; return win(to, sum); } set('cage-sacks', ++turn); sacks = SACKS[turn % SACKS.length]; play.hm(); missed = true; f.say(note); proof(to); return hold({ text: ['New sacks', 'नई बोरियाँ'], act: 'sacks', onclick: () => begin(0, ['Here are two new sacks. Watch the small one first.', 'लीजिए, दो नई बोरियाँ। पहले छोटी को देखिए।']) }); }
     if (left().includes(to) && (!st.exactly || things(state.rail) === st.exactly)) {
       given.push(to); if (!left().length) return win(to, sum); shine(to, false); ring(null); setTimeout(() => { if (alive && !won) { sim.win.goal = 0; lights(); run(); } }, 1100); controls(); return f.say([`Parcel delivered at ${num(to)}. Floors so far: ${trip}.`, `${num(to)} पर पार्सल पहुँच गया। अब तक ${trip} मंज़िलें।`]);
     }
     miss(to, note, dist);
+  }
+  function hold(main) { lock(true); f.free(); if (missed) f.plates([]); else controls(); stub.hidden = true; f.sum(null); f.row({ main }); f.point(root.querySelector(`[data-act="${main.act}"]`), 1500); run(); }   // it waits until the learner has read it
+  function proof(to) {   // the balloons and both sacks are named now, so everybody can see why
+    const s = base.rail, k = SACKS[(turn - 1) % SACKS.length], line = (name, parts, end) => el('p.proof', {}, el('span', {}, T(...name)), sumLine([`${s.b}${parts.map(n => ` − ${n}`).join('')} = `, { mine: num(end) }], { small: true }));
+    f.words.append(el('div.proofs', {}, line(SACK.all, [k.small, k.big], s.b - k.small - k.big), line(SACK.small, [k.big], s.b - k.big), line(SACK.big, [k.small], to)));
   }
   function miss(to, note, dist) {
     misses++; const hit = left().includes(to), found = DOOR[to]; dead = !solve(state, st, left(), sacks); ring(null);
@@ -234,10 +246,10 @@ export default async function mountGame(root, { level = 1, door = false, story =
   f.over.append(stub, marks);
 
   const watch = new ResizeObserver(size); watch.observe(f.host); size();
-  begin(0); if (kept && kept.level === level && !door && kept.next) { sums = kept.sums; no = kept.next - 1; begin(kept.next); } else if (kept && kept.level === level && !door) { ({ base, from, given, trip, used, sums, rides } = kept); no = kept.no; st = L.stages[no]; sacks = kept.sacks; state = base; dead = rides.length > 0 && !st.watch && !st.predict && !solve(state, st, left(), sacks); lay(); f.task(TASK[level][no]); for (const m of kept.plan) act(m.op, m.kind); if (kept.chalk !== null) ring(kept.chalk); controls(); run(); } kept = null;
+  begin(0); if (kept && kept.level === level && !door && kept.next) { sums = kept.sums; no = kept.next - 1; begin(kept.next); } else if (kept && kept.level === level && !door) { ({ base, from, given, trip, used, sums, rides } = kept); no = kept.no; st = L.stages[no]; sacks = kept.sacks; stopped = kept.stopped; state = base; dead = rides.length > 0 && !st.watch && !st.predict && !solve(state, st, left(), sacks); lay(); f.task(TASK[level][no]); for (const m of kept.plan) act(m.op, m.kind); if (kept.chalk !== null) ring(kept.chalk); controls(); run(); } kept = null;
   sim.look(frame(), true); run();
   window.__aha.state = () => ({ game: 'cage', level, stage: no, intro, floor: from, rail: { ...state.rail }, box: { ...state.box }, planned: plan.map(m => `${m.op}:${m.kind}`), chalk, lit: st.doors ? left() : [], busy, won, dead, flat: !view.three, cage: +sim.cage.y.toFixed(2), hung: sim.items.filter(t => t.slot >= 0 || t.phase === 'held').length });
   window.__aha.step = `cage-${level}`;
   window.__aha.where = a => { const [k, v] = a.split(':'); if (k === 'door') return view.toPage(X.plate, +v + MID); const t = sim.items.filter(x => x.k === v && x.phase === 'on').at(-1); return t ? view.toPage(...sim.middle(t)) : null; };   // page pixel, for tests
-  return { dispose() { if (won && !intro && no < L.stages.length - 1) kept = { level, next: no + 1, sums }; else if (!won && st && !intro) kept = { level, no, base, from, given, trip, used, sums, rides, sacks, chalk, plan: plan.map(({ op, kind }) => ({ op, kind })) }; alive = false; clearTimeout(back); clearTimeout(idle); watch.disconnect(); token?.remove(); view.dispose(); f.dispose(); } };
+  return { dispose() { if (won && !intro && no < L.stages.length - 1) kept = { level, next: no + 1, sums }; else if (missed) kept = null; else if (!won && st && !intro) kept = { level, stopped, no, base, from, given, trip, used, sums, rides, sacks, chalk, plan: plan.map(({ op, kind }) => ({ op, kind })) }; alive = false; clearTimeout(back); clearTimeout(idle); watch.disconnect(); token?.remove(); view.dispose(); f.dispose(); } };
 }

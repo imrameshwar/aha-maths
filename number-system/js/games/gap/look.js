@@ -13,7 +13,8 @@ export const boxOf = rival => [-WIDE, -2.2, WIDE, rival ? 6.6 : 4.05];
 const HANG = { scarf: [0.1, 0, 1.05], tip: [0, 0, 0.35] };                                 // at a table the loose end of her scarf hangs; it does not blow across the board
 const NOOR = { think: { head: [0.3, 0.1, 0.05], chest: [0.1, 0, -0.03] }, away: { head: [0.05, -0.75, 0.1] } }, PAKKA = { think: { cap: [0.24, 0.12, 0, 0, -0.01], body: [0.05, 0, 0] }, away: {} };
 const height = f => POST + TALL * f.tall.at, seen = x => Math.abs(x) < SPAN / 2 + 1.3;
-const spanOf = (sim, i) => { const s = sim.split; const e = s === null ? [sim.to[0], sim.to[1]] : i ? [s, sim.to[1]] : [sim.to[0], s]; return s === null && i ? null : e.map(v => sim.X(v)); };
+const spanOf = (sim, i) => { const s = sim.split; const [a, b] = sim.ends, e = s === null ? [a, b] : i ? [s, b] : [a, s]; return s === null && i ? null : e.map(v => sim.X(v)); };
+const shut = (sim, f) => (f.at < sim.ends[0] || f.at > sim.ends[1] ? sim.dark.at : 0);   // out of play: 0 … 1
 export const handArt = who => pictureOf(G.hand(who), { height: 170, turn: who === 'noor' ? 0.12 : 0.35, tip: 0.1, lamp: [-2, 1.2, 3.4], power: 5.5, id: `hand-${who}` });
 
 export async function look3d(host, { rival, eating, turned }) {
@@ -21,7 +22,7 @@ export async function look3d(host, { rival, eating, turned }) {
   S.air({ near: 3, far: 46, amount: 0.92, deep: [-1.2, -3.4], horizon: 0.42, spread: 0.8, up: '#8fa6bd', down: '#33435a', moon: '#6f8dab', moonFrom: [-0.5, 0.7, 0.6], top: '#060d19', mid: '#1f3a50' });
   const T = S.group([0, 0, 0]), m = (s, o = {}) => S.mesh(s, { parent: T, ...o });
   m(G.yard()); const wins = G.windows(), panes = m(G.pane(), { count: wins.length }); wins.forEach((w, i) => panes.put(i, w));
-  m(G.table()); m(G.rail()); const bands = m(G.band(), { count: 2 }), notches = m(G.notch(), { count: 60 }), poles = m(G.pole(), { count: 14 }), bars = m(G.bar(), { count: 14 }), knobs = m(G.knob(), { count: 14 }), specks = m(G.speck(), { count: 60 });
+  m(G.table()); m(G.rail()); const bands = m(G.band(), { count: 4 }), notches = m(G.notch(), { count: 60 }), poles = m(G.pole(), { count: 14 }), bars = m(G.bar(), { count: 14 }), knobs = m(G.knob(), { count: 14 }), specks = m(G.speck(), { count: 60 });
   const lan = m(P.lantern(3.7), { at: LAMP }), cord = G.pole(); m(cord, { at: [LAMP[0], LAMP[1] - 0.05, LAMP[2]] }).scale.set(0.45, 4, 0.45); S.halo({ parent: lan, at: [0, -0.72, 0.3], size: 4.4, color: '#ffb155', power: 0.8, core: 0.7 });
   if (eating) m(G.biscuits(), { at: [2.75, 0.42, -2], k: 1.15 });
   const who = rival && makeFigure(S, rival, { parent: T, at: [0, HEAD[rival][1], -3.4], k: HEAD[rival][0], rot: [0, rival === 'pakka' ? -0.1 : 0.05, 0], seed: 2 }), NAP = rival === 'pakka' ? PAKKA : NOOR;
@@ -38,12 +39,14 @@ export async function look3d(host, { rival, eating, turned }) {
     react: (move, o) => who?.play(move, o), mood: (name, ms = 260) => who?.keep(NAP[name] || {}, ms), lost(f) { S.onLost = f; }, dispose: S.dispose,
     draw(sim, { hint, t }) {
       T.position.y = sim.thump.at; const w = sim.win.at; let n = 0;
-      bands.count = 2; for (const i of [0, 1]) { const e = spanOf(sim, i), k = Math.max(0, sim.bands[i].at); if (!e) { bands.put(i, [0, 0, 0], [0, 0, 0], 0); continue; } bands.put(i, [(e[0] + e[1]) / 2, 0, 0], [0, 0, 0], [Math.max(0.01, e[1] - e[0]), 1, 1]); bands.dye(i, mix(mix('#4d3a22', C.amber, Math.min(1, k)), C.core, w)); }
+      bands.count = 4; for (const i of [0, 1]) { const e = spanOf(sim, i), k = Math.max(0, sim.bands[i].at); if (!e) { bands.put(i, [0, 0, 0], [0, 0, 0], 0); continue; } bands.put(i, [(e[0] + e[1]) / 2, 0, 0], [0, 0, 0], [Math.max(0.01, e[1] - e[0]), 1, 1]); bands.dye(i, mix(mix('#4d3a22', C.amber, Math.min(1, k)), C.core, w)); }
+      // the stretch that is out of play goes dark
+      for (const i of [0, 1]) { const [a, b] = i ? [sim.ends[1], sim.to[1]] : [sim.to[0], sim.ends[0]], x0 = sim.X(a), x1 = sim.X(b), k = sim.dark.at; bands.put(2 + i, [(x0 + x1) / 2, 0, 0.004], [0, 0, 0], k > 0.02 && x1 - x0 > 0.05 ? [x1 - x0, 1, 1] : 0); bands.dye(2 + i, mix('#8a6636', '#141d2b', k)); }
       // flags
       const live = new Set(); for (const f of sim.flags) {
         const x = sim.xOf(f); if (!seen(x) || n > 13) { const c = cloths.get(f); if (c) c.mesh.visible = false; continue; } live.add(f);
-        const h = height(f), y = f.y.at; let c = cloths.get(f); if (!c || c.name !== f.name) { if (c) S.remove(c.mesh); cloths.set(f, c = { name: f.name, mesh: m(G.bannerOf(f.by, f.name), { rig: G.BONES }) }); }
-        poles.put(n, [x, y, 0.02], [0, 0, 0], [1, h, 1]); poles.dye(n, '#ffffff'); knobs.put(n, [x, y + h, 0.02], [0, 0, 0], 1 + 0.35 * f.lamp.at); knobs.dye(n, '#ffffff'); bars.put(n, [x, y + h - 0.12, 0.08], [0, 0, f.sway.at * 0.05], [G.clothWidth(f.name) + 0.16, 1, 1]); bars.dye(n++, '#ffffff');
+        const h = height(f), y = f.y.at, off = mix('#ffffff', '#3b4552', shut(sim, f)); let c = cloths.get(f); if (!c || c.name !== f.name) { if (c) S.remove(c.mesh); cloths.set(f, c = { name: f.name, mesh: m(G.bannerOf(f.by, f.name), { rig: G.BONES }) }); }
+        poles.put(n, [x, y, 0.02], [0, 0, 0], [1, h, 1]); poles.dye(n, off); knobs.put(n, [x, y + h, 0.02], [0, 0, 0], 1 + 0.35 * f.lamp.at); knobs.dye(n, off); bars.put(n, [x, y + h - 0.12, 0.08], [0, 0, f.sway.at * 0.05], [G.clothWidth(f.name) + 0.16, 1, 1]); bars.dye(n++, off); const k = shut(sim, f); if ((c.k || 0) !== k) { c.k = k; c.mesh.tone(off); }
         c.mesh.visible = true; c.mesh.position.set(x, y + h - 0.12, 0.1 + 0.16 * f.tall.at); c.mesh.scale.set(1, Math.max(0.08, f.open.at), 1); c.mesh.pose({ cloth: [f.sway.at * 0.35, 0, f.sway.at * 0.05], tail: [f.sway.at * 1.1, 0, 0] });
       }
       for (const [f, c] of cloths) if (!sim.flags.includes(f)) { S.remove(c.mesh); cloths.delete(f); } poles.count = bars.count = knobs.count = n;
@@ -108,8 +111,9 @@ export async function lookFlat(host, { rival, eating, turned }) {
       for (const p of sim.specks) { const x = sim.X(p.v); if (Math.abs(x) < W / s) o += `<ellipse cx="${N(x)}" cy="${N(-0.1 - p.z * 0.5)}" rx="${7 * p.big * Math.max(0, p.size.at)}" ry="${4 * p.big * Math.max(0, p.size.at)}" fill="${['#a08a70', '#7f8f9d', '#b59a5f'][p.kind]}" opacity=".7"/>`; }
       if (w > 0.01) o += `<circle cx="${N(g)}" cy="-120" r="${420 * w}" fill="url(#gl)"/>`;
       for (const i of [0, 1]) { const e = spanOf(sim, i), k = Math.min(1, Math.max(0, sim.bands[i].at, w)); if (e && k > 0.01) o += `<path d="M${N(e[0])} 12H${N(e[1])}" stroke="${hex(mix(C.amber, C.core, w))}" stroke-width="16" opacity="${k.toFixed(2)}"/>`; }
+      if (sim.dark.at > 0.02) for (const [a, b] of [[sim.to[0], sim.ends[0]], [sim.ends[1], sim.to[1]]]) if (b > a) o += `<path d="M${N(sim.X(a))} 12H${N(sim.X(b))}" stroke="#141d2b" stroke-width="16" opacity="${sim.dark.at.toFixed(2)}"/>`;
       for (const q of sim.marks) { const x = sim.X(q.v), k = Math.max(0, q.grow.at); if (!seen(x) || k < 0.02) continue; o += `<path d="M${N(x)} 6V${((q.out ? 38 : 64 + 55 * q.row) * k).toFixed(1)}" stroke="${q.out ? '#6d8299' : hex(mix(C.chalk, C.teal, q.lit.at))}" stroke-width="${6 + 6 * q.lit.at}"/>`; if (!q.out) o += `<text x="${N(x)}" y="${(120 + 55 * q.row - 30 * (1 - k)).toFixed(1)}" ${F} font-size="54" fill="${hex(mix(C.chalk, C.teal, q.lit.at))}" opacity="${Math.min(1, k)}">${q.label}</text>`; }
-      for (const f of [...sim.flags].sort((a, b) => a.tall.at - b.tall.at)) { const x = sim.xOf(f); if (seen(x)) o += flag(f, x); }
+      for (const f of [...sim.flags].sort((a, b) => a.tall.at - b.tall.at)) { const x = sim.xOf(f); const k = shut(sim, f); if (seen(x)) o += k > 0.02 ? `<g opacity="${(1 - 0.62 * k).toFixed(2)}">${flag(f, x)}</g>` : flag(f, x); }
       for (const d of sim.dust) o += `<circle cx="${N(d.x)}" cy="${N(-d.y)}" r="${5 * (1 - d.t / 0.6)}" fill="#d8b07a"/>`;
       if (sim.run?.t < 1) { const u = sim.run, m = (u.b - u.a) / 2 * u.t; for (const v of [u.a + m, u.b - m]) o += `<circle cx="${N(sim.X(v))}" cy="10" r="60" fill="url(#gl)"/><circle cx="${N(sim.X(v))}" cy="10" r="11" fill="${C.core}"/>`; }
       if (hint) o += `<circle cx="${N(hint[0])}" cy="${N(-hint[1])}" r="${46 + 7 * Math.sin(t * 4.2)}" fill="none" stroke="${C.amber}" stroke-width="7"/>`;
