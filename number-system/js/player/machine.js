@@ -71,6 +71,7 @@ export function makeMachine(chapter, { saved = {}, random = Math.random } = {}) 
   const owed = s => list().filter(x => x.step.evidence === s.id).flatMap(({ step: p }) =>
     m.sure[p.id] === 'maybe' && isRight(p, m.picked[p.id]) ? [{ who: 'vahida', text: lines.maybeRight }] : []);
 
+  const full = (state, run) => run && { from: merge(state, run.from), acts: run.acts };
   function open() {
     const s = step(), i = index();
     if (!s) return;
@@ -79,7 +80,7 @@ export function makeMachine(chapter, { saved = {}, random = Math.random } = {}) 
       state: enter(before, s), before, past: [], misses: 0, only: null, point: null, note: [], solved: false, asking: false,
       values: rowsOf(s).map(() => null), locked: rowsOf(s).map(() => false), out: rowsOf(s).map(() => []),
       order: rowsOf(s).map(r => (r.cards ? (r.fixed ? r.cards : shuffled(r.cards, random)) : [])),
-      tiles: s.kind === 'build' ? shuffled(s.tiles, random) : [], chain: [], away: [], run: s.run ? { from: merge(merge(before, s.set), s.run.from), acts: s.run.acts } : null,
+      tiles: s.kind === 'build' ? shuffled(s.tiles, random) : [], chain: [], away: [], run: s.run ? full(merge(before, s.set), s.run) : null,
     };
     here.start = here.state;
     const seen = i < (m.far[m.path] ?? -1);
@@ -90,6 +91,7 @@ export function makeMachine(chapter, { saved = {}, random = Math.random } = {}) 
   }
   function goTo(i) {
     m.far[m.path] = Math.max(m.far[m.path] ?? -1, index());
+    if (m.path === 'work' && m.miss >= 2) m.offered = true;                  // said once; walking on is an answer too
     m.at = list()[i].step.id;
     open();
   }
@@ -132,7 +134,7 @@ export function makeMachine(chapter, { saved = {}, random = Math.random } = {}) 
       here.only = 'last';
       if (s.face === 'floor') here.state = merge(here.state, { chalk: here.values[0] });
     }
-    if (s.kind === 'dial' && level === 2 && s.demo) here.run = s.demo;
+    if (s.kind === 'dial' && level === 2 && s.demo) here.run = full(here.state, s.demo);
     if (s.kind === 'choose' && level >= 3) {
       rowsOf(s).forEach((r, i) => { if (!here.locked[i]) here.out[i] = r.cards.map(c => c.id).filter(id => id !== r.answer); });
     }
@@ -175,7 +177,7 @@ export function makeMachine(chapter, { saved = {}, random = Math.random } = {}) 
     const firstTry = here.misses === 0;
     missed(r.replies?.[v]?.text || r.replies?.[v] || r.slips?.find(x => x.value === v)?.text, first);
     if (r.replies?.[v]) here.note = lineFor(r.replies[v].text || r.replies[v], 1);
-    if (r.replies?.[v]?.run) here.run = r.replies[v].run;
+    if (r.replies?.[v]?.run) here.run = full(here.state, r.replies[v].run);
     if (firstTry && sure === 'confident') here.note.unshift({ who: 'vahida', text: lines.worthTesting });
     return false;
   }
@@ -309,7 +311,7 @@ export function makeMachine(chapter, { saved = {}, random = Math.random } = {}) 
       here.chain = here.chain.slice(0, ok);
       if (bad) here.away.push(bad);
       missed(bad ? s.falseReply : null);
-      if (bad) { here.note = lineFor(s.falseReply, 1); here.run = s.falseRun || null; }
+      if (bad) { here.note = lineFor(s.falseReply, 1); here.run = full(here.state, s.falseRun) || null; }
       return true;
     },
     unput() { if (!here?.chain?.length || here.solved || here.misses >= 3) return false; here.chain.pop(); return true; },

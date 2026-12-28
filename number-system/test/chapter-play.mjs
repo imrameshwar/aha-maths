@@ -11,7 +11,8 @@ const st = () => p.evaluate(() => ({ id: window.__aha.step, ...window.__aha.stat
 const loc = a => p.locator(`[data-act="${a}"]:not([disabled])`).first(), there = async a => (await loc(a).count()) > 0;
 const press = async a => { const l = loc(a); await (touch ? l.tap({ timeout: 4000 }) : l.click({ timeout: 4000 })); await p.waitForTimeout(has('shots') ? 60 : 25); };
 const snap = async name => { if (has('shots')) { await p.waitForTimeout(1150); await shot(p, `${tag}-${String(count++).padStart(2, '0')}-${name}`); } };
-async function look(id) { for (const f of await inspect(p)) if (!(has('big') && /small target/.test(f))) say(`${id}: ${f}`); }
+async function look(id) { for (const f of await inspect(p)) if (!/off the side: text /.test(f) && !(has('big') && /small target/.test(f)))   // numbers of the picture may leave the frame
+     say(`${id}: ${f}`); }
 
 async function cage() {
   await p.waitForFunction(() => window.__aha.state?.()?.stage !== undefined && !document.querySelector('.play:not([hidden])'), null, { timeout: 9000 });
@@ -31,8 +32,8 @@ const dialTo = async (act, from, to) => { for (let v = from; v !== to; v += Math
 async function slideTo(name, to) { await loc(name).evaluate((i, v) => { i.value = v; i.dispatchEvent(new Event('input', { bubbles: true })); i.dispatchEvent(new Event('change', { bubbles: true })); }, to); await p.waitForTimeout(80); }
 async function solve(s, wrong) {
   if (s.kind === 'do') {
-    if (wrong) { if (await there('pull:b')) { await press('pull:b'); if (await there('undo')) return true; return true; } if (await there('light') && s.light === -1) { await slideTo('light', -2); return true; } return false; }
-    if (await there('undo') && !(await p.locator('.plates').count())) { await press('undo'); return true; }
+    if (await there('undo') && !(await p.locator('.plates').count())) { await press('undo'); await p.waitForTimeout(60); }
+    if (wrong) { if (await there('pull:b')) { await press('pull:b'); return true; } if (await there('light') && s.light === -1) { await slideTo('light', -2); return true; } return false; }
     for (const a of s.answer) { const now = await st(); if (now.solved || now.id !== s.id) break; const [act, v] = a.split(':'); if (['light', 'marker'].includes(act)) await slideTo(act, v); else await press(a); }
   } else if (s.kind === 'choose') {
     const one = s.rows.length === 1;
@@ -40,7 +41,7 @@ async function solve(s, wrong) {
     if (!one) await press('check'); if (await there('maybe')) { await snap(s.id + '-sure'); await press('maybe'); }
   } else if (s.kind === 'dial') {
     for (const [k, r] of s.rows.entries()) { if (r.locked) continue; const act = s.rows.length > 1 ? `dial${k + 1}` : 'dial';
-      if (await there('key:1')) { const have = r.value ? String(r.value) : ''; if (wrong && have.length !== 2) { for (const d of have) await press('key:del'); for (const d of '605') await press('key:' + d); } else { if (have.length !== 2) for (const d of have) await press('key:del'); for (const d of String(r.answer).slice(have.length === 2 ? 2 : 0)) await press('key:' + d); } }
+      if (await there('key:1')) { const have = r.value === null ? '' : String(r.value); if (wrong && have.length !== 2) { for (const d of have) await press('key:del'); for (const d of '605') await press('key:' + d); } else { if (have.length !== 2) for (const d of have) await press('key:del'); for (const d of String(r.answer).slice(have.length === 2 ? 2 : 0)) await press('key:' + d); } }
       else { const from = r.value ?? (s.id === 'jump-sacks' ? -5 : 0), to = wrong ? -r.answer : r.answer; await dialTo(act, from, to); } }
     if (await there('maybe')) await press('maybe'); else if (await there('check')) await press('check');
   } else if (s.kind === 'stamp') { for (const [k, r] of s.rows.entries()) await press(r.answer + (s.rows.length > 1 ? `:${k + 1}` : '')); }
@@ -61,7 +62,7 @@ for (let k = 0; k < 500; k++) {
   if (s.kind === 'end' || s.id === opt('to')) break;
   if (s.kind === 'game' && !s.solved) { if (has('nogames') && await there('skip')) await press('skip'); else { await press('play'); await cage(); } continue; }
   if (['do', 'choose', 'dial', 'stamp', 'build'].includes(s.kind) && !s.solved) {
-    const wrong = has('miss') && tries < 4; await solve(s, wrong); const now = await st();
+    let wrong = has('miss') && tries < 4; if (!await solve(s, wrong)) { wrong = false; await solve(s, false); } const now = await st();
     if (now.id === s.id && (now.solved || wrong)) { await snap(s.id + (now.solved ? '-done' : `-miss${tries + 1}`)); await look(s.id + ' after'); } continue; }
   if (await there('next')) await press('next'); else { await p.waitForTimeout(200); }
 }

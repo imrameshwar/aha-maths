@@ -65,7 +65,7 @@ export async function playChapter(root, chapter, { scene, app }) {
     const act = v.can.length || (v.kind === 'choose' && s.face === 'floor' && !v.solved && !v.asking);
     speaks(pic, null);
     place.can(v.can.length ? v.can : act ? s.rows[0].cards.map(c => `chalk:${c.id}`) : [], { point: v.point && v.point !== 'undo' && v.point.includes(':') || v.point === 'pair' || v.point === 'turn' ? v.point : null });
-    place.view(v.kind === 'door' ? 'wide' : s.view || null);
+    place.view(v.kind === 'door' ? 'wide' : s.view || null); place.at('cage');   // at(): the camera learns its new aim now, not a frame later
     const want = JSON.stringify([v.id, v.misses, final]);
     if (want !== shown || v.run) {
       shown = want;
@@ -88,21 +88,21 @@ export async function playChapter(root, chapter, { scene, app }) {
   const pair = x => (Array.isArray(x) && typeof x[0] === 'string' && x.length === 2 ? x : null);
   const small = l => { const e = say(l); e.classList.add('reply'); return e; };
   const notes = v => (v.note.length ? el('div.note', {}, v.note.map(small)) : null);
-  const offer = v => v.offer && el('div.offer', {}, el('p', {}, T(...lines.offerSee)), row(button({ text: W.notNow, kind: 'quiet', act: 'offer:no', onclick: () => { m.takeOffer(false); after(); } }), button({ text: W.yes, kind: 'quiet', act: 'offer:yes', onclick: () => { m.takeOffer(true); after(true); } })));
+  const offer = v => v.offer && el('div.offer', {}, el('p', {}, T(...lines.offerSee)), button({ text: W.yes, kind: 'quiet', act: 'offer:yes', onclick: () => { m.takeOffer(true); after(true); } }), iconButton({ icon: 'close', label: W.notNow, act: 'offer:no', onclick: () => { m.takeOffer(false); after(); } }));
   const readouts = v => v.step.read && el('dl.readouts', {}, v.step.read(v.state).map(([k, x]) => el('div', {}, el('dt', {}, T(...k)), el('dd', {}, x))));
   const put = (w, t) => { words.replaceChildren(...w.flat().filter(Boolean)); thumb.replaceChildren(...t.flat().filter(Boolean)); words.scrollTop = 0; };
 
   const kinds = {
     say(v) {
       const s = v.step, line = s.card ? el('p.card-up', {}, T(...s.text)) : s.text && say(s);
-      put([s.sum && sum(s.sum), line, notes(v)], [nextRow(s.send ? W.sendWire : null), tip()]);
+      put([!s.lead && s.sum && sum(s.sum), line, s.lead && sum(s.sum), notes(v)], [nextRow(s.send ? W.sendWire : null), tip()]);
     },
     do(v) {
       const s = v.step, wall = el('div.live'), said = el('div.said'), slide = !v.solved && v.can.find(a => /^(marker|light):/.test(a));
       const fill = x => { wall.replaceChildren(...[s.live && sum(s.live(x.state)), readouts(x)].filter(Boolean)); said.replaceChildren(...[notes(x)].filter(Boolean)); };
       fill(v);
       if (v.solved) return put([task(s.task), wall, said], [nextRow(), tip()]);
-      const tools = [backButton(), v.step.hints && helpButton(), s.can.length > 1 || v.undo ? iconButton({ icon: 'undo', label: W.undo, act: 'undo', disabled: !v.undo, onclick: () => { m.undo(); after(); } }) : null];
+      const tools = [backButton(), v.step.hints && helpButton(), v.point !== 'undo' && (s.can.length > 1 || v.undo) ? iconButton({ icon: 'undo', label: W.undo, act: 'undo', disabled: !v.undo, onclick: () => { m.undo(); after(); } }) : null];
       const goOn = v.canNext && el('div.grow', {}, button({ text: W.next, kind: 'quiet', act: 'next', wide: true, onclick: next }));
       let hand, drag;
       if (v.point === 'undo') hand = button({ text: W.undo, icon: 'undo', act: 'undo', wide: true, onclick: () => { m.undo(); after(); } });
@@ -122,31 +122,41 @@ export async function playChapter(root, chapter, { scene, app }) {
       sure?.lock(!v.ready && !v.asking);
       const rows = v.rows.flatMap((r, k) => {
         const b = choices({ items: r.cards.map(c => (c.big ? c : c.text)), across: r.across, label: r.ask, chosen: r.cards.findIndex(c => c.id === r.value), onpick: i => { if (!m.set(k, r.cards[i].id)) return; if (one && !s.commit) return judge(); save(); paint(); live(m.view()); } });
+        if (r.cards.length > 3 && r.across) b.classList.add('four');
         [...b.children].forEach((c, i) => { c.dataset.act = one ? `choice:${i}` : `choice${k + 1}:${i}`; if (v.solved || r.locked || r.out.includes(r.cards[i].id)) c.disabled = true; if (r.out.includes(r.cards[i].id)) c.classList.add('aside'); });
         return [ask(r.ask), r.sum && sum(r.sum), b];
       });
-      const again = s.again && button({ text: L.showAgain, kind: 'text', act: 'show-again', onclick: () => { v.step.opened = !v.step.opened; stillLife(m.view()); } });
+      const again = s.again && !v.solved && !v.offer && button({ text: L.showAgain, kind: 'text', act: 'show-again', onclick: () => { v.step.opened = !v.step.opened; stillLife(m.view()); } });
       put([rows, readouts(v), notes(v), offer(v), again], [sure || (v.solved ? nextRow() : [check, row(backButton(), one || s.hints ? helpButton() : null, v.canNext ? el('div.grow', {}, button({ text: W.next, kind: 'quiet', act: 'next', wide: true, onclick: next })) : null)])]);
       live = x => { sure?.lock(!x.ready && !x.asking); if (check) check.disabled = !x.ready; };
     },
     dial(v) {
-      const s = v.step, wake = s.commit && !v.sure && !v.solved, sure = wake && sureness({ onpick: how => { if (!m.view().asking) m.check(); m.sure(how); after(); } });
+      const s = v.step, wake = !!s.commit && !v.sure && !v.solved, sure = wake ? sureness({ onpick: how => { if (!m.view().asking) m.check(); m.sure(how); after(); } }) : null;
       const check = !v.solved && !wake && button({ text: W.check, act: 'check', wide: true, disabled: !v.ready, onclick: judge });
       const made = v.rows.map((r, k) => {
         const text = r.ask && ask(r.ask), of = [r.sum].flat()[0] || '';
         if (r.locked) return el('div.dialcol', {}, text, sum([of ? of + ' = ' : '= ', { mine: num(r.answer) }], { small: v.rows.length > 1 }));
         const act = v.rows.length > 1 ? `dial${k + 1}` : 'dial';
         if (r.keys) {
-          const pad = keypad({ max: 4, onchange: x => { if (!pad) return; if (m.set(k, x === '' ? null : +x)) live(m.view()); else if (x !== String(m.view().rows[k].value)) pad.querySelector('[data-act="key:del"]').click(); } });
-          if (v.only === 'last') for (const d of String(r.value)) pad.querySelector(`[data-act="key:${d}"]`).click();
+          // when only the last digit is left, the others are already there and stay there
+          let filling = true;
+          const tapKey = d => pad.querySelector(`[data-act="key:${d}"]`).click(), pad = keypad({ max: 4, onchange: x => {
+            if (filling) return;
+            if (m.set(k, x === '' ? null : +x)) return live(m.view());
+            const keep = String(m.view().rows[k].value); filling = true;
+            if (x.length > keep.length) tapKey('del'); else tapKey(keep.at(-1));
+            filling = false;
+          } });
+          for (const d of r.value === null ? '' : String(r.value)) tapKey(d);
+          filling = false;
           return el('div.dialcol', {}, text, pad);
         }
         const d = dial({ value: r.value ?? r.start ?? 0, min: r.min, max: r.max, small: v.rows.length > 1, act, label: of || r.ask, onchange: x => { if (!m.set(k, x)) d.set(m.view().rows[k].value ?? r.start ?? 0); live(m.view()); } });
         return el('div.dialcol', {}, text, of && sum(of, { small: v.rows.length > 1 }), d);
       });
-      const again = s.again && button({ text: L.showAgain, kind: 'text', act: 'show-again', onclick: () => { s.opened = !s.opened; stillLife(m.view()); } });
+      const again = s.again && !v.solved && !v.offer && button({ text: L.showAgain, kind: 'text', act: 'show-again', onclick: () => { s.opened = !s.opened; stillLife(m.view()); } });
       sure?.lock(!v.ready && !v.asking);
-      put([v.only === 'last' && el('p.quiet', {}, T(...W.onlyThis)), v.rows.length > 1 ? dials(...made) : made, notes(v), offer(v), again],
+      put([v.rows.length > 1 ? dials(...made) : made, notes(v), offer(v), again],
         [sure || (v.solved ? nextRow() : [row(backButton(), s.one ? null : helpButton(), el('div.grow', {}, check)), v.canNext ? button({ text: W.next, kind: 'text', act: 'next', onclick: next }) : null])]);
       live = x => { sure?.lock(!x.ready && !x.asking); if (check) check.disabled = !x.ready; };
     },
@@ -181,7 +191,7 @@ export async function playChapter(root, chapter, { scene, app }) {
     },
     end(v) {
       const nextCh = button({ text: L.nextChapter, act: 'next-chapter', wide: true, onclick: () => app.go('ch' + (chapter.id + 1)) }), jump = v.path === 'jump';
-      const way = (text, act, f) => button({ text, kind: 'quiet', act, onclick: f }), hard = () => app.go(`${chapter.hard.game}-${chapter.hard.level}`);
+      const way = (text, act, f) => { const b = button({ text, kind: 'quiet', act, onclick: f }); b.classList.add('grow'); return b; }, hard = () => app.go(`${chapter.hard.game}-${chapter.hard.level}`);
       if (jump) return put([say({ who: 'vahida', text: lines.crew }), button({ text: W.play, kind: 'text', act: 'hard', onclick: hard })],
         [el('div.three', {}, way(L.nextChapter, 'next-chapter', () => app.go('ch' + (chapter.id + 1))), way(L.break, 'go-break', () => { m.afterJump('break'); after(true); }), way(L.showStory, 'go-story', () => { m.afterJump('story'); after(true); }))]);
       put([el('p.aha', {}, T(...chapter.aha)), row(button({ text: W.book, kind: 'text', act: 'book', onclick: book }))],
