@@ -6,6 +6,11 @@
 
 **STATE, 28 Dec 22:35 (paused at 84% of the 5-hour limit, weekly 78%; resets 02:30 IST and 3 Jan 16:30).** Step 4, round 1. Five of ten reviews are in: struggling 7, average 7, bright 8, gamer 8, script critic 6.5 (`docs/number-system/reviews/site-round-1/`). The lead's list there (`lead.md`) says what is to be fixed, by whom, and how. `fix-story` (part A) and `fix-games` (part B) were told to save and stop; continue them by message, one at a time.
 
+**What the two fixers left (22:45; 749b22e, baf6ca6, ec0341a; npm test 62 of 62):**
+- Games done: S20 to S23, 24 to 31, S41, 42. Goat Bridge's controls broke and were mended at the very end: play it first. Night Loader level 4, Hindi and its new buttons not looked at.
+- Story done and looked at by the fixer: S1, S2, S3, S4, S6, S8, S33, 12, 14, 15, 16. Done, not looked at: S7 in 3D, S9, S10, S34, 17, 18, 19, 32, 35 to 39. Half: S7 flat (stones, not sacks), 40. Open: S5, 21, 13, 20.
+- Answer cards and keys moved to the thumb area, so test selectors may need a change. Results of the play tests run in the pause: `number-system/shots/night.txt`.
+
 **NEXT:** finish the list; the lead looks at S1 to S10, S20 to S23, S33, S34, S41 on screen; private copy refreshed; then psychologist, professor, teacher, parent, coaching head (brief: `docs/number-system/reviews/site-brief.md`; start `node test/hand.mjs serve` and the preview server first), two or three at a time.
 
 **Cost:** five reviewers at once took 54% of a 5-hour window and 8% of the week (150 to 210 calls each, not the 60 to 90 asked). Cap the calls. Round 2: only what changed and what was marked down.
