@@ -16,7 +16,7 @@ const num = n => (n < 0 ? `−${-n}` : `${n}`), read = a => { const [act, v] = a
 
 export async function makePlace(host, { flat = false, inset } = {}) {
   if (getComputedStyle(host).position === 'static') host.style.position = 'relative'; host.style.webkitTapHighlightColor = 'transparent';
-  const sim = new ShaftSim(), S = flat ? null : await makeStage(host), art = S ? make3d(S) : await makeFlat(host); if (S) S.onLost = () => host.dispatchEvent(new CustomEvent('no3d', { bubbles: true }));
+  const sim = new ShaftSim(); let S = flat ? null : await makeStage(host), art = S ? make3d(S) : await makeFlat(host);
   let state = {}, can = [], hintAt = null, view = null, fn = () => {}, waiting = [], alive = true, W = 1, H = 1, raf = 0, last = 0, first = true, late = 0;
   const box = () => inset || (H < 420 ? { top: 52, right: 8, bottom: 30, left: 8 } : { top: 60, right: W > 700 && W / H < 1.2 ? 70 : 14, bottom: 44, left: 14 });
 
@@ -89,6 +89,7 @@ export async function makePlace(host, { flat = false, inset } = {}) {
   host.addEventListener('pointerdown', down); host.addEventListener('pointermove', move); host.addEventListener('pointerup', up); host.addEventListener('pointercancel', () => { hand = null; sim.drag = null; token.style.opacity = 0; });
   const size = () => { const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return; W = w; H = h; art.size(w, h, box()); if (!first) { sim.look(frame(), true); run(); } }, watch = new ResizeObserver(size); watch.observe(host); size();
 
+  if (S) S.onLost = async () => { art.dispose(); S = null; art = await makeFlat(host); if (!alive) return art.dispose(); size(); art.state(state, false); still(); };   // the phone took the graphics card away: go on as a drawing
   const place = {
     show(next, { animate = true } = {}) {
       const go = animate && !first && !calm(); state = { ...next }; for (const [a, b] of [['balloons', 'b'], ['stones', 's'], ['signs', 'minus'], ['guess', 'chalk']]) if (state[a] !== undefined) { state[b] = state[a]; delete state[a]; } if (state.cage === undefined) state.cage = (state.b || 0) - (state.s || 0); sim.hideCage = state.marker !== undefined && !state.turned; art.state(state, go); sim.set(state, go); late = 0;
@@ -101,7 +102,7 @@ export async function makePlace(host, { flat = false, inset } = {}) {
     view(name) { view = name || null; if (calm()) { still(); return Promise.resolve(); } return new Promise(r => { waiting.push(r); setTimeout(r, 1600); run(); }); },
     react(who, move) { return art.react(who, move); },   // 'pakka','stamp' · 'vahida','away' · 'baaki','eat'
     at(name) {   // where someone or something is, 0..1 of the picture, for the tick from the words to the speaker
-      sim.look(frame()); const y = sim.cage.goal, p = { vahida: [-2.4, LAND + 0.9], pakka: [X.cage - 0.36, y + 0.84], cage: [X.cage, y + 0.5], rail: [2.4, y + 0.5], wire: state.home ? [-3.55, LAND + 0.4] : [X.cage + 0.36, y + 0.4], baaki: state.goat !== undefined ? [-3.2, state.goat + 0.45] : null }[name] || (name.startsWith('door:') ? [X.door, +name.slice(5) + 0.45] : null);
+      sim.look(frame()); const y = sim.cage.goal, p = { vahida: [-2.4, LAND + 0.9], pakka: [X.cage - 0.36, y + 0.84], cage: [X.cage, y + 0.5], rail: [2.4, y + 0.5], wire: state.home ? [-2.96, LAND + 0.36] : [X.cage + 0.36, y + 0.4], baaki: state.goat !== undefined ? [-3.2, state.goat + 0.45] : null }[name] || (name.startsWith('door:') ? [X.door, +name.slice(5) + 0.45] : null);
       if (!p || state.turned) return null; const [a, b] = art.aimed(p, sim, W, H, box()); return a < 0 || b < 0 || a > W || b > H ? null : [a / W, b / H];
     },
     say() {
@@ -110,7 +111,7 @@ export async function makePlace(host, { flat = false, inset } = {}) {
       return [`Cage at floor ${y}. On the rail: ${b} balloons, ${n} stones.${s.goat !== undefined ? ` Baaki is at floor ${num(s.goat)}.` : ''}`, `पिंजरा मंज़िल ${y} पर। रेल पर ${b} गुब्बारे, ${n} पत्थर।${s.goat !== undefined ? ` बाक़ी मंज़िल ${num(s.goat)} पर है।` : ''}`];
     },
     where: a => { const l = loc(a); return l && page(l); },   // page pixel of an action, for tests
-    sim, get state() { return state; }, stage: S,
+    sim, get state() { return state; }, get stage() { return S; },
     dispose() { alive = false; cancelAnimationFrame(raf); watch.disconnect(); token.remove(); host.removeEventListener('pointerdown', down); host.removeEventListener('pointermove', move); host.removeEventListener('pointerup', up); waiting.forEach(r => r()); art.dispose(); },
   };
   return place;
@@ -124,7 +125,7 @@ function make3d(S) {
   const vahida = makeFigure(S, 'vahida', { parent: G, at: [-2.44, LAND + 0.002, 0.2], k: 0.5, rot: [0, 0.3, 0], seed: 1 }), goat = makeFigure(S, 'baaki', { parent: G, at: [-5.2, 0, 0.18], k: 0.6, rot: [0, -0.3, 0] }); goat.group.visible = false;
   const lan = S.mesh(P.lantern(0.85), { parent: G, at: [-2.86, LAND + 0.93, 0.3] }), lanGlow = S.halo({ parent: lan, at: [0, -0.16, 0.06], size: 1.7, color: '#ffb155', power: 0.8, core: 0.8 }), shades = [S.shade({ parent: vahida.group, at: [0, 0.012, 0], size: [0.75, 0.6], power: 0.75 }), S.shade({ parent: goat.group, at: [0, 0.012, 0], size: [1.1, 0.6], power: 0.75 })];
   const cargo = Object.fromEntries(Object.entries(CARGO).map(([n, [x, y, z, k]]) => { const m = S.mesh(P[n](), { parent: sh.cage, at: [x, y, z], k }); m.visible = false; return [n, m]; }));
-  const home = S.mesh(P.printer(), { parent: G, at: [-3.55, LAND + 0.003, 0.14], k: 0.8 }), homeGlow = S.halo({ parent: home, at: [0, 0.3, 0.2], size: 0.9, power: 0 }), bucket = S.mesh(P.bucket(), { parent: G, at: [-2.32, -2, 0.16], k: 0.8 }); home.visible = bucket.visible = false;
+  const home = S.mesh(P.printer(), { parent: G, at: [-2.96, LAND + 0.003, 0.16], k: 0.66 }), homeGlow = S.halo({ parent: home, at: [0, 0.3, 0.2], size: 0.9, power: 0 }), bucket = S.mesh(P.bucket(), { parent: G, at: [-2.32, -2, 0.16], k: 0.8 }); home.visible = bucket.visible = false;
   // marker, its pale twin, the light on the Line
   const hoop = (col, glow, dash) => { const s = new Shape(), pts = Array.from({ length: 25 }, (_, i) => [Math.cos(i / 12 * Math.PI) * 0.33, Math.sin(i / 12 * Math.PI) * 0.33, 0]); s.in({ glow }, () => { if (dash) for (let i = 0; i < 24; i += 3) s.tube(pts.slice(i, i + 3), 0.022, col, { sides: 5 }); else s.tube(pts, 0.036, col, { sides: 6, caps: [false, false] }); }); return s; };
   const mark = S.mesh(hoop(C.amber, 0.9), { parent: G }), twin = S.mesh(hoop('#b9c9d6', 0.6, true), { parent: G }), mGlow = S.halo({ parent: mark, at: [0, 0, 0.05], size: 1.7, power: 0 }); mark.visible = twin.visible = false;
@@ -141,7 +142,7 @@ function make3d(S) {
     state(s, go) {
       for (const n in cargo) cargo[n].visible = !s.home && !!s.cargo?.includes(n); if (s.home && !home.visible) homeGlow.set({ power: 0.5 }); home.visible = !!s.home; if (!s.home) homeGlow.set({ power: 0 }); bucket.visible = !!s.bucket;
       if (s.goat !== undefined && s.goat !== st.goat) { goat.group.position.y = s.goat; goat.group.visible = true; if (go) { goat.play('walk'); [0, 230, 460, 690].forEach((d, i) => setTimeout(() => play.hoof?.({ vol: 0.6, pitch: 1 + i * 0.03 }), d)); } }
-      if (s.bench && !bench) bench = makeBench(S, G); if (bench) bench.visible = !!s.bench; vahida.group.visible = lan.visible = !s.bench; st = s;
+      if (s.bench && !bench) bench = makeBench(S, G); if (bench) bench.visible = !!s.bench; S.uniforms.uDeep.value.set(...(s.bench ? [-90, -99] : [-6.5, -12])); vahida.group.visible = lan.visible = !s.bench; st = s;
     },
     draw(sim, s, ins, { hint, t }) {
       const y = sim.cage.y, k = sim.turn.at; S.look(sim.shot);
@@ -166,13 +167,13 @@ function make3d(S) {
 // a small wooden model on the bench: numbers −10 to 6 on a board
 function makeBench(S, parent) {
   const s = new Shape(); s.box(9.6, 18.4, 0.2, '#6d4c32', { at: [0, -1.5, -0.95], cut: 0.05 }); for (let i = 0; i < 6; i++) s.box(1.5, 18.2, 0.03, mix('#7a5638', '#8b6442', (i % 3) / 2), { at: [-4 + i * 1.6, -1.5, -0.84], cut: 0.01 });
-  for (let f = -10; f <= 6; f++) { s.box(f ? 1.5 : 9.4, f ? 0.03 : 0.06, 0.04, f ? '#c79a5a' : '#ffc665', { at: [f ? -2.9 : 0, f, -0.78], cut: 0.004 }); s.mark(num(f), 0.46, { at: [-3.75, f + 0.42, -0.8], ink: f ? '#f4e4c4' : '#ffd58d' }); } for (const x of [-2.1, -0.3]) s.tube([[x, -10, -0.4], [x, 7, -0.4]], 0.03, '#d8b57d', { sides: 6 }); return S.mesh(s, { parent });
+  for (let f = -10; f <= 6; f++) { s.box(f ? 1.5 : 9.4, f ? 0.03 : 0.06, 0.04, f ? '#c79a5a' : '#ffc665', { at: [f ? -2.9 : 0, f, -0.78], cut: 0.004 }); s.in({ glow: 0.55 }, () => s.mark(num(f), 0.46, { at: [-3.75, f + 0.42, -0.8], ink: f ? '#f4e4c4' : '#ffd58d' })); } for (const x of [-2.1, -0.3]) s.tube([[x, -10, -0.4], [x, 7, -0.4]], 0.03, '#d8b57d', { sides: 6 }); return S.mesh(s, { parent });
 }
 
 // ---- flat ----
 async function makeFlat(host) {
   const f = await makeFlatShaft(host), { N, pic } = f, va = f.person('vahida', { turn: 0.35, lamp: [-0.7, 1.7, 2.6], power: 5.6, color: '#ffe2bd' }), go = f.person('baaki', { turn: -0.3, height: 170 }), pr = f.thing(P.printer()), parts = { printer: pr, paper: f.thing(P.paper(), { height: 90 }), ink: f.thing(P.ink(), { height: 90 }) }, bk = f.thing(P.bucket(), { height: 90 }); let W = 1, H = 1, st = null;
-  f.extra.innerHTML = `<g class="land"><circle cx="-262" cy="-374" r="120" fill="${f.u('glow')}" opacity=".7"/>${pic(f.thing(P.lantern(0.85), { height: 90 }), -2.62, LAND + 0.93, 1)}<ellipse cx="-242" cy="-299" rx="26" ry="4" fill="#02060c" opacity=".5"/>${pic(va, -2.42, LAND, 0.45)}</g><g class="home">${pic(pr, -3.55, LAND, 0.8)}</g><g class="bucket">${pic(bk, -2.32, -2, 0.8)}</g><g class="goat">${pic(go, 0, 0, 0.5)}</g><g class="bench"></g>`;
+  f.extra.innerHTML = `<g class="land"><circle cx="-262" cy="-374" r="120" fill="${f.u('glow')}" opacity=".7"/>${pic(f.thing(P.lantern(0.85), { height: 90 }), -2.62, LAND + 0.93, 1)}<ellipse cx="-242" cy="-299" rx="26" ry="4" fill="#02060c" opacity=".5"/>${pic(va, -2.42, LAND, 0.45)}</g><g class="home">${pic(pr, -2.96, LAND, 0.66)}</g><g class="bucket">${pic(bk, -2.32, -2, 0.8)}</g><g class="goat">${pic(go, 0, 0, 0.5)}</g><g class="bench"></g>`;
   f.over.innerHTML = `<rect class="ray" fill="${f.u('beam')}" width="90"/><path class="trail" stroke="${C.amber}" stroke-width="7" opacity=".7"/><path class="trail2" stroke="#9fb6c8" stroke-width="5" opacity=".6" stroke-dasharray="8 8"/><g class="mark"><circle r="70" fill="${f.u('glow')}"/><circle r="33" fill="none" stroke="${C.amber}" stroke-width="7"/></g><circle class="twin" r="33" fill="none" stroke="#b9c9d6" stroke-width="4.5" stroke-dasharray="13 9"/><circle class="hint" r="58" fill="none" stroke="${C.amber}" stroke-width="5"/>`;
   f.cargo.innerHTML = Object.entries(CARGO).map(([n, [x, y, , k]]) => `<g class="c-${n}">${pic(parts[n], x, y, k)}</g>`).join('');
   const $ = c => f.svg.querySelector('.' + c), on = (e, v) => { e.style.display = v ? '' : 'none'; }, A = (e, o) => { for (const k in o) e.setAttribute(k, o[k]); };

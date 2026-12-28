@@ -23,7 +23,7 @@ const FLIGHT = { light: 1200, window: 3000, line: 3000, choose: 2200 };
 
 export async function makePlace(host, { flat = false, inset } = {}) {
   if (getComputedStyle(host).position === 'static') host.style.position = 'relative'; host.style.touchAction = 'pan-y'; host.style.webkitTapHighlightColor = 'transparent';
-  const S = flat ? null : await makeStage(host, { fov: 30 }), art = S ? make3d(S) : await makeFlat(host); if (S) S.onLost = () => host.dispatchEvent(new CustomEvent('no3d', { bubbles: true }));
+  let S = flat ? null : await makeStage(host, { fov: 30 }), art = S ? make3d(S) : await makeFlat(host);
   let scene = null, can = [], fn = () => {}, alive = true, taps = [], flashes = [], mine = [], timer = 0, n = 0, W = 1, H = 1;
   const now = () => performance.now(), box = () => inset || (H < 460 ? { top: 48, right: 6, bottom: 26, left: 6 } : { top: 60, right: 10, bottom: H > W ? Math.round(H * 0.3) : 44, left: 10 });
   const swell = (list, len) => { const t = now(); let v = 0; for (const f of list) { const d = t - f; if (d >= 0 && d < len * 4) v = Math.max(v, d < 70 ? d / 70 : Math.exp(-(d - 70) / len)); } return v; };
@@ -42,13 +42,14 @@ export async function makePlace(host, { flat = false, inset } = {}) {
   host.addEventListener('pointerdown', down); host.addEventListener('pointerup', up);
   const size = () => { const w = host.clientWidth, h = host.clientHeight; if (w && h) { W = w; H = h; art.size(w, h, box()); glow(); } }, watch = new ResizeObserver(size); watch.observe(host); size();
 
+  if (S) S.onLost = async () => { art.dispose(); S = null; art = await makeFlat(host); if (!alive) return art.dispose(); size(); art.go(null, scene || 'light', 0); };   // the phone took the graphics card away: go on as a drawing
   return {
     show(next = {}, { animate = true } = {}) { const to = VIEWS[next.scene] ? next.scene : 'window', from = scene, go = animate && !calm() && from && from !== to; if (from === to) return Promise.resolve(); scene = to; const p = art.go(from, to, go ? FLIGHT[to] : 0); if (to === 'choose' && go) setTimeout(() => alive && scene === to && art.greet?.(), 1100); glow(); light(); return p; },
     can(list) { can = [list || []].flat(); host.style.cursor = can.length ? 'pointer' : ''; light(); },
     on(f) { fn = f || (() => {}); }, do(a) { return a === 'tap' ? tap(null) : false; }, view() { return Promise.resolve(); }, react(who, move) { art.react?.(who, move); },
     at(name) { const p = art.at(name, scene); return p && p[0] >= 0 && p[1] >= 0 && p[0] <= W && p[1] <= H ? [p[0] / W, p[1] / H] : null; },
     say() { return { light: ['Night and fog. One amber light, far away.', 'रात और कोहरा। बहुत दूर एक पीली रोशनी।'], window: ['A warm window at night: a kettle, two mugs, and far away in the fog one amber light.', 'रात में एक गरम खिड़की: केतली, दो कप, और दूर कोहरे में एक पीली रोशनी।'], line: ['A railway line runs away into the fog. Its lamps are dark and have no numbers. Far away, one amber light.', 'रेल की एक लाइन कोहरे में दूर जाती है। उसके लैंप बुझे हैं, उन पर नंबर नहीं। बहुत दूर एक पीली रोशनी।'], choose: ['Vahida stands by the dark Line with her lantern. Behind her, far away, the amber light.', 'वहीदा लालटेन लिए अँधेरी लाइन के पास खड़ी हैं। पीछे बहुत दूर पीली रोशनी।'] }[scene || 'light']; },
-    stage: S, get state() { return { scene }; },
+    get stage() { return S; }, get state() { return { scene }; },
     dispose() { alive = false; clearTimeout(timer); watch.disconnect(); host.removeEventListener('pointerdown', down); host.removeEventListener('pointerup', up); art.dispose(); },
   };
 }
