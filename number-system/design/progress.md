@@ -8,6 +8,7 @@
 - First load (test/weight.mjs): start 68/98 KB (en/hi), opening 268/298, Chapter 2 285/341 (over 300 in Hindi when opened directly; accepted for now).
 - **Private copy for the owner's phone:** claude.ai artifact, slug `9ac455a4-47f7-404b-b10f-fd27b71b52ba`, owner only. To refresh it: `tools/site-copy.sh`, then publish_files with the changed files (paths from `shots/site/`), base_version from get_artifact.
 - UI lead: no serious fault left. `inspect()` now measures against the phone's width; settings live at `#setup`.
+- **Step 3 started 18:30, 28 Dec:** `3d-dev-a` builds Chapter 1 (picture, data, player), `game-dev-a` builds Night Loader. Plan: one developer per chapter (picture + data), one per game, two or three at a time.
 - For step 3: `#doors-job` with all right needs the Ch8 recap; Ch1 is where "From the start" goes; Pakka's Hindi line in the opening is ours.
 
 ---
