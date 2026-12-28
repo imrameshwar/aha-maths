@@ -65,7 +65,9 @@ def plain_z(src, out):
     f = TTFont(src); pen = TTGlyphPen(None)
     for i, pt in enumerate([(85, 390), (30, 478), (445, 478), (500, 398), (214, 88), (466, 88), (520, 0), (100, 0), (46, 80), (335, 390)]):
         (pen.lineTo if i else pen.moveTo)(pt)
-    pen.closePath(); f['glyf']['z'] = pen.glyph(); f['hmtx']['z'] = (545, 30); f.save(out); return out
+    pen.closePath(); f['glyf']['z'] = pen.glyph(); f['hmtx']['z'] = (545, 30)
+    c = f.getBestCmap(); f['hmtx'][c[0xA0]] = f['hmtx'][c[0x20]]      # its no-break space had no width
+    f.save(out); return out
 
 F = here + '/fonts/'
 yatra = plain_z(yatra, F + 'tmp.ttf')

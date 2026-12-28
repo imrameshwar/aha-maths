@@ -36,7 +36,7 @@ export function keypad({ onchange, minus = false, point = false, max = 6 } = {})
   const out = el('output', { ariaLive: 'polite' }, '\u00a0');
   const tap = k => { if (k === 'del') v = v.slice(0, -1); else if (k === '−') v = v[0] === '−' ? v.slice(1) : '−' + v; else if (k === '.' ? !v.includes('.') : v.replace(/\D/g, '').length < max) v += k; out.textContent = v || '\u00a0'; onchange?.(v); };
   const keys = [...'1234567890', point && '.', minus && '−', 'del'].filter(Boolean).map(k => button({ text: k === 'del' ? '⌫' : k, kind: 'quiet', act: `key:${k === '−' ? 'minus' : k === '.' ? 'point' : k}`, label: k === 'del' ? ['Rub out', 'मिटाइए'] : undefined, onclick: () => tap(k) }));
-  const box = el('div.keypad', {}, out, el('div.keys', {}, keys));
+  const box = el('div.keypad', {}, out, el('div.keys' + (keys.length > 12 ? '.many' : ''), {}, keys));
   Object.defineProperty(box, 'value', { get: () => v }); return box;
 }
 export function slider({ min = 0, max = 10, step = 1, value = 0, label, ends, show = num, act = 'slider', disabled = false, oninput }) {

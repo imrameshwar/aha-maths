@@ -23,11 +23,12 @@ export function iconButton({ icon, label, act, onPic, pressed, disabled = false,
 export function plate({ sign = '', art, count, label, act, disabled = false, onclick, name }) {
   const pic = el('span.art', { ariaHidden: 'true' });
   if (typeof art === 'string') pic.innerHTML = art; else if (art) pic.append(art);
-  const n = el('span.count', {}, count === undefined ? '' : `${count}`);
-  const b = el('button.plate', { type: 'button', disabled, onclick }, sign && el('span.sgn', { ariaHidden: 'true' }, sign), pic, el('span.word', {}, tx(label)), n);
+  const n = el('span.count');
+  const b = el('button.plate', { type: 'button', disabled, onclick }, sign && el('span.sgn', { ariaHidden: 'true' }, sign), pic, el('span.word', {}, tx(label), n));
   if (act) b.dataset.act = act;
   if (name) b.setAttribute('aria-label', tx(name));
-  b.count = c => { n.textContent = c === undefined ? '' : c; };
+  b.count = c => { n.textContent = c === undefined ? '' : `×${c}`; };
+  b.count(count);
   const up = () => b.classList.remove('is-down');
   b.addEventListener('pointerdown', () => b.disabled || b.classList.add('is-down'));
   for (const e of ['pointerup', 'pointercancel']) window.addEventListener(e, up, { passive: true });
