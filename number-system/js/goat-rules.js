@@ -20,5 +20,7 @@ export const fits = (f, cut) => cut > 0 && f.n * cut % f.d === 0;
 export const total = planks => sumF(planks);
 // −1 too short, 0 exact, 1 too long
 export const judge = (planks, gap) => Math.sign(cmpF(total(planks), gap));
+// the saw takes one whole piece of 1/cut off; null when the cut does not fit or nothing would be left
+export const sawOff = (f, cut) => (fits(f, cut) && pieces(f, cut) > 1 ? sumF([f, { n: -1, d: cut }]) : null);
 export function glue(f, g) { return g > 1 && f.n % g === 0 && f.d % g === 0 ? { n: f.n / g, d: f.d / g } : null; }
 export const nothingLeftToGlue = f => gcd(f.n, f.d) === 1;
