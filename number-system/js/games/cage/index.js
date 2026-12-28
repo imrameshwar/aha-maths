@@ -31,9 +31,9 @@ export default async function mountGame(root, { level = 1, door = false, story =
   // ---- time: one step of the numbers, one drawing ----
   let W = 1, H = 1, running = false; const free = () => { const i = f.inset; return [Math.max(40, W - i.left - i.right), Math.max(40, H - i.top - i.bottom)]; };
   function frame() {
-    if (zoom === 'door') { const n = sim.show.door ?? from; return { box: [-4.42, n - 0.22, -1.05, n + 1.35], yaw: 0.13, pitch: 0.05, fov: 22 }; }
+    if (zoom === 'door') { const n = sim.show.door ?? from; return { box: [-4.4, n - 0.22, -1.3, n + 1.35], yaw: 0.13, pitch: 0.05, fov: 22 }; }
     const [w, h] = free(), high = 9.6 * h / w, doors = intro ? [0, 1] : st.doors || [], see = [from, ...doors], y = sim.ride ? sim.ride.to : sim.base;
-    if (zoom === 'win') { const g = sim.goal ?? from, k = 0.8, m = high * k / 2, c = Math.max(bottom + m - 0.8, g + 0.6); return { box: [-4.86, c - m, -4.86 + 9.6 * k, c + m] }; }
+    if (zoom === 'win') { const g = sim.goal ?? from, m = high / 2, c = Math.max(bottom + m - 0.8, g + 0.6); return { box: [-4.86, c - m, 4.74, c + m] }; }
     const many = up => sim.items.filter(t => isUp(t.k) === up && t.slot > 4).length > 0; let y0 = Math.min(...see, y) - 0.95, y1 = Math.max(...see, y) + 1.5; y0 = Math.min(y0, y - (many(false) ? 1.0 : 0.4)); y1 = Math.max(y1, y + (many(true) ? 2.0 : 1.5));
     const more = high - (y1 - y0); if (more > 0) { y0 -= more * 0.5; y1 += more * 0.5; const lift = Math.max(0, bottom - 0.4 - y0); y0 += lift; y1 += lift; } return { box: [-4.86, y0, 4.74, y1] };
   }
@@ -71,7 +71,7 @@ export default async function mountGame(root, { level = 1, door = false, story =
     no = n; st = intro ? [{ rail: {}, box: { b: 1 }, pull: [], doors: [1] }, { rail: { b: 1 }, box: { s: 1 }, pull: [], doors: [0] }][n] : L.stages[n];
     base = state = { rail: intro ? { ...st.rail } : railOf(st), box: { ...st.box } }; from = floorOf(base.rail, sacks); plan = []; rides = []; given = []; trip = used = 0; asked = busy = won = dead = false; misses = 0; if (!n) sums = [];
     f.fresh(); lay(); ring(null); sim.look(frame(), n === 0); f.hints(intro ? [] : HINTS[level].map((text, i) => ({ text, do: [point, one, all][i] })));
-    if (intro) f.words.replaceChildren(); else { f.task(TASK[level][n]); if (note) f.say(note); }
+    root.querySelector('.game').classList.toggle('no-words', intro); if (intro) f.words.replaceChildren(); else { f.task(TASK[level][n]); if (note) f.say(note); }
     controls(); run(); stir();
   }
   const total = () => floorOf(state.rail, sacks);
@@ -115,7 +115,7 @@ export default async function mountGame(root, { level = 1, door = false, story =
     } else if (rides.length) { ({ base, from, given, trip, used } = rides.pop()); state = base; sums.pop(); ring(null); dead = false; lay(); f.again(); controls(); run(); }
   }
   function restart() { begin(0); }
-  function mark(n) { if (busy || won || intro) return; awake(); ring(chalk === n ? null : n); play.chalk(); feel('soft'); asked = true; controls(); run(); if (plan.length) f.point(f.words.parentNode.querySelector('[data-act="go"]')); }
+  function mark(n) { if (busy || won || intro) return; awake(); ring(chalk === n ? null : n); play.chalk(); feel('soft'); asked = true; if (!f.words.querySelector('.task')) f.again(); controls(); run(); if (plan.length) f.point(f.words.parentNode.querySelector('[data-act="go"]')); }
 
   // ---- the ride ----
   function payers() {   // which thing pays for which floor: pairs that cancel pay for nothing
@@ -127,7 +127,7 @@ export default async function mountGame(root, { level = 1, door = false, story =
     if (chalk === null && !intro && !st.watch && (st.predict || (!asked && get('cage-unchalked', 0) < 2))) { asked = true; if (!st.predict) set('cage-unchalked', get('cage-unchalked', 0) + 1); f.say(['Chalk a door first: where will it stop?', 'पहले एक दरवाज़े पर चॉक लगाइए: यह कहाँ रुकेगा?']); stub.classList.add('hop'); setTimeout(() => stub.classList.remove('hop'), 700); play.tick(); return; }
     const to = total(), n = plan.length, sum = asSum(from, plan, to, sacks), dist = Math.abs(to - from);
     if (to > top || to < bottom) { sim.kick(Math.sign(to - from), 2.2); play.lurch(); run(); return f.say(to > top ? [`${sum}. The roof is at ${num(top)}.`, `${sum}। छत ${num(top)} पर ही है।`] : [`${sum}. The shaft ends at ${num(bottom)}.`, `${sum}। सुरंग ${num(bottom)} पर ख़त्म हो जाती है।`]); }
-    busy = true; f.point(null); hintAt = null; const was = { base, from, given: [...given], trip, used }; for (const [, o] of sim.floors) o.open.goal = 0; zoom = null; controls();
+    busy = true; f.point(null); hintAt = null; if (!intro && f.taskText && !f.words.querySelector('.task')) f.again(); const was = { base, from, given: [...given], trip, used }; for (const [, o] of sim.floors) o.open.goal = 0; zoom = null; controls();
     const ride = sim.go(to, payers()); run(); await ride; if (!alive) return;
     const called = chalk; rides.push(was); base = state; from = to; plan = []; trip += dist; used += n; if (!intro) sums.push(sum); busy = false;
     arrive(to, sum, called, dist);
@@ -151,10 +151,9 @@ export default async function mountGame(root, { level = 1, door = false, story =
     if (to === -4) setTimeout(() => alive && zoom === 'door' && umbrellas(), 550); if (to === 1) [500, 1370, 2240].forEach(d => setTimeout(() => alive && zoom === 'door' && play.creak({ vol: 0.5, pitch: 1.5 }), d));
     if (found) setTimeout(() => view.react('pakka', to === -4 ? 'doubt' : 'nod'), 700);
     const here = found ? T(`Door ${num(to)}: `, `दरवाज़ा ${num(to)}: `) + T(...found) : T(`Door ${num(to)}. The lamp is at ${num(left()[0])}.`, `दरवाज़ा ${num(to)}। लैंप ${num(left()[0])} पर जल रहा है।`), bonus = st.bonus === to;
-    f.say(called(to, note) + here + (bonus ? T(' Bonus!', ' यह बोनस है!') : '') + (dead ? T(' From here nothing leads to the lamp.', ' यहाँ से लैंप तक रास्ता नहीं।') : '')); controls(); run();
+    f.say((note && !found ? T(...note) : here) + (bonus ? T(' Bonus!', ' यह बोनस है!') : '') + (dead ? T(' From here nothing leads to the lamp.', ' यहाँ से लैंप तक रास्ता नहीं।') : '')); controls(); run();
     if (L.autoHint && misses < 4) setTimeout(() => alive && !busy && !plan.length && hint(), 2600);
   }
-  const called = (to, note) => (note && !DOOR[to] ? T(...note) + ' ' : '');
   let back = 0;
   function awake() { if (zoom === 'door') { clearTimeout(back); zoom = null; sim.back(); run(); } }   // any touch goes on from here
   function shine(to, whole) {
@@ -172,7 +171,7 @@ export default async function mountGame(root, { level = 1, door = false, story =
   }
   const chalked = s => { const i = s.lastIndexOf(' = '); return [s.slice(0, i + 3), { mine: s.slice(i + 3) }]; };
   function nextStage() {
-    f.words.replaceChildren(); f.done; f.sum(chalked(sums.at(-1)));
+    f.sum(chalked(sums.at(-1)));
     const text = L.stages[no + 1].extra ? ['The lamp is on. Vahida has one more bag.', 'लैंप जल गया। वहीदा के पास एक और थैली है।'] : ['The lamp is on.', 'लैंप जल गया।']; f.taskText = null; f.say(text);
     f.row({ main: { text: ['Next', 'आगे'], act: 'next', iconAfter: 'next', onclick: async () => {
       if (!L.stages[no + 1].extra) return begin(no + 1);

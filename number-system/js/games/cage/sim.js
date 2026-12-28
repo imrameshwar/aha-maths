@@ -78,12 +78,12 @@ export class CageSim extends ShaftSim {
     const r = this.ride; this.v = 0;
     if (r) {
       on = true; r.t += dt;
-      if (r.phase === 'lean') { const k = Math.min(1, r.t / 0.2); r.off = -r.dir * 0.085 * Math.sin(k * Math.PI * 0.5); this.base = r.from + r.off; if (k === 1) { r.phase = r.dir ? 'run' : 'stop'; r.t = 0; if (!r.dir) { this.strain.v += 1.2; this.sway.v += 1.8; } } }
+      if (r.phase === 'lean') { const k = Math.min(1, r.t / 0.23); r.off = -r.dir * 0.17 * Math.sin(k * Math.PI * 0.5); this.base = r.from + r.off; if (k === 1) { r.phase = r.dir ? 'run' : 'stop'; r.t = 0; if (!r.dir) { this.strain.v += 1.2; this.sway.v += 1.8; } } }
       else if (r.phase === 'run') {
         const d = r.to - this.base, top = 2.7 + 0.32 * Math.abs(r.to - r.from), vd = r.dir * Math.min(top, Math.sqrt(26 * Math.abs(d)) + 0.25), was = this.base; r.v += Math.max(-26 * dt, Math.min(17 * dt, (vd - r.v) * r.dir)) * r.dir; this.base += r.v * dt; this.v = r.v;
         const passed = Math.min(Math.floor((this.base - r.from) * r.dir + 0.04), Math.abs(r.to - r.from)); while (r.n < passed) { r.n++; const o = r.due[r.n - 1]; if (o) { o.pulse = 1; if (o.a !== undefined) o.va += 1.4; } const f = r.from + r.dir * r.n; if (r.n < Math.abs(r.to - r.from)) { this.floor(f).lit.v += 7; this.beat('floor', r.n); } }
         if (this.items.length && Math.random() < 0.2 * hz) this.items[Math.floor(Math.random() * this.items.length)].va += (Math.random() - 0.5) * 1.6;
-        if ((r.to - this.base) * r.dir <= 0.004 || Math.abs(r.to - was) < 0.01) { this.base = r.to; r.phase = 'stop'; r.t = 0; this.strain.v += r.dir * 2.1; this.sway.v += r.dir * 2.8; this.bow.v -= r.dir * 3.2; this.items.forEach(t => { t.va += (t.id % 2 ? 1 : -1) * 1.7; }); const o = r.due[r.n]; if (r.n < Math.abs(r.to - r.from) && o) o.pulse = 1; this.beat('stop', r.to); }
+        if ((r.to - this.base) * r.dir <= 0.004 || Math.abs(r.to - was) < 0.01) { this.base = r.to; r.phase = 'stop'; r.t = 0; this.strain.v += r.dir * 3; this.sway.v += r.dir * 2.8; this.bow.v -= r.dir * 3.2; this.items.forEach(t => { t.va += (t.id % 2 ? 1 : -1) * 1.7; }); const o = r.due[r.n]; if (r.n < Math.abs(r.to - r.from) && o) o.pulse = 1; this.beat('stop', r.to); }
       } else if (r.phase === 'stop' && r.t > 0.36) { this.floor(r.to).open.goal = 1; this.beat('door', r.to); r.phase = 'open'; r.t = 0; } else if (r.phase === 'open' && r.t > 0.2) { this.ride = null; this.hooks = []; this.pull(); r.done(); }
     }
     if (this.show.door !== null) { this.show.t += dt; if (this.show.t < 4) on = true; }

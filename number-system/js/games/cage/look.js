@@ -12,7 +12,7 @@ export const pops = t => Math.min(1, (t < 0.5 ? 0 : ((t - 0.5) / 1.9) ** 1.7)); 
 export const swings = t => (t < 0.4 ? 0 : 0.62 * Math.sin((t - 0.4) * 3.6) * Math.exp(-(t - 0.4) * 0.35));
 
 export async function look3d(host, { top, bottom, kinds }) {
-  const S = await makeStage(host); if (!S) return null;
+  const S = await makeStage(host); if (!S) return null; S.canvas.style.touchAction = 'none';
   S.air({ near: 5, far: 34, amount: 1, deep: [-9.5, -15], horizon: 0.45, spread: 0.75, up: '#93a7bc', down: '#3d4a5f', moon: '#6a86a3' });
   const sh = makeShaft(S, { top, bottom, signed: true }), G = sh.group, rail = makeRail(S, { parent: G, at: [X.rail, 0, 0.1] });
   const things = {}; for (const k of kinds) things[k] = { m: S.mesh(SHAPE[k](), { count: 12, parent: G }), n: 0 };
@@ -22,6 +22,7 @@ export async function look3d(host, { top, bottom, kinds }) {
   const lan = S.mesh(P.lantern(0.85), { parent: G, at: [-2.86, 3.93, 0.3] }); S.halo({ parent: lan, at: [0, -0.16, 0.06], size: 1.7, color: '#ffb155', power: 0.8, core: 0.8 });
   S.lamp(0, { power: 1.4, reach: 4.4 }); S.lamp(1, { at: [-2.7, 3.8, 0.85], power: 1.15, reach: 2.9 }); S.lamp(3, { at: [-1, 8, 6], color: '#5d8bb0', power: 0.32, reach: 30 }); S.lamp(4, { color: '#ffe2c0', power: 0.75, reach: 14 }); S.lamp(5, { power: 0, reach: 6 });
   const spark = Array.from({ length: 3 }, () => S.halo({ parent: G, power: 0, size: 1.5, core: 0.2 })), here = S.halo({ parent: G, power: 0, size: 1.5, core: 0 }), flood = S.halo({ parent: G, power: 0, size: 6, color: '#ff9f3d', core: 0 });
+  const beacons = Array.from({ length: 3 }, () => S.halo({ parent: G, power: 0, size: 2.7, color: '#ffa53f', core: 0 }));
   let shown = null;
   return {
     three: true, get scale() { return S.scale; }, size(w, h, ins) { S.inset(ins); }, run: f => S.frame(f), redraw: S.redraw,
@@ -31,21 +32,22 @@ export async function look3d(host, { top, bottom, kinds }) {
       const y = sim.cage.y; S.look(sim.shot); sh.setFloor(y, sim.sway.at);
       for (const [n, o] of sim.floors) { const q = sh.state[n - sh.bottom]; if (q) { q.lit = Math.max(0, o.lit.at); q.open = Math.max(0, o.open.at); q.ring = Math.max(0, o.ring.at); q.mine = false; } } sh.paint();
       const lit = sim.goal, w = sim.win.at; if (lit !== null && lit !== undefined) S.lamp(2, { at: [X.door, lit + 0.75, 0.35], power: (sim.floors.get(lit)?.lit.at || 0) * (0.9 + 1.5 * w), reach: 2 + 3.4 * w }); else S.lamp(2, { power: 0 });
+      const on = [...sim.floors].filter(([, o]) => o.lit.goal === 1); beacons.forEach((b, i) => b.set(on[i] ? { at: [X.door, on[i][0] + 0.6, 0.3], power: 0.5 * Math.min(1, on[i][1].lit.at) } : { power: 0 }));
       flood.set({ at: [X.door, (lit ?? 0) + 0.45, 0.4], power: 0.42 * w }); S.lamp(4, { at: [1.8, y + 1.6, 5.5], power: 0.75 + 0.25 * w });
       rail.group.position.y = y + 0.52; rail.bow(sim.bow.at); let ic = 0, il = 0; for (const k in things) things[k].n = 0; const lights = [];
       for (const o of sim.items) {
         const q = things[o.k]; if (!q || q.n > 11) continue; const up = isUp(o.k), row = Math.floor(Math.max(0, o.slot) / 5), held = o.phase === 'held' || o.grab, z = held ? 0.55 : 0.26 - row * 0.24;
         q.m.put(q.n, [o.x, y + o.y, z], [0, up ? 0.12 : ((o.id * 37) % 7 - 3) * 0.05, o.r || 0], o.hide ? 0 : o.size * (1 + 0.16 * o.pulse)); q.m.dye(q.n++, '#ffffff'); if (o.pulse > 0.03) lights.push([o.x, y + o.y + (up ? 0.4 : -0.34), z + 0.3, o.pulse]);
-        if (o.phase === 'on' && o.slot >= 0) { const n = sim.knot({ ...o, a: 0 }); cords.put(ic++, [n.hx, y + n.hy, z - 0.06], [0, 0, Math.atan2(o.x - n.hx, n.hy - o.y)], [1, Math.hypot(o.x - n.hx, n.hy - o.y), 1]); }
-        if (o.mate && up && o.phase === 'on' && o.mate.phase === 'on') { const m = o.mate; cords.put(ic++, [o.x, y + o.y, z + 0.02], [0, 0, Math.atan2(m.x - o.x, o.y - m.y)], [2.1, Math.hypot(m.x - o.x, o.y - m.y), 2.1]); }
+        if (o.phase === 'on' && o.slot >= 0) { const n = sim.knot({ ...o, a: 0 }); cords.dye(ic, '#ffffff'); cords.put(ic++, [n.hx, y + n.hy, z - 0.06], [0, 0, Math.atan2(o.x - n.hx, n.hy - o.y)], [1, Math.hypot(o.x - n.hx, n.hy - o.y), 1]); }
+        if (o.mate && up && o.phase === 'on' && o.mate.phase === 'on') { const m = o.mate; cords.dye(ic, C.vermilion); cords.put(ic++, [o.x, y + o.y, z + 0.06], [0, 0, Math.atan2(m.x - o.x, o.y - m.y)], [3.6, Math.hypot(m.x - o.x, o.y - m.y), 2]); }
       }
-      for (const h of sim.hooks) { const n = sim.knot({ ...h, a: 0 }), up = isUp(h.k), a = up ? Math.PI - h.a : h.a, l = Math.min(0.34, n.len), ex = n.hx + Math.sin(a) * l, ey = y + n.hy - Math.cos(a) * l; cords.put(ic++, [n.hx, y + n.hy, 0.2], [0, 0, a], [1, l, 1]); if (il < 12) loops.put(il++, [ex, ey, 0.2], [0, 0, a], 1 + 0.6 * h.pulse); if (h.pulse > 0.03) lights.push([ex, ey, 0.4, h.pulse]); }
+      for (const h of sim.hooks) { const n = sim.knot({ ...h, a: 0 }), up = isUp(h.k), a = up ? Math.PI - h.a : h.a, l = Math.min(0.34, n.len), ex = n.hx + Math.sin(a) * l, ey = y + n.hy - Math.cos(a) * l; cords.dye(ic, '#ffffff'); cords.put(ic++, [n.hx, y + n.hy, 0.2], [0, 0, a], [1, l, 1]); if (il < 12) loops.put(il++, [ex, ey, 0.2], [0, 0, a], 1 + 0.6 * h.pulse); if (h.pulse > 0.03) lights.push([ex, ey, 0.4, h.pulse]); }
       cords.count = ic; loops.count = il; for (const k in things) things[k].m.count = things[k].n;
       spark.forEach((s, i) => { const l = lights[i]; s.set(l ? { at: l.slice(0, 3), power: 0.75 * l[3], size: 1.2 + 0.5 * l[3] } : { power: 0 }); });
       here.set(hint ? { at: [hint[0], hint[1], 0.8], power: 0.34 + 0.24 * Math.sin(t * 4.2), size: 1.4 } : { power: 0 });
       // what is behind the door
       const open = sim.openDoor; if (shown !== null && shown !== open) { sh.secret(shown).show(0); shown = null; }
-      if (open !== null && open !== undefined && open >= bottom && open <= top) { const s = sh.secret(open), k = Math.max(0, Math.min(1, sim.floors.get(open)?.open.at || 0)); shown = open; s.show(k); const u = sim.show.door === open ? sim.show.t : 0; if (open === -4) s.pop(pops(u)); if (open === 1) s.swing(swings(u)); S.lamp(5, { at: [X.door + 0.1, open + 0.75, 0.75], power: open === lit ? 0 : 1.25 * k, reach: 2.2 }); } else S.lamp(5, { power: 0 });
+      if (open !== null && open !== undefined && open >= bottom && open <= top) { const s = sh.secret(open), k = Math.max(0, Math.min(1, sim.floors.get(open)?.open.at || 0)); shown = open; s.show(k); const u = sim.show.door === open ? sim.show.t : 0; if (open === -4) { s.pop(pops(u)); s.group.scale.setScalar(1 + 0.45 * pops(u)); } if (open === 1) s.swing(swings(u)); S.lamp(5, { at: [X.door + 0.1, open + 0.75, 0.75], power: open === lit ? 0 : 1.25 * k, reach: 2.2 }); } else S.lamp(5, { power: 0 });
     },
   };
 }
@@ -78,17 +80,17 @@ export async function lookFlat(host, { top, bottom, kinds }) {
     draw(sim, { hint: at, t }) {
       const all = sim.items; sim.items = quiet.items; f.draw(sim, W, H, ins); sim.items = all; const y = sim.cage.y;
       for (const [o, e] of made) if (!all.includes(o)) { e.remove(); made.delete(o); }
-      let d = '';
+      let d = '', tie = '';
       for (const o of all) {
         let e = made.get(o); if (!e) { made.set(o, e = D('g', {}, `<circle class="pu" cy="${isUp(o.k) ? -40 : 34}" r="62" fill="${f.u('glow')}" opacity="0"/>${ART[o.k]}`)); things.append(e); }
         e.setAttribute('transform', `translate(${N(o.x)} ${N(-y - o.y)}) rotate(${(-(o.r || 0) * 57).toFixed(1)}) scale(${(o.size * (1 + 0.16 * o.pulse)).toFixed(3)})`); e.style.opacity = o.hide ? 0 : 1; e.firstChild.setAttribute('opacity', o.pulse.toFixed(2));
-        if (o.phase === 'on' && o.slot >= 0) { const n = sim.knot({ ...o, a: 0 }); d += `M${N(n.hx)} ${N(-y - n.hy)}L${N(o.x)} ${N(-y - o.y)}`; if (o.mate?.phase === 'on' && isUp(o.k)) d += `M${N(o.x)} ${N(-y - o.y)}L${N(o.mate.x)} ${N(-y - o.mate.y)}m3 0L${N(o.x) + 3} ${N(-y - o.y)}`; }
+        if (o.phase === 'on' && o.slot >= 0) { const n = sim.knot({ ...o, a: 0 }); d += `M${N(n.hx)} ${N(-y - n.hy)}L${N(o.x)} ${N(-y - o.y)}`; if (o.mate?.phase === 'on' && isUp(o.k)) tie += `M${N(o.x)} ${N(-y - o.y)}L${N(o.mate.x)} ${N(-y - o.mate.y)}`; }
       }
       for (const h of sim.hooks) { const n = sim.knot({ ...h, a: 0 }), s = isUp(h.k) ? 1 : -1, l = Math.min(0.34, n.len), ex = N(n.hx + Math.sin(h.a) * l), ey = N(-y - n.hy - s * Math.cos(h.a) * l), r = 5 + 5 * h.pulse; d += `M${N(n.hx)} ${N(-y - n.hy)}L${ex} ${ey}m${-r} 0a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`; }
-      cords.innerHTML = `<path d="${d}"/>`;
+      cords.innerHTML = `<path d="${d}"/><path d="${tie}" stroke="${C.vermilion}" stroke-width="7"/>`;
       hint.style.display = at ? '' : 'none'; if (at) { hint.setAttribute('cx', N(at[0])); hint.setAttribute('cy', N(-at[1])); hint.setAttribute('r', 52 + 8 * Math.sin(t * 4.2)); }
       flood.setAttribute('opacity', 0.8 * sim.win.at); flood.setAttribute('cx', N(X.door)); flood.setAttribute('cy', N(-(sim.goal ?? 0) - 0.45));
-      const door = sim.openDoor ?? null; if (door !== shown) open(door); if (door !== null) { const k = Math.max(0, Math.min(1, sim.floors.get(door)?.open.at || 0)), u = sim.show.door === door ? sim.show.t : 0; behind.style.opacity = k;
+      const door = sim.openDoor ?? null; if (door !== shown) open(door); if (door !== null) { const k = Math.max(0, Math.min(1, sim.floors.get(door)?.open.at || 0)), u = sim.show.door === door ? sim.show.t : 0; behind.style.opacity = k; behind.setAttribute('transform', `translate(${N(X.door)} ${N(-door)}) scale(${door === -4 ? 1 + 0.45 * pops(u) : 1})`);
         if (door === -4) { const n = pops(u) * 61; pick('.um').forEach((e, i) => { const on = i < n; e.children[0].setAttribute('visibility', on ? 'hidden' : 'visible'); e.children[1].setAttribute('visibility', on ? 'visible' : 'hidden'); }); }
         if (door === 1) { const a = swings(u); pick('.sw')[0].setAttribute('transform', `translate(0 -76) scale(${1 + a * 0.25} ${Math.cos(a)}) translate(0 76)`); } }
     },

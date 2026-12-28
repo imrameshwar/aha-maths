@@ -5,6 +5,7 @@ import { tx, button, iconButton, plate, row, say, task, sum, levels, sheet, open
 import { play, feel } from '../sound.js';
 
 export const wide = () => matchMedia('(min-width:1000px) and (min-height:560px)').matches;
+const long = s => { const e = sum(s, { small: true }); if (e.textContent.length > 23) e.classList.add('long'); return e; };
 const solvedOf = id => get('done-' + id, []);
 
 export function makeFrame(root, { id, title, names, level, story, leave, app }) {
@@ -34,7 +35,7 @@ export function makeFrame(root, { id, title, names, level, story, leave, app }) 
     say(text, who) { words.replaceChildren(say({ who, text })); if (f.taskText) past.replaceChildren(el('p.say.past', {}, tx(f.taskText))); },
     again() { if (f.taskText) f.task(f.taskText); },
     // The learner's own moves in chalk, on the wall of the picture. sum(null) wipes it.
-    sum(parts) { const s = parts && sum(parts, { small: true }); if (s && wall.firstChild) s.style.animation = 'none'; wall.replaceChildren(...(s ? [s] : [])); },
+    sum(parts) { const s = parts && long(parts); if (s && wall.firstChild) s.style.animation = 'none'; wall.replaceChildren(...(s ? [s] : [])); },
 
     // list: [{ sign, art, count, label, name, act, disabled, onclick, ondown(e) }]
     plates(list) {
@@ -64,7 +65,7 @@ export function makeFrame(root, { id, title, names, level, story, leave, app }) 
     done({ sums, line, dare, again, next, nextText }) {
       const all = solvedOf(id); if (!all.includes(level)) set('done-' + id, [...all, level]);
       f.point(null); f.sum(null); plates.replaceChildren(); plates.hidden = true; past.replaceChildren(); box.classList.add('is-done');
-      words.replaceChildren(el('div.sums', {}, sums.map(s => sum(s, { small: sums.length > 1 || [s].flat().map(x => (typeof x === 'string' ? x : Object.values(x)[0])).join('').length > 17 }))), line && el('p.why', {}, tx(line)), dare && el('p.dare', {}, tx(dare)));
+      words.replaceChildren(el('div.sums', {}, sums.map(s => { const e = long(s); if (sums.length < 2 && e.textContent.length < 18) e.classList.remove('small'); return e; })), ...(line ? [el('p.why', {}, tx(line))] : []), ...(dare ? [el('p.dare', {}, tx(dare))] : []));
       const on = nextText || (story ? ['Back to the story', 'कहानी पर वापस'] : level < count ? ['Next level', 'अगला स्तर'] : ['All levels', 'सारे स्तर']);
       f.row({ more: { text: ['Again', 'फिर से'], act: 'again', onclick: () => { box.classList.remove('is-done'); again(); } }, main: { text: on, act: 'next', onclick: next || (() => (story ? leave?.() : level < count ? go(level + 1) : openLevels())) } });
     },
