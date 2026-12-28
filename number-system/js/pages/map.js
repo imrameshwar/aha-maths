@@ -20,7 +20,7 @@ export default async function (root, params, app) {
   };
   const place = (id, hash, ok = true) => link(hash, id, '.map-place' + (ok ? '' : '.pencil'), tx(M[id]));
   root.append(el('section.map-page', {}, top(app, { title: M.title }), el('div.map-night', { ariaHidden: 'true' }), el('div.chart', {}, el('p.map-key', {}, tx(M.pencil)), el('ol.map-line', { ariaLabel: tx(M.chapters) }, CHAPTERS.map(stop)),
-    el('nav.map-places', { ariaLabel: tx(M.more) }, place('ways', 'doors'), place('practice', 'practice', pageReady('practice')), place('shop', 'shop', pageReady('shop')), place('daily', 'daily-1', pageReady('daily')), place('family', 'family'), place('settings', 'settings'), (() => { const a = place('again', 'opening'); a.addEventListener('click', () => set('opening', null)); return a; })()))));
+    el('nav.map-places', { ariaLabel: tx(M.more) }, place('ways', 'doors'), place('practice', 'practice', pageReady('practice')), place('shop', 'shop', pageReady('shop')), place('daily', 'daily-1', pageReady('daily')), place('family', 'family'), place('settings', 'setup'), (() => { const a = place('again', 'opening'); a.addEventListener('click', () => set('opening', null)); return a; })()))));
   window.__aha = { page: 'map', step: 'map', state: () => ({ last, done }) };
   return { dispose() {} };
 }
