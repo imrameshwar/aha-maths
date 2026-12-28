@@ -2,6 +2,8 @@
 
 **THE OWNER CHANGED THE PLAN (28 Dec, 18:55).** Phase 1 = the opening, Chapters 1 and 2, their games, then the ten reviewers and fixes (up to four rounds, all ten at 8/10 or more, no serious problem). Chapters 3 to 9, the other games, Practice Room and daily pages wait for the next phase: **do not start them** until the owner says so. Goat Bridge and The Gap Game are finished already and stay on the site.
 
+**Night Loader: accepted by the lead** (levels 1-4, and 5 for Chapter 1's See it path; 3D English, flat Hindi, calm re-run). Chapter 1 by `3d-dev-a` still being built. Then: design leads inspect Chapter 1 and Night Loader (fresh agents, one pass), then ten reviewers (max five at a time; notes in docs/number-system/reviews/site-round-1/).
+
 Gate 1 passed: UI, 3D and game leads each report no serious fault left. Known and accepted: Chapter 2 reaches 31,349 triangles in one ride (budget 30,000; 17 ms a frame at 6x slowdown on this Mac); `#ch2` opened directly in Hindi is 341 KB.
 
 **28 Dec 2026, evening window (resets 21:30 IST).** Every piece of the slice exists. Gate 1 inspection by three design leads (`inspect-ui`, `inspect-3d`, `inspect-game`) is running; then the private link.
