@@ -6,6 +6,8 @@
 - **Chapter 2: played by the lead.** See it, Work it, Break it in both languages, 3D and flat, with misses, tablet, wide, 200% text (games skipped at 200%). `html[data-big]` is set by app.js when text is large.
 - **Opening, doors, map, settings, family** by ui-dev-a; **The Gap Game** by game-dev-c: both looked at by the lead.
 - First load (test/weight.mjs): start 68/98 KB (en/hi), opening 268/298, Chapter 2 285/341 (over 300 in Hindi when opened directly; accepted for now).
+- **Private copy for the owner's phone:** claude.ai artifact, slug `9ac455a4-47f7-404b-b10f-fd27b71b52ba`, owner only. To refresh it: `tools/site-copy.sh`, then publish_files with the changed files (paths from `shots/site/`), base_version from get_artifact.
+- UI lead: no serious fault left. `inspect()` now measures against the phone's width; settings live at `#setup`.
 - For step 3: `#doors-job` with all right needs the Ch8 recap; Ch1 is where "From the start" goes; Pakka's Hindi line in the opening is ours.
 
 ---
