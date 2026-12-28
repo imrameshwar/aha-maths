@@ -30,8 +30,8 @@ export function plate({ sign = '', art, count, label, act, disabled = false, onc
   if (name) b.setAttribute('aria-label', tx(name));
   b.count = c => { n.textContent = c === undefined ? '' : `×${c}`; };
   b.count(count);
-  const up = () => b.classList.remove('is-down');
-  b.addEventListener('pointerdown', () => { if (b.disabled) return; b.classList.add('is-down'); for (const e of ['pointerup', 'pointercancel']) window.addEventListener(e, up, { passive: true, once: true }); });   // on the window only while pressed: a listener left there keeps the whole old game in memory
+  const ends = ['pointerup', 'pointercancel'], up = () => { b.classList.remove('is-down'); for (const e of ends) window.removeEventListener(e, up); };
+  b.addEventListener('pointerdown', () => { if (b.disabled) return; b.classList.add('is-down'); for (const e of ends) window.addEventListener(e, up, { passive: true }); });   // on the window only while pressed: a listener left there keeps the whole old game in memory
   return b;
 }
 export const row = (...kids) => el('div.row', {}, ...kids);
