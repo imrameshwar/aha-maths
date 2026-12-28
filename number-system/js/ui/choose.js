@@ -27,9 +27,12 @@ export function choices({ items, label, across = false, chosen = null, onpick })
   return box;
 }
 const line = d => { const s = el('span', { ariaHidden: 'true' }); s.innerHTML = `<svg viewBox="0 0 56 12"><path d="${d}"/></svg>`; return s; };
+// lock(true) until an answer is chosen, so that nothing jumps when it wakes.
 export function sureness({ onpick, ask = ['How sure are you?', 'कितना भरोसा है?'] }) {
   const mk = (text, act, d) => { const b = button({ text, kind: 'quiet', act, onclick: () => onpick(act) }); b.prepend(line(d)); return b; };
-  return el('div.sure', { role: 'group' }, el('p.q', {}, tx(ask)), row(mk(['Maybe', 'शायद'], 'maybe', 'M2 6c5-7 8 7 13 0s8 7 13 0 8 7 13 0 8 5 13 0'), mk(['Confident', 'भरोसा है'], 'confident', 'M2 6h52')));
+  const box = el('div.sure', { role: 'group' }, el('p.q', {}, tx(ask)), row(mk(['Maybe', 'शायद'], 'maybe', 'M2 6c5-7 8 7 13 0s8 7 13 0 8 7 13 0 8 5 13 0'), mk(['Confident', 'भरोसा है'], 'confident', 'M2 6h52')));
+  box.lock = (on = true) => { box.classList.toggle('off', on); box.querySelectorAll('button').forEach(b => { b.disabled = on; }); };
+  return box;
 }
 export function verdict({ onpick, act = '' }) {
   return row(button({ text: ['Send back', 'लौटाइए'], kind: 'return', icon: 'send', act: 'send-back' + act, onclick: () => onpick('send-back') }),

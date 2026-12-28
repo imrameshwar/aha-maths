@@ -1,18 +1,21 @@
-import { el, T, wait } from '../core.js';
+import { el, T } from '../core.js';
 import { tx, button } from './buttons.js';
 import { ico } from './icons.js';
 
 const PEOPLE = { vahida: [['Vahida', 'वहीदा'], 'lantern'], pakka: [['Pakka', 'पक्का'], 'stamp'], noor: [['Noor', 'नूर'], 'person'], you: [['You', 'आप'], 'person'], wire: [['WIRE', 'तार'], 'wire'] };
+// Keeps a number with the word before it: 'Floor 2' never breaks. (Tests: treat U+00A0 as a space.)
+const glue = t => tx(t).replace(/ (?=−?\d+[.,?!।]?(\s|$))/g, '\u00a0');
 export const nameOf = who => (PEOPLE[who] ? T(...PEOPLE[who][0]) : '');
 
 // One spoken line. who: vahida, pakka, noor, you, wire (a printed telegram) or narrator.
 export function say({ who = 'narrator', text, past = false }) {
   const p = PEOPLE[who], head = p && el('span.who', {}, ico(p[1]), nameOf(who));
-  if (who === 'wire') return el('div.wire', {}, head, el('p', {}, tx(text)));
-  const s = el(`div.say.${who}${past ? '.past' : ''}`, {}, head, el('p', {}, tx(text)));
+  if (who === 'wire') return el('div.wire', {}, head, el('p', {}, glue(text)));
+  const s = el(`div.say.${who}${past ? '.past' : ''}`, {}, head, el('p', {}, glue(text)));
   return s;
 }
-export const task = text => el('h2.task', {}, tx(text));
+export const ask = text => el('h2.ask', {}, glue(text));
+export const task = text => el('h2.task', {}, glue(text));
 
 // Chalk on the wall. parts: '3 − 5 = ' or ['3 − 5 = ', { mine: '−2' }, { lit: '(−2)' }]
 export function sum(parts, { small } = {}) {
@@ -41,7 +44,14 @@ const MUG = '<svg viewBox="0 0 48 56"><path class="steam" d="M17 14c-4-4 4-6 0-1
 // Stop 2 of 3: two mugs of tea are full.
 export function rest({ stop, of, text, onNext, onStop, next = ['Carry on', 'आगे बढ़िए'], leave = ['Stop here for now', 'अभी यहीं रुकिए'] }) {
   const mugs = Array.from({ length: of }, (_, i) => { const m = el('span.mug' + (i < stop ? '.full' : '') + (i === stop - 1 ? '.now' : '')); m.innerHTML = MUG; return m; });
-  return el('section.rest', {}, el('div.mugs', { ariaHidden: 'true' }, mugs), el('p', {}, tx(text)), el('p.quiet', {}, T('Your place is saved.', 'आप यहीं से आगे बढ़ेंगे।')),
+  return el('section.rest', {}, el('div.mugs', { ariaHidden: 'true' }, mugs), el('p', {}, glue(text)), el('p.quiet', {}, T('Your place is saved.', 'आप यहीं से आगे बढ़ेंगे।')),
     onNext && button({ text: next, act: 'next', onclick: onNext }), onStop && button({ text: leave, kind: 'text', act: 'stop', onclick: onStop }));
 }
-export const settle = ms => wait(ms);
+// Three chalk ticks over whoever is speaking. at: place.at(who), or null. Lives in .pic
+export function speaks(pic, at) {
+  pic.querySelector('.speaks')?.remove();
+  if (!at) return;
+  const w = document.createElement('div');
+  w.innerHTML = '<svg class="speaks" viewBox="0 0 48 24" aria-hidden="true"><path d="M12 20 5 12"/><path d="M24 15V4"/><path d="m36 20 7-8"/></svg>';
+  const s = w.firstChild; s.style.left = `${at[0] * 100}%`; s.style.top = `${at[1] * 100}%`; pic.append(s);
+}

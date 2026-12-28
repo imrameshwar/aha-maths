@@ -30,6 +30,6 @@
   /* safe edges */
   --top:env(safe-area-inset-top,0px); --bottom:env(safe-area-inset-bottom,0px);
 }
-:root:lang(hi){ --lh:1.58; --lh-sign:1.36; --lh-tight:1.42; --t-hero:clamp(2.75rem,13vw,3.6rem); }
-@media (min-width:700px){ :root{ --side:2rem; --t-hero:4.75rem; --t-title:2.25rem; --t-task:1.625rem; --t-say:1.5rem; } :root:lang(hi){ --t-hero:4.75rem } }
-@media (min-width:1000px) and (min-height:560px){ :root{ --t-hero:5.75rem; } :root:lang(hi){ --t-hero:5.75rem } }
+:lang(hi){ --lh:1.58; --lh-sign:1.36; --lh-tight:1.42; --t-hero:clamp(2.75rem,13vw,3.6rem); }
+@media (min-width:700px){ :root{ --side:2rem; --t-hero:4.75rem; --t-title:2.25rem; --t-task:1.625rem; --t-say:1.5rem; } :lang(hi){ --t-hero:4.75rem } }
+@media (min-width:1000px) and (min-height:560px){ :root{ --t-hero:5.75rem; } :lang(hi){ --t-hero:5.75rem } }
