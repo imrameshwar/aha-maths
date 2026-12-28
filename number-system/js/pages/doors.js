@@ -45,7 +45,7 @@ async function check(root, app) {
   window.__aha = { page: 'doors', step: run.id, state: () => ({ id: run.id, job: run.job, answers: run.q?.rows?.map(r => r.answer), line: run.q?.line, value }) };
   const settle = ok => { base.querySelectorAll('button').forEach(b => { b.disabled = true; }); timer = setTimeout(() => { run.answer(ok); draw(); }, calm() ? 0 : 420); };
   function draw() {
-    window.__aha.step = run.id; picks = []; if (run.job) return result(); const q = run.q; wire.set(run.at);
+    window.__aha.step = run.id; picks = []; scrollTo(0, 0); if (run.job) return result(); const q = run.q; wire.set(run.at);
     const ask = question(q.ask), unsure = button({ text: J.sure, kind: 'text', act: 'not-sure', onclick: () => settle(null) });
     ask.tabIndex = -1; words.replaceChildren(ask); pic.classList.toggle('bare', !q.pic && q.line === undefined);
     if (q.line !== undefined) {
