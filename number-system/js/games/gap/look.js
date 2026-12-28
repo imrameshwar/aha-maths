@@ -8,7 +8,7 @@ import { pictureOf, loadMarks } from '../../models/portrait.js';
 import { SPAN, POST, TALL } from './sim.js';
 
 const HEAD = { noor: [7.1, -4.6, 0], pakka: [6, -1.95, 0] };                 // size and height of the rival behind the table
-const LAMP = [-3.55, 6.55, -1.2], WIDE = SPAN / 2 + 0.72, LABEL = -1.02;
+const lampAt = rival => [-3.55, rival ? 6.55 : 4.3, -1.2], WIDE = SPAN / 2 + 0.72, LABEL = -1.02;
 export const boxOf = rival => [-WIDE, -2.2, WIDE, rival ? 6.6 : 4.05];
 const HANG = { scarf: [0.1, 0, 1.05], tip: [0, 0, 0.35] };                                 // at a table the loose end of her scarf hangs; it does not blow across the board
 const NOOR = { think: { head: [0.3, 0.1, 0.05], chest: [0.1, 0, -0.03] }, away: { head: [0.05, -0.75, 0.1] } }, PAKKA = { think: { cap: [0.24, 0.12, 0, 0, -0.01], body: [0.05, 0, 0] }, away: {} };
@@ -17,7 +17,7 @@ const spanOf = (sim, i) => { const s = sim.split; const e = s === null ? [sim.to
 export const handArt = who => pictureOf(G.hand(who), { height: 170, turn: who === 'noor' ? 0.12 : 0.35, tip: 0.1, lamp: [-2, 1.2, 3.4], power: 5.5, id: `hand-${who}` });
 
 export async function look3d(host, { rival, eating, turned }) {
-  const S = await makeStage(host); if (!S) return null; S.canvas.style.touchAction = 'none';
+  const LAMP = lampAt(rival), S = await makeStage(host); if (!S) return null; S.canvas.style.touchAction = 'none';
   S.air({ near: 3, far: 46, amount: 0.92, deep: [-1.2, -3.4], horizon: 0.42, spread: 0.8, up: '#8fa6bd', down: '#33435a', moon: '#6f8dab', moonFrom: [-0.5, 0.7, 0.6], top: '#060d19', mid: '#1f3a50' });
   const T = S.group([0, 0, 0]), m = (s, o = {}) => S.mesh(s, { parent: T, ...o });
   m(G.yard()); const wins = G.windows(), panes = m(G.pane(), { count: wins.length }); wins.forEach((w, i) => panes.put(i, w));
@@ -41,7 +41,7 @@ export async function look3d(host, { rival, eating, turned }) {
       bands.count = 2; for (const i of [0, 1]) { const e = spanOf(sim, i), k = Math.max(0, sim.bands[i].at); if (!e) { bands.put(i, [0, 0, 0], [0, 0, 0], 0); continue; } bands.put(i, [(e[0] + e[1]) / 2, 0, 0], [0, 0, 0], [Math.max(0.01, e[1] - e[0]), 1, 1]); bands.dye(i, mix(mix('#4d3a22', C.amber, Math.min(1, k)), C.core, w)); }
       // flags
       const live = new Set(); for (const f of sim.flags) {
-        const x = sim.X(f.v.at); if (!seen(x) || n > 13) { const c = cloths.get(f); if (c) c.mesh.visible = false; continue; } live.add(f);
+        const x = sim.xOf(f); if (!seen(x) || n > 13) { const c = cloths.get(f); if (c) c.mesh.visible = false; continue; } live.add(f);
         const h = height(f), y = f.y.at; let c = cloths.get(f); if (!c || c.name !== f.name) { if (c) S.remove(c.mesh); cloths.set(f, c = { name: f.name, mesh: m(G.bannerOf(f.by, f.name), { rig: G.BONES }) }); }
         poles.put(n, [x, y, 0.02], [0, 0, 0], [1, h, 1]); poles.dye(n, '#ffffff'); knobs.put(n, [x, y + h, 0.02], [0, 0, 0], 1 + 0.35 * f.lamp.at); knobs.dye(n, '#ffffff'); bars.put(n, [x, y + h - 0.12, 0.08], [0, 0, f.sway.at * 0.05], [G.clothWidth(f.name) + 0.16, 1, 1]); bars.dye(n++, '#ffffff');
         c.mesh.visible = true; c.mesh.position.set(x, y + h - 0.12, 0.1 + 0.16 * f.tall.at); c.mesh.scale.set(1, Math.max(0.08, f.open.at), 1); c.mesh.pose({ cloth: [f.sway.at * 0.35, 0, f.sway.at * 0.05], tail: [f.sway.at * 1.1, 0, 0] });
@@ -69,20 +69,26 @@ const D = (tag, at = {}, inner = '') => { const e = document.createElementNS('ht
 const N = v => (v * 100).toFixed(1), hex = c => (typeof c === 'string' ? c : '#' + c.map(v => Math.round(v * 255).toString(16).padStart(2, '0')).join(''));
 const KEY = { stamp: 1, self: 2, doubt: 0, fright: 0, down: 0, look: 0, wave: 1, laugh: 2, biscuit: 1, point: 0 };
 export async function lookFlat(host, { rival, eating, turned }) {
-  await loadMarks(); const back = D('svg', { class: 'gap-back', 'aria-hidden': 'true' }), front = D('svg', { class: 'gap-front', 'aria-hidden': 'true' }), face = document.createElement('div'); face.className = 'gap-face'; host.append(back, face, front);
-  const F = 'font-family="Yatra One,Mukta,sans-serif" text-anchor="middle"'; let s = 40, cx = 0, cy = 0, raf = 0, shown = '', faceT = 0, W = 1;
+  await loadMarks(); const LAMP = lampAt(rival), back = D('svg', { class: 'gap-back', 'aria-hidden': 'true' }), front = D('svg', { class: 'gap-front', 'aria-hidden': 'true' }), face = document.createElement('div'); face.className = 'gap-face'; host.append(back, face, front);
+  const F = 'font-family="Yatra One,Mukta,sans-serif" text-anchor="middle"'; let s = 40, cx = 0, cy = 0, raf = 0, shown = null, faceT = 0, W = 1;
   const defs = '<defs><linearGradient id="gs" x2="0" y2="1"><stop stop-color="#0a1626"/><stop offset=".6" stop-color="#1f3a50"/><stop offset="1" stop-color="#1b2c3e"/></linearGradient><radialGradient id="gl"><stop stop-color="#ffc56a" stop-opacity=".85"/><stop offset=".35" stop-color="#ffab45" stop-opacity=".32"/><stop offset="1" stop-color="#ff9a30" stop-opacity="0"/></radialGradient><linearGradient id="gt" x2="0" y2="1"><stop stop-color="#4c3425"/><stop offset="1" stop-color="#8f6241"/></linearGradient><linearGradient id="gb" x2="0" y2="1"><stop stop-color="#5b3e2b"/><stop offset=".55" stop-color="#2c2527"/><stop offset="1" stop-color="#0d1826"/></linearGradient></defs>';
   const wins = G.windows(), houses = G.YARD.map(([x, , w, h]) => `<path d="M${N(x - w / 2 - 0.14)} ${N(-0.7 - h)}l${N(w * 0.18)} -62h${N(w * 0.64 + 0.28)}l${N(w * 0.18)} 62z" fill="#3a4f68"/><path d="M${N(x - w / 2)} ${N(-0.7 - h)}h${N(w)}V0H${N(x - w / 2)}z" fill="#26384f"/>`).join('');
-  const gb = D('g', {}, `${houses}${wins.map(([x, y]) => `<rect class="gap-w" x="${N(x - 0.15)}" y="${N(-y - 0.2)}" width="30" height="40" fill="#22344a"/>`).join('')}<circle cx="${N(LAMP[0])}" cy="-580" r="230" fill="url(#gl)"/><path d="M${N(LAMP[0])} -900V-655" stroke="#6b5434" stroke-width="7"/>`), sky = D('rect', { width: '100%', height: '100%', fill: 'url(#gs)' }); back.innerHTML = defs; back.append(sky, gb);
+  const gb = D('g', {}, `${houses}${wins.map(([x, y]) => `<rect class="gap-w" x="${N(x - 0.15)}" y="${N(-y - 0.2)}" width="30" height="40" fill="#22344a"/>`).join('')}<circle cx="${N(LAMP[0])}" cy="${N(-LAMP[1] + 0.75)}" r="230" fill="url(#gl)"/><path d="M${N(LAMP[0])} -1100V${N(-LAMP[1])}" stroke="#6b5434" stroke-width="7"/>`), sky = D('rect', { width: '100%', height: '100%', fill: 'url(#gs)' }); back.innerHTML = defs; back.append(sky, gb);
   const lanP = pictureOf(P.lantern(3.7), { height: 130, power: 5, id: 'gap-lantern' }), lanE = D('image', { href: lanP.toDataURL(), x: N(LAMP[0] - 0.45), y: N(-LAMP[1]), width: 90, height: 122, preserveAspectRatio: 'xMidYMid meet' }); gb.append(lanE);
   const planks = Array.from({ length: 5 }, (_, i) => `<path d="M-1400 ${-70 + i * 15}H1400" stroke="#2a1c14" stroke-opacity=".55" stroke-width="${1.5 + i * 0.4}"/>`).join('');
   front.innerHTML = defs; const gf = D('g', {}, `<path d="M-1400 -72H1400V0H-1400z" fill="url(#gt)"/>${planks}<path d="M-1400 0H1400V260H-1400z" fill="url(#gb)"/><path d="M-1400 260H1400V900H-1400z" fill="#0d1826"/><path d="M-1400 124H1400" stroke="#1a1414" stroke-opacity=".5" stroke-width="3"/><path d="M-1400 12H1400" stroke="#6e5230" stroke-width="15"/>`), live = D('g'); front.append(gf); gf.append(live);
   if (eating) { const b = pictureOf(G.biscuits(), { height: 60, tip: 0.35, power: 4, id: 'gap-biscuits' }); gf.insertBefore(D('image', { href: b.toDataURL(), x: 200, y: -98, width: 170, height: 64 }), live); }
-  let faces = {}; const put = (move, key = KEY[move] ?? 0) => {
-    if (!rival) return; const [k, y0] = HEAD[rival], h = Math.round((rival === 'noor' ? 1.5 : 1.2) * k * s), id = `${move}${key}${h}`, NAP = rival === 'pakka' ? PAKKA : NOOR; if (id === shown) return; shown = id;
-    const Q = people(rival), pose = NAP[move] || (move === 'rest' ? {} : Q.moves[move][key][1]), c = faces[id] ||= pictureOf(Q.shape, { bones: bend(Q.rig, poseOf(Q, rival === 'noor' ? { ...pose, ...HANG } : pose)), height: h, turn: rival === 'pakka' ? -0.1 : 0.05, lamp: [-1.2, 1.9, 1.7], power: 4.2, color: '#ffc98a' }), b = c.box;
+  // a person's picture is slow to make, so only what the table does not hide is made, once for each pose, and the later ones while nobody is waiting
+  let faces = {}, later = 0; const NAP = rival === 'pakka' ? PAKKA : NOOR, CUT = rival === 'pakka' ? [-0.62, 0.4, 0.62, 1.42] : [-0.72, 0.72, 0.52, 1.86];
+  const make = (move, key = KEY[move] ?? 0) => {
+    const [k] = HEAD[rival], id = move + key + Math.round(s); if (faces[id]) return faces[id];
+    const Q = people(rival), pose = NAP[move] || (move === 'rest' ? {} : Q.moves[move][key][1]); return faces[id] = pictureOf(Q.shape, { bones: bend(Q.rig, poseOf(Q, rival === 'noor' ? { ...pose, ...HANG } : pose)), height: (CUT[3] - CUT[1]) * k * s, box: CUT, pad: 0, dpr: Math.min(devicePixelRatio || 1, 1.3), turn: rival === 'pakka' ? -0.1 : 0.05, lamp: [-1.2, 1.9, 1.7], power: 4.2, color: '#ffc98a' });
+  };
+  const put = move => {
+    if (!rival) return; const [k, y0] = HEAD[rival], c = make(move), b = c.box; if (c === shown) return; shown = c;
     c.style.cssText = `position:absolute;left:${cx + b[0] * k * s}px;top:${cy - (y0 + b[3] * k) * s}px;width:${(b[2] - b[0]) * k * s}px;height:${(b[3] - b[1]) * k * s}px`; face.replaceChildren(c);
   };
+  const ahead = () => { clearTimeout(later); const list = rival ? ['think', ...(rival === 'pakka' ? ['stamp', 'self'] : [eating ? 'biscuit' : 'wave', 'laugh'])] : []; const one = () => { const m = list.shift(); if (m) { make(m); later = setTimeout(one, 160); } }; later = setTimeout(one, 260); };
   let mood = 'rest';
   const flag = (f, x) => {
     const h = height(f), y = -(f.y.at + h), w = G.clothWidth(f.name) / 2 * 100, [col, ink] = G.CLOTH[f.by], o = Math.max(0.1, f.open.at), H = G.CLOTH_H * 100, T = G.TAIL * 100, sw = f.sway.at * 6;
@@ -91,19 +97,19 @@ export async function lookFlat(host, { rival, eating, turned }) {
   };
   return {
     three: false, get scale() { return s; }, redraw() {}, lost() {},
-    size(w, h, i) { const [x0, y0, x1, y1] = boxOf(rival), fw = Math.max(40, w - i.left - i.right), fh = Math.max(40, h - i.top - i.bottom); s = Math.min(fw / (x1 - x0), fh / (y1 - y0)); cx = i.left + fw / 2 - (x0 + x1) / 2 * s; cy = i.top + fh / 2 + (y0 + y1) / 2 * s; W = w; for (const g of [gb, gf]) g.setAttribute('transform', `translate(${cx} ${cy}) scale(${s / 100})`); shown = ''; put(mood); },
+    size(w, h, i) { const [x0, y0, x1, y1] = boxOf(rival), fw = Math.max(40, w - i.left - i.right), fh = Math.max(40, h - i.top - i.bottom); s = Math.min(fw / (x1 - x0), fh / (y1 - y0)); cx = i.left + fw / 2 - (x0 + x1) / 2 * s; cy = i.top + fh / 2 + (y0 + y1) / 2 * s; W = w; for (const g of [gb, gf]) g.setAttribute('transform', `translate(${cx} ${cy}) scale(${s / 100})`); shown = null; put(mood); ahead(); },
     run(step) { let last = 0; const tick = now => { raf = 0; const dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016; last = now; if (step(dt)) raf = requestAnimationFrame(tick); }; if (!raf) raf = requestAnimationFrame(tick); },
     toPage(x, y) { const r = host.getBoundingClientRect(), p = [cx + x * s, cy - y * s]; return turned() ? [r.right - p[0], r.bottom - p[1]] : [r.left + p[0], r.top + p[1]]; },
     toWorld(px, py) { const r = host.getBoundingClientRect(), p = turned() ? [r.right - px, r.bottom - py] : [px - r.left, py - r.top]; return [(p[0] - cx) / s, (cy - p[1]) / s]; },
     react(move) { put(move); clearTimeout(faceT); faceT = setTimeout(() => put(mood), 1000); }, mood(name) { mood = name || 'rest'; clearTimeout(faceT); put(mood); },
-    dispose() { cancelAnimationFrame(raf); clearTimeout(faceT); back.remove(); face.remove(); front.remove(); },
+    dispose() { cancelAnimationFrame(raf); clearTimeout(faceT); clearTimeout(later); back.remove(); face.remove(); front.remove(); },
     draw(sim, { hint, t }) {
       const w = sim.win.at, g = sim.X(sim.source); let o = '';
       for (const p of sim.specks) { const x = sim.X(p.v); if (Math.abs(x) < W / s) o += `<ellipse cx="${N(x)}" cy="${N(-0.1 - p.z * 0.5)}" rx="${7 * p.big * Math.max(0, p.size.at)}" ry="${4 * p.big * Math.max(0, p.size.at)}" fill="${['#a08a70', '#7f8f9d', '#b59a5f'][p.kind]}" opacity=".7"/>`; }
       if (w > 0.01) o += `<circle cx="${N(g)}" cy="-120" r="${420 * w}" fill="url(#gl)"/>`;
       for (const i of [0, 1]) { const e = spanOf(sim, i), k = Math.min(1, Math.max(0, sim.bands[i].at, w)); if (e && k > 0.01) o += `<path d="M${N(e[0])} 12H${N(e[1])}" stroke="${hex(mix(C.amber, C.core, w))}" stroke-width="16" opacity="${k.toFixed(2)}"/>`; }
       for (const q of sim.marks) { const x = sim.X(q.v), k = Math.max(0, q.grow.at); if (!seen(x) || k < 0.02) continue; o += `<path d="M${N(x)} 6V${((q.out ? 38 : 64 + 55 * q.row) * k).toFixed(1)}" stroke="${q.out ? '#6d8299' : hex(mix(C.chalk, C.teal, q.lit.at))}" stroke-width="${6 + 6 * q.lit.at}"/>`; if (!q.out) o += `<text x="${N(x)}" y="${(120 + 55 * q.row - 30 * (1 - k)).toFixed(1)}" ${F} font-size="54" fill="${hex(mix(C.chalk, C.teal, q.lit.at))}" opacity="${Math.min(1, k)}">${q.label}</text>`; }
-      for (const f of [...sim.flags].sort((a, b) => a.tall.at - b.tall.at)) { const x = sim.X(f.v.at); if (seen(x)) o += flag(f, x); }
+      for (const f of [...sim.flags].sort((a, b) => a.tall.at - b.tall.at)) { const x = sim.xOf(f); if (seen(x)) o += flag(f, x); }
       for (const d of sim.dust) o += `<circle cx="${N(d.x)}" cy="${N(-d.y)}" r="${5 * (1 - d.t / 0.6)}" fill="#d8b07a"/>`;
       if (sim.run?.t < 1) { const u = sim.run, m = (u.b - u.a) / 2 * u.t; for (const v of [u.a + m, u.b - m]) o += `<circle cx="${N(sim.X(v))}" cy="10" r="60" fill="url(#gl)"/><circle cx="${N(sim.X(v))}" cy="10" r="11" fill="${C.core}"/>`; }
       if (hint) o += `<circle cx="${N(hint[0])}" cy="${N(-hint[1])}" r="${46 + 7 * Math.sin(t * 4.2)}" fill="none" stroke="${C.amber}" stroke-width="7"/>`;

@@ -24,7 +24,8 @@ export class GapSim {
     const w0 = this.from[1] - this.from[0], w1 = this.to[1] - this.to[0], r = Math.log(w1 / w0), k = this.k.at; return Math.abs(r) < 0.02 ? k : (Math.exp(r * k) - 1) / (Math.exp(r) - 1);
   }
   X(v) { const { lo, hi } = this; return (v - lo) / (hi - lo) * SPAN - SPAN / 2; }
-  endX(v) { return (v - this.to[0]) / (this.to[1] - this.to[0]) * SPAN - SPAN / 2; }   // where it will be when the view is at rest
+  xOf(f) { return this.X(f.v.at) + f.out.at; }                               // a flag outside the open gap is pushed right off the table: no half numbers at the edge
+  fence(a, b, now) { for (const f of this.flags) { f.out.goal = f.at < a ? -1.7 : f.at > b ? 1.7 : 0; if (now) f.out.set(f.out.goal); } }
   see(a, b, now) {
     if (this.to[0] === a && this.to[1] === b) { if (now) this.k.set(1); return; }
     const q = [this.lo, this.hi], out = b - a > q[1] - q[0]; this.from = q; this.to = [a, b]; this.k.set(0); this.k.goal = 1; if (now) this.k.set(1);
@@ -36,7 +37,7 @@ export class GapSim {
   }
   // ---- flags ----
   flag(v, name, by, how = 'on') {   // how: 'on' stands · 'held' hangs over its place · 'drop' comes from above
-    const f = { v: new Soft(v, 420, 0.8), at: v, name, by, how, t: 0, y: new Soft(how === 'on' ? 0 : how === 'drop' ? 5 : HELD + 0.5, 260, 0.6), tall: new Soft(1, 150, 0.7), open: new Soft(how === 'on' ? 1 : how === 'held' ? 0.2 : 0.16, 170, 0.36), lamp: new Soft(0, 60, 0.8), sway: new Soft(0, 70, 0.12) };
+    const f = { v: new Soft(v, 420, 0.8), at: v, name, by, how, t: 0, y: new Soft(how === 'on' ? 0 : how === 'drop' ? 5 : HELD + 0.5, 260, 0.6), tall: new Soft(1, 150, 0.7), open: new Soft(how === 'on' ? 1 : how === 'held' ? 0.2 : 0.16, 170, 0.36), lamp: new Soft(0, 60, 0.8), sway: new Soft(0, 70, 0.12), out: new Soft(0, 90, 1) };
     if (how === 'held') { f.y.goal = HELD; f.open.goal = 1; } this.flags.push(f); return f;
   }
   move(f, v, name) { f.v.goal = v; f.at = v; f.name = name; f.sway.v += 2.4; }
@@ -62,7 +63,7 @@ export class GapSim {
   step(dt) {
     let on = this.k.step(dt) | this.thump.step(dt) | this.win.step(dt) | this.bands[0].step(dt) | this.bands[1].step(dt);
     for (const f of [...this.flags]) {
-      f.t += dt; on |= f.v.step(dt) | f.tall.step(dt) | f.open.step(dt) | f.lamp.step(dt) | f.sway.step(dt);
+      f.t += dt; on |= f.v.step(dt) | f.tall.step(dt) | f.open.step(dt) | f.lamp.step(dt) | f.sway.step(dt) | f.out.step(dt);
       if (f.how === 'held') on |= f.y.step(dt);
       if (f.how === 'drop' && f.t > 0) this.drop(f);
       if (f.how === 'fall') { on = 1; const q = f.t - f.wait; f.y.at = q < 0 ? f.y0 + 0.16 * Math.sin((q / f.wait + 1) * Math.PI / 2) : (f.y0 + 0.16) * (1 - Math.min(1, q / f.ms) ** 2); if (q >= f.ms) this.land(f); }
@@ -76,7 +77,7 @@ export class GapSim {
   }
   jump() {   // everything at its end at once
     for (const f of [...this.flags]) { if (f.how === 'up') this.gone(f); else if (f.how === 'fall' || f.how === 'drop') this.land(f); }
-    for (const x of [this.k, this.thump, this.win, ...this.bands, ...this.marks.flatMap(m => [m.lit]), ...this.specks.map(s => s.size), ...this.flags.flatMap(f => [f.v, f.tall, f.open, f.lamp, f.sway, f.y])]) x.set(x.goal);
+    for (const x of [this.k, this.thump, this.win, ...this.bands, ...this.marks.flatMap(m => [m.lit]), ...this.specks.map(s => s.size), ...this.flags.flatMap(f => [f.v, f.tall, f.open, f.lamp, f.sway, f.out, f.y])]) x.set(x.goal);
     for (const m of this.marks) { m.wait = 0; m.grow.set(1); } this.dust = []; this.run = null;
   }
 }
