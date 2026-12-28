@@ -22,3 +22,9 @@
 - Possible real fault: Work it + Practise only (Hindi, flat): a Cage level (perhaps 7) did not open within 9 s, once, on a busy machine.
 - First-load weight in Hindi still not measured properly. Next: replay all paths in both languages, 3D and flat; weight; 200% text, tablet, storage off.
 - `node number-system/test/chapter-play.mjs see|work|break [hi] [flat] [miss] [skip|practise] [jump] [shots]`; `node number-system/tools/our-words.mjs` lists about 130 lines worded by us, for a Hindi reader.
+
+**game-dev-b's handover (commit 1106db0): Goat Bridge**
+- Levels 1-9 won by taps in 3D English; after the last edits only 2 and 4 re-run. Peak 27,587 triangles, 14 draw calls.
+- OPEN FAULT, level 10: miss at CUT 120, leave to `#start`, return, undo all, tap CUT +: hangs (twice). Level 10 not yet won in a test. Add those steps to `shots/gdbg.mjs` first.
+- Never run yet: flat, Hindi, calm, 768/1280, story mode, `#goat-door`, dragging planks, hint steps. Third look: `shots/goat2.mjs [flat] [hi]`.
+- Shared files changed: `js/pages/game.js` (goat added), `js/goat-rules.js` (`sawOff` added; needs a rule test).
