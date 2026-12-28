@@ -16,3 +16,9 @@
 - Yatra One font licence to be confirmed. Interface words and Cage level 6 task need a native Hindi reader.
 - No Safari, real phone, screen reader, or sound by ear yet.
 - `number-system/README.md` is out of date about stage.js; `drafts/` can go once all three big games exist.
+
+**ui-dev-b's handover (commit 1e39962)**
+- See it and Work it (English, 3D) and Break it (Hindi, flat, with misses) played end to end before the last fixes; only tests, Jump ahead and Skip story re-run since.
+- Possible real fault: Work it + Practise only (Hindi, flat): a Cage level (perhaps 7) did not open within 9 s, once, on a busy machine.
+- First-load weight in Hindi still not measured properly. Next: replay all paths in both languages, 3D and flat; weight; 200% text, tablet, storage off.
+- `node number-system/test/chapter-play.mjs see|work|break [hi] [flat] [miss] [skip|practise] [jump] [shots]`; `node number-system/tools/our-words.mjs` lists about 130 lines worded by us, for a Hindi reader.
