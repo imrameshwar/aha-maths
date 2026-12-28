@@ -163,7 +163,7 @@ export async function makeStage(host, { fov = 18, deep = false } = {}) {
     req = 0; if (!alive || shut) return;
     const gap = last ? now - last : 16, dt = Math.min(gap, 50) / 1000 * S.rate;
     const busy = tweens.size > 0 || frames.size > 0, living = !calm() && idle.size > 0 && now < restAt;
-    if (!busy && !dirty && living && gap < 31) { req = requestAnimationFrame(frame); return; }   // resting breath: 30 pictures a second are plenty
+    if (!busy && !dirty && living && gap < 31) { last ||= now; req = requestAnimationFrame(frame); return; }   // resting breath: 30 pictures a second are plenty
     last = now;
     for (const t of [...tweens]) { t.at += dt * 1000; const k = Math.min(t.at / t.ms, 1); t.fn(t.ease(k), k); if (k === 1) { tweens.delete(t); t.done(); } }
     for (const f of [...frames]) if (f(dt, now / 1000) !== true) frames.delete(f);
