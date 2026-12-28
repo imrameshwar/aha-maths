@@ -3,16 +3,16 @@ export const TITLE = ['Goat Bridge', 'बकरी का पुल'];
 export const NAMES = [['Warm-up', 'शुरुआत'], ['Pick two', 'दो चुनिए'], ['Shut crates', 'बंद पेटियाँ'], ["Goat's snack", 'बकरी का नाश्ता'], ['Two ways', 'दो तरीक़े'],
   ['Glue back', 'फिर से चिपकाइए'], ['One glue', 'एक ही बार गोंद'], ['Two gaps', 'दो खाइयाँ'], ['One metre', 'एक मीटर'], ['She ate the third', 'तिहाई खा गई']];
 export const TASK = {
-  1: ['The gap is 1/2 m. Lay planks for Baaki.', 'खाई 1/2 मीटर की है। बाक़ी के लिए तख़्ते बिछाइए।'],
+  1: ['The gap is 1/2 m. Lay planks for Baaki.', 'खाई 1/2 मीटर की है। बकरी के लिए तख़्ते बिछाइए।'],
   2: ['The gap is 3/4 m. Which planks just reach?', 'खाई 3/4 मीटर की है। कौन-से तख़्ते ठीक पहुँचेंगे?'],
   3: ['Which numbers do 3 and 4 both divide? Set CUT.', '3 और 4, दोनों किन संख्याओं को बाँटते हैं? काट घुमाइए।'],
   4: ['Plank 5/6 m, gap only 7/12 m. Saw off whole pieces.', 'तख़्ता 5/6 मीटर, खाई सिर्फ़ 7/12 मीटर। पूरे-पूरे टुकड़े काटिए।'],
   5: ['The gap is 3/4 m. Build it in two different ways.', 'खाई 3/4 मीटर की है। दो अलग तरीक़ों से पुल बनाइए।'],
-  6: ['6 pieces, but only 4 bolts. Glue equal groups.', 'टुकड़े 6, पर बोल्ट सिर्फ़ 4। बराबर समूह चिपकाइए।'],
-  7: ['12 pieces, glue for one go only. Make the fewest pieces.', 'टुकड़े 12, गोंद बस एक बार का। सबसे कम टुकड़े बनाइए।'],
+  6: ['6 pieces, only 4 bolts. Glue equal groups that fit the whole metre too.', 'टुकड़े 6, बोल्ट सिर्फ़ 4। ऐसे बराबर समूह चिपकाइए जो पूरे मीटर में भी ठीक बैठें।'],
+  7: ['12 pieces, 2 bolts, glue for one go. Glue equal groups that fit the whole metre too.', 'टुकड़े 12, बोल्ट 2, गोंद एक बार का। ऐसे बराबर समूह चिपकाइए जो पूरे मीटर में भी ठीक बैठें।'],
   8: ['Two gaps. Both bridges must stand at once.', 'दो खाइयाँ। दोनों पुल एक साथ खड़े रहने चाहिए।'],
   9: ['The gap is 1 m. Use exactly three planks.', 'खाई 1 मीटर की है। ठीक तीन तख़्ते लगाइए।'],
-  10: ['Baaki has eaten the 1/3 plank. Bridge 1 m without it.', 'बाक़ी 1/3 वाला तख़्ता खा गई। उसके बिना 1 मीटर का पुल बनाइए।'],
+  10: ['Baaki has eaten the 1/3 plank. Bridge 1 m without it.', 'बकरी 1/3 वाला तख़्ता खा गई। उसके बिना 1 मीटर का पुल बनाइए।'],
 };
 for (const k in TASK) TASK[k] = TASK[k].map(t => t.replace(/(\d) (m\b|मीटर)/g, '$1\u00a0$2'));   // a number never loses its unit at the end of a line
 export const HINTS = {
@@ -36,23 +36,23 @@ export const WHY = {
   6: ['New name, same length.', 'नाम नया, लंबाई वही।'], 7: ['New name, same length.', 'नाम नया, लंबाई वही।'],
   8: ['A plank used here is missing there.', 'यहाँ लगा तख़्ता वहाँ नहीं मिलता।'],
   9: ['Three different planks, and exactly one metre.', 'तीन अलग-अलग तख़्ते, और ठीक एक मीटर।'],
-  10: ['Baaki is sorry. Baaki is also full.', 'बाक़ी को अफ़सोस है। बाक़ी का पेट भी भरा है।'],
+  10: ['Baaki is sorry. Baaki is also full.', 'बकरी को अफ़सोस है। बकरी का पेट भी भरा है।'],
 };
 export const CRATE = { 2: ['halves', 'आधे'], 3: ['thirds', 'तिहाई'], 4: ['quarters', 'चौथाई'], 5: ['fifths', 'पाँचवें'], 6: ['sixths', 'छठे'], 8: ['eighths', 'आठवें'], 12: ['twelfths', 'बारहवें'] };
 export const SAY = {
   shut: (d, c) => [`Shut: ${d} does not divide ${c}. Turn CUT.`, `पेटी बंद है: ${d}, ${c} को पूरा नहीं बाँटता। काट घुमाइए।`],
-  misfit: (c, f) => [`CUT ${c} does not fit ${f}: a bit is left over. Turn CUT.`, `काट ${c}, ${f} पर नहीं बैठती: थोड़ा बच जाता है। काट घुमाइए।`],
-  whole: c => [`CUT ${c} does not fit the plank. The saw takes whole pieces only.`, `काट ${c} तख़्ते पर नहीं बैठती। आरी पूरे टुकड़े ही काटती है।`],
-  short: f => [`Too short by ${f} m. Baaki sits down.`, `${f} मीटर छोटा पड़ गया। बाक़ी बैठ गई।`],
-  hair: (f, mm) => [`Too short by ${f} m. That is ${mm} mm. She sits down anyway.`, `${f} मीटर छोटा, यानी सिर्फ़ ${mm} मिलीमीटर। फिर भी बाक़ी बैठ गई।`],
-  long: f => [`Too long by ${f} m. Baaki stands on it like a queen.`, `${f} मीटर ज़्यादा लंबा। बाक़ी उस पर रानी बनकर खड़ी है।`],
+  misfit: (c, f) => [`CUT ${c} does not fit ${f}: a bit is left over. Turn CUT.`, `${c} हिस्सों वाली काट से ${f} पूरा नहीं नपता: थोड़ा बच जाता है। काट घुमाइए।`],
+  whole: c => [`CUT ${c} does not fit the plank. The saw takes whole pieces only.`, `${c} हिस्सों वाली काट से तख़्ता पूरा नहीं नपता। आरी पूरे टुकड़े ही काटती है।`],
+  short: f => [`Too short by ${f} m. Baaki sits down.`, `${f} मीटर छोटा पड़ गया। बकरी बैठ गई।`],
+  hair: (f, mm) => [`Too short by ${f} m. That is ${mm} mm. She sits down anyway.`, `${f} मीटर छोटा, यानी सिर्फ़ ${mm} मिलीमीटर। फिर भी बकरी बैठ गई।`],
+  long: f => [`Too long by ${f} m. Baaki stands on it like a queen.`, `${f} मीटर ज़्यादा लंबा। बकरी उस पर रानी बनकर खड़ी है।`],
   exactly: n => [`It fits, but with ${n} planks. Use exactly three.`, `पुल बैठ गया, पर ${n} तख़्तों से। ठीक तीन लगाइए।`],
   again: ['That bridge is built already. There is another.', 'यह पुल तो बन चुका। एक तरीक़ा और है।'],
   one: ['One way found. There is one more.', 'एक तरीक़ा मिल गया। एक और है।'],
   other: ['This one is bolted. Now the other gap.', 'यह पुल कस गया। अब दूसरी खाई।'],
   bolts: (n, m) => [`${n} pieces need ${n} bolts. There are only ${m}.`, `${n} टुकड़ों के लिए ${n} बोल्ट चाहिए। हैं सिर्फ़ ${m}।`],
-  left: (n, g, a) => [`${n} pieces in groups of ${g}: ${a} left over.`, `${n} टुकड़े, ${g}-${g} के समूह: ${a} बच गए।`],
-  noname: (g, d, b) => [`The bridge splits into ${g}s. But 1 metre has ${d} pieces: ${b} left over.`, `पुल ${g}-${g} में बँट गया। पर 1 मीटर में ${d} टुकड़े हैं: ${b} बच गए।`],
+  left: (n, g, a) => [`${n} pieces in groups of ${g}: ${a}\u00a0left over.`, `${n} टुकड़े, ${g}-${g} के समूह: ${a}\u00a0बच गए।`],
+  noname: (g, d, b) => [`The bridge splits into ${g}s. But 1 metre has ${d} pieces: ${b}\u00a0left over.`, `पुल ${g}-${g} में बँट गया। पर 1 मीटर में ${d} टुकड़े हैं: ${b}\u00a0बच गए।`],
   dry: ['The glue is finished. Undo gives it back.', 'गोंद ख़त्म। "वापस लीजिए" से फिर मिल जाएगा।'],
   last: ['One piece must stay.', 'एक टुकड़ा तो रहना चाहिए।'],
 };

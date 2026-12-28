@@ -167,7 +167,7 @@ Planks shown as 1/3 come in a crate marked "thirds". One plank per use. A wrong 
 |9 One metre|Crates 2, 3, 4, 5, 6, one plank each. Use exactly three|Gap 1 m|CUT 6: 1/2 + 1/3 + 1/6. *Only one*|1/2 + 1/4 + 1/5 is 5 cm short. Baaki knows|
 |10 She ate the third|Baaki has eaten the 1/3 plank. Crates 2, 4, 5, 6, 8, 12, any number|Gap 1 m|CUT 12: 1/2 + 1/4 + 1/6 + 1/12. *Only one*|1/2 + 1/5 + 1/6 + 1/8 is 8 mm short. She sits down anyway|
 
-Level 10 caption: "Baaki is sorry. Baaki is also full. / बाक़ी को अफ़सोस है। बाक़ी का पेट भी भरा है।"
+Level 10 caption: "Baaki is sorry. Baaki is also full. / बकरी को अफ़सोस है। बकरी का पेट भी भरा है।"
 <!--/levels-->
 
 ## See it path / देखिए

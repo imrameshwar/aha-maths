@@ -9,7 +9,7 @@ const words = async () => (await p.locator('.game .words').innerText()).replace(
 async function turn(v, act = 'cut') { for (let i = 0; i < 130; i++) { const s = await state(), at = act === 'group' ? s.group : s.cuts[s.now]; if (at === v) return; if (Math.abs(v - at) > 12) { await p.locator(`[data-act="${act}"]`).press(v > at ? 'PageUp' : 'PageDown'); continue; } await press(`${act}:${v > at ? 'up' : 'down'}`); } fail(`the wheel never reached ${v}`); }
 const lay = f => press(`plank:${f}`), MISS = {   // what the script lists, and what must then be seen
   1: [{ lay: ['1/4'], cut: 4, short: '1/4', pose: 'sit' }],
-  2: [{ lay: ['1/2', '1/3'], cut: 6, short: '1/12', pose: 'queen' }, { lay: ['1/3', '1/4'], cut: 12, short: '1/6', pose: 'sit' }, { lay: ['1/2'], cut: 3, bolt: 'CUT 3|काट 3' }],
+  2: [{ lay: ['1/2', '1/3'], cut: 6, short: '1/12', pose: 'queen' }, { lay: ['1/3', '1/4'], cut: 12, short: '1/6', pose: 'sit' }, { lay: ['1/2'], cut: 3, bolt: 'CUT 3|3 हिस्सों वाली काट' }],
   3: [{ cut: 12, lay: ['1/3', '3/4'], short: '1/6', pose: 'queen' }, { crate: 3, bolt: 'Shut|बंद' }],
   4: [{ cut: 6, saw: 1, short: '1/12', pose: 'queen' }, { cut: 6, saw: 2, short: '1/12', pose: 'sit' }, { cut: 7, saw: 1, bolt: 'whole pieces|पूरे टुकड़े' }],
   6: [{ group: 3, bolt: '2 left over|2 बच गए' }, { group: 4, bolt: '2 left over|2 बच गए' }, { unglued: true, bolt: '6 bolts|6 बोल्ट' }],

@@ -41,6 +41,7 @@ for (const n of levels) {
     if (!same(s.shown, s.bays)) fault('the picture shows', s.shown.join(), 'the tray has', s.bays.join());
   }
   let s = await state(); if (s.phase !== 'ready' || s.opens !== worst.opens) fault('losing order', JSON.stringify(s)); await look('ready'); await press('go'); await until(() => window.__aha.state().phase === 'missed'); await expect((L.want === 'most' ? W.SAY.many : W.SAY.few)(worst.opens, aim), 'reply'); await look('missed'); await snap(`${n}-miss`); log.push(`${worst.cards.join(' ')}: ${worst.opens} · “${await words()}”`);
+  if (!(await p.locator('[data-act="next"]').count())) fault('right cargo, but no way on');
   await press('undo'); await p.waitForTimeout(200); s = await state(); if (s.phase !== 'plan' || s.left.length !== 1) fault('undo after the miss', JSON.stringify(s)); while ((await state()).done.length) { await press('undo'); await p.waitForTimeout(150); } s = await state(); if (R.total(s.bays) !== L.tray || s.opens) fault('undo to the start', JSON.stringify(s));
   await press('hint'); await p.waitForTimeout(150); await look('hint 1'); await press('hint'); await p.waitForTimeout(150); await expect(W.HINT.next(best.cards[0]), 'hint 2'); await press('hint'); await until(() => window.__aha.state().phase === 'ready' && !window.__aha.state().busy); s = await state(); if (!same(s.done, best.cards) || s.opens !== aim) fault('hint 3', JSON.stringify(s));
   while ((await state()).done.length) { await press('undo'); await p.waitForTimeout(120); }

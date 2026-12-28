@@ -56,7 +56,7 @@ export default async function mountGame(root, { level = 1, story = false, solved
     f.plates(L.cards.map((n, i) => ({ art: cardArt(n), act: `card:${i}`, label: CARD(n), disabled: !s.left.includes(i) || phase === 'drive' || phase === 'missed', onclick: e => { if (e.detail === 0) card(i); }, ondown: e => hands.start(e, { card: i }) })));
     L.cards.forEach((_, i) => { const p = f.plate(`card:${i}`); p?.setAttribute('aria-pressed', queued === i || s.job?.card === i); p?.classList.toggle('ld-now', s.job?.card === i); });
     const back = hist.length > 0 && !auto;
-    if (phase === 'drive') f.row({}); else if (phase === 'missed') f.row({ undo, canUndo: true, main: { text: BUTTON.again, act: 'again', onclick: () => begin() } });
+    if (phase === 'drive') f.row({}); else if (phase === 'missed') f.row({ undo, canUndo: true, more: { text: BUTTON.retry, act: 'again', onclick: () => begin() }, main: { text: story ? (more ? BUTTON.round(story) : BUTTON.back) : level < last ? BUTTON.next : BUTTON.levels, act: 'next', onclick: onward } });
     else f.row({ hint, undo, canUndo: back && !busy, main: { text: BUTTON.go, act: 'go', disabled: phase !== 'ready', onclick: go } });
     // the same for the keyboard and a screen reader
     const was = keys.contains(document.activeElement), b = R.opener(s), o = R.over(s), list = phase === 'open' ? [[`open:${ONE[b][0]}`, [`Open a ${ONE[b][0]} into ten ${BAY[b + 1][0]}`, `${ONE[b][1]} खोलिए`], () => burst(), b]] : phase === 'pack' ? [['pack', BUTTON.pack, gather, o]] : [];
@@ -96,9 +96,11 @@ export default async function mountGame(root, { level = 1, story = false, solved
   async function tenHeld() { if (phase !== 'pack') return; lock(true); set('ld-swept', true); s = R.pack(s); sim.over = s.job ? sim.over : -1; set_('move'); if (await settle()) next(); }
 
   // ---- the lorry goes ----
+  const more = story && story.at < story.of, last = level > 4 ? 5 : 4;
+  function onward() { if (story) { solved(s.done.length); leave(more ? 'next-round' : undefined); } else if (level < last) location.hash = `loader-${level + 1}`; else box.querySelector('[data-act="levels"]')?.click(); }
   async function go() {
     if (busy || phase !== 'ready') return; lock(true); f.point(null); phase = 'drive'; controls(); play.lurch({ vol: 0.7 }); feel('lurch'); engine = hum('engine'); engine.set(0.4); sim.lights = 1; view.away(true, 700); sim.drive(-8, 1.6); if (!(await settle())) return;
-    if (!R.won(L, s)) { phase = 'missed'; lock(false); play.hm(); f.say((most ? SAY.many : SAY.few)(s.opens, aim)); controls(); f.point($('again'), 1600); run(); return; }
+    if (!R.won(L, s)) { phase = 'missed'; lock(false); play.hm(); f.say((most ? SAY.many : SAY.few)(s.opens, aim)); controls(); run(); return; }   // the work is right, so the way on is open; only the lamp stays dark
     phase = 'won'; sim.win.goal = 1; play.lamp(); feel('lamp'); run(); await f.pause(950); if (!alive) return; lock(false); kept.delete(level); solved(s.done.length);
     const other = R.orders(L).map(o => o.opens).sort((a, b) => a - b).at(most ? 0 : -1), sums = [chalk()]; if (level === 1) sums.unshift(['304 − 6 + 2 = ', '300']); if (level === 5) sums.unshift(['12 − 5 + 4 = ', '11']);   // § last screen of level 1
     held.hidden = opens.hidden = true; f.done({ sums, line: WHY[level], dare: level === 1 || level === 5 ? null : (most ? DARE.least : DARE.worst)(other), again: () => { opens.hidden = false; begin(); } });

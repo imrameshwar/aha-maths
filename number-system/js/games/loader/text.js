@@ -22,7 +22,9 @@ export const SAY = {
   few: (n, t) => [`You opened ${n}. It can be done with ${t}.`, `आपने ${n} ${n === 1 ? 'खोला' : 'खोले'}। काम ${t} में भी हो सकता है।`],
   many: (n, t) => [`You opened ${n}. It is possible to open ${t}.`, `आपने ${n} खोले। ${t} भी खुल सकते हैं।`],
 };
-export const BUTTON = { go: ['Go', 'चलाइए'], pack: ['Pack ten into one', 'दस का एक बनाइए'], again: ['Start again', 'फिर से शुरू'] };
+export const BUTTON = { go: ['Go', 'चलाइए'], pack: ['Pack ten into one', 'दस का एक बनाइए'], retry: ['Again', 'फिर से'],
+  // the way on, in the same words as the frame's last screen
+  next: ['Next level', 'अगला स्तर'], levels: ['All levels', 'सारे स्तर'], back: ['Back to the story', 'कहानी पर वापस'], round: s => [`Next round (${s.at + 1} of ${s.of})`, `अगला दौर (${s.of} में से ${s.at + 1})`] };
 export const HINT = {
   look: { few: ['Look at the ones bay. Which card can go now without opening anything?', 'इकाई का ख़ाना देखिए। कौन-सा कार्ड बिना कुछ खोले हो जाएगा?'], many: ['A bare bay means a chain of opens. Which card makes the bays bare again?', 'ख़ाली ख़ाने हों तो एक के बाद एक गट्ठर खुलते हैं। कौन-सा कार्ड ख़ाने फिर ख़ाली करेगा?'], start: ['The tray is bare except for the block. Any ship card opens three. Which one can be undone by a card you still have?', 'ट्रे में हज़ार के सिवा सब ख़ाली है। कुछ भी भेजिए, तीन खुलेंगे। किसका उलटा कार्ड आपके पास है?'] },
   next: c => [`${CARD(c)[0]} goes next.`, `अब ${CARD(c)[1]}।`],
