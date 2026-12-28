@@ -1,0 +1,450 @@
+{
+ "chapter": "extra",
+ "title": {
+  "en": "Extra for Class 9–10: roots, rationalising, exponents",
+  "hi": "कक्षा 9–10 के लिए अतिरिक्त: वर्गमूल, परिमेयकरण, घातांक"
+ },
+ "example": {
+  "en": "Worked example: working with roots\nA. √3 × √5 = √15. Why: (√3 × √5)² = 3 × 5 = 15, and √3 × √5 is positive. In general √a × √b = √(a × b) for a, b not negative.\nB. Take square factors out: √12 = √4 × √3 = 2√3.\nC. Equal roots can be counted together: 5√3 − 2√3 = 3√3. √3 + √5 stays as it is.\nD. Multiply brackets piece by piece: (2 + √3)(2 − √3) = 4 − 2√3 + 2√3 − 3 = 1.",
+  "hi": "हल किया हुआ उदाहरण: वर्गमूलों के साथ काम\nA. √3 × √5 = √15। क्यों: (√3 × √5)² = 3 × 5 = 15, और √3 × √5 धनात्मक है। a, b ऋणात्मक न हों, तो √a × √b = √(a × b)।\nB. वर्ग वाला गुणनखंड बाहर निकालिए: √12 = √4 × √3 = 2√3।\nC. एक जैसे वर्गमूल साथ गिने जाते हैं: 5√3 − 2√3 = 3√3। √3 + √5 वैसे ही रहता है।\nD. कोष्ठकों का गुणा एक-एक पद करके: (2 + √3)(2 − √3) = 4 − 2√3 + 2√3 − 3 = 1।"
+ },
+ "examples": [
+  {
+   "before": "x-05",
+   "en": "Worked example: rationalising (no root in the bottom)\nA. 1/√3: multiply top and bottom by √3. 1/√3 = √3/3.\nB. 1/(√5 − √2): multiply top and bottom by √5 + √2, the same two roots with the other sign. The bottom becomes 5 − 2 = 3. So 1/(√5 − √2) = (√5 + √2)/3.\nTop and bottom are multiplied by the same number (not 0), so the value does not change.",
+   "hi": "हल किया हुआ उदाहरण: परिमेयकरण (हर में वर्गमूल न रहे)\nA. 1/√3: अंश और हर को √3 से गुणा कीजिए। 1/√3 = √3/3।\nB. 1/(√5 − √2): अंश और हर को √5 + √2 से गुणा कीजिए, यानी वही दो वर्गमूल, चिह्न दूसरा। हर बनेगा 5 − 2 = 3। इसलिए 1/(√5 − √2) = (√5 + √2)/3।\nअंश और हर एक ही संख्या से गुणा हुए (जो 0 नहीं है), इसलिए मान नहीं बदलता।"
+  },
+  {
+   "before": "x-09",
+   "en": "Worked example: exponent laws (a is positive)\nA. a³ × a² = (a × a × a) × (a × a) = a⁵: add the exponents. a⁵ ÷ a² = a³: subtract. (a²)³ = a⁶: multiply.\nB. The laws are kept for other exponents too. a⁰ = 1, because a³ ÷ a³ = 1. a^(−2) = 1/a², because a³ ÷ a⁵ = 1/a².\nC. a^(1/2) = √a, because a^(1/2) × a^(1/2) = a¹. In the same way a^(1/3) is the cube root: 8^(1/3) = 2, because 2 × 2 × 2 = 8.\nD. 64^(2/3): root first, then power. 64^(1/3) = 4, and 4² = 16.",
+   "hi": "हल किया हुआ उदाहरण: घातांक के नियम (a धनात्मक है)\nA. a³ × a² = (a × a × a) × (a × a) = a⁵: घातांक जोड़िए। a⁵ ÷ a² = a³: घटाइए। (a²)³ = a⁶: गुणा कीजिए।\nB. यही नियम बाक़ी घातांकों पर भी रखे जाते हैं। a⁰ = 1, क्योंकि a³ ÷ a³ = 1। a^(−2) = 1/a², क्योंकि a³ ÷ a⁵ = 1/a²।\nC. a^(1/2) = √a, क्योंकि a^(1/2) × a^(1/2) = a¹। इसी तरह a^(1/3) घनमूल है: 8^(1/3) = 2, क्योंकि 2 × 2 × 2 = 8।\nD. 64^(2/3): पहले मूल, फिर घात। 64^(1/3) = 4, और 4² = 16।"
+  },
+  {
+   "before": "x-13",
+   "en": "Worked example: placing roots on the number line\nA. √10, because 10 = 3² + 1². From 0 go 3 along the line, then 1 straight up. The slanting line back to 0 is √(9 + 1) = √10. With a compass at 0, swing it down onto the line.\nB. √6.4, with a semicircle. Mark AB = 6.4 and then BC = 1 on one straight line, so AC = 7.4. Find the middle O of AC, and draw a semicircle on AC: the radius is 3.7. At B draw a line straight up to meet it at D.\nOB = 6.4 − 3.7 = 2.7. In the square-cornered triangle OBD: BD² = 3.7² − 2.7² = 13.69 − 7.29 = 6.4. So BD = √6.4. Swing it onto the line.",
+   "hi": "हल किया हुआ उदाहरण: संख्या रेखा पर वर्गमूल\nA. √10, क्योंकि 10 = 3² + 1²। 0 से रेखा पर 3 चलिए, फिर सीधे ऊपर 1। वहाँ से 0 तक की तिरछी रेखा √(9 + 1) = √10 है। परकार की नोक 0 पर रखकर इसे रेखा पर उतारिए।\nB. √6.4, अर्धवृत्त से। एक सीधी रेखा पर AB = 6.4 और उसके आगे BC = 1 लीजिए, यानी AC = 7.4। AC का बीच O ढूँढिए और AC पर अर्धवृत्त बनाइए: त्रिज्या 3.7। B से सीधे ऊपर रेखा खींचिए, जो अर्धवृत्त से D पर मिले।\nOB = 6.4 − 3.7 = 2.7। समकोण त्रिभुज OBD में: BD² = 3.7² − 2.7² = 13.69 − 7.29 = 6.4। इसलिए BD = √6.4। इसे रेखा पर उतारिए।"
+  }
+ ],
+ "questions": [
+  {
+   "id": "x-01",
+   "kind": "sum",
+   "q": {
+    "en": "√2 × √18 = ?",
+    "hi": "√2 × √18 = ?"
+   },
+   "answer": "6",
+   "accept": [
+    "√36"
+   ],
+   "unit": "",
+   "solution": {
+    "en": [
+     "√(2 × 18) = √36.",
+     "6."
+    ],
+    "hi": [
+     "√(2 × 18) = √36।",
+     "6।"
+    ]
+   },
+   "mistake": {
+    "answer": "√20",
+    "en": "Under one root sign the numbers multiply here, they do not add: (√2 × √18)² = 2 × 18.",
+    "hi": "यहाँ वर्गमूल के अंदर गुणा होता है, जोड़ नहीं: (√2 × √18)² = 2 × 18।"
+   },
+   "topic": "roots"
+  },
+  {
+   "id": "x-02",
+   "kind": "sum",
+   "q": {
+    "en": "√48 + √27 = ?",
+    "hi": "√48 + √27 = ?"
+   },
+   "answer": "7√3",
+   "accept": [
+    "√147"
+   ],
+   "unit": "",
+   "solution": {
+    "en": [
+     "√48 = √16 × √3 = 4√3. √27 = √9 × √3 = 3√3.",
+     "4√3 + 3√3 = 7√3."
+    ],
+    "hi": [
+     "√48 = √16 × √3 = 4√3। √27 = √9 × √3 = 3√3।",
+     "4√3 + 3√3 = 7√3।"
+    ]
+   },
+   "mistake": {
+    "answer": "√75",
+    "en": "Joining under one root is right for multiplying. For adding it fails: √9 + √16 = 7, but √25 = 5.",
+    "hi": "एक ही वर्गमूल में मिला देना गुणा में सही है। जोड़ में नहीं: √9 + √16 = 7, पर √25 = 5।"
+   },
+   "topic": "roots"
+  },
+  {
+   "id": "x-03",
+   "kind": "sum",
+   "q": {
+    "en": "(√7 + √3)(√7 − √3) = ?",
+    "hi": "(√7 + √3)(√7 − √3) = ?"
+   },
+   "answer": "4",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "7 − √21 + √21 − 3.",
+     "7 − 3 = 4."
+    ],
+    "hi": [
+     "7 − √21 + √21 − 3।",
+     "7 − 3 = 4।"
+    ]
+   },
+   "mistake": {
+    "answer": "10",
+    "en": "√3 × √3 = 3 is right. But one of the two has a minus, so the last piece is −3.",
+    "hi": "√3 × √3 = 3 सही है। पर दोनों में से एक पर ऋण चिह्न है, इसलिए आख़िरी पद −3 है।"
+   },
+   "topic": "roots"
+  },
+  {
+   "id": "x-04",
+   "kind": "sum",
+   "q": {
+    "en": "(√5 + √2)² = ?",
+    "hi": "(√5 + √2)² = ?"
+   },
+   "answer": "7 + 2√10",
+   "accept": [
+    "2√10 + 7",
+    "7 + √40"
+   ],
+   "unit": "",
+   "solution": {
+    "en": [
+     "(√5 + √2)(√5 + √2) = 5 + √10 + √10 + 2.",
+     "7 + 2√10."
+    ],
+    "hi": [
+     "(√5 + √2)(√5 + √2) = 5 + √10 + √10 + 2।",
+     "7 + 2√10।"
+    ]
+   },
+   "mistake": {
+    "answer": "7",
+    "en": "Squaring each piece is right for a product: (√5 × √2)² = 5 × 2. For a sum there are also two cross pieces, √10 each.",
+    "hi": "हर पद का अलग वर्ग गुणा में सही है: (√5 × √2)² = 5 × 2। जोड़ में बीच के दो पद भी आते हैं, हर एक √10।"
+   },
+   "topic": "roots"
+  },
+  {
+   "id": "x-05",
+   "kind": "sum",
+   "q": {
+    "en": "Rationalise the denominator: 6/√3",
+    "hi": "हर का परिमेयकरण कीजिए: 6/√3"
+   },
+   "answer": "2√3",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "6/√3 × √3/√3 = 6√3/3.",
+     "2√3."
+    ],
+    "hi": [
+     "6/√3 × √3/√3 = 6√3/3।",
+     "2√3।"
+    ]
+   },
+   "mistake": {
+    "answer": "√2",
+    "en": "√6/√3 would be √2. Here the 6 is not under a root.",
+    "hi": "√6/√3 होता, तो √2 आता। यहाँ 6 पर वर्गमूल नहीं है।"
+   },
+   "topic": "rationalising"
+  },
+  {
+   "id": "x-06",
+   "kind": "sum",
+   "q": {
+    "en": "Rationalise the denominator: 1/(√3 − √2)",
+    "hi": "हर का परिमेयकरण कीजिए: 1/(√3 − √2)"
+   },
+   "answer": "√3 + √2",
+   "accept": [
+    "√2 + √3"
+   ],
+   "unit": "",
+   "solution": {
+    "en": [
+     "Multiply top and bottom by √3 + √2. The bottom is 3 − 2 = 1.",
+     "√3 + √2."
+    ],
+    "hi": [
+     "अंश और हर को √3 + √2 से गुणा कीजिए। हर: 3 − 2 = 1।",
+     "√3 + √2।"
+    ]
+   },
+   "mistake": {
+    "answer": "√3 − √2",
+    "en": "The bottom does become 1. But the top was multiplied by √3 + √2, so that is what stays.",
+    "hi": "हर ज़रूर 1 बन जाता है। पर अंश √3 + √2 से गुणा हुआ था, इसलिए वही बचेगा।"
+   },
+   "topic": "rationalising"
+  },
+  {
+   "id": "x-07",
+   "kind": "sum",
+   "q": {
+    "en": "Rationalise the denominator: 4/(3 + √5)",
+    "hi": "हर का परिमेयकरण कीजिए: 4/(3 + √5)"
+   },
+   "answer": "3 − √5",
+   "accept": [
+    "-√5 + 3"
+   ],
+   "unit": "",
+   "solution": {
+    "en": [
+     "Multiply top and bottom by 3 − √5. The bottom is 9 − 5 = 4.",
+     "4(3 − √5)/4 = 3 − √5."
+    ],
+    "hi": [
+     "अंश और हर को 3 − √5 से गुणा कीजिए। हर: 9 − 5 = 4।",
+     "4(3 − √5)/4 = 3 − √5।"
+    ]
+   },
+   "mistake": {
+    "answer": "3 + √5",
+    "en": "The 4s do cancel. But to clear the root below, the sign must change: multiply by 3 − √5.",
+    "hi": "4 ज़रूर कटते हैं। पर नीचे का वर्गमूल हटाने के लिए चिह्न बदलना होगा: 3 − √5 से गुणा कीजिए।"
+   },
+   "topic": "rationalising"
+  },
+  {
+   "id": "x-08",
+   "kind": "sum",
+   "q": {
+    "en": "Rationalise and simplify: (√3 + 1)/(√3 − 1)",
+    "hi": "परिमेयकरण करके सरल कीजिए: (√3 + 1)/(√3 − 1)"
+   },
+   "answer": "2 + √3",
+   "accept": [
+    "√3 + 2"
+   ],
+   "unit": "",
+   "solution": {
+    "en": [
+     "Multiply top and bottom by √3 + 1. Top: 3 + 2√3 + 1 = 4 + 2√3. Bottom: 3 − 1 = 2.",
+     "(4 + 2√3)/2 = 2 + √3."
+    ],
+    "hi": [
+     "अंश और हर को √3 + 1 से गुणा कीजिए। अंश: 3 + 2√3 + 1 = 4 + 2√3। हर: 3 − 1 = 2।",
+     "(4 + 2√3)/2 = 2 + √3।"
+    ]
+   },
+   "mistake": {
+    "answer": "4 + √3",
+    "en": "2√3 was halved, and that is right. The 4 must be halved too: the 2 divides the whole top.",
+    "hi": "2√3 को आधा करना सही है। 4 को भी आधा करना होगा: 2 पूरे अंश को बाँटता है।"
+   },
+   "topic": "rationalising"
+  },
+  {
+   "id": "x-09",
+   "kind": "sum",
+   "q": {
+    "en": "2³ × 2⁴ ÷ 2⁵ = ?",
+    "hi": "2³ × 2⁴ ÷ 2⁵ = ?"
+   },
+   "answer": "4",
+   "accept": [
+    "2²",
+    "2^2"
+   ],
+   "unit": "",
+   "solution": {
+    "en": [
+     "3 + 4 − 5 = 2.",
+     "2² = 4."
+    ],
+    "hi": [
+     "3 + 4 − 5 = 2।",
+     "2² = 4।"
+    ]
+   },
+   "mistake": {
+    "answer": "128",
+    "en": "Multiplying exponents is right for a power of a power: (2³)⁴ = 2¹². It gives 2¹² ÷ 2⁵ = 128 here. When powers are multiplied, add: 3 + 4 = 7.",
+    "hi": "घातांकों का गुणा तब करते हैं जब घात की घात हो: (2³)⁴ = 2¹²। यहाँ उससे 2¹² ÷ 2⁵ = 128 आ गया। घातों का गुणा हो, तो घातांक जोड़िए: 3 + 4 = 7।"
+   },
+   "topic": "exponents"
+  },
+  {
+   "id": "x-10",
+   "kind": "sum",
+   "q": {
+    "en": "8^(2/3) = ?",
+    "hi": "8^(2/3) = ?"
+   },
+   "answer": "4",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "Cube root of 8 is 2.",
+     "2² = 4."
+    ],
+    "hi": [
+     "8 का घनमूल 2 है।",
+     "2² = 4।"
+    ]
+   },
+   "mistake": {
+    "answer": "16/3",
+    "en": "8 × 2/3 = 16/3. But 2/3 is an exponent, not a multiplier: 3 asks for the cube root, 2 for the square.",
+    "hi": "8 × 2/3 = 16/3 है। पर 2/3 घातांक है, गुणा करने की संख्या नहीं: 3 घनमूल माँगता है, 2 वर्ग।"
+   },
+   "topic": "exponents"
+  },
+  {
+   "id": "x-11",
+   "kind": "sum",
+   "q": {
+    "en": "25^(−1/2) = ?",
+    "hi": "25^(−1/2) = ?"
+   },
+   "answer": "1/5",
+   "accept": [
+    "0.2"
+   ],
+   "unit": "",
+   "solution": {
+    "en": [
+     "25^(1/2) = √25 = 5.",
+     "The minus means 1 over it: 1/5."
+    ],
+    "hi": [
+     "25^(1/2) = √25 = 5।",
+     "ऋण का मतलब है 1 बटा वह: 1/5।"
+    ]
+   },
+   "mistake": {
+    "answer": "-5",
+    "en": "√25 = 5 is right. A minus in the exponent does not make the number negative; it turns it over.",
+    "hi": "√25 = 5 सही है। घातांक का ऋण चिह्न संख्या को ऋणात्मक नहीं बनाता, उसे उलटता है।"
+   },
+   "topic": "exponents"
+  },
+  {
+   "id": "x-12",
+   "kind": "sum",
+   "q": {
+    "en": "(27/8)^(−2/3) = ?",
+    "hi": "(27/8)^(−2/3) = ?"
+   },
+   "answer": "4/9",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "The minus turns it over: (8/27)^(2/3).",
+     "Cube root: 2/3. Square: 4/9."
+    ],
+    "hi": [
+     "ऋण चिह्न से भिन्न उलटी: (8/27)^(2/3)।",
+     "घनमूल: 2/3। वर्ग: 4/9।"
+    ]
+   },
+   "mistake": {
+    "answer": "9/4",
+    "en": "9/4 is (27/8)^(2/3): the root and the square are right. The minus still has to turn it over.",
+    "hi": "9/4 तो (27/8)^(2/3) है: मूल और वर्ग सही हैं। ऋण चिह्न से उसे उलटना बाक़ी है।"
+   },
+   "topic": "exponents"
+  },
+  {
+   "id": "x-13",
+   "kind": "challenge",
+   "q": {
+    "en": "To place √5 you go 2 units along the line from 0 and then straight up. How many units up? (Draw it on squared paper and swing it down.)",
+    "hi": "√5 को रखने के लिए 0 से रेखा पर 2 इकाई चलिए, फिर सीधे ऊपर। कितनी इकाई ऊपर? (चौख़ाने वाले काग़ज़ पर बनाइए और परकार से रेखा पर उतारिए।)"
+   },
+   "answer": "1",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "5 = 2² + 1².",
+     "1 up. The slanting line is √5, and the arc meets the number line between 2.2 and 2.3."
+    ],
+    "hi": [
+     "5 = 2² + 1²।",
+     "1 ऊपर। तिरछी रेखा √5 है, और चाप संख्या रेखा से 2.2 और 2.3 के बीच मिलता है।"
+    ]
+   },
+   "mistake": {
+    "answer": "3",
+    "en": "2 + 3 = 5 adds lengths. At a square corner it is the squares that add: 4 + 1 = 5.",
+    "hi": "2 + 3 = 5 में लंबाइयाँ जुड़ीं। समकोण पर वर्ग जुड़ते हैं: 4 + 1 = 5।"
+   },
+   "topic": "number line"
+  },
+  {
+   "id": "x-14",
+   "kind": "challenge",
+   "q": {
+    "en": "To place √9.3, take AB = 9.3 and BC = 1 on one straight line, and draw a semicircle on AC. What is its radius?",
+    "hi": "√9.3 को रखने के लिए एक सीधी रेखा पर AB = 9.3 और BC = 1 लीजिए, और AC पर अर्धवृत्त बनाइए। उसकी त्रिज्या कितनी है?"
+   },
+   "answer": "5.15",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "AC = 9.3 + 1 = 10.3.",
+     "Radius = 10.3 ÷ 2 = 5.15."
+    ],
+    "hi": [
+     "AC = 9.3 + 1 = 10.3।",
+     "त्रिज्या = 10.3 ÷ 2 = 5.15।"
+    ]
+   },
+   "mistake": {
+    "answer": "4.65",
+    "en": "4.65 is half of 9.3. The semicircle stands on AC, which is 1 longer.",
+    "hi": "4.65 तो 9.3 का आधा है। अर्धवृत्त AC पर बना है, जो 1 ज़्यादा लंबी है।"
+   },
+   "topic": "number line"
+  },
+  {
+   "id": "x-15",
+   "kind": "challenge",
+   "q": {
+    "en": "In the same figure, O is the middle of AC, and the line straight up from B meets the semicircle at D. How long is OB? Then show that BD = √9.3.",
+    "hi": "उसी चित्र में O, AC का बीच है, और B से सीधे ऊपर खींची रेखा अर्धवृत्त से D पर मिलती है। OB कितनी लंबी है? फिर दिखाइए कि BD = √9.3।"
+   },
+   "answer": "4.15",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "OB = AB − AO = 9.3 − 5.15 = 4.15.",
+     "OD is a radius: 5.15. BD² = 5.15² − 4.15² = 26.5225 − 17.2225 = 9.3, so BD = √9.3.",
+     "3² = 9 and 3.1² = 9.61, so the arc meets the number line between 3 and 3.1."
+    ],
+    "hi": [
+     "OB = AB − AO = 9.3 − 5.15 = 4.15।",
+     "OD त्रिज्या है: 5.15। BD² = 5.15² − 4.15² = 26.5225 − 17.2225 = 9.3, इसलिए BD = √9.3।",
+     "3² = 9 और 3.1² = 9.61, इसलिए चाप संख्या रेखा से 3 और 3.1 के बीच मिलता है।"
+    ]
+   },
+   "topic": "number line"
+  }
+ ]
+}

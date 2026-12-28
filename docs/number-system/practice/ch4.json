@@ -1,0 +1,626 @@
+{
+ "chapter": 4,
+ "title": {
+  "en": "HCF, LCM, adding and subtracting fractions",
+  "hi": "म.स., ल.स., भिन्नों का जोड़-घटाव"
+ },
+ "example": {
+  "en": "Worked example: HCF and LCM of 24 and 36 by prime factors\nA prime number has exactly two factors: 1 and itself (2, 3, 5, 7, 11, …).\n1. Keep dividing by primes: 24 = 2 × 2 × 2 × 3 and 36 = 2 × 2 × 3 × 3.\n2. HCF: take only what both have. Both have two 2s and one 3: 2 × 2 × 3 = 12.\n3. LCM: take each prime as many times as the number that has most of it. Three 2s (from 24), two 3s (from 36): 2 × 2 × 2 × 3 × 3 = 72.\n4. Check: 12 divides both 24 and 36. 72 = 3 × 24 = 2 × 36.",
+  "hi": "हल किया हुआ उदाहरण: अभाज्य गुणनखंड से 24 और 36 का म.स. और ल.स.\nअभाज्य संख्या के ठीक दो गुणनखंड होते हैं: 1 और वह ख़ुद (2, 3, 5, 7, 11, …)।\n1. अभाज्य संख्याओं से भाग देते जाइए: 24 = 2 × 2 × 2 × 3 और 36 = 2 × 2 × 3 × 3।\n2. म.स.: वही लीजिए जो दोनों में है। दोनों में दो बार 2 और एक बार 3 है: 2 × 2 × 3 = 12।\n3. ल.स.: हर अभाज्य संख्या उतनी बार लीजिए, जितनी बार वह उस संख्या में है जिसमें वह सबसे ज़्यादा है। 2 तीन बार (24 से), 3 दो बार (36 से): 2 × 2 × 2 × 3 × 3 = 72।\n4. जाँच: 12 दोनों को बाँटता है। 72 = 3 × 24 = 2 × 36।"
+ },
+ "examples": [
+  {
+   "before": "4-06",
+   "en": "Worked example: 5/6 + 3/8\n1. Sixths and eighths are different pieces. LCM of 6 and 8 is 24, so cut both into 24ths.\n2. 5/6 = 20/24 (top and bottom × 4). 3/8 = 9/24 (top and bottom × 3).\n3. Same pieces, so count them: 20 + 9 = 29. The answer is 29/24 = 1 5/24.\nSubtracting works the same way: 20/24 − 9/24 = 11/24.",
+   "hi": "हल किया हुआ उदाहरण: 5/6 + 3/8\n1. छठे और आठवें हिस्से अलग नाप के हैं। 6 और 8 का ल.स. 24 है, इसलिए दोनों को 24वें हिस्सों में काटिए।\n2. 5/6 = 20/24 (अंश और हर × 4)। 3/8 = 9/24 (अंश और हर × 3)।\n3. अब टुकड़े एक नाप के हैं, गिन लीजिए: 20 + 9 = 29। उत्तर 29/24 = 1 5/24।\nघटाना भी ऐसे ही: 20/24 − 9/24 = 11/24।"
+  }
+ ],
+ "questions": [
+  {
+   "id": "4-01",
+   "kind": "sum",
+   "q": {
+    "en": "Write 60 as a product of primes, smallest first.",
+    "hi": "60 को अभाज्य संख्याओं के गुणनफल के रूप में लिखिए, छोटी पहले।"
+   },
+   "answer": "2 × 2 × 3 × 5",
+   "accept": [
+    "2×2×3×5",
+    "2 x 2 x 3 x 5",
+    "2² × 3 × 5"
+   ],
+   "unit": "",
+   "solution": {
+    "en": [
+     "60 = 2 × 30 = 2 × 2 × 15.",
+     "15 = 3 × 5, so 60 = 2 × 2 × 3 × 5."
+    ],
+    "hi": [
+     "60 = 2 × 30 = 2 × 2 × 15।",
+     "15 = 3 × 5, इसलिए 60 = 2 × 2 × 3 × 5।"
+    ]
+   },
+   "mistake": {
+    "answer": "4 × 3 × 5",
+    "en": "4 × 3 × 5 does make 60. But 4 is not prime: it is 2 × 2. Go on until every factor is prime.",
+    "hi": "4 × 3 × 5 से 60 ज़रूर बनता है। पर 4 अभाज्य नहीं है: वह 2 × 2 है। तब तक बाँटिए जब तक सब अभाज्य न हों।"
+   }
+  },
+  {
+   "id": "4-02",
+   "kind": "sum",
+   "q": {
+    "en": "HCF of 18 and 30 = ?",
+    "hi": "18 और 30 का म.स. = ?"
+   },
+   "answer": "6",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "18 = 2 × 3 × 3, 30 = 2 × 3 × 5.",
+     "Both have one 2 and one 3: 2 × 3 = 6."
+    ],
+    "hi": [
+     "18 = 2 × 3 × 3, 30 = 2 × 3 × 5।",
+     "दोनों में एक 2 और एक 3 है: 2 × 3 = 6।"
+    ]
+   },
+   "mistake": {
+    "answer": "90",
+    "en": "90 is the LCM: the first number both divide. The HCF must itself divide 18, so it cannot be more than 18.",
+    "hi": "90 तो ल.स. है: सबसे छोटी संख्या जिसे दोनों बाँटते हैं। म.स. को 18 में पूरा जाना है, इसलिए वह 18 से बड़ा नहीं हो सकता।"
+   }
+  },
+  {
+   "id": "4-03",
+   "kind": "sum",
+   "q": {
+    "en": "LCM of 8 and 12 = ?",
+    "hi": "8 और 12 का ल.स. = ?"
+   },
+   "answer": "24",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "8 = 2 × 2 × 2, 12 = 2 × 2 × 3.",
+     "Three 2s and one 3: 24."
+    ],
+    "hi": [
+     "8 = 2 × 2 × 2, 12 = 2 × 2 × 3।",
+     "तीन बार 2 और एक बार 3: 24।"
+    ]
+   },
+   "mistake": {
+    "answer": "96",
+    "en": "Multiplying the numbers always gives a common multiple. It is the smallest one only when they share no prime. Here both contain 2 × 2.",
+    "hi": "दोनों को गुणा करने से साझा गुणज तो हमेशा मिलता है। सबसे छोटा तभी, जब कोई अभाज्य गुणनखंड साझा न हो। यहाँ दोनों में 2 × 2 है।"
+   }
+  },
+  {
+   "id": "4-04",
+   "kind": "sum",
+   "q": {
+    "en": "HCF of 48 and 72 = ?",
+    "hi": "48 और 72 का म.स. = ?"
+   },
+   "answer": "24",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "48 = 2 × 2 × 2 × 2 × 3, 72 = 2 × 2 × 2 × 3 × 3.",
+     "Both have three 2s and one 3: 24."
+    ],
+    "hi": [
+     "48 = 2 × 2 × 2 × 2 × 3, 72 = 2 × 2 × 2 × 3 × 3।",
+     "दोनों में तीन बार 2 और एक बार 3: 24।"
+    ]
+   },
+   "mistake": {
+    "answer": "12",
+    "en": "12 does divide both. But 48 ÷ 12 = 4 and 72 ÷ 12 = 6 still share a 2, so there is a bigger one.",
+    "hi": "12 दोनों को बाँटता है। पर 48 ÷ 12 = 4 और 72 ÷ 12 = 6 में अब भी 2 साझा है, इसलिए और बड़ा मिलेगा।"
+   }
+  },
+  {
+   "id": "4-05",
+   "kind": "sum",
+   "q": {
+    "en": "Write 30/42 in lowest terms.",
+    "hi": "30/42 को सरलतम रूप में लिखिए।"
+   },
+   "answer": "5/7",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "HCF of 30 and 42 is 6.",
+     "30 ÷ 6 = 5, 42 ÷ 6 = 7: 5/7."
+    ],
+    "hi": [
+     "30 और 42 का म.स. 6 है।",
+     "30 ÷ 6 = 5, 42 ÷ 6 = 7: 5/7।"
+    ]
+   },
+   "mistake": {
+    "answer": "15/21",
+    "en": "Dividing both by 2 keeps the value: right so far. But 3 still divides both 15 and 21.",
+    "hi": "दोनों को 2 से बाँटा, मान वही रहा: यहाँ तक सही। पर 15 और 21, दोनों अब भी 3 से बँटते हैं।"
+   }
+  },
+  {
+   "id": "4-06",
+   "kind": "sum",
+   "q": {
+    "en": "2/9 + 4/9 = ?",
+    "hi": "2/9 + 4/9 = ?"
+   },
+   "answer": "2/3",
+   "accept": [
+    "6/9"
+   ],
+   "unit": "",
+   "solution": {
+    "en": [
+     "The pieces are already equal: 2 + 4 = 6 ninths.",
+     "6/9 = 2/3."
+    ],
+    "hi": [
+     "टुकड़े पहले से बराबर हैं: 2 + 4 = 6 नौवें हिस्से।",
+     "6/9 = 2/3।"
+    ]
+   },
+   "mistake": {
+    "answer": "6/18",
+    "en": "6 pieces is right. Joining does not make the pieces thinner: they are still ninths.",
+    "hi": "6 टुकड़े सही हैं। जोड़ने से टुकड़े पतले नहीं होते: वे अब भी नौवें हिस्से हैं।"
+   }
+  },
+  {
+   "id": "4-07",
+   "kind": "sum",
+   "q": {
+    "en": "3/8 + 1/6 = ?",
+    "hi": "3/8 + 1/6 = ?"
+   },
+   "answer": "13/24",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "LCM of 8 and 6 is 24: 9/24 + 4/24.",
+     "13/24."
+    ],
+    "hi": [
+     "8 और 6 का ल.स. 24: 9/24 + 4/24।",
+     "13/24।"
+    ]
+   },
+   "mistake": {
+    "answer": "4/14",
+    "en": "Adding tops and bottoms works for scores: 3 of 8, then 1 of 6. These are lengths, and 4/14 is less than 3/8 alone.",
+    "hi": "ऊपर-ऊपर, नीचे-नीचे जोड़ना स्कोर में चलता है: 8 में से 3, फिर 6 में से 1। ये लंबाइयाँ हैं, और 4/14 तो अकेले 3/8 से भी छोटा है।"
+   }
+  },
+  {
+   "id": "4-08",
+   "kind": "sum",
+   "q": {
+    "en": "7/10 − 4/15 = ?",
+    "hi": "7/10 − 4/15 = ?"
+   },
+   "answer": "13/30",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "LCM of 10 and 15 is 30: 21/30 − 8/30.",
+     "13/30."
+    ],
+    "hi": [
+     "10 और 15 का ल.स. 30: 21/30 − 8/30।",
+     "13/30।"
+    ]
+   },
+   "mistake": {
+    "answer": "3/30",
+    "en": "30 is the right bottom. But a new cut changes the count too: 7/10 is 21 thirtieths, not 7.",
+    "hi": "हर 30 सही है। पर नई काट से गिनती भी बदलती है: 7/10 यानी 21 तीसवें हिस्से, 7 नहीं।"
+   }
+  },
+  {
+   "id": "4-09",
+   "kind": "mixed",
+   "q": {
+    "en": "2 1/4 + 1 5/6 = ?",
+    "hi": "2 1/4 + 1 5/6 = ?"
+   },
+   "answer": "4 1/12",
+   "accept": [
+    "49/12"
+   ],
+   "unit": "",
+   "solution": {
+    "en": [
+     "9/4 + 11/6 = 27/12 + 22/12 = 49/12.",
+     "49 ÷ 12 = 4, 1 left over: 4 1/12."
+    ],
+    "hi": [
+     "9/4 + 11/6 = 27/12 + 22/12 = 49/12।",
+     "49 ÷ 12 = 4, 1 बचा: 4 1/12।"
+    ]
+   },
+   "mistake": {
+    "answer": "3 6/10",
+    "en": "Adding the wholes separately is fine: 2 + 1 = 3. But quarters and sixths cannot be counted together until both are twelfths.",
+    "hi": "पूरे अलग जोड़ना ठीक है: 2 + 1 = 3। पर चौथाई और छठे हिस्से तब तक साथ नहीं गिने जाते, जब तक दोनों बारहवें न बनें।"
+   }
+  },
+  {
+   "id": "4-10",
+   "kind": "mixed",
+   "q": {
+    "en": "LCM of 4, 6 and 10 = ?",
+    "hi": "4, 6 और 10 का ल.स. = ?"
+   },
+   "answer": "60",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "4 = 2 × 2, 6 = 2 × 3, 10 = 2 × 5.",
+     "Two 2s, one 3, one 5: 60."
+    ],
+    "hi": [
+     "4 = 2 × 2, 6 = 2 × 3, 10 = 2 × 5।",
+     "दो बार 2, एक बार 3, एक बार 5: 60।"
+    ]
+   },
+   "mistake": {
+    "answer": "240",
+    "en": "4 × 6 × 10 is a common multiple, but it counts the shared 2s again and again.",
+    "hi": "4 × 6 × 10 साझा गुणज है, पर उसमें साझा 2 बार-बार गिने गए।"
+   }
+  },
+  {
+   "id": "4-11",
+   "kind": "mixed",
+   "q": {
+    "en": "Which is greater, 5/8 or 7/12?",
+    "hi": "कौन बड़ी है, 5/8 या 7/12?"
+   },
+   "answer": "5/8",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "LCM of 8 and 12 is 24: 15/24 and 14/24.",
+     "5/8 is greater."
+    ],
+    "hi": [
+     "8 और 12 का ल.स. 24: 15/24 और 14/24।",
+     "5/8 बड़ी है।"
+    ]
+   },
+   "mistake": {
+    "answer": "7/12",
+    "en": "7 pieces beat 5 when the pieces are equal. Twelfths are smaller, so cut both into 24ths first.",
+    "hi": "टुकड़े बराबर हों, तो 7, 5 से ज़्यादा है। बारहवें हिस्से छोटे हैं, इसलिए पहले दोनों को 24वें हिस्सों में काटिए।"
+   }
+  },
+  {
+   "id": "4-12",
+   "kind": "mixed",
+   "q": {
+    "en": "HCF of (1,000 − 640) and 84 = ?",
+    "hi": "(1,000 − 640) और 84 का म.स. = ?"
+   },
+   "answer": "12",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "1,000 − 640 = 360 = 2 × 2 × 2 × 3 × 3 × 5. 84 = 2 × 2 × 3 × 7.",
+     "Both have two 2s and one 3: 12."
+    ],
+    "hi": [
+     "1,000 − 640 = 360 = 2 × 2 × 2 × 3 × 3 × 5। 84 = 2 × 2 × 3 × 7।",
+     "दोनों में दो बार 2 और एक बार 3: 12।"
+    ]
+   }
+  },
+  {
+   "id": "4-13",
+   "kind": "mixed",
+   "q": {
+    "en": "1/6 − 3/4 = ?",
+    "hi": "1/6 − 3/4 = ?"
+   },
+   "answer": "-7/12",
+   "accept": [
+    "−7/12"
+   ],
+   "unit": "",
+   "solution": {
+    "en": [
+     "Twelfths: 2/12 − 9/12.",
+     "2 − 9 = −7: −7/12."
+    ],
+    "hi": [
+     "बारहवें हिस्से: 2/12 − 9/12।",
+     "2 − 9 = −7: −7/12।"
+    ]
+   },
+   "mistake": {
+    "answer": "7/12",
+    "en": "3/4 − 1/6 is 7/12. Here you start from the smaller one and go down past 0.",
+    "hi": "3/4 − 1/6 तो 7/12 है। यहाँ छोटी से शुरू करके नीचे जाना है, 0 के पार।"
+   }
+  },
+  {
+   "id": "4-14",
+   "kind": "mixed",
+   "q": {
+    "en": "5 − 2 3/7 = ?",
+    "hi": "5 − 2 3/7 = ?"
+   },
+   "answer": "2 4/7",
+   "accept": [
+    "18/7"
+   ],
+   "unit": "",
+   "solution": {
+    "en": [
+     "5 = 4 7/7.",
+     "4 − 2 = 2 and 7/7 − 3/7 = 4/7: 2 4/7."
+    ],
+    "hi": [
+     "5 = 4 7/7।",
+     "4 − 2 = 2 और 7/7 − 3/7 = 4/7: 2 4/7।"
+    ]
+   },
+   "mistake": {
+    "answer": "3 4/7",
+    "en": "4/7 is right. But one whole was opened to get those sevenths, so 4 wholes are left, not 5.",
+    "hi": "4/7 सही है। पर सातवें हिस्से लाने के लिए एक पूरा खोला गया, इसलिए 5 नहीं, 4 पूरे बचे।"
+   }
+  },
+  {
+   "id": "4-15",
+   "kind": "word",
+   "q": {
+    "en": "Two ribbons are 42 cm and 56 cm long. Both are cut into pieces of one length, with nothing wasted. What is the longest such piece?",
+    "hi": "दो रिबन 42 सेंटीमीटर और 56 सेंटीमीटर के हैं। दोनों को एक ही लंबाई के टुकड़ों में काटना है, बिना कुछ बचे। सबसे लंबा टुकड़ा कितने का होगा?"
+   },
+   "answer": "14",
+   "accept": [],
+   "unit": "cm",
+   "solution": {
+    "en": [
+     "The length must divide both, so find the HCF. 42 = 2 × 3 × 7, 56 = 2 × 2 × 2 × 7.",
+     "2 × 7 = 14 cm."
+    ],
+    "hi": [
+     "लंबाई दोनों को पूरा बाँटे, इसलिए म.स. चाहिए। 42 = 2 × 3 × 7, 56 = 2 × 2 × 2 × 7।",
+     "2 × 7 = 14 सेंटीमीटर।"
+    ]
+   }
+  },
+  {
+   "id": "4-16",
+   "kind": "word",
+   "q": {
+    "en": "From a bus stand, one bus leaves every 15 minutes and another every 20 minutes. They have just left together. After how many minutes will they next leave together?",
+    "hi": "बस अड्डे से एक बस हर 15 मिनट पर और दूसरी हर 20 मिनट पर चलती है। अभी दोनों साथ निकलीं। कितने मिनट बाद फिर साथ निकलेंगी?"
+   },
+   "answer": "60",
+   "accept": [],
+   "unit": "min",
+   "solution": {
+    "en": [
+     "The time must be a multiple of both, so find the LCM. 15 = 3 × 5, 20 = 2 × 2 × 5.",
+     "2 × 2 × 3 × 5 = 60 minutes."
+    ],
+    "hi": [
+     "समय दोनों का गुणज होना चाहिए, इसलिए ल.स. चाहिए। 15 = 3 × 5, 20 = 2 × 2 × 5।",
+     "2 × 2 × 3 × 5 = 60 मिनट।"
+    ]
+   }
+  },
+  {
+   "id": "4-17",
+   "kind": "word",
+   "q": {
+    "en": "A bag holds 2/3 kg of lentils and 3/4 kg of rice. What is the total weight? (Lowest terms or mixed number.)",
+    "hi": "एक थैले में 2/3 किलो दाल और 3/4 किलो चावल है। कुल वज़न कितना है? (सरलतम रूप या मिश्रित भिन्न)"
+   },
+   "answer": "17/12",
+   "accept": [
+    "1 5/12"
+   ],
+   "unit": "kg",
+   "solution": {
+    "en": [
+     "Twelfths: 8/12 + 9/12 = 17/12.",
+     "17/12 = 1 5/12 kg."
+    ],
+    "hi": [
+     "बारहवें हिस्से: 8/12 + 9/12 = 17/12।",
+     "17/12 = 1 5/12 किलो।"
+    ]
+   }
+  },
+  {
+   "id": "4-18",
+   "kind": "word",
+   "q": {
+    "en": "A pot has 5/6 litre of milk. 3/8 litre goes into tea and 1/4 litre into curd. How much is left?",
+    "hi": "एक बर्तन में 5/6 लीटर दूध है। 3/8 लीटर चाय में गया और 1/4 लीटर दही जमाने में। कितना बचा?"
+   },
+   "answer": "5/24",
+   "accept": [],
+   "unit": "L",
+   "solution": {
+    "en": [
+     "LCM of 6, 8 and 4 is 24: 20/24 − 9/24 − 6/24.",
+     "5/24 litre."
+    ],
+    "hi": [
+     "6, 8 और 4 का ल.स. 24: 20/24 − 9/24 − 6/24।",
+     "5/24 लीटर।"
+    ]
+   }
+  },
+  {
+   "id": "4-19",
+   "kind": "word",
+   "q": {
+    "en": "A floor is 360 cm by 480 cm. It is covered with equal square tiles, as large as possible, with none cut. How many tiles are needed?",
+    "hi": "एक फ़र्श 360 सेंटीमीटर × 480 सेंटीमीटर का है। उस पर एक नाप की चौकोर टाइलें लगानी हैं, जितनी बड़ी हो सकें, और कोई काटनी न पड़े। कितनी टाइलें लगेंगी?"
+   },
+   "answer": "12",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "The side is the HCF of 360 and 480: 2 × 2 × 2 × 3 × 5 = 120 cm.",
+     "360 ÷ 120 = 3 and 480 ÷ 120 = 4: 3 × 4 = 12 tiles."
+    ],
+    "hi": [
+     "भुजा 360 और 480 का म.स. है: 2 × 2 × 2 × 3 × 5 = 120 सेंटीमीटर।",
+     "360 ÷ 120 = 3 और 480 ÷ 120 = 4: 3 × 4 = 12 टाइलें।"
+    ]
+   }
+  },
+  {
+   "id": "4-20",
+   "kind": "error",
+   "q": {
+    "en": "3/4 + 2/5\nStep 1: LCM of 4 and 5 is 20.\nStep 2: 3/4 = 15/20.\nStep 3: 2/5 = 10/20.\nStep 4: 15/20 + 10/20 = 25/20.\nFind the first wrong step. Give its number, then the right answer.",
+    "hi": "3/4 + 2/5\nचरण 1: 4 और 5 का ल.स. 20 है।\nचरण 2: 3/4 = 15/20।\nचरण 3: 2/5 = 10/20।\nचरण 4: 15/20 + 10/20 = 25/20।\nपहला ग़लत चरण ढूँढिए। उसका नंबर लिखिए, फिर सही उत्तर।"
+   },
+   "answer": "3; 23/20",
+   "accept": [
+    "3; 1 3/20"
+   ],
+   "unit": "",
+   "solution": {
+    "en": [
+     "5 × 4 = 20, so the top is also multiplied by 4: 2/5 = 8/20.",
+     "15/20 + 8/20 = 23/20 = 1 3/20."
+    ],
+    "hi": [
+     "5 × 4 = 20, इसलिए अंश भी 4 से गुणा होगा: 2/5 = 8/20।",
+     "15/20 + 8/20 = 23/20 = 1 3/20।"
+    ]
+   }
+  },
+  {
+   "id": "4-21",
+   "kind": "error",
+   "q": {
+    "en": "HCF of 28 and 42\nStep 1: 28 = 2 × 2 × 7.\nStep 2: 42 = 2 × 3 × 7.\nStep 3: HCF = 2 × 2 × 3 × 7 = 84.\nFind the first wrong step. Give its number, then the right answer.",
+    "hi": "28 और 42 का म.स.\nचरण 1: 28 = 2 × 2 × 7।\nचरण 2: 42 = 2 × 3 × 7।\nचरण 3: म.स. = 2 × 2 × 3 × 7 = 84।\nपहला ग़लत चरण ढूँढिए। उसका नंबर लिखिए, फिर सही उत्तर।"
+   },
+   "answer": "3; 14",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "Step 3 found the LCM. The HCF takes only the primes that both have: one 2 and one 7.",
+     "2 × 7 = 14."
+    ],
+    "hi": [
+     "चरण 3 में ल.स. निकल आया। म.स. में वही अभाज्य आते हैं जो दोनों में हैं: एक 2 और एक 7।",
+     "2 × 7 = 14।"
+    ]
+   }
+  },
+  {
+   "id": "4-22",
+   "kind": "error",
+   "q": {
+    "en": "Write 24/60 in lowest terms.\nStep 1: Divide top and bottom by 6: 4/10.\nStep 2: 4 and 10 share no factor above 1, so 4/10 is in lowest terms.\nFind the first wrong step. Give its number, then the right answer.",
+    "hi": "24/60 को सरलतम रूप में लिखिए।\nचरण 1: अंश और हर को 6 से बाँटा: 4/10।\nचरण 2: 4 और 10 में 1 के सिवा कोई साझा गुणनखंड नहीं, इसलिए 4/10 सरलतम रूप है।\nपहला ग़लत चरण ढूँढिए। उसका नंबर लिखिए, फिर सही उत्तर।"
+   },
+   "answer": "2; 2/5",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "2 divides both 4 and 10.",
+     "4/10 = 2/5. (The HCF of 24 and 60 is 12.)"
+    ],
+    "hi": [
+     "2 से 4 और 10, दोनों बँटते हैं।",
+     "4/10 = 2/5। (24 और 60 का म.स. 12 है।)"
+    ]
+   }
+  },
+  {
+   "id": "4-23",
+   "kind": "challenge",
+   "q": {
+    "en": "Two numbers have HCF 6 and LCM 180. One of them is 36. What is the other?",
+    "hi": "दो संख्याओं का म.स. 6 और ल.स. 180 है। एक संख्या 36 है। दूसरी कौन-सी है?"
+   },
+   "answer": "30",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "36 = 2 × 2 × 3 × 3 and 180 = 2 × 2 × 3 × 3 × 5. The 5 in the LCM must come from the other number.",
+     "With 36 it shares only 2 × 3, so it has one 2 and one 3: 2 × 3 × 5 = 30."
+    ],
+    "hi": [
+     "36 = 2 × 2 × 3 × 3 और 180 = 2 × 2 × 3 × 3 × 5। ल.स. का 5 दूसरी संख्या से ही आया।",
+     "36 के साथ सिर्फ़ 2 × 3 साझा है, इसलिए दूसरी में एक 2 और एक 3 है: 2 × 3 × 5 = 30।"
+    ]
+   }
+  },
+  {
+   "id": "4-24",
+   "kind": "challenge",
+   "q": {
+    "en": "What is the smallest number above 3 that leaves 3 over when divided by 8, by 12 and by 15?",
+    "hi": "3 से बड़ी वह सबसे छोटी संख्या कौन-सी है, जिसे 8, 12 और 15 से भाग देने पर हर बार 3 बचे?"
+   },
+   "answer": "123",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "Without the 3 left over, the number is a multiple of 8, 12 and 15. Their LCM is 2 × 2 × 2 × 3 × 5 = 120.",
+     "120 + 3 = 123."
+    ],
+    "hi": [
+     "बचे हुए 3 हटा दें, तो संख्या 8, 12 और 15 का गुणज है। ल.स. = 2 × 2 × 2 × 3 × 5 = 120।",
+     "120 + 3 = 123।"
+    ]
+   }
+  },
+  {
+   "id": "4-25",
+   "kind": "challenge",
+   "q": {
+    "en": "1/2 + 1/4 + 1/8 + 1/16 + 1/32 + 1/64 = ?",
+    "hi": "1/2 + 1/4 + 1/8 + 1/16 + 1/32 + 1/64 = ?"
+   },
+   "answer": "63/64",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "In 64ths: 32 + 16 + 8 + 4 + 2 + 1 = 63.",
+     "63/64: just one 64th short of 1."
+    ],
+    "hi": [
+     "64वें हिस्सों में: 32 + 16 + 8 + 4 + 2 + 1 = 63।",
+     "63/64: 1 से बस एक 64वाँ हिस्सा कम।"
+    ]
+   }
+  }
+ ]
+}

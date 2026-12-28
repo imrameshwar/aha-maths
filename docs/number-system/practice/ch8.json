@@ -1,0 +1,626 @@
+{
+ "chapter": 8,
+ "title": {
+  "en": "Rational numbers",
+  "hi": "परिमेय संख्याएँ"
+ },
+ "example": {
+  "en": "Worked example: four rational numbers between 1/3 and 1/2\n1. Give both the same bottom: 2/6 and 3/6. They are one piece apart, so no sixth fits between.\n2. Four numbers make five gaps. So cut every piece into 5: 10/30 and 15/30.\n3. Now read them off: 11/30, 12/30, 13/30, 14/30. They are equally spaced.\nHalfway only: add the two and take half. (1/3 + 1/2) ÷ 2 = 5/6 ÷ 2 = 5/12.\nA rational number is one that can be written p/q, with p and q integers and q not 0: −3 = −3/1, 0.7 = 7/10.",
+  "hi": "हल किया हुआ उदाहरण: 1/3 और 1/2 के बीच चार परिमेय संख्याएँ\n1. दोनों का हर एक जैसा कीजिए: 2/6 और 3/6। इनमें एक ही टुकड़े की दूरी है, इसलिए बीच में कोई छठा हिस्सा नहीं आता।\n2. चार संख्याओं से पाँच दूरियाँ बनती हैं। इसलिए हर टुकड़े के 5 कीजिए: 10/30 और 15/30।\n3. अब पढ़ लीजिए: 11/30, 12/30, 13/30, 14/30। ये बराबर-बराबर दूरी पर हैं।\nसिर्फ़ ठीक बीच वाली चाहिए, तो दोनों को जोड़कर आधा कीजिए: (1/3 + 1/2) ÷ 2 = 5/6 ÷ 2 = 5/12।\nपरिमेय संख्या वह है, जो p/q के रूप में लिखी जा सके, जहाँ p और q पूर्णांक हों और q शून्य न हो: −3 = −3/1, 0.7 = 7/10।"
+ },
+ "examples": [
+  {
+   "before": "8-04",
+   "en": "Worked example: will the decimal end or repeat? Look at the bottom, in lowest terms.\nA. 3/40. 40 = 2 × 2 × 2 × 5: only 2s and 5s. Pair every 2 with a 5: 3/40 = 75/1000 = 0.075. It ends. This always works, because 10, 100, 1000 are made of pairs of 2 and 5.\nB. 4/15. 15 = 3 × 5. An ending decimal is a whole number over 10, 100, 1000 …; cut down, its bottom can have only 2s and 5s. 15 has a 3, so 4/15 cannot end. Every fraction's decimal ends or repeats, so this one repeats: 0.2666…\nC. Lowest terms first! 12/15 also shows a 3, but 12/15 = 4/5 = 0.8. It ends.",
+   "hi": "हल किया हुआ उदाहरण: दशमलव ख़त्म होगा या दोहराएगा? सरलतम रूप में हर देखिए।\nA. 3/40। 40 = 2 × 2 × 2 × 5: सिर्फ़ 2 और 5। हर 2 के साथ एक 5 का जोड़ा बनाइए: 3/40 = 75/1000 = 0.075। यह ख़त्म हो गया। ऐसा हर बार होगा, क्योंकि 10, 100, 1000 में 2 और 5 के जोड़े ही होते हैं।\nB. 4/15। 15 = 3 × 5। जो दशमलव ख़त्म हो, वह 10, 100, 1000 … के ऊपर कोई पूर्ण संख्या है; उसे सरल करें, तो हर में सिर्फ़ 2 और 5 बच सकते हैं। 15 में 3 है, इसलिए 4/15 ख़त्म नहीं हो सकता। हर भिन्न का दशमलव या ख़त्म होता है या दोहराता है, इसलिए यह दोहराएगा: 0.2666…\nC. पहले सरलतम रूप! 12/15 के हर में भी 3 दिखता है, पर 12/15 = 4/5 = 0.8। यह ख़त्म हो गया।"
+  },
+  {
+   "before": "8-07",
+   "en": "Worked example: 0.272727… as a fraction\n1. The loop has 2 digits. Slide by 2 places (× 100): 27.272727…\n2. Subtract the first from the second. The tails are the same, so they cancel: 27.2727… − 0.2727… = 27.\n3. 100 copies minus 1 copy is 99 copies. 99 copies make 27.\n4. So one copy is 27/99 = 3/11.",
+   "hi": "हल किया हुआ उदाहरण: 0.272727… को भिन्न में\n1. चक्कर 2 अंकों का है। 2 स्थान खिसकाइए (× 100): 27.272727…\n2. दूसरे में से पहला घटाइए। पूँछें एक जैसी हैं, इसलिए कट गईं: 27.2727… − 0.2727… = 27।\n3. 100 गुने में से 1 गुना घटा, तो 99 गुना बचा। 99 गुना बराबर 27।\n4. इसलिए संख्या है 27/99 = 3/11।"
+  },
+  {
+   "before": "8-08",
+   "en": "Worked example: 0.2333… as a fraction (the loop starts late)\n1. The 2 does not repeat. Slide it past the point: × 10 gives 2.333…\n2. Slide once more, by the length of the loop: × 100 gives 23.333…\n3. Subtract: 23.333… − 2.333… = 21. The tails cancel.\n4. 100 copies minus 10 copies is 90 copies. So one copy is 21/90 = 7/30.",
+   "hi": "हल किया हुआ उदाहरण: 0.2333… को भिन्न में (चक्कर देर से शुरू होता है)\n1. 2 नहीं दोहराता। उसे बिंदु के पार ले जाइए: × 10 से 2.333…\n2. चक्कर जितना और खिसकाइए: × 100 से 23.333…\n3. घटाइए: 23.333… − 2.333… = 21। पूँछें कट गईं।\n4. 100 गुने में से 10 गुना घटा, तो 90 गुना। इसलिए संख्या है 21/90 = 7/30।"
+  }
+ ],
+ "questions": [
+  {
+   "id": "8-01",
+   "kind": "sum",
+   "q": {
+    "en": "Write −2.5 as p/q in lowest terms.",
+    "hi": "−2.5 को p/q के सरलतम रूप में लिखिए।"
+   },
+   "answer": "-5/2",
+   "accept": [
+    "−5/2"
+   ],
+   "unit": "",
+   "solution": {
+    "en": [
+     "−2.5 = −25/10.",
+     "−5/2."
+    ],
+    "hi": [
+     "−2.5 = −25/10।",
+     "−5/2।"
+    ]
+   }
+  },
+  {
+   "id": "8-02",
+   "kind": "sum",
+   "q": {
+    "en": "Which number is exactly halfway between 1/4 and 3/8?",
+    "hi": "1/4 और 3/8 के ठीक बीच कौन-सी संख्या है?"
+   },
+   "answer": "5/16",
+   "accept": [
+    "0.3125"
+   ],
+   "unit": "",
+   "solution": {
+    "en": [
+     "1/4 + 3/8 = 2/8 + 3/8 = 5/8.",
+     "Half of 5/8 is 5/16."
+    ],
+    "hi": [
+     "1/4 + 3/8 = 2/8 + 3/8 = 5/8।",
+     "5/8 का आधा 5/16।"
+    ]
+   },
+   "mistake": {
+    "answer": "1/3",
+    "en": "Adding tops and bottoms gives 4/12 = 1/3, and that does lie between the two. But it is not exactly halfway.",
+    "hi": "अंश-अंश और हर-हर जोड़ें, तो 4/12 = 1/3। यह दोनों के बीच ज़रूर है, पर ठीक बीच में नहीं।"
+   }
+  },
+  {
+   "id": "8-03",
+   "kind": "sum",
+   "q": {
+    "en": "Write three equally spaced rational numbers between 2 and 3, smallest first.",
+    "hi": "2 और 3 के बीच बराबर दूरी पर तीन परिमेय संख्याएँ लिखिए, छोटी पहले।"
+   },
+   "answer": "9/4, 5/2, 11/4",
+   "accept": [
+    "2 1/4, 2 1/2, 2 3/4",
+    "2.25, 2.5, 2.75",
+    "9/4, 10/4, 11/4"
+   ],
+   "unit": "",
+   "solution": {
+    "en": [
+     "Three numbers make four gaps, so use quarters: 8/4 and 12/4.",
+     "9/4, 10/4 = 5/2, 11/4."
+    ],
+    "hi": [
+     "तीन संख्याओं से चार दूरियाँ बनती हैं, इसलिए चौथाई लीजिए: 8/4 और 12/4।",
+     "9/4, 10/4 = 5/2, 11/4।"
+    ]
+   },
+   "mistake": {
+    "answer": "7/3, 8/3, 3",
+    "en": "Three numbers do not make three gaps. Cutting in thirds leaves room for only two between 2 and 3.",
+    "hi": "तीन संख्याओं से तीन नहीं, चार दूरियाँ बनती हैं। तिहाई में काटें, तो 2 और 3 के बीच दो ही आती हैं।"
+   }
+  },
+  {
+   "id": "8-04",
+   "kind": "sum",
+   "q": {
+    "en": "Which of these have decimals that end?  7/80, 5/24, 9/30  (Keep the same order.)",
+    "hi": "इनमें किनका दशमलव ख़त्म होता है?  7/80, 5/24, 9/30  (क्रम यही रखिए।)"
+   },
+   "answer": "7/80, 9/30",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "80 = 2 × 2 × 2 × 2 × 5: ends. 24 = 2 × 2 × 2 × 3 has a 3, and 5/24 is in lowest terms: repeats.",
+     "9/30 = 3/10: ends."
+    ],
+    "hi": [
+     "80 = 2 × 2 × 2 × 2 × 5: ख़त्म। 24 = 2 × 2 × 2 × 3 में 3 है, और 5/24 सरलतम रूप में है: दोहराएगा।",
+     "9/30 = 3/10: ख़त्म।"
+    ]
+   },
+   "mistake": {
+    "answer": "7/80",
+    "en": "30 does contain a 3. But the test needs lowest terms: 9/30 = 3/10, and the 3 is gone.",
+    "hi": "30 में 3 ज़रूर है। पर जाँच सरलतम रूप में होती है: 9/30 = 3/10, और 3 कट गया।"
+   }
+  },
+  {
+   "id": "8-05",
+   "kind": "sum",
+   "q": {
+    "en": "Write 7/80 as a decimal.",
+    "hi": "7/80 को दशमलव में लिखिए।"
+   },
+   "answer": "0.0875",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "80 = 2 × 2 × 2 × 2 × 5 needs three more 5s: × 125.",
+     "875/10000 = 0.0875."
+    ],
+    "hi": [
+     "80 = 2 × 2 × 2 × 2 × 5 में तीन 5 और चाहिए: × 125।",
+     "875/10000 = 0.0875।"
+    ]
+   },
+   "mistake": {
+    "answer": "0.875",
+    "en": "875 are the right digits. The bottom is 10,000, so there are four places: 0.0875.",
+    "hi": "अंक 875 सही हैं। हर 10,000 है, इसलिए बिंदु के बाद चार स्थान चाहिए: 0.0875।"
+   }
+  },
+  {
+   "id": "8-06",
+   "kind": "sum",
+   "q": {
+    "en": "Divide 5 by 11. Which two digits repeat for ever after the point?",
+    "hi": "5 को 11 से भाग दीजिए। बिंदु के बाद कौन-से दो अंक बार-बार आते हैं?"
+   },
+   "answer": "45",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "50 ÷ 11 = 4, left 6. 60 ÷ 11 = 5, left 5.",
+     "The leftover 5 is back, so the loop is 45: 0.454545…"
+    ],
+    "hi": [
+     "50 ÷ 11 = 4, बाक़ी 6। 60 ÷ 11 = 5, बाक़ी 5।",
+     "बाक़ी 5 लौट आया, इसलिए चक्कर 45 का है: 0.454545…"
+    ]
+   }
+  },
+  {
+   "id": "8-07",
+   "kind": "sum",
+   "q": {
+    "en": "Write 0.363636… as a fraction in lowest terms.",
+    "hi": "0.363636… को सरलतम रूप की भिन्न में लिखिए।"
+   },
+   "answer": "4/11",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "100 copies − 1 copy: 36.3636… − 0.3636… = 36, so 99 copies make 36.",
+     "36/99 = 4/11."
+    ],
+    "hi": [
+     "100 गुना − 1 गुना: 36.3636… − 0.3636… = 36, यानी 99 गुना बराबर 36।",
+     "36/99 = 4/11।"
+    ]
+   },
+   "mistake": {
+    "answer": "9/25",
+    "en": "36/100 = 9/25 is right for 0.36, which stops. This one goes on, so it is a little more: 36/99.",
+    "hi": "36/100 = 9/25, 0.36 के लिए सही है, जो रुक जाता है। यह आगे चलता रहता है, इसलिए ज़रा ज़्यादा है: 36/99।"
+   }
+  },
+  {
+   "id": "8-08",
+   "kind": "sum",
+   "q": {
+    "en": "Write 0.1666… as a fraction in lowest terms.",
+    "hi": "0.1666… को सरलतम रूप की भिन्न में लिखिए।"
+   },
+   "answer": "1/6",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "100 copies − 10 copies: 16.666… − 1.666… = 15, so 90 copies make 15.",
+     "15/90 = 1/6."
+    ],
+    "hi": [
+     "100 गुना − 10 गुना: 16.666… − 1.666… = 15, यानी 90 गुना बराबर 15।",
+     "15/90 = 1/6।"
+    ]
+   },
+   "mistake": {
+    "answer": "16/99",
+    "en": "16/99 is 0.161616…, where both digits repeat. Here only the 6 repeats.",
+    "hi": "16/99 तो 0.161616… है, जहाँ दोनों अंक दोहराते हैं। यहाँ सिर्फ़ 6 दोहराता है।"
+   }
+  },
+  {
+   "id": "8-09",
+   "kind": "mixed",
+   "q": {
+    "en": "Which is greater, −3/4 or −5/7?",
+    "hi": "कौन बड़ी है, −3/4 या −5/7?"
+   },
+   "answer": "-5/7",
+   "accept": [
+    "−5/7"
+   ],
+   "unit": "",
+   "solution": {
+    "en": [
+     "In 28ths: −21/28 and −20/28.",
+     "−20/28 is nearer to 0 on the lower side, so it is higher: −5/7."
+    ],
+    "hi": [
+     "28वें हिस्सों में: −21/28 और −20/28।",
+     "0 के नीचे −20/28, 0 के ज़्यादा पास है, इसलिए ऊपर है: −5/7।"
+    ]
+   },
+   "mistake": {
+    "answer": "-3/4",
+    "en": "3/4 is greater than 5/7. Below 0 the order turns round.",
+    "hi": "3/4 ज़रूर 5/7 से बड़ी है। 0 के नीचे क्रम उलट जाता है।"
+   }
+  },
+  {
+   "id": "8-10",
+   "kind": "mixed",
+   "q": {
+    "en": "Write in order, smallest first: −0.6, −5/8, −0.65, −2/3",
+    "hi": "छोटी से बड़ी के क्रम में लिखिए: −0.6, −5/8, −0.65, −2/3"
+   },
+   "answer": "-2/3, -0.65, -5/8, -0.6",
+   "accept": [
+    "−2/3, −0.65, −5/8, −0.6"
+   ],
+   "unit": "",
+   "solution": {
+    "en": [
+     "As decimals: −0.6, −0.625, −0.65, −0.666…",
+     "Below 0, the greater the distance the smaller the number: −2/3, −0.65, −5/8, −0.6."
+    ],
+    "hi": [
+     "दशमलव में: −0.6, −0.625, −0.65, −0.666…",
+     "0 के नीचे, जितनी ज़्यादा दूरी, उतनी छोटी संख्या: −2/3, −0.65, −5/8, −0.6।"
+    ]
+   },
+   "mistake": {
+    "answer": "-0.6, -5/8, -0.65, -2/3",
+    "en": "That is the order of their distances from 0. For negative numbers, turn it round.",
+    "hi": "यह 0 से दूरी का क्रम है। ऋणात्मक संख्याओं के लिए इसे उलटिए।"
+   }
+  },
+  {
+   "id": "8-11",
+   "kind": "mixed",
+   "q": {
+    "en": "5/6 − 0.25 = ?  (Answer as a fraction.)",
+    "hi": "5/6 − 0.25 = ?  (उत्तर भिन्न में दीजिए।)"
+   },
+   "answer": "7/12",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "0.25 = 1/4. 10/12 − 3/12.",
+     "7/12."
+    ],
+    "hi": [
+     "0.25 = 1/4। 10/12 − 3/12।",
+     "7/12।"
+    ]
+   }
+  },
+  {
+   "id": "8-12",
+   "kind": "mixed",
+   "q": {
+    "en": "0.333… × 0.6 = ?  (Exact answer.)",
+    "hi": "0.333… × 0.6 = ?  (बिल्कुल सटीक उत्तर)"
+   },
+   "answer": "1/5",
+   "accept": [
+    "0.2"
+   ],
+   "unit": "",
+   "solution": {
+    "en": [
+     "0.333… = 1/3 and 0.6 = 3/5.",
+     "1/3 × 3/5 = 1/5 = 0.2."
+    ],
+    "hi": [
+     "0.333… = 1/3 और 0.6 = 3/5।",
+     "1/3 × 3/5 = 1/5 = 0.2।"
+    ]
+   },
+   "mistake": {
+    "answer": "0.198",
+    "en": "0.33 × 0.6 = 0.198 is close. But 0.33 stops and 0.333… does not. Use 1/3, which is exact.",
+    "hi": "0.33 × 0.6 = 0.198 पास तो है। पर 0.33 रुक जाता है, 0.333… नहीं। 1/3 लीजिए, वह सटीक है।"
+   }
+  },
+  {
+   "id": "8-13",
+   "kind": "mixed",
+   "q": {
+    "en": "0.555… + 0.1666… = ?  (Answer as a fraction.)",
+    "hi": "0.555… + 0.1666… = ?  (उत्तर भिन्न में दीजिए।)"
+   },
+   "answer": "13/18",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "0.555…: 10 copies − 1 copy = 5, so 5/9. And 0.1666… = 1/6.",
+     "10/18 + 3/18 = 13/18."
+    ],
+    "hi": [
+     "0.555…: 10 गुना − 1 गुना = 5, इसलिए 5/9। और 0.1666… = 1/6।",
+     "10/18 + 3/18 = 13/18।"
+    ]
+   }
+  },
+  {
+   "id": "8-14",
+   "kind": "mixed",
+   "q": {
+    "en": "Six equally spaced numbers stand between 1/3 and 5/6. What is the first one after 1/3?",
+    "hi": "1/3 और 5/6 के बीच बराबर दूरी पर छह संख्याएँ हैं। 1/3 के बाद पहली कौन-सी है?"
+   },
+   "answer": "17/42",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "Six numbers make seven gaps. 5/6 − 1/3 = 1/2, and 1/2 ÷ 7 = 1/14.",
+     "1/3 + 1/14 = 14/42 + 3/42 = 17/42."
+    ],
+    "hi": [
+     "छह संख्याओं से सात दूरियाँ बनती हैं। 5/6 − 1/3 = 1/2, और 1/2 ÷ 7 = 1/14।",
+     "1/3 + 1/14 = 14/42 + 3/42 = 17/42।"
+    ]
+   },
+   "mistake": {
+    "answer": "5/12",
+    "en": "Dividing by 6 would be right if the sixth number stood on 5/6 itself. It stands before it, so there is one more gap.",
+    "hi": "6 से भाग तब सही होता जब छठी संख्या ठीक 5/6 पर होती। वह उससे पहले है, इसलिए एक दूरी और है।"
+   }
+  },
+  {
+   "id": "8-15",
+   "kind": "word",
+   "q": {
+    "en": "A tailor's mark must be exactly halfway between 2.4 cm and 2.5 cm. Where is it?",
+    "hi": "दर्ज़ी को 2.4 सेंटीमीटर और 2.5 सेंटीमीटर के ठीक बीच निशान लगाना है। निशान कहाँ लगेगा?"
+   },
+   "answer": "2.45",
+   "accept": [],
+   "unit": "cm",
+   "solution": {
+    "en": [
+     "2.4 = 2.40 and 2.5 = 2.50.",
+     "Halfway: 2.45 cm."
+    ],
+    "hi": [
+     "2.4 = 2.40 और 2.5 = 2.50।",
+     "ठीक बीच: 2.45 सेंटीमीटर।"
+    ]
+   }
+  },
+  {
+   "id": "8-16",
+   "kind": "word",
+   "q": {
+    "en": "7 m of wire is cut into 16 equal pieces. How many metres is one piece? Give the exact decimal.",
+    "hi": "7 मीटर तार के 16 बराबर टुकड़े किए गए। एक टुकड़ा कितने मीटर का है? सटीक दशमलव लिखिए।"
+   },
+   "answer": "0.4375",
+   "accept": [],
+   "unit": "m",
+   "solution": {
+    "en": [
+     "16 = 2 × 2 × 2 × 2, so 7/16 ends. × 625: 4375/10000.",
+     "0.4375 m."
+    ],
+    "hi": [
+     "16 = 2 × 2 × 2 × 2, इसलिए 7/16 ख़त्म होगा। × 625: 4375/10000।",
+     "0.4375 मीटर।"
+    ]
+   }
+  },
+  {
+   "id": "8-17",
+   "kind": "word",
+   "q": {
+    "en": "₹100 is shared equally among 3 children. Each gets ₹33.33. How many rupees are left over?",
+    "hi": "₹100, 3 बच्चों में बराबर बाँटे गए। हर एक को ₹33.33 मिले। कितने रुपये बचे?"
+   },
+   "answer": "0.01",
+   "accept": [],
+   "unit": "₹",
+   "solution": {
+    "en": [
+     "3 × 33.33 = 99.99.",
+     "100 − 99.99 = ₹0.01, one paisa. 100/3 = 33.333… never ends, so whole paise cannot share it exactly."
+    ],
+    "hi": [
+     "3 × 33.33 = 99.99।",
+     "100 − 99.99 = ₹0.01, यानी एक पैसा। 100/3 = 33.333… कभी ख़त्म नहीं होता, इसलिए पूरे-पूरे पैसों में ठीक बराबर नहीं बँट सकता।"
+    ]
+   }
+  },
+  {
+   "id": "8-18",
+   "kind": "word",
+   "q": {
+    "en": "Two villages are 3 1/2 km apart. Six lamp posts are put up between them, so that all the gaps, including the two at the ends, are equal. How many km is one gap?",
+    "hi": "दो गाँव 3 1/2 किलोमीटर दूर हैं। बीच में छह खंभे ऐसे लगाए गए कि सारी दूरियाँ, दोनों सिरों वाली भी, बराबर हों। एक दूरी कितने किलोमीटर की है?"
+   },
+   "answer": "1/2",
+   "accept": [
+    "0.5"
+   ],
+   "unit": "km",
+   "solution": {
+    "en": [
+     "Six posts make seven gaps.",
+     "7/2 ÷ 7 = 1/2 km."
+    ],
+    "hi": [
+     "छह खंभों से सात दूरियाँ बनती हैं।",
+     "7/2 ÷ 7 = 1/2 किलोमीटर।"
+    ]
+   }
+  },
+  {
+   "id": "8-19",
+   "kind": "word",
+   "q": {
+    "en": "In one hour a pump fills 0.1333… of a tank. In how many hours does it fill the whole tank?",
+    "hi": "एक पंप एक घंटे में टंकी का 0.1333… भाग भरता है। पूरी टंकी कितने घंटे में भरेगी?"
+   },
+   "answer": "7.5",
+   "accept": [
+    "15/2",
+    "7 1/2"
+   ],
+   "unit": "h",
+   "solution": {
+    "en": [
+     "100 copies − 10 copies: 13.333… − 1.333… = 12, so 12/90 = 2/15 of the tank each hour.",
+     "1 ÷ 2/15 = 15/2 = 7.5 hours."
+    ],
+    "hi": [
+     "100 गुना − 10 गुना: 13.333… − 1.333… = 12, इसलिए हर घंटे 12/90 = 2/15 भाग।",
+     "1 ÷ 2/15 = 15/2 = 7.5 घंटे।"
+    ]
+   }
+  },
+  {
+   "id": "8-20",
+   "kind": "error",
+   "q": {
+    "en": "Write 0.131313… as a fraction.\nStep 1: 100 copies are 13.1313…\nStep 2: Subtract 1 copy: the tails cancel and 13 is left.\nStep 3: 100 − 1 = 90 copies make 13, so the number is 13/90.\nFind the first wrong step. Give its number, then the right answer.",
+    "hi": "0.131313… को भिन्न में लिखिए।\nचरण 1: 100 गुना यानी 13.1313…\nचरण 2: 1 गुना घटाया: पूँछें कट गईं, 13 बचा।\nचरण 3: 100 − 1 = 90 गुना बराबर 13, इसलिए संख्या 13/90।\nपहला ग़लत चरण ढूँढिए। उसका नंबर लिखिए, फिर सही उत्तर।"
+   },
+   "answer": "3; 13/99",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "100 − 1 is 99. (90 comes from 100 − 10, when the loop starts one place late.)",
+     "13/99."
+    ],
+    "hi": [
+     "100 − 1 = 99। (90 तब आता है जब चक्कर एक स्थान देर से शुरू हो: 100 − 10।)",
+     "13/99।"
+    ]
+   }
+  },
+  {
+   "id": "8-21",
+   "kind": "error",
+   "q": {
+    "en": "Write 21/56 as an exact decimal, if it ends.\nStep 1: 56 = 2 × 2 × 2 × 7.\nStep 2: 56 has a 7 in it.\nStep 3: So the decimal of 21/56 never ends.\nFind the first wrong step. Give its number, then the right answer.",
+    "hi": "21/56 का दशमलव ख़त्म होता हो, तो सटीक लिखिए।\nचरण 1: 56 = 2 × 2 × 2 × 7।\nचरण 2: 56 में 7 है।\nचरण 3: इसलिए 21/56 का दशमलव कभी ख़त्म नहीं होता।\nपहला ग़लत चरण ढूँढिए। उसका नंबर लिखिए, फिर सही उत्तर।"
+   },
+   "answer": "3; 0.375",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "The test works only in lowest terms. 21/56 = 3/8, and the 7 is gone.",
+     "3/8 = 0.375. It ends."
+    ],
+    "hi": [
+     "यह जाँच सरलतम रूप में ही चलती है। 21/56 = 3/8, और 7 कट गया।",
+     "3/8 = 0.375। यह ख़त्म होता है।"
+    ]
+   }
+  },
+  {
+   "id": "8-22",
+   "kind": "error",
+   "q": {
+    "en": "Find the number halfway between −1/2 and −1/5.\nStep 1: −1/2 = −5/10 and −1/5 = −2/10.\nStep 2: Their sum is −7/10.\nStep 3: Half of −7/10 is −7/5.\nFind the first wrong step. Give its number, then the right answer.",
+    "hi": "−1/2 और −1/5 के ठीक बीच की संख्या बताइए।\nचरण 1: −1/2 = −5/10 और −1/5 = −2/10।\nचरण 2: दोनों का योग −7/10।\nचरण 3: −7/10 का आधा −7/5।\nपहला ग़लत चरण ढूँढिए। उसका नंबर लिखिए, फिर सही उत्तर।"
+   },
+   "answer": "3; -7/20",
+   "accept": [
+    "3; −7/20"
+   ],
+   "unit": "",
+   "solution": {
+    "en": [
+     "−7/5 is below −1, so it is not between them. Halving makes the pieces smaller: the bottom doubles.",
+     "−7/20."
+    ],
+    "hi": [
+     "−7/5 तो −1 से भी नीचे है, बीच में नहीं। आधा करने पर टुकड़े छोटे होते हैं: हर दुगुना होगा।",
+     "−7/20।"
+    ]
+   }
+  },
+  {
+   "id": "8-23",
+   "kind": "challenge",
+   "q": {
+    "en": "What is the smallest positive whole number n for which the decimal of n/84 ends?",
+    "hi": "वह सबसे छोटी धनात्मक पूर्ण संख्या n कौन-सी है, जिसके लिए n/84 का दशमलव ख़त्म हो जाए?"
+   },
+   "answer": "21",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "84 = 2 × 2 × 3 × 7. The 3 and the 7 must both cancel, so n must be a multiple of 21.",
+     "21/84 = 1/4 = 0.25. n = 21."
+    ],
+    "hi": [
+     "84 = 2 × 2 × 3 × 7। 3 और 7, दोनों कटने चाहिए, इसलिए n, 21 का गुणज होगा।",
+     "21/84 = 1/4 = 0.25। n = 21।"
+    ]
+   }
+  },
+  {
+   "id": "8-24",
+   "kind": "challenge",
+   "q": {
+    "en": "Write 0.12333… as a fraction in lowest terms.",
+    "hi": "0.12333… को सरलतम रूप की भिन्न में लिखिए।"
+   },
+   "answer": "37/300",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "1000 copies − 100 copies: 123.333… − 12.333… = 111, so 900 copies make 111.",
+     "111/900 = 37/300."
+    ],
+    "hi": [
+     "1000 गुना − 100 गुना: 123.333… − 12.333… = 111, यानी 900 गुना बराबर 111।",
+     "111/900 = 37/300।"
+    ]
+   }
+  },
+  {
+   "id": "8-25",
+   "kind": "challenge",
+   "q": {
+    "en": "How many fractions with bottom 60, already in lowest terms, lie between 1/4 and 1/3?",
+    "hi": "1/4 और 1/3 के बीच, हर 60 वाली, ऐसी कितनी भिन्नें हैं जो पहले से सरलतम रूप में हों?"
+   },
+   "answer": "2",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "1/4 = 15/60 and 1/3 = 20/60, so the tops are 16, 17, 18, 19.",
+     "60 = 2 × 2 × 3 × 5. 16 and 18 share a 2 with it. 17 and 19 share nothing: 2 fractions."
+    ],
+    "hi": [
+     "1/4 = 15/60 और 1/3 = 20/60, इसलिए अंश 16, 17, 18, 19 हो सकते हैं।",
+     "60 = 2 × 2 × 3 × 5। 16 और 18 में 2 साझा है। 17 और 19 में कुछ साझा नहीं: 2 भिन्नें।"
+    ]
+   }
+  }
+ ]
+}

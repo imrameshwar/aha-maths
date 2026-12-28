@@ -1,0 +1,632 @@
+{
+ "chapter": 7,
+ "title": {
+  "en": "Percentages, profit, discount, interest",
+  "hi": "प्रतिशत, लाभ, छूट, ब्याज"
+ },
+ "example": {
+  "en": "Worked example: the three basic questions. Ask first: percent of what?\nA. What is 35% of 240? 35/100 × 240 = 8400/100 = 84.\nB. What percent of 45 is 27? The whole is 45. 27/45 = 3/5 = 60/100 = 60%.\nC. 240 goes up by 35%. What is it now? The rise is 84, so 240 + 84 = 324.\n   In one step: 100% + 35% = 135%, and 135/100 × 240 = 324.\n   For a fall of 35%: 100% − 35% = 65%, and 65/100 × 240 = 156.\nPercent change = change ÷ old amount × 100.",
+  "hi": "हल किया हुआ उदाहरण: तीन बुनियादी सवाल। पहले पूछिए: किसका प्रतिशत?\nA. 240 का 35% कितना है? 35/100 × 240 = 8400/100 = 84।\nB. 27, 45 का कितना प्रतिशत है? पूरा 45 है। 27/45 = 3/5 = 60/100 = 60%।\nC. 240 में 35% की बढ़त हुई। अब कितना है? बढ़त 84, इसलिए 240 + 84 = 324।\n   एक बार में: 100% + 35% = 135%, और 135/100 × 240 = 324।\n   35% घटे, तो: 100% − 35% = 65%, और 65/100 × 240 = 156।\nप्रतिशत बदलाव = बदलाव ÷ पुरानी मात्रा × 100।"
+ },
+ "examples": [
+  {
+   "before": "7-08",
+   "en": "Worked example: reverse percent\nAfter a cut of 25%, a price is ₹360. What was it before?\n1. The 25% was of the old price. So ₹360 is 100% − 25% = 75% of the old price.\n2. 75% is 360, so 1% is 360 ÷ 75 = 4.8.\n3. 100% is 480. The old price was ₹480.\nCheck: 25% of 480 = 120, and 480 − 120 = 360.\nAdding 25% of 360 gives only ₹450: that is 25% of the wrong whole.",
+   "hi": "हल किया हुआ उदाहरण: उलटा प्रतिशत\n25% घटने के बाद एक दाम ₹360 है। पहले कितना था?\n1. 25% पुराने दाम का था। इसलिए ₹360, पुराने दाम का 100% − 25% = 75% है।\n2. 75% यानी 360, तो 1% यानी 360 ÷ 75 = 4.8।\n3. 100% यानी 480। पुराना दाम ₹480 था।\nजाँच: 480 का 25% = 120, और 480 − 120 = 360।\n360 का 25% जोड़ें, तो सिर्फ़ ₹450 आते हैं: वह ग़लत पूरे का 25% है।"
+  },
+  {
+   "before": "7-15",
+   "en": "Worked example: profit, loss and discount\nCost price: what the seller paid. Selling price: what the buyer paid.\nA. Bought for ₹250, sold for ₹290. Profit = 290 − 250 = ₹40. Profit % is of the cost price: 40/250 = 16/100 = 16%.\nB. Bought for ₹250, sold for ₹230. Loss = ₹20. Loss % = 20/250 = 8%.\nC. Marked price ₹760, discount 15%. A discount is of the marked price: 15% of 760 = 114. The buyer pays 760 − 114 = ₹646.",
+   "hi": "हल किया हुआ उदाहरण: लाभ, हानि और छूट\nक्रय मूल्य: जितने में बेचने वाले ने ख़रीदा। विक्रय मूल्य: जितने में उसने बेचा।\nA. ₹250 में ख़रीदा, ₹290 में बेचा। लाभ = 290 − 250 = ₹40। लाभ % क्रय मूल्य का होता है: 40/250 = 16/100 = 16%।\nB. ₹250 में ख़रीदा, ₹230 में बेचा। हानि = ₹20। हानि % = 20/250 = 8%।\nC. अंकित मूल्य ₹760, छूट 15%। छूट अंकित मूल्य पर मिलती है: 760 का 15% = 114। ख़रीदने वाला 760 − 114 = ₹646 देगा।"
+  },
+  {
+   "before": "7-18",
+   "en": "Worked example: simple interest\n₹8,000 is lent at 5% a year, simple interest, for 3 years.\n1. \"Simple\" means the interest is always on the first amount, so it is the same every year.\n2. One year: 5% of 8,000 = ₹400.\n3. Three years: 3 × 400 = ₹1,200.\n4. The amount to pay back: 8,000 + 1,200 = ₹9,200.\nIn one line: interest = principal × rate × years ÷ 100 = 8,000 × 5 × 3 ÷ 100 = 1,200.",
+   "hi": "हल किया हुआ उदाहरण: साधारण ब्याज\n₹8,000, 5% सालाना साधारण ब्याज पर, 3 साल के लिए उधार दिए गए।\n1. \"साधारण\" यानी ब्याज हर बार पहली रक़म पर ही लगता है, इसलिए हर साल बराबर रहता है।\n2. एक साल: 8,000 का 5% = ₹400।\n3. तीन साल: 3 × 400 = ₹1,200।\n4. लौटाने की रक़म: 8,000 + 1,200 = ₹9,200।\nएक पंक्ति में: ब्याज = मूलधन × दर × साल ÷ 100 = 8,000 × 5 × 3 ÷ 100 = 1,200।"
+  }
+ ],
+ "questions": [
+  {
+   "id": "7-01",
+   "kind": "sum",
+   "q": {
+    "en": "10% of 350 = ?",
+    "hi": "350 का 10% = ?"
+   },
+   "answer": "35",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "10% = 10/100 = 1/10.",
+     "350 ÷ 10 = 35."
+    ],
+    "hi": [
+     "10% = 10/100 = 1/10।",
+     "350 ÷ 10 = 35।"
+    ]
+   }
+  },
+  {
+   "id": "7-02",
+   "kind": "sum",
+   "q": {
+    "en": "45% of 60 = ?",
+    "hi": "60 का 45% = ?"
+   },
+   "answer": "27",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "45/100 × 60 = 2700/100.",
+     "27."
+    ],
+    "hi": [
+     "45/100 × 60 = 2700/100।",
+     "27।"
+    ]
+   },
+   "mistake": {
+    "answer": "45",
+    "en": "45% is 45 only when the whole is 100. Here the whole is 60, so the answer must be less than 60 and a little under half of it.",
+    "hi": "45% तभी 45 है जब पूरा 100 हो। यहाँ पूरा 60 है, इसलिए उत्तर उसके आधे से ज़रा कम होगा।"
+   }
+  },
+  {
+   "id": "7-03",
+   "kind": "sum",
+   "q": {
+    "en": "Write 9/25 as a percent.",
+    "hi": "9/25 को प्रतिशत में लिखिए।"
+   },
+   "answer": "36",
+   "accept": [
+    "36%"
+   ],
+   "unit": "%",
+   "solution": {
+    "en": [
+     "9/25 = 36/100.",
+     "36%."
+    ],
+    "hi": [
+     "9/25 = 36/100।",
+     "36%।"
+    ]
+   },
+   "mistake": {
+    "answer": "9",
+    "en": "The top gives the percent only when the bottom is 100. Here it is 25, so multiply both by 4.",
+    "hi": "अंश से सीधे प्रतिशत तभी मिलता है जब हर 100 हो। यहाँ 25 है, इसलिए दोनों को 4 से गुणा कीजिए।"
+   }
+  },
+  {
+   "id": "7-04",
+   "kind": "sum",
+   "q": {
+    "en": "28 is what percent of 80?",
+    "hi": "28, 80 का कितना प्रतिशत है?"
+   },
+   "answer": "35",
+   "accept": [
+    "35%"
+   ],
+   "unit": "%",
+   "solution": {
+    "en": [
+     "28/80 = 7/20 = 35/100.",
+     "35%."
+    ],
+    "hi": [
+     "28/80 = 7/20 = 35/100।",
+     "35%।"
+    ]
+   },
+   "mistake": {
+    "answer": "28",
+    "en": "28 out of 100 is 28%. Here it is 28 out of 80.",
+    "hi": "100 में से 28 हों, तो 28%। यहाँ 80 में से 28 हैं।"
+   }
+  },
+  {
+   "id": "7-05",
+   "kind": "sum",
+   "q": {
+    "en": "Write 12.5% as a fraction in lowest terms.",
+    "hi": "12.5% को सरलतम रूप की भिन्न में लिखिए।"
+   },
+   "answer": "1/8",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "12.5/100 = 125/1000.",
+     "1/8."
+    ],
+    "hi": [
+     "12.5/100 = 125/1000।",
+     "1/8।"
+    ]
+   },
+   "mistake": {
+    "answer": "25/2",
+    "en": "12.5 = 25/2, true. But % means \"out of 100\", so divide by 100 as well.",
+    "hi": "12.5 = 25/2, यह सही है। पर % का मतलब है \"100 में से\", इसलिए 100 से भाग भी दीजिए।"
+   }
+  },
+  {
+   "id": "7-06",
+   "kind": "sum",
+   "q": {
+    "en": "Increase 640 by 15%.",
+    "hi": "640 को 15% बढ़ाइए।"
+   },
+   "answer": "736",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "15% of 640 = 96.",
+     "640 + 96 = 736."
+    ],
+    "hi": [
+     "640 का 15% = 96।",
+     "640 + 96 = 736।"
+    ]
+   },
+   "mistake": {
+    "answer": "655",
+    "en": "Adding 15 is right for \"15 more\". 15 percent of 640 is 96.",
+    "hi": "\"15 ज़्यादा\" हो, तो 15 जोड़ना सही है। पर 640 का 15 प्रतिशत 96 है।"
+   }
+  },
+  {
+   "id": "7-07",
+   "kind": "sum",
+   "q": {
+    "en": "Decrease 250 by 8%.",
+    "hi": "250 को 8% घटाइए।"
+   },
+   "answer": "230",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "8% of 250 = 20.",
+     "250 − 20 = 230."
+    ],
+    "hi": [
+     "250 का 8% = 20।",
+     "250 − 20 = 230।"
+    ]
+   },
+   "mistake": {
+    "answer": "242",
+    "en": "Taking away 8 is right for \"8 less\". 8 percent of 250 is 20.",
+    "hi": "\"8 कम\" हो, तो 8 घटाना सही है। पर 250 का 8 प्रतिशत 20 है।"
+   }
+  },
+  {
+   "id": "7-08",
+   "kind": "sum",
+   "q": {
+    "en": "After a rise of 12%, a number is 392. What was it before?",
+    "hi": "12% बढ़ने के बाद एक संख्या 392 है। पहले कितनी थी?"
+   },
+   "answer": "350",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "392 is 112% of the old number.",
+     "392 ÷ 112 = 3.5, so 100% is 350."
+    ],
+    "hi": [
+     "392, पुरानी संख्या का 112% है।",
+     "392 ÷ 112 = 3.5, इसलिए 100% यानी 350।"
+    ]
+   },
+   "mistake": {
+    "answer": "344.96",
+    "en": "Taking 12% off undoes a rise only if both 12% are of the same whole. The rise was 12% of the old number, not of 392.",
+    "hi": "12% घटाने से बढ़त तभी मिटती, जब दोनों बार पूरा वही हो। बढ़त पुरानी संख्या का 12% थी, 392 का नहीं।"
+   }
+  },
+  {
+   "id": "7-09",
+   "kind": "mixed",
+   "q": {
+    "en": "Write 0.07 as a percent.",
+    "hi": "0.07 को प्रतिशत में लिखिए।"
+   },
+   "answer": "7",
+   "accept": [
+    "7%"
+   ],
+   "unit": "%",
+   "solution": {
+    "en": [
+     "0.07 = 7/100 = 7%."
+    ],
+    "hi": [
+     "0.07 = 7/100 = 7%।"
+    ]
+   },
+   "mistake": {
+    "answer": "70",
+    "en": "0.7 is 70%. In 0.07 the 7 stands in the hundredths.",
+    "hi": "0.7 यानी 70%। 0.07 में 7 शतांश के स्थान पर है।"
+   }
+  },
+  {
+   "id": "7-10",
+   "kind": "mixed",
+   "q": {
+    "en": "2/5 + 1/4 = ? Write the answer as a percent.",
+    "hi": "2/5 + 1/4 = ? उत्तर प्रतिशत में लिखिए।"
+   },
+   "answer": "65",
+   "accept": [
+    "65%"
+   ],
+   "unit": "%",
+   "solution": {
+    "en": [
+     "8/20 + 5/20 = 13/20.",
+     "13/20 = 65/100 = 65%."
+    ],
+    "hi": [
+     "8/20 + 5/20 = 13/20।",
+     "13/20 = 65/100 = 65%।"
+    ]
+   }
+  },
+  {
+   "id": "7-11",
+   "kind": "mixed",
+   "q": {
+    "en": "Write in order, smallest first: 0.62, 5/8, 61%, 3/5",
+    "hi": "छोटी से बड़ी के क्रम में लिखिए: 0.62, 5/8, 61%, 3/5"
+   },
+   "answer": "3/5, 61%, 0.62, 5/8",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "As percents: 62%, 62.5%, 61%, 60%.",
+     "3/5, 61%, 0.62, 5/8."
+    ],
+    "hi": [
+     "सबको प्रतिशत में लिखिए: 62%, 62.5%, 61%, 60%।",
+     "3/5, 61%, 0.62, 5/8।"
+    ]
+   }
+  },
+  {
+   "id": "7-12",
+   "kind": "mixed",
+   "q": {
+    "en": "150% of 2/3 = ?",
+    "hi": "2/3 का 150% = ?"
+   },
+   "answer": "1",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "150% = 150/100 = 3/2.",
+     "3/2 × 2/3 = 1."
+    ],
+    "hi": [
+     "150% = 150/100 = 3/2।",
+     "3/2 × 2/3 = 1।"
+    ]
+   }
+  },
+  {
+   "id": "7-13",
+   "kind": "mixed",
+   "q": {
+    "en": "5% of 20% of 800 = ?",
+    "hi": "800 के 20% का 5% = ?"
+   },
+   "answer": "8",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "20% of 800 = 160.",
+     "5% of 160 = 8."
+    ],
+    "hi": [
+     "800 का 20% = 160।",
+     "160 का 5% = 8।"
+    ]
+   },
+   "mistake": {
+    "answer": "200",
+    "en": "5% and 20% add to 25% when both are of the same whole. Here the 5% is of 160, not of 800.",
+    "hi": "5% और 20% तब जुड़कर 25% होते हैं जब दोनों एक ही पूरे के हों। यहाँ 5%, 160 का है, 800 का नहीं।"
+   }
+  },
+  {
+   "id": "7-14",
+   "kind": "mixed",
+   "q": {
+    "en": "A reading goes from 80 to 68. What is the percent change? (Write a fall with a minus sign.)",
+    "hi": "एक माप 80 से 68 हो गया। कितने प्रतिशत का बदलाव हुआ? (कमी हो, तो ऋण चिह्न लगाइए।)"
+   },
+   "answer": "-15",
+   "accept": [
+    "-15%",
+    "−15"
+   ],
+   "unit": "%",
+   "solution": {
+    "en": [
+     "Change: 68 − 80 = −12.",
+     "−12/80 = −15/100 = −15%."
+    ],
+    "hi": [
+     "बदलाव: 68 − 80 = −12।",
+     "−12/80 = −15/100 = −15%।"
+    ]
+   },
+   "mistake": {
+    "answer": "-12",
+    "en": "−12 is the change in the reading itself. For percent, compare it with the old amount, 80.",
+    "hi": "−12 तो माप का बदलाव है। प्रतिशत के लिए उसे पुरानी मात्रा, 80, से मिलाइए।"
+   }
+  },
+  {
+   "id": "7-15",
+   "kind": "word",
+   "q": {
+    "en": "A fruit seller buys a crate of mangoes for ₹350 and sells it for ₹420. What is the profit percent?",
+    "hi": "एक फल वाले ने आम की पेटी ₹350 में ख़रीदी और ₹420 में बेची। कितने प्रतिशत लाभ हुआ?"
+   },
+   "answer": "20",
+   "accept": [
+    "20%"
+   ],
+   "unit": "%",
+   "solution": {
+    "en": [
+     "Profit = ₹70.",
+     "70/350 = 1/5 = 20%."
+    ],
+    "hi": [
+     "लाभ = ₹70।",
+     "70/350 = 1/5 = 20%।"
+    ]
+   }
+  },
+  {
+   "id": "7-16",
+   "kind": "word",
+   "q": {
+    "en": "Shoes are marked ₹1,250. The shop gives an 18% discount. What does the buyer pay?",
+    "hi": "जूतों पर ₹1,250 लिखा है। दुकान 18% की छूट देती है। ख़रीदने वाला कितने रुपये देगा?"
+   },
+   "answer": "1025",
+   "accept": [
+    "1,025"
+   ],
+   "unit": "₹",
+   "solution": {
+    "en": [
+     "18% of 1,250 = 225.",
+     "1,250 − 225 = ₹1,025."
+    ],
+    "hi": [
+     "1,250 का 18% = 225।",
+     "1,250 − 225 = ₹1,025।"
+    ]
+   }
+  },
+  {
+   "id": "7-17",
+   "kind": "word",
+   "q": {
+    "en": "An old cycle was bought for ₹1,600 and sold at a loss of 12.5%. What was the selling price?",
+    "hi": "एक पुरानी साइकिल ₹1,600 में ख़रीदी और 12.5% की हानि पर बेची गई। विक्रय मूल्य कितना था?"
+   },
+   "answer": "1400",
+   "accept": [
+    "1,400"
+   ],
+   "unit": "₹",
+   "solution": {
+    "en": [
+     "12.5% = 1/8. 1/8 of 1,600 = 200.",
+     "1,600 − 200 = ₹1,400."
+    ],
+    "hi": [
+     "12.5% = 1/8। 1,600 का 1/8 = 200।",
+     "1,600 − 200 = ₹1,400।"
+    ]
+   }
+  },
+  {
+   "id": "7-18",
+   "kind": "word",
+   "q": {
+    "en": "A farmer borrows ₹12,000 at 7% a year, simple interest. How much interest is due after 3 years?",
+    "hi": "एक किसान ने ₹12,000, 7% सालाना साधारण ब्याज पर उधार लिए। 3 साल बाद कितना ब्याज देना होगा?"
+   },
+   "answer": "2520",
+   "accept": [
+    "2,520"
+   ],
+   "unit": "₹",
+   "solution": {
+    "en": [
+     "One year: 7% of 12,000 = 840.",
+     "3 × 840 = ₹2,520."
+    ],
+    "hi": [
+     "एक साल: 12,000 का 7% = 840।",
+     "3 × 840 = ₹2,520।"
+    ]
+   }
+  },
+  {
+   "id": "7-19",
+   "kind": "word",
+   "q": {
+    "en": "A trader buys a fan for ₹600. The marked price is 50% above that. A buyer gets a 15% discount on the marked price. What is the trader's profit percent?",
+    "hi": "एक दुकानदार ने पंखा ₹600 में ख़रीदा। अंकित मूल्य उससे 50% ज़्यादा रखा। ग्राहक को अंकित मूल्य पर 15% की छूट मिली। दुकानदार को कितने प्रतिशत लाभ हुआ?"
+   },
+   "answer": "27.5",
+   "accept": [
+    "27.5%",
+    "55/2"
+   ],
+   "unit": "%",
+   "solution": {
+    "en": [
+     "Marked price: 600 + 300 = 900. Discount: 15% of 900 = 135. Selling price: 765.",
+     "Profit 165. 165/600 = 27.5%."
+    ],
+    "hi": [
+     "अंकित मूल्य: 600 + 300 = 900। छूट: 900 का 15% = 135। विक्रय मूल्य: 765।",
+     "लाभ 165। 165/600 = 27.5%।"
+    ]
+   }
+  },
+  {
+   "id": "7-20",
+   "kind": "error",
+   "q": {
+    "en": "After a 10% discount a bag costs ₹540. What was the marked price?\nStep 1: The discount was 10% of 540 = ₹54.\nStep 2: Marked price = 540 + 54 = ₹594.\nFind the first wrong step. Give its number, then the right answer.",
+    "hi": "10% की छूट के बाद एक बैग ₹540 का है। अंकित मूल्य कितना था?\nचरण 1: छूट 540 का 10% = ₹54 थी।\nचरण 2: अंकित मूल्य = 540 + 54 = ₹594।\nपहला ग़लत चरण ढूँढिए। उसका नंबर लिखिए, फिर सही उत्तर।"
+   },
+   "answer": "1; 600",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "The discount is 10% of the marked price, not of 540.",
+     "540 is 90%, so 1% is 6 and 100% is ₹600."
+    ],
+    "hi": [
+     "छूट अंकित मूल्य का 10% है, 540 का नहीं।",
+     "540 यानी 90%, तो 1% यानी 6 और 100% यानी ₹600।"
+    ]
+   }
+  },
+  {
+   "id": "7-21",
+   "kind": "error",
+   "q": {
+    "en": "₹640 goes up 25%, then down 25%.\nStep 1: 25% of 640 = 160. Now 640 + 160 = 800.\nStep 2: 25% again is 160.\nStep 3: 800 − 160 = ₹640.\nFind the first wrong step. Give its number, then the right answer.",
+    "hi": "₹640 पहले 25% बढ़े, फिर 25% घटे।\nचरण 1: 640 का 25% = 160। अब 640 + 160 = 800।\nचरण 2: फिर से 25%, यानी 160।\nचरण 3: 800 − 160 = ₹640।\nपहला ग़लत चरण ढूँढिए। उसका नंबर लिखिए, फिर सही उत्तर।"
+   },
+   "answer": "2; 600",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "The second 25% is of 800, which is 200.",
+     "800 − 200 = ₹600."
+    ],
+    "hi": [
+     "दूसरा 25%, 800 का है, यानी 200।",
+     "800 − 200 = ₹600।"
+    ]
+   }
+  },
+  {
+   "id": "7-22",
+   "kind": "error",
+   "q": {
+    "en": "Cost price ₹240, selling price ₹300. Profit percent?\nStep 1: Profit = 300 − 240 = ₹60.\nStep 2: Profit % = 60/300 × 100.\nStep 3: = 20%.\nFind the first wrong step. Give its number, then the right answer.",
+    "hi": "क्रय मूल्य ₹240, विक्रय मूल्य ₹300। लाभ प्रतिशत?\nचरण 1: लाभ = 300 − 240 = ₹60।\nचरण 2: लाभ % = 60/300 × 100।\nचरण 3: = 20%।\nपहला ग़लत चरण ढूँढिए। उसका नंबर लिखिए, फिर सही उत्तर।"
+   },
+   "answer": "2; 25",
+   "accept": [
+    "2; 25%"
+   ],
+   "unit": "",
+   "solution": {
+    "en": [
+     "Profit percent is of the cost price, 240.",
+     "60/240 × 100 = 25%."
+    ],
+    "hi": [
+     "लाभ प्रतिशत क्रय मूल्य, यानी 240, का होता है।",
+     "60/240 × 100 = 25%।"
+    ]
+   }
+  },
+  {
+   "id": "7-23",
+   "kind": "challenge",
+   "q": {
+    "en": "A price falls by 37.5%. By what percent must it now rise to come back to where it was?",
+    "hi": "एक दाम 37.5% गिर गया। वापस पहले जितना होने के लिए अब उसे कितने प्रतिशत बढ़ना होगा?"
+   },
+   "answer": "60",
+   "accept": [
+    "60%"
+   ],
+   "unit": "%",
+   "solution": {
+    "en": [
+     "37.5% = 3/8, so 5/8 of the price is left.",
+     "It must gain 3/8, and 3/8 ÷ 5/8 = 3/5 = 60%."
+    ],
+    "hi": [
+     "37.5% = 3/8, इसलिए दाम का 5/8 बचा।",
+     "3/8 बढ़ना है, और 3/8 ÷ 5/8 = 3/5 = 60%।"
+    ]
+   }
+  },
+  {
+   "id": "7-24",
+   "kind": "challenge",
+   "q": {
+    "en": "Money is lent at 8% a year, simple interest. After how many years is the interest equal to the money lent?",
+    "hi": "कुछ रुपये 8% सालाना साधारण ब्याज पर दिए गए। कितने साल बाद ब्याज, दिए गए रुपयों के बराबर हो जाएगा?"
+   },
+   "answer": "12.5",
+   "accept": [
+    "25/2",
+    "12 1/2"
+   ],
+   "unit": "",
+   "solution": {
+    "en": [
+     "Every year adds 8% of the first amount. The interest must reach 100%.",
+     "100 ÷ 8 = 12.5 years."
+    ],
+    "hi": [
+     "हर साल पहली रक़म का 8% जुड़ता है। ब्याज को 100% तक पहुँचना है।",
+     "100 ÷ 8 = 12.5 साल।"
+    ]
+   }
+  },
+  {
+   "id": "7-25",
+   "kind": "challenge",
+   "q": {
+    "en": "A shop sells two chairs for ₹2,400 each. It makes 20% profit on one and 20% loss on the other. How many rupees does it lose in all?",
+    "hi": "एक दुकान ने दो कुर्सियाँ ₹2,400-₹2,400 में बेचीं। एक पर 20% लाभ हुआ, दूसरी पर 20% हानि। कुल कितने रुपये का घाटा हुआ?"
+   },
+   "answer": "200",
+   "accept": [],
+   "unit": "₹",
+   "solution": {
+    "en": [
+     "First: 2,400 is 120% of the cost, so the cost was 2,000. Second: 2,400 is 80%, so the cost was 3,000.",
+     "Cost 5,000, sold for 4,800: a loss of ₹200."
+    ],
+    "hi": [
+     "पहली: 2,400, क्रय मूल्य का 120% है, तो क्रय मूल्य 2,000। दूसरी: 2,400, 80% है, तो क्रय मूल्य 3,000।",
+     "कुल क्रय मूल्य 5,000, बिक्री 4,800: ₹200 का घाटा।"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,620 @@
+{
+ "chapter": 6,
+ "title": {
+  "en": "Decimals",
+  "hi": "दशमलव"
+ },
+ "example": {
+  "en": "Worked example: 0.3 × 0.2 on the hundred-square\n1. Take one big square, cut into 10 columns and 10 rows: 100 small squares. The big square is 1.\n2. 0.3 is 3 columns. 0.2 is 2 rows.\n3. \"0.3 of 0.2\" is where they cross: 3 columns by 2 rows, so 3 × 2 = 6 small squares.\n4. Each small square is 1 of 100, or 0.01. So 6 of 100 = 0.06.\n0.3 × 0.2 = 0.06.\nWithout the picture: 3/10 × 2/10 = 6/100. Tenths times tenths make hundredths. Tenths times hundredths make thousandths: 1.4 × 0.03 = 14/10 × 3/100 = 42/1000 = 0.042.",
+  "hi": "हल किया हुआ उदाहरण: सौ खानों वाले वर्ग पर 0.3 × 0.2\n1. एक बड़ा वर्ग लीजिए, जिसमें 10 खड़ी और 10 आड़ी पंक्तियाँ हों: 100 छोटे खाने। पूरा वर्ग 1 है।\n2. 0.3 यानी 3 खड़ी पंक्तियाँ। 0.2 यानी 2 आड़ी पंक्तियाँ।\n3. \"0.2 का 0.3\" वहाँ है जहाँ दोनों मिलती हैं: 3 खड़ी × 2 आड़ी, यानी 3 × 2 = 6 खाने।\n4. हर खाना 100 में से 1 है, यानी 0.01। तो 100 में से 6 = 0.06।\n0.3 × 0.2 = 0.06।\nबिना चित्र के: 3/10 × 2/10 = 6/100। दशांश गुणा दशांश, शतांश बनता है। दशांश गुणा शतांश, हज़ारवाँ हिस्सा: 1.4 × 0.03 = 14/10 × 3/100 = 42/1000 = 0.042।"
+ },
+ "examples": [
+  {
+   "before": "6-02",
+   "en": "Worked example: 3 − 0.25\n1. Write the same number of places in both: 3 = 3.00.\n2. Put point under point:\n   3.00\n − 0.25\n3. No tenths or hundredths are loose. Open 1 one into 10 tenths, and 1 of those into 10 hundredths: 2 ones, 9 tenths, 10 hundredths.\n4. 10 − 5 = 5, 9 − 2 = 7, 2 − 0 = 2.\nAnswer: 2.75. Check: 2.75 + 0.25 = 3.\nAdding is the same: point under point, then place by place.",
+   "hi": "हल किया हुआ उदाहरण: 3 − 0.25\n1. दोनों में बिंदु के बाद बराबर स्थान लिखिए: 3 = 3.00।\n2. बिंदु के नीचे बिंदु रखिए:\n   3.00\n − 0.25\n3. दशांश और शतांश ख़ाली हैं। 1 इकाई खोलकर 10 दशांश, और उनमें से 1 खोलकर 10 शतांश बनाइए: 2 इकाई, 9 दशांश, 10 शतांश।\n4. 10 − 5 = 5, 9 − 2 = 7, 2 − 0 = 2।\nउत्तर: 2.75। जाँच: 2.75 + 0.25 = 3।\nजोड़ भी ऐसे ही: बिंदु के नीचे बिंदु, फिर एक-एक स्थान।"
+  },
+  {
+   "before": "6-05",
+   "en": "Worked example: dividing decimals\nA. 3.2 ÷ 0.04\n1. Multiply both numbers by 100, so that you divide by a whole number: 320 ÷ 4. The answer does not change, just as 3/4 = 300/400.\n2. 320 ÷ 4 = 80.\nB. 1.7 ÷ 4\n1. 1 one is not enough for 4, so write 0 and the point. 17 tenths ÷ 4 = 4, left 1.\n2. 1 tenth = 10 hundredths: 10 ÷ 4 = 2, left 2.\n3. 2 hundredths = 20 thousandths: 20 ÷ 4 = 5, left 0. Answer: 0.425.",
+   "hi": "हल किया हुआ उदाहरण: दशमलव का भाग\nA. 3.2 ÷ 0.04\n1. दोनों संख्याओं को 100 से गुणा कीजिए, ताकि भाग पूर्ण संख्या से हो: 320 ÷ 4। उत्तर नहीं बदलता, जैसे 3/4 = 300/400।\n2. 320 ÷ 4 = 80।\nB. 1.7 ÷ 4\n1. 1 इकाई 4 में नहीं बँटती, इसलिए 0 और बिंदु लिखिए। 17 दशांश ÷ 4 = 4, बाक़ी 1।\n2. 1 दशांश = 10 शतांश: 10 ÷ 4 = 2, बाक़ी 2।\n3. 2 शतांश = 20 हज़ारवें हिस्से: 20 ÷ 4 = 5, बाक़ी 0। उत्तर: 0.425।"
+  },
+  {
+   "before": "6-09",
+   "en": "Worked example: fraction to decimal, and back\nA. 7/25: make the bottom 100. 7/25 = 28/100 = 0.28.\nIf that is hard, divide the top by the bottom: 5/8 = 5 ÷ 8 = 0.625.\nB. 0.36: read the last place. The 6 is in the hundredths, so 0.36 = 36/100. Lowest terms: 9/25.",
+   "hi": "हल किया हुआ उदाहरण: भिन्न से दशमलव, और वापस\nA. 7/25: हर को 100 बनाइए। 7/25 = 28/100 = 0.28।\nयह मुश्किल हो, तो अंश को हर से भाग दीजिए: 5/8 = 5 ÷ 8 = 0.625।\nB. 0.36: आख़िरी स्थान देखिए। 6 शतांश के स्थान पर है, इसलिए 0.36 = 36/100। सरलतम रूप: 9/25।"
+  }
+ ],
+ "questions": [
+  {
+   "id": "6-01",
+   "kind": "sum",
+   "q": {
+    "en": "0.4 × 0.7 = ?",
+    "hi": "0.4 × 0.7 = ?"
+   },
+   "answer": "0.28",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "4 columns by 7 rows: 28 small squares out of 100.",
+     "0.28."
+    ],
+    "hi": [
+     "4 खड़ी × 7 आड़ी पंक्तियाँ: 100 में से 28 खाने।",
+     "0.28।"
+    ]
+   },
+   "mistake": {
+    "answer": "2.8",
+    "en": "4 × 7 = 28 is right, and 0.4 × 7 would be 2.8. But 0.7 is less than 1, so the answer must be less than 0.4.",
+    "hi": "4 × 7 = 28 सही है, और 0.4 × 7 होता, तो 2.8 आता। पर 0.7, 1 से कम है, इसलिए उत्तर 0.4 से कम होगा।"
+   }
+  },
+  {
+   "id": "6-02",
+   "kind": "sum",
+   "q": {
+    "en": "5 − 0.36 = ?",
+    "hi": "5 − 0.36 = ?"
+   },
+   "answer": "4.64",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "5.00 = 4 ones, 9 tenths, 10 hundredths.",
+     "10 − 6 = 4, 9 − 3 = 6: 4.64."
+    ],
+    "hi": [
+     "5.00 = 4 इकाई, 9 दशांश, 10 शतांश।",
+     "10 − 6 = 4, 9 − 3 = 6: 4.64।"
+    ]
+   },
+   "mistake": {
+    "answer": "5.36",
+    "en": "Writing the decimal beside the 5 is right for 5 + 0.36. Taking away must give less than 5.",
+    "hi": "5 के साथ दशमलव लिख देना 5 + 0.36 में सही है। घटाने पर 5 से कम आना चाहिए।"
+   }
+  },
+  {
+   "id": "6-03",
+   "kind": "sum",
+   "q": {
+    "en": "2.7 + 0.58 = ?",
+    "hi": "2.7 + 0.58 = ?"
+   },
+   "answer": "3.28",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "2.70 + 0.58. Hundredths 8, tenths 7 + 5 = 12, carry 1.",
+     "3.28."
+    ],
+    "hi": [
+     "2.70 + 0.58। शतांश 8, दशांश 7 + 5 = 12, हासिल 1।",
+     "3.28।"
+    ]
+   },
+   "mistake": {
+    "answer": "2.65",
+    "en": "7 + 58 = 65 is right when both count the same thing. Here 7 counts tenths and 58 counts hundredths. 7 tenths = 70 hundredths.",
+    "hi": "7 + 58 = 65 तब सही है जब दोनों एक ही चीज़ गिनें। यहाँ 7 दशांश हैं और 58 शतांश। 7 दशांश = 70 शतांश।"
+   }
+  },
+  {
+   "id": "6-04",
+   "kind": "sum",
+   "q": {
+    "en": "1.2 × 0.05 = ?",
+    "hi": "1.2 × 0.05 = ?"
+   },
+   "answer": "0.06",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "12/10 × 5/100 = 60/1000.",
+     "0.060 = 0.06."
+    ],
+    "hi": [
+     "12/10 × 5/100 = 60/1000।",
+     "0.060 = 0.06।"
+    ]
+   },
+   "mistake": {
+    "answer": "0.6",
+    "en": "12 × 5 = 60 is right. It is 60 thousandths, though, and 60/1000 is 0.06.",
+    "hi": "12 × 5 = 60 सही है। पर ये 60 हज़ारवें हिस्से हैं, और 60/1000 यानी 0.06।"
+   }
+  },
+  {
+   "id": "6-05",
+   "kind": "sum",
+   "q": {
+    "en": "4.8 ÷ 0.6 = ?",
+    "hi": "4.8 ÷ 0.6 = ?"
+   },
+   "answer": "8",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "Both × 10: 48 ÷ 6.",
+     "8."
+    ],
+    "hi": [
+     "दोनों × 10: 48 ÷ 6।",
+     "8।"
+    ]
+   },
+   "mistake": {
+    "answer": "0.8",
+    "en": "4.8 ÷ 6 is 0.8. Here you divide by 0.6, ten times smaller, so it fits ten times as often.",
+    "hi": "4.8 ÷ 6 तो 0.8 है। यहाँ 0.6 से भाग है, जो दस गुना छोटा है, इसलिए दस गुना बार आएगा।"
+   }
+  },
+  {
+   "id": "6-06",
+   "kind": "sum",
+   "q": {
+    "en": "7.5 ÷ 4 = ?",
+    "hi": "7.5 ÷ 4 = ?"
+   },
+   "answer": "1.875",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "7 ÷ 4 = 1, left 3. 35 tenths ÷ 4 = 8, left 3. 30 hundredths ÷ 4 = 7, left 2. 20 thousandths ÷ 4 = 5.",
+     "1.875."
+    ],
+    "hi": [
+     "7 ÷ 4 = 1, बाक़ी 3। 35 दशांश ÷ 4 = 8, बाक़ी 3। 30 शतांश ÷ 4 = 7, बाक़ी 2। 20 हज़ारवें हिस्से ÷ 4 = 5।",
+     "1.875।"
+    ]
+   }
+  },
+  {
+   "id": "6-07",
+   "kind": "sum",
+   "q": {
+    "en": "0.072 ÷ 0.09 = ?",
+    "hi": "0.072 ÷ 0.09 = ?"
+   },
+   "answer": "0.8",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "Both × 100: 7.2 ÷ 9.",
+     "0.8."
+    ],
+    "hi": [
+     "दोनों × 100: 7.2 ÷ 9।",
+     "0.8।"
+    ]
+   },
+   "mistake": {
+    "answer": "8",
+    "en": "72 ÷ 9 = 8 has the right digit. But both numbers must be multiplied by the same amount: × 100 makes 7.2 and 9, not 72 and 9.",
+    "hi": "72 ÷ 9 = 8 से अंक सही मिला। पर दोनों को एक ही संख्या से गुणा करना है: × 100 से 7.2 और 9 बनते हैं, 72 और 9 नहीं।"
+   }
+  },
+  {
+   "id": "6-08",
+   "kind": "sum",
+   "q": {
+    "en": "10.02 − 3.785 = ?",
+    "hi": "10.02 − 3.785 = ?"
+   },
+   "answer": "6.235",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "10.020 − 3.785, point under point.",
+     "6.235. Check: 6.235 + 3.785 = 10.020."
+    ],
+    "hi": [
+     "10.020 − 3.785, बिंदु के नीचे बिंदु।",
+     "6.235। जाँच: 6.235 + 3.785 = 10.020।"
+    ]
+   }
+  },
+  {
+   "id": "6-09",
+   "kind": "mixed",
+   "q": {
+    "en": "Write 7/20 as a decimal.",
+    "hi": "7/20 को दशमलव में लिखिए।"
+   },
+   "answer": "0.35",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "7/20 = 35/100.",
+     "0.35."
+    ],
+    "hi": [
+     "7/20 = 35/100।",
+     "0.35।"
+    ]
+   },
+   "mistake": {
+    "answer": "7.20",
+    "en": "The point is not another way to write the fraction line. 7.20 is more than 7, but 7/20 is less than 1.",
+    "hi": "बिंदु, भिन्न की रेखा का दूसरा रूप नहीं है। 7.20 तो 7 से बड़ा है, और 7/20, 1 से छोटी।"
+   }
+  },
+  {
+   "id": "6-10",
+   "kind": "mixed",
+   "q": {
+    "en": "Write 0.375 + 0.25 as a fraction in lowest terms.",
+    "hi": "0.375 + 0.25 को सरलतम रूप की भिन्न में लिखिए।"
+   },
+   "answer": "5/8",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "0.375 + 0.250 = 0.625 = 625/1000.",
+     "HCF is 125: 5/8."
+    ],
+    "hi": [
+     "0.375 + 0.250 = 0.625 = 625/1000।",
+     "म.स. 125: 5/8।"
+    ]
+   },
+   "mistake": {
+    "answer": "2/5",
+    "en": "375 + 25 = 400 would be right if both counted thousandths. 0.25 is 250 thousandths, not 25.",
+    "hi": "375 + 25 = 400 तब सही होता जब दोनों हज़ारवें हिस्से गिनते। 0.25 में 250 हज़ारवें हिस्से हैं, 25 नहीं।"
+   }
+  },
+  {
+   "id": "6-11",
+   "kind": "mixed",
+   "q": {
+    "en": "Write in order, smallest first: 0.6, 5/8, 0.58, 0.605",
+    "hi": "छोटी से बड़ी के क्रम में लिखिए: 0.6, 5/8, 0.58, 0.605"
+   },
+   "answer": "0.58, 0.6, 0.605, 5/8",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "5/8 = 0.625. Give all three places: 0.600, 0.625, 0.580, 0.605.",
+     "0.58, 0.6, 0.605, 5/8."
+    ],
+    "hi": [
+     "5/8 = 0.625। सबको तीन स्थान तक लिखिए: 0.600, 0.625, 0.580, 0.605।",
+     "0.58, 0.6, 0.605, 5/8।"
+    ]
+   },
+   "mistake": {
+    "answer": "0.6, 0.58, 0.605, 5/8",
+    "en": "Counting digits orders whole numbers. After the point, compare tenths first: 0.58 has only 5 tenths.",
+    "hi": "अंक गिनकर क्रम लगाना पूर्ण संख्याओं में चलता है। बिंदु के बाद पहले दशांश मिलाइए: 0.58 में 5 ही दशांश हैं।"
+   }
+  },
+  {
+   "id": "6-12",
+   "kind": "mixed",
+   "q": {
+    "en": "−1.4 + 0.65 = ?",
+    "hi": "−1.4 + 0.65 = ?"
+   },
+   "answer": "-0.75",
+   "accept": [
+    "−0.75"
+   ],
+   "unit": "",
+   "solution": {
+    "en": [
+     "Start at −1.4 and go up 0.65: you stay below 0. Size: 1.40 − 0.65 = 0.75.",
+     "−0.75."
+    ],
+    "hi": [
+     "−1.4 से 0.65 ऊपर जाइए: 0 से नीचे ही रहेंगे। नाप: 1.40 − 0.65 = 0.75।",
+     "−0.75।"
+    ]
+   },
+   "mistake": {
+    "answer": "-2.05",
+    "en": "Adding the sizes is right when both numbers pull the same way. Here 0.65 pulls up.",
+    "hi": "दोनों एक ही ओर खींचें, तो नाप जोड़ना सही है। यहाँ 0.65 ऊपर खींच रहा है।"
+   }
+  },
+  {
+   "id": "6-13",
+   "kind": "mixed",
+   "q": {
+    "en": "2.5 − 0.5 × 1.6 = ?",
+    "hi": "2.5 − 0.5 × 1.6 = ?"
+   },
+   "answer": "1.7",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "Multiply first: 0.5 × 1.6 = 0.8.",
+     "2.5 − 0.8 = 1.7."
+    ],
+    "hi": [
+     "पहले गुणा: 0.5 × 1.6 = 0.8।",
+     "2.5 − 0.8 = 1.7।"
+    ]
+   },
+   "mistake": {
+    "answer": "3.2",
+    "en": "2.5 − 0.5 = 2 looks tidy, but the 0.5 belongs to the multiplication, and × comes first.",
+    "hi": "2.5 − 0.5 = 2 अच्छा लगता है, पर 0.5 गुणा का हिस्सा है, और × पहले होगा।"
+   }
+  },
+  {
+   "id": "6-14",
+   "kind": "mixed",
+   "q": {
+    "en": "1/3 − 0.3 = ?  (Answer as a fraction.)",
+    "hi": "1/3 − 0.3 = ?  (उत्तर भिन्न में दीजिए।)"
+   },
+   "answer": "1/30",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "0.3 = 3/10. LCM of 3 and 10 is 30: 10/30 − 9/30.",
+     "1/30."
+    ],
+    "hi": [
+     "0.3 = 3/10। 3 और 10 का ल.स. 30: 10/30 − 9/30।",
+     "1/30।"
+    ]
+   },
+   "mistake": {
+    "answer": "0",
+    "en": "0.3 is a good quick stand-in for 1/3. But 1/3 = 0.333…, a little more than 0.3.",
+    "hi": "जल्दी में 1/3 की जगह 0.3 लेना चलता है। पर 1/3 = 0.333…, 0.3 से ज़रा ज़्यादा।"
+   }
+  },
+  {
+   "id": "6-15",
+   "kind": "word",
+   "q": {
+    "en": "A jug has 1.5 litres of milk. 0.625 litre is used for kheer. How many litres are left?",
+    "hi": "एक जग में 1.5 लीटर दूध है। खीर में 0.625 लीटर लगा। कितने लीटर बचा?"
+   },
+   "answer": "0.875",
+   "accept": [],
+   "unit": "L",
+   "solution": {
+    "en": [
+     "1.500 − 0.625 = 0.875."
+    ],
+    "hi": [
+     "1.500 − 0.625 = 0.875।"
+    ]
+   }
+  },
+  {
+   "id": "6-16",
+   "kind": "word",
+   "q": {
+    "en": "In cricket, 4.3 overs means 4 overs and 3 balls. An over has 6 balls. How many balls have been bowled in 4.3 overs?",
+    "hi": "क्रिकेट में 4.3 ओवर का मतलब है 4 ओवर और 3 गेंद। एक ओवर में 6 गेंदें होती हैं। 4.3 ओवर में कितनी गेंदें फेंकी गईं?"
+   },
+   "answer": "27",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "4 × 6 = 24, and 3 more: 27 balls.",
+     "This dot is not a decimal point: it separates overs from balls."
+    ],
+    "hi": [
+     "4 × 6 = 24, और 3 गेंद: 27 गेंदें।",
+     "यह बिंदु दशमलव बिंदु नहीं है: यह ओवर और गेंद को अलग करता है।"
+    ]
+   },
+   "mistake": {
+    "answer": "25.8",
+    "en": "4.3 × 6 = 25.8 is right for 4 and 3 tenths. In a cricket score the 3 counts balls, and an over has 6 of them, not 10.",
+    "hi": "4 और 3 दशांश हो, तो 4.3 × 6 = 25.8 सही है। क्रिकेट के स्कोर में 3 गेंदें गिनता है, और ओवर में 6 गेंदें होती हैं, 10 नहीं।"
+   }
+  },
+  {
+   "id": "6-17",
+   "kind": "word",
+   "q": {
+    "en": "Cloth costs ₹84 a metre. What do 2.5 metres cost?",
+    "hi": "कपड़ा ₹84 मीटर है। 2.5 मीटर का दाम कितना होगा?"
+   },
+   "answer": "210",
+   "accept": [],
+   "unit": "₹",
+   "solution": {
+    "en": [
+     "84 × 2.5 = 84 × 2 + 84 × 0.5.",
+     "168 + 42 = ₹210."
+    ],
+    "hi": [
+     "84 × 2.5 = 84 × 2 + 84 × 0.5।",
+     "168 + 42 = ₹210।"
+    ]
+   }
+  },
+  {
+   "id": "6-18",
+   "kind": "word",
+   "q": {
+    "en": "A scooter goes 144 km on 3.2 litres of petrol. How many km does it go on 1 litre?",
+    "hi": "एक स्कूटर 3.2 लीटर पेट्रोल में 144 किलोमीटर चलता है। 1 लीटर में कितने किलोमीटर चलेगा?"
+   },
+   "answer": "45",
+   "accept": [],
+   "unit": "km",
+   "solution": {
+    "en": [
+     "144 ÷ 3.2 = 1440 ÷ 32.",
+     "45 km."
+    ],
+    "hi": [
+     "144 ÷ 3.2 = 1440 ÷ 32।",
+     "45 किलोमीटर।"
+    ]
+   }
+  },
+  {
+   "id": "6-19",
+   "kind": "word",
+   "q": {
+    "en": "12.6 kg of tea is packed in packets of 0.45 kg. How many packets are filled?",
+    "hi": "12.6 किलो चायपत्ती 0.45 किलो के पैकेटों में भरनी है। कितने पैकेट भरेंगे?"
+   },
+   "answer": "28",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "12.6 ÷ 0.45 = 1260 ÷ 45.",
+     "28 packets."
+    ],
+    "hi": [
+     "12.6 ÷ 0.45 = 1260 ÷ 45।",
+     "28 पैकेट।"
+    ]
+   }
+  },
+  {
+   "id": "6-20",
+   "kind": "error",
+   "q": {
+    "en": "6.3 + 0.75\nStep 1: 6.3 is 6 ones and 3 tenths. 0.75 is 75 hundredths.\nStep 2: 3 + 75 = 78, so there are 78 hundredths.\nStep 3: 6 + 0.78 = 6.78.\nFind the first wrong step. Give its number, then the right answer.",
+    "hi": "6.3 + 0.75\nचरण 1: 6.3 में 6 इकाई और 3 दशांश हैं। 0.75 में 75 शतांश हैं।\nचरण 2: 3 + 75 = 78, इसलिए 78 शतांश हुए।\nचरण 3: 6 + 0.78 = 6.78।\nपहला ग़लत चरण ढूँढिए। उसका नंबर लिखिए, फिर सही उत्तर।"
+   },
+   "answer": "2; 7.05",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "3 tenths are 30 hundredths, so 30 + 75 = 105 hundredths.",
+     "6 + 1.05 = 7.05."
+    ],
+    "hi": [
+     "3 दशांश यानी 30 शतांश, इसलिए 30 + 75 = 105 शतांश।",
+     "6 + 1.05 = 7.05।"
+    ]
+   }
+  },
+  {
+   "id": "6-21",
+   "kind": "error",
+   "q": {
+    "en": "0.6 × 0.04\nStep 1: 6 × 4 = 24.\nStep 2: Tenths times hundredths make thousandths.\nStep 3: 24 thousandths = 0.24.\nFind the first wrong step. Give its number, then the right answer.",
+    "hi": "0.6 × 0.04\nचरण 1: 6 × 4 = 24।\nचरण 2: दशांश गुणा शतांश, हज़ारवाँ हिस्सा बनता है।\nचरण 3: 24 हज़ारवें हिस्से = 0.24।\nपहला ग़लत चरण ढूँढिए। उसका नंबर लिखिए, फिर सही उत्तर।"
+   },
+   "answer": "3; 0.024",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "0.24 is 24 hundredths.",
+     "24 thousandths = 24/1000 = 0.024."
+    ],
+    "hi": [
+     "0.24 यानी 24 शतांश।",
+     "24 हज़ारवें हिस्से = 24/1000 = 0.024।"
+    ]
+   }
+  },
+  {
+   "id": "6-22",
+   "kind": "error",
+   "q": {
+    "en": "8.1 ÷ 0.09\nStep 1: Multiply both numbers by 100.\nStep 2: 8.1 × 100 = 81 and 0.09 × 100 = 9.\nStep 3: 81 ÷ 9 = 9.\nFind the first wrong step. Give its number, then the right answer.",
+    "hi": "8.1 ÷ 0.09\nचरण 1: दोनों संख्याओं को 100 से गुणा कीजिए।\nचरण 2: 8.1 × 100 = 81 और 0.09 × 100 = 9।\nचरण 3: 81 ÷ 9 = 9।\nपहला ग़लत चरण ढूँढिए। उसका नंबर लिखिए, फिर सही उत्तर।"
+   },
+   "answer": "2; 90",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "8.1 × 10 = 81, but 8.1 × 100 = 810.",
+     "810 ÷ 9 = 90."
+    ],
+    "hi": [
+     "8.1 × 10 = 81, पर 8.1 × 100 = 810।",
+     "810 ÷ 9 = 90।"
+    ]
+   }
+  },
+  {
+   "id": "6-23",
+   "kind": "challenge",
+   "q": {
+    "en": "A number minus one tenth of itself is 4.05. What is the number?",
+    "hi": "एक संख्या में से उसी का दसवाँ हिस्सा घटाया, तो 4.05 बचा। संख्या क्या है?"
+   },
+   "answer": "4.5",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "9 tenths of the number are left: 9 tenths = 4.05.",
+     "1 tenth = 4.05 ÷ 9 = 0.45, so the number is 4.5."
+    ],
+    "hi": [
+     "संख्या के 9 दशांश बचे: 9 दशांश = 4.05।",
+     "1 दशांश = 4.05 ÷ 9 = 0.45, इसलिए संख्या 4.5 है।"
+    ]
+   }
+  },
+  {
+   "id": "6-24",
+   "kind": "challenge",
+   "q": {
+    "en": "0.1 × 0.2 × 0.3 × 0.4 × 0.5 = ?",
+    "hi": "0.1 × 0.2 × 0.3 × 0.4 × 0.5 = ?"
+   },
+   "answer": "0.0012",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "1 × 2 × 3 × 4 × 5 = 120, and five tenths multiplied give hundred-thousandths: 120/100000.",
+     "0.00120 = 0.0012."
+    ],
+    "hi": [
+     "1 × 2 × 3 × 4 × 5 = 120, और पाँच दशांशों के गुणा से एक लाखवाँ हिस्सा बनता है: 120/100000।",
+     "0.00120 = 0.0012।"
+    ]
+   }
+  },
+  {
+   "id": "6-25",
+   "kind": "challenge",
+   "q": {
+    "en": "2 ÷ 7 = 0.285714285714…, with the same six digits repeating. Which digit is in the 50th place after the point?",
+    "hi": "2 ÷ 7 = 0.285714285714…, वही छह अंक बार-बार आते हैं। बिंदु के बाद 50वें स्थान पर कौन-सा अंक है?"
+   },
+   "answer": "8",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "6 × 8 = 48, so 48 places hold 8 full loops.",
+     "The 50th place is the 2nd digit of the next loop: 8."
+    ],
+    "hi": [
+     "6 × 8 = 48, यानी 48 स्थानों में 8 पूरे चक्कर।",
+     "50वाँ स्थान अगले चक्कर का दूसरा अंक है: 8।"
+    ]
+   }
+  }
+ ]
+}

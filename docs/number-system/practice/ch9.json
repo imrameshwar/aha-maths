@@ -1,0 +1,616 @@
+{
+ "chapter": 9,
+ "title": {
+  "en": "Square roots, irrational and real numbers",
+  "hi": "वर्गमूल, अपरिमेय और वास्तविक संख्याएँ"
+ },
+ "example": {
+  "en": "Worked example: squeeze √11\n√11 is the positive number whose square is 11. For positive numbers, a greater number has a greater square. So compare squares.\n1. Whole numbers: 3² = 9 and 4² = 16. 11 is between, so √11 is between 3 and 4.\n2. Tenths: 3.3² = 10.89 (under 11) and 3.4² = 11.56 (over). So √11 is between 3.3 and 3.4.\n3. Hundredths: 3.31² = 10.9561 (under) and 3.32² = 11.0224 (over). So √11 is between 3.31 and 3.32.\nSqueezing finds where the number is. It does not prove whether it is a fraction.",
+  "hi": "हल किया हुआ उदाहरण: √11 को घेरिए\n√11 वह धनात्मक संख्या है, जिसका वर्ग 11 है। धनात्मक संख्याओं में बड़ी संख्या का वर्ग भी बड़ा होता है। इसलिए वर्ग मिलाइए।\n1. पूर्ण संख्याएँ: 3² = 9 और 4² = 16। 11 बीच में है, इसलिए √11, 3 और 4 के बीच है।\n2. दशांश: 3.3² = 10.89 (11 से कम) और 3.4² = 11.56 (ज़्यादा)। इसलिए √11, 3.3 और 3.4 के बीच है।\n3. शतांश: 3.31² = 10.9561 (कम) और 3.32² = 11.0224 (ज़्यादा)। इसलिए √11, 3.31 और 3.32 के बीच है।\nघेरने से पता चलता है कि संख्या कहाँ है। वह भिन्न है या नहीं, यह इससे सिद्ध नहीं होता।"
+ },
+ "examples": [
+  {
+   "before": "9-16",
+   "en": "Worked example: the square-corner rule (Baudhāyana–Pythagoras)\nAt a square corner: along² + across² = straight line².\nA. Walk 2 m along and 3 m across. Straight back: 2² + 3² = 4 + 9 = 13, so √13 m. As 3.6² = 12.96 and 3.7² = 13.69, that is a little over 3.6 m.\nB. The straight line is 25 m and one side is 7 m. The other side² = 25² − 7² = 625 − 49 = 576, so it is √576 = 24 m.\nC. For a box, use it twice: along² + across² + up² = (corner to far corner)².",
+   "hi": "हल किया हुआ उदाहरण: समकोण का नियम (बौधायन–पाइथागोरस)\nजहाँ कोना 90° का हो: सीधा² + आड़ा² = तिरछा²।\nA. 2 मीटर सीधे और 3 मीटर आड़े चलिए। तिरछी दूरी: 2² + 3² = 4 + 9 = 13, यानी √13 मीटर। 3.6² = 12.96 और 3.7² = 13.69, इसलिए यह 3.6 मीटर से ज़रा ज़्यादा है।\nB. तिरछी लंबाई 25 मीटर है और एक भुजा 7 मीटर। दूसरी भुजा² = 25² − 7² = 625 − 49 = 576, यानी √576 = 24 मीटर।\nC. डिब्बे में यही नियम दो बार: सीधा² + आड़ा² + ऊँचाई² = (एक कोने से सबसे दूर वाला कोना)²।"
+  },
+  {
+   "before": "9-25",
+   "en": "Worked example: 4 + √3 is irrational\nWe already know that √3 is irrational.\n1. Suppose 4 + √3 is rational: 4 + √3 = p/q, with p and q integers, q not 0.\n2. Then √3 = p/q − 4 = (p − 4q)/q.\n3. p − 4q and q are integers and q is not 0, so √3 would be rational.\n4. But √3 is irrational. Contradiction. So 4 + √3 is irrational.\nThe idea: leave the known root alone on one side.",
+   "hi": "हल किया हुआ उदाहरण: 4 + √3 अपरिमेय है\nहमें पहले से पता है कि √3 अपरिमेय है।\n1. मान लीजिए 4 + √3 परिमेय है: 4 + √3 = p/q, जहाँ p और q पूर्णांक हैं, q शून्य नहीं।\n2. तब √3 = p/q − 4 = (p − 4q)/q।\n3. p − 4q और q पूर्णांक हैं और q शून्य नहीं है, यानी √3 परिमेय होता।\n4. पर √3 अपरिमेय है। अंतर्विरोध। अतः 4 + √3 अपरिमेय है।\nतरीक़ा: जिस वर्गमूल के बारे में पता है, उसे एक तरफ़ अकेला कर दीजिए।"
+  }
+ ],
+ "questions": [
+  {
+   "id": "9-01",
+   "kind": "sum",
+   "q": {
+    "en": "√49 = ?",
+    "hi": "√49 = ?"
+   },
+   "answer": "7",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "7 × 7 = 49."
+    ],
+    "hi": [
+     "7 × 7 = 49।"
+    ]
+   },
+   "mistake": {
+    "answer": "24.5",
+    "en": "Half of 4 is 2 and √4 is 2, so halving seems to fit. But 24.5 × 24.5 is far more than 49.",
+    "hi": "4 का आधा 2 है और √4 भी 2, इसलिए आधा करना सही लगता है। पर 24.5 × 24.5 तो 49 से बहुत ज़्यादा है।"
+   }
+  },
+  {
+   "id": "9-02",
+   "kind": "sum",
+   "q": {
+    "en": "√(25/36) = ?",
+    "hi": "√(25/36) = ?"
+   },
+   "answer": "5/6",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "5/6 × 5/6 = 25/36."
+    ],
+    "hi": [
+     "5/6 × 5/6 = 25/36।"
+    ]
+   }
+  },
+  {
+   "id": "9-03",
+   "kind": "sum",
+   "q": {
+    "en": "√0.81 = ?",
+    "hi": "√0.81 = ?"
+   },
+   "answer": "0.9",
+   "accept": [
+    "9/10"
+   ],
+   "unit": "",
+   "solution": {
+    "en": [
+     "0.81 = 81/100, and 9/10 × 9/10 = 81/100.",
+     "0.9."
+    ],
+    "hi": [
+     "0.81 = 81/100, और 9/10 × 9/10 = 81/100।",
+     "0.9।"
+    ]
+   },
+   "mistake": {
+    "answer": "0.09",
+    "en": "9 × 9 = 81 is the right start. But 0.09 × 0.09 = 0.0081. Tenths times tenths make hundredths, so the side is 0.9.",
+    "hi": "9 × 9 = 81 से शुरुआत सही है। पर 0.09 × 0.09 = 0.0081। दशांश गुणा दशांश शतांश बनता है, इसलिए उत्तर 0.9 है।"
+   }
+  },
+  {
+   "id": "9-04",
+   "kind": "sum",
+   "q": {
+    "en": "√12 lies between which two whole numbers in a row?",
+    "hi": "√12 किन दो लगातार पूर्ण संख्याओं के बीच है?"
+   },
+   "answer": "3, 4",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "3² = 9 and 4² = 16.",
+     "12 is between 9 and 16."
+    ],
+    "hi": [
+     "3² = 9 और 4² = 16।",
+     "12, 9 और 16 के बीच है।"
+    ]
+   }
+  },
+  {
+   "id": "9-05",
+   "kind": "sum",
+   "q": {
+    "en": "Squeeze √7 between two numbers that are one tenth apart (one decimal place each).",
+    "hi": "√7 को ऐसी दो संख्याओं के बीच घेरिए, जिनमें एक दशांश का फ़र्क़ हो (बिंदु के बाद एक स्थान)।"
+   },
+   "answer": "2.6, 2.7",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "2.6² = 6.76, under 7. 2.7² = 7.29, over 7."
+    ],
+    "hi": [
+     "2.6² = 6.76, 7 से कम। 2.7² = 7.29, 7 से ज़्यादा।"
+    ]
+   }
+  },
+  {
+   "id": "9-06",
+   "kind": "sum",
+   "q": {
+    "en": "Now squeeze √7 between two numbers that are one hundredth apart.",
+    "hi": "अब √7 को ऐसी दो संख्याओं के बीच घेरिए, जिनमें एक शतांश का फ़र्क़ हो।"
+   },
+   "answer": "2.64, 2.65",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "2.64² = 6.9696, under 7. 2.65² = 7.0225, over 7."
+    ],
+    "hi": [
+     "2.64² = 6.9696, 7 से कम। 2.65² = 7.0225, 7 से ज़्यादा।"
+    ]
+   }
+  },
+  {
+   "id": "9-07",
+   "kind": "sum",
+   "q": {
+    "en": "Which is greater, √30 or 5.5?",
+    "hi": "कौन बड़ी है, √30 या 5.5?"
+   },
+   "answer": "5.5",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "Compare squares: 30 and 5.5² = 30.25.",
+     "5.5 is greater."
+    ],
+    "hi": [
+     "वर्ग मिलाइए: 30 और 5.5² = 30.25।",
+     "5.5 बड़ी है।"
+    ]
+   },
+   "mistake": {
+    "answer": "√30",
+    "en": "30 is more than 5.5, but √30 is not 30. Compare √30 × √30 with 5.5 × 5.5.",
+    "hi": "30, 5.5 से ज़्यादा है, पर √30, 30 नहीं है। √30 × √30 को 5.5 × 5.5 से मिलाइए।"
+   }
+  },
+  {
+   "id": "9-08",
+   "kind": "sum",
+   "q": {
+    "en": "How many of these are irrational?  √36, √7, 22/7, 0.121212…, √1.44, √3",
+    "hi": "इनमें कितनी संख्याएँ अपरिमेय हैं?  √36, √7, 22/7, 0.121212…, √1.44, √3"
+   },
+   "answer": "2",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "√36 = 6, 22/7 is a fraction, 0.121212… = 12/99, √1.44 = 1.2: all rational.",
+     "√7 and √3 are irrational (the last-digit proof closes for both): 2."
+    ],
+    "hi": [
+     "√36 = 6, 22/7 भिन्न है, 0.121212… = 12/99, √1.44 = 1.2: सब परिमेय।",
+     "√7 और √3 अपरिमेय हैं (आख़िरी अंक वाला प्रमाण दोनों पर चलता है): 2।"
+    ]
+   },
+   "mistake": {
+    "answer": "3",
+    "en": "22/7 is used in place of π, and π is irrational. But 22/7 itself is a fraction, so it is rational.",
+    "hi": "22/7 को π की जगह लेते हैं, और π अपरिमेय है। पर 22/7 ख़ुद एक भिन्न है, इसलिए परिमेय है।"
+   }
+  },
+  {
+   "id": "9-09",
+   "kind": "mixed",
+   "q": {
+    "en": "(√5)² − (−3) = ?",
+    "hi": "(√5)² − (−3) = ?"
+   },
+   "answer": "8",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "√5 × √5 = 5. Taking away −3 adds 3.",
+     "5 + 3 = 8."
+    ],
+    "hi": [
+     "√5 × √5 = 5। −3 हटाया, तो 3 बढ़ा।",
+     "5 + 3 = 8।"
+    ]
+   },
+   "mistake": {
+    "answer": "2",
+    "en": "5 − 3 = 2 is right when you take away 3. Here −3 is taken away.",
+    "hi": "3 घटाना हो, तो 5 − 3 = 2 सही है। यहाँ −3 घट रहा है।"
+   }
+  },
+  {
+   "id": "9-10",
+   "kind": "mixed",
+   "q": {
+    "en": "√(1 9/16) = ?",
+    "hi": "√(1 9/16) = ?"
+   },
+   "answer": "5/4",
+   "accept": [
+    "1 1/4",
+    "1.25"
+   ],
+   "unit": "",
+   "solution": {
+    "en": [
+     "1 9/16 = 25/16.",
+     "5/4 × 5/4 = 25/16, so 5/4."
+    ],
+    "hi": [
+     "1 9/16 = 25/16।",
+     "5/4 × 5/4 = 25/16, इसलिए 5/4।"
+    ]
+   },
+   "mistake": {
+    "answer": "1 3/4",
+    "en": "√1 = 1 and √(9/16) = 3/4 are both right, but a root cannot be taken bit by bit over a sum. Make it one fraction first.",
+    "hi": "√1 = 1 और √(9/16) = 3/4, दोनों सही हैं। पर जोड़ का वर्गमूल टुकड़ों में नहीं निकलता। पहले एक ही भिन्न बनाइए।"
+   }
+  },
+  {
+   "id": "9-11",
+   "kind": "mixed",
+   "q": {
+    "en": "√(5² + 12²) = ?",
+    "hi": "√(5² + 12²) = ?"
+   },
+   "answer": "13",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "25 + 144 = 169.",
+     "13 × 13 = 169, so 13."
+    ],
+    "hi": [
+     "25 + 144 = 169।",
+     "13 × 13 = 169, इसलिए 13।"
+    ]
+   },
+   "mistake": {
+    "answer": "17",
+    "en": "√(5²) is 5 and √(12²) is 12. But here the sum comes first, because the root covers all of it: √169.",
+    "hi": "√(5²) = 5 और √(12²) = 12 सही है। पर यहाँ पहले जोड़ होगा, क्योंकि वर्गमूल पूरे जोड़ का है: √169।"
+   }
+  },
+  {
+   "id": "9-12",
+   "kind": "mixed",
+   "q": {
+    "en": "Write in order, smallest first: 9/4, √5, 2, 2.2",
+    "hi": "छोटी से बड़ी के क्रम में लिखिए: 9/4, √5, 2, 2.2"
+   },
+   "answer": "2, 2.2, √5, 9/4",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "Squares: 81/16 = 5.0625, 5, 4, 4.84.",
+     "2, 2.2, √5, 9/4."
+    ],
+    "hi": [
+     "वर्ग: 81/16 = 5.0625, 5, 4, 4.84।",
+     "2, 2.2, √5, 9/4।"
+    ]
+   }
+  },
+  {
+   "id": "9-13",
+   "kind": "mixed",
+   "q": {
+    "en": "How many integers lie between −√10 and √20?",
+    "hi": "−√10 और √20 के बीच कितने पूर्णांक हैं?"
+   },
+   "answer": "8",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "√10 is between 3 and 4, so −√10 is between −4 and −3. √20 is between 4 and 5.",
+     "−3, −2, −1, 0, 1, 2, 3, 4: eight."
+    ],
+    "hi": [
+     "√10, 3 और 4 के बीच है, इसलिए −√10, −4 और −3 के बीच। √20, 4 और 5 के बीच है।",
+     "−3, −2, −1, 0, 1, 2, 3, 4: आठ।"
+    ]
+   },
+   "mistake": {
+    "answer": "7",
+    "en": "3 below and 4 above make 7. Zero is an integer too, and it lies between.",
+    "hi": "3 नीचे और 4 ऊपर, तो 7। पर शून्य भी पूर्णांक है, और वह भी बीच में है।"
+   }
+  },
+  {
+   "id": "9-14",
+   "kind": "mixed",
+   "q": {
+    "en": "A square's area grows from 100 cm² to 144 cm². By what percent does its side grow?",
+    "hi": "एक वर्ग का क्षेत्रफल 100 वर्ग सेंटीमीटर से 144 वर्ग सेंटीमीटर हो गया। उसकी भुजा कितने प्रतिशत बढ़ी?"
+   },
+   "answer": "20",
+   "accept": [
+    "20%"
+   ],
+   "unit": "%",
+   "solution": {
+    "en": [
+     "Sides: √100 = 10 and √144 = 12.",
+     "2/10 = 20%."
+    ],
+    "hi": [
+     "भुजाएँ: √100 = 10 और √144 = 12।",
+     "2/10 = 20%।"
+    ]
+   },
+   "mistake": {
+    "answer": "44",
+    "en": "The area does grow by 44%. The side is the root of the area, and it goes from 10 to 12.",
+    "hi": "क्षेत्रफल ज़रूर 44% बढ़ा। भुजा तो क्षेत्रफल का वर्गमूल है, और वह 10 से 12 हुई।"
+   }
+  },
+  {
+   "id": "9-15",
+   "kind": "word",
+   "q": {
+    "en": "A square courtyard has area 196 m². How many metres of wire go once round its edge?",
+    "hi": "एक चौकोर आँगन (वर्ग) का क्षेत्रफल 196 वर्ग मीटर है। किनारे-किनारे एक चक्कर तार लगाने में कितने मीटर तार लगेगा?"
+   },
+   "answer": "56",
+   "accept": [],
+   "unit": "m",
+   "solution": {
+    "en": [
+     "Side = √196 = 14 m, because 14 × 14 = 196.",
+     "4 × 14 = 56 m."
+    ],
+    "hi": [
+     "भुजा = √196 = 14 मीटर, क्योंकि 14 × 14 = 196।",
+     "4 × 14 = 56 मीटर।"
+    ]
+   }
+  },
+  {
+   "id": "9-16",
+   "kind": "word",
+   "q": {
+    "en": "A square field has sides of 5 m. Its diagonal lies between which two whole numbers of metres in a row?",
+    "hi": "एक वर्गाकार मैदान की भुजा 5 मीटर है। उसका विकर्ण किन दो लगातार पूर्ण मीटरों के बीच है?"
+   },
+   "answer": "7, 8",
+   "accept": [],
+   "unit": "m",
+   "solution": {
+    "en": [
+     "5² + 5² = 50, so the diagonal is √50.",
+     "7² = 49 and 8² = 64: between 7 and 8 m."
+    ],
+    "hi": [
+     "5² + 5² = 50, इसलिए विकर्ण √50।",
+     "7² = 49 और 8² = 64: 7 और 8 मीटर के बीच।"
+    ]
+   }
+  },
+  {
+   "id": "9-17",
+   "kind": "word",
+   "q": {
+    "en": "A field is 20 m by 21 m, with square corners. Walking straight from one corner to the opposite one, how many metres do you save over walking along two sides?",
+    "hi": "एक आयताकार खेत 20 मीटर × 21 मीटर का है। एक कोने से सामने वाले कोने तक सीधे जाएँ, तो दो किनारों से घूमकर जाने के मुक़ाबले कितने मीटर बचेंगे?"
+   },
+   "answer": "12",
+   "accept": [],
+   "unit": "m",
+   "solution": {
+    "en": [
+     "20² + 21² = 400 + 441 = 841 = 29², so straight across is 29 m.",
+     "Along the sides: 41 m. 41 − 29 = 12 m."
+    ],
+    "hi": [
+     "20² + 21² = 400 + 441 = 841 = 29², इसलिए सीधा रास्ता 29 मीटर।",
+     "किनारों से: 41 मीटर। 41 − 29 = 12 मीटर।"
+    ]
+   }
+  },
+  {
+   "id": "9-18",
+   "kind": "word",
+   "q": {
+    "en": "A 2.5 m ladder leans on an upright wall. Its foot is 0.7 m from the wall on level ground. How high up the wall does it reach?",
+    "hi": "2.5 मीटर की सीढ़ी सीधी खड़ी दीवार से टिकी है। उसका पैर समतल ज़मीन पर दीवार से 0.7 मीटर दूर है। सीढ़ी दीवार पर कितनी ऊँचाई तक पहुँचती है?"
+   },
+   "answer": "2.4",
+   "accept": [],
+   "unit": "m",
+   "solution": {
+    "en": [
+     "2.5² − 0.7² = 6.25 − 0.49 = 5.76.",
+     "2.4² = 5.76, so 2.4 m."
+    ],
+    "hi": [
+     "2.5² − 0.7² = 6.25 − 0.49 = 5.76।",
+     "2.4² = 5.76, इसलिए 2.4 मीटर।"
+    ]
+   }
+  },
+  {
+   "id": "9-19",
+   "kind": "word",
+   "q": {
+    "en": "A store room is 4 m long, 3 m wide and 12 m high. What is the longest straight thin pole that fits, corner to far corner?",
+    "hi": "एक गोदाम 4 मीटर लंबा, 3 मीटर चौड़ा और 12 मीटर ऊँचा है। एक कोने से सबसे दूर वाले कोने तक, सबसे लंबा सीधा पतला बाँस कितने मीटर का आ सकता है?"
+   },
+   "answer": "13",
+   "accept": [],
+   "unit": "m",
+   "solution": {
+    "en": [
+     "4² + 3² + 12² = 16 + 9 + 144 = 169.",
+     "√169 = 13 m."
+    ],
+    "hi": [
+     "4² + 3² + 12² = 16 + 9 + 144 = 169।",
+     "√169 = 13 मीटर।"
+    ]
+   }
+  },
+  {
+   "id": "9-20",
+   "kind": "error",
+   "q": {
+    "en": "√(225 + 64)\nStep 1: √(225 + 64) = √225 + √64.\nStep 2: √225 = 15 and √64 = 8.\nStep 3: 15 + 8 = 23.\nFind the first wrong step. Give its number, then the right answer.",
+    "hi": "√(225 + 64)\nचरण 1: √(225 + 64) = √225 + √64।\nचरण 2: √225 = 15 और √64 = 8।\nचरण 3: 15 + 8 = 23।\nपहला ग़लत चरण ढूँढिए। उसका नंबर लिखिए, फिर सही उत्तर।"
+   },
+   "answer": "1; 17",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "The root is of the whole sum, so add first. (23² = 529, not 289.)",
+     "√289 = 17."
+    ],
+    "hi": [
+     "वर्गमूल पूरे जोड़ का है, इसलिए पहले जोड़िए। (23² = 529, 289 नहीं।)",
+     "√289 = 17।"
+    ]
+   }
+  },
+  {
+   "id": "9-21",
+   "kind": "error",
+   "q": {
+    "en": "Is 0.202002000200002… rational? (Each time there is one more 0 before the next 2.)\nStep 1: Its digits never end.\nStep 2: Only 0 and 2 appear, so one block of digits repeats for ever.\nStep 3: A repeating decimal is a fraction, so it is rational.\nFind the first wrong step. Give its number, then write: rational or irrational.",
+    "hi": "क्या 0.202002000200002… परिमेय है? (हर बार अगले 2 से पहले एक 0 ज़्यादा।)\nचरण 1: इसके अंक ख़त्म नहीं होते।\nचरण 2: इसमें सिर्फ़ 0 और 2 आते हैं, इसलिए अंकों का एक ही समूह बार-बार दोहराता है।\nचरण 3: दोहराने वाला दशमलव भिन्न होता है, इसलिए यह परिमेय है।\nपहला ग़लत चरण ढूँढिए। उसका नंबर लिखिए, फिर लिखिए: परिमेय या अपरिमेय।"
+   },
+   "answer": "2; irrational",
+   "accept": [
+    "2; अपरिमेय"
+   ],
+   "unit": "",
+   "solution": {
+    "en": [
+     "The runs of 0 keep growing, so no block repeats for ever.",
+     "A fraction's decimal ends or repeats. This one does neither, so it is no fraction: irrational."
+    ],
+    "hi": [
+     "0 की क़तार हर बार बढ़ती है, इसलिए कोई समूह हमेशा नहीं दोहराता।",
+     "भिन्न का दशमलव या ख़त्म होता है या दोहराता है। यह दोनों में से कुछ नहीं करता, इसलिए यह भिन्न नहीं है: अपरिमेय।"
+    ]
+   }
+  },
+  {
+   "id": "9-22",
+   "kind": "error",
+   "q": {
+    "en": "\"√25 is irrational.\"\nStep 1: Suppose √25 = p/q in lowest terms.\nStep 2: Then p² = 25q².\nStep 3: 25 divides p², so 25 divides p.\nStep 4: Put p = 25r. Then q² = 25r², so 25 divides q too.\nStep 5: This contradicts lowest terms, so √25 is irrational.\nFind the first wrong step. Give its number, then the true value of √25.",
+    "hi": "\"√25 अपरिमेय है।\"\nचरण 1: मान लीजिए √25 = p/q सरलतम रूप में है।\nचरण 2: तब p² = 25q²।\nचरण 3: 25, p² को बाँटता है, इसलिए 25, p को भी बाँटता है।\nचरण 4: p = 25r रखिए। तब q² = 25r², इसलिए 25, q को भी बाँटता है।\nचरण 5: यह सरलतम रूप का अंतर्विरोध है, इसलिए √25 अपरिमेय है।\nपहला ग़लत चरण ढूँढिए। उसका नंबर लिखिए, फिर √25 का सही मान।"
+   },
+   "answer": "3; 5",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "25 divides 5² = 25, but 25 does not divide 5. So step 3 fails.",
+     "5 × 5 = 25, so √25 = 5 = 5/1: rational."
+    ],
+    "hi": [
+     "25, 5² = 25 को बाँटता है, पर 5 को नहीं। इसलिए चरण 3 टूट जाता है।",
+     "5 × 5 = 25, इसलिए √25 = 5 = 5/1: परिमेय।"
+    ]
+   }
+  },
+  {
+   "id": "9-23",
+   "kind": "challenge",
+   "q": {
+    "en": "Prove that √3 is irrational. Put the steps in order.\nA. So 5 divides both p and q.\nB. Squaring, p² = 3q².\nC. This contradicts lowest terms. So √3 is irrational.\nD. Suppose √3 = p/q in lowest terms, p and q positive integers.\nE. The two sides are equal, so both end in 0 or both end in 5.\nF. The left side of this equation can end only in 0, 1, 4, 5, 6, 9; the right side only in 0, 2, 3, 5, 7, 8.\nG. So p ends in 0 or 5, and q ends in 0 or 5.\nThen close this page and write the whole proof yourself on blank paper.",
+    "hi": "सिद्ध कीजिए कि √3 अपरिमेय है। चरणों को सही क्रम में लगाइए।\nA. इसलिए 5, p और q दोनों को बाँटता है।\nB. वर्ग करने पर p² = 3q²।\nC. यह सरलतम रूप का अंतर्विरोध है। अतः √3 अपरिमेय है।\nD. मान लीजिए √3 = p/q सरलतम रूप में है, p और q धनात्मक पूर्णांक।\nE. दोनों पक्ष बराबर हैं, इसलिए या तो दोनों के अंत में 0 है, या दोनों के अंत में 5।\nF. इस समीकरण के बाएँ पक्ष का आख़िरी अंक सिर्फ़ 0, 1, 4, 5, 6, 9 हो सकता है; दाएँ पक्ष का सिर्फ़ 0, 2, 3, 5, 7, 8।\nG. इसलिए p के अंत में 0 या 5 है, और q के अंत में भी 0 या 5।\nफिर यह पन्ना बंद करके पूरा प्रमाण ख़ुद ख़ाली काग़ज़ पर लिखिए।"
+   },
+   "answer": "D, B, F, E, G, A, C",
+   "accept": [
+    "DBFEGAC"
+   ],
+   "unit": "",
+   "solution": {
+    "en": [
+     "1. Suppose √3 = p/q in lowest terms, p and q positive integers.",
+     "2. Squaring, p² = 3q².",
+     "3. p² ends in 0, 1, 4, 5, 6 or 9; 3q² ends in 0, 2, 3, 5, 7 or 8. They are equal, so both end in 0 or both in 5.",
+     "4. A square ends in 0 or 5 only if the number does, so p ends in 0 or 5. 3q² ends in 0 or 5 only if q ends in 0 or 5.",
+     "5. So 5 divides both p and q. This contradicts line 1. So √3 is irrational."
+    ],
+    "hi": [
+     "1. मान लीजिए √3 = p/q सरलतम रूप में है, p और q धनात्मक पूर्णांक।",
+     "2. वर्ग करने पर p² = 3q²।",
+     "3. p² का आख़िरी अंक 0, 1, 4, 5, 6 या 9 है; 3q² का 0, 2, 3, 5, 7 या 8। दोनों बराबर हैं, इसलिए दोनों के अंत में 0 है, या दोनों के अंत में 5।",
+     "4. वर्ग के अंत में 0 या 5 तभी आता है जब संख्या के अंत में 0 या 5 हो, इसलिए p के अंत में 0 या 5 है। 3q² के अंत में 0 या 5 तभी आता है जब q के अंत में 0 या 5 हो।",
+     "5. इसलिए 5, p और q दोनों को बाँटता है। यह पंक्ति 1 का अंतर्विरोध है। अतः √3 अपरिमेय है।"
+    ]
+   }
+  },
+  {
+   "id": "9-24",
+   "kind": "challenge",
+   "q": {
+    "en": "Prove that √5 is irrational. Here the last digits do not settle it at once: go one step further. Put the steps in order.\nA. Then 25r² = 5q², so q² = 5r².\nB. So 5 divides both p and q. This contradicts lowest terms, so √5 is irrational.\nC. Suppose √5 = p/q in lowest terms, p and q positive integers.\nD. The right side is 5 times an integer, so p² ends in 0 or 5. Then p ends in 0 or 5, so p = 5r.\nE. In the same way, q² now ends in 0 or 5, so q ends in 0 or 5.\nF. Squaring, p² = 5q².\nThen close this page and write the whole proof yourself on blank paper.",
+    "hi": "सिद्ध कीजिए कि √5 अपरिमेय है। यहाँ सिर्फ़ आख़िरी अंक देखने से बात तय नहीं होती: एक क़दम और चलिए। चरणों को सही क्रम में लगाइए।\nA. तब 25r² = 5q², यानी q² = 5r²।\nB. इसलिए 5, p और q दोनों को बाँटता है। यह सरलतम रूप का अंतर्विरोध है, अतः √5 अपरिमेय है।\nC. मान लीजिए √5 = p/q सरलतम रूप में है, p और q धनात्मक पूर्णांक।\nD. दायाँ पक्ष किसी पूर्णांक का 5 गुना है, इसलिए p² के अंत में 0 या 5 है। तब p के अंत में भी 0 या 5 है, इसलिए p = 5r।\nE. इसी तरह अब q² के अंत में 0 या 5 है, इसलिए q के अंत में भी 0 या 5।\nF. वर्ग करने पर p² = 5q²।\nफिर यह पन्ना बंद करके पूरा प्रमाण ख़ुद ख़ाली काग़ज़ पर लिखिए।"
+   },
+   "answer": "C, F, D, A, E, B",
+   "accept": [
+    "CFDAEB"
+   ],
+   "unit": "",
+   "solution": {
+    "en": [
+     "1. Suppose √5 = p/q in lowest terms, p and q positive integers.",
+     "2. Squaring, p² = 5q².",
+     "3. 5q² ends in 0 or 5, so p² does, and so p does. Then 5 divides p: p = 5r.",
+     "4. 25r² = 5q², so q² = 5r². By the same reasoning, 5 divides q.",
+     "5. So 5 divides both p and q. This contradicts line 1. So √5 is irrational."
+    ],
+    "hi": [
+     "1. मान लीजिए √5 = p/q सरलतम रूप में है, p और q धनात्मक पूर्णांक।",
+     "2. वर्ग करने पर p² = 5q²।",
+     "3. 5q² के अंत में 0 या 5 है, इसलिए p² के अंत में भी, और इसलिए p के अंत में भी। तब 5, p को बाँटता है: p = 5r।",
+     "4. 25r² = 5q², यानी q² = 5r²। उसी तर्क से 5, q को भी बाँटता है।",
+     "5. इसलिए 5, p और q दोनों को बाँटता है। यह पंक्ति 1 का अंतर्विरोध है। अतः √5 अपरिमेय है।"
+    ]
+   }
+  },
+  {
+   "id": "9-25",
+   "kind": "challenge",
+   "q": {
+    "en": "Write it yourself: prove that 3 + 2√5 is irrational. You may use the fact that √5 is irrational. Then compare with the model answer.",
+    "hi": "ख़ुद लिखिए: सिद्ध कीजिए कि 3 + 2√5 अपरिमेय है। √5 अपरिमेय है, यह बात आप मानकर चल सकते हैं। फिर नमूना उत्तर से मिलाइए।"
+   },
+   "answer": "proof",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "1. Suppose 3 + 2√5 = p/q, with p and q integers, q not 0.",
+     "2. Then 2√5 = p/q − 3 = (p − 3q)/q, so √5 = (p − 3q)/(2q).",
+     "3. p − 3q and 2q are integers and 2q is not 0, so √5 would be rational.",
+     "4. But √5 is irrational. Contradiction. So 3 + 2√5 is irrational."
+    ],
+    "hi": [
+     "1. मान लीजिए 3 + 2√5 = p/q, जहाँ p और q पूर्णांक हैं, q शून्य नहीं।",
+     "2. तब 2√5 = p/q − 3 = (p − 3q)/q, इसलिए √5 = (p − 3q)/(2q)।",
+     "3. p − 3q और 2q पूर्णांक हैं और 2q शून्य नहीं है, यानी √5 परिमेय होता।",
+     "4. पर √5 अपरिमेय है। अंतर्विरोध। अतः 3 + 2√5 अपरिमेय है।"
+    ]
+   }
+  }
+ ]
+}

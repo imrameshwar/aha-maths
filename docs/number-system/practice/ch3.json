@@ -1,0 +1,594 @@
+{
+ "chapter": 3,
+ "title": {
+  "en": "Fractions: what they are, and comparing them",
+  "hi": "भिन्न: क्या है, और तुलना"
+ },
+ "example": {
+  "en": "Worked example: mixed and improper forms\n17/5 as a mixed number:\n1. 5 fifths make 1 whole.\n2. 17 ÷ 5: 5 goes 3 times (15) and 2 are left over.\n3. So 17/5 = 3 wholes and 2 fifths = 3 2/5.\nBack again, 3 2/5 as an improper fraction:\n4. 3 wholes = 3 × 5 = 15 fifths. 15 + 2 = 17 fifths: 17/5.",
+  "hi": "हल किया हुआ उदाहरण: मिश्रित और विषम भिन्न\n17/5 को मिश्रित भिन्न में:\n1. 5 पाँचवें हिस्सों से 1 पूरा बनता है।\n2. 17 ÷ 5: 5 तीन बार गया (15), और 2 बचे।\n3. इसलिए 17/5 = 3 पूरे और 2 पाँचवें हिस्से = 3 2/5।\nवापस, 3 2/5 को विषम भिन्न में:\n4. 3 पूरे = 3 × 5 = 15 पाँचवें हिस्से। 15 + 2 = 17: यानी 17/5।"
+ },
+ "examples": [
+  {
+   "before": "3-05",
+   "en": "Worked example: comparing. Put 5/6, 3/7, 5/8 in order, smallest first.\n1. Try 1/2 first. Half of 7 is 3½, so 3/7 is less than 1/2. Half of 8 is 4 and half of 6 is 3, so 5/8 and 5/6 are more than 1/2. So 3/7 is the smallest.\n2. 5/8 and 5/6 have the same top: the same number of pieces. Eighths are smaller pieces than sixths, so 5/8 < 5/6.\n3. Order: 3/7, 5/8, 5/6.\nIf the bottoms are the same, the pieces are equal: just count them.",
+   "hi": "हल किया हुआ उदाहरण: तुलना। 5/6, 3/7, 5/8 को छोटी से बड़ी के क्रम में रखिए।\n1. पहले 1/2 से मिलाइए। 7 का आधा 3½ है, इसलिए 3/7 आधे से कम है। 8 का आधा 4 और 6 का आधा 3 है, इसलिए 5/8 और 5/6 आधे से ज़्यादा हैं। सबसे छोटी 3/7।\n2. 5/8 और 5/6 का अंश एक ही है: टुकड़े गिनती में बराबर। आठवाँ हिस्सा छठे से छोटा होता है, इसलिए 5/8 < 5/6।\n3. क्रम: 3/7, 5/8, 5/6।\nहर बराबर हों, तो टुकड़े एक नाप के हैं: बस गिन लीजिए।"
+  }
+ ],
+ "questions": [
+  {
+   "id": "3-01",
+   "kind": "sum",
+   "q": {
+    "en": "Write 5 ÷ 8 as a fraction.",
+    "hi": "5 ÷ 8 को भिन्न में लिखिए।"
+   },
+   "answer": "5/8",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "5 things shared by 8: each gets 1/8 of every thing, 5 times.",
+     "5/8."
+    ],
+    "hi": [
+     "5 चीज़ें 8 में बँटीं: हर चीज़ का 1/8 मिला, ऐसा 5 बार।",
+     "5/8।"
+    ]
+   },
+   "mistake": {
+    "answer": "8/5",
+    "en": "Putting the bigger number first is safe in adding. In dividing, the number being shared goes on top.",
+    "hi": "बड़ी संख्या पहले रखना जोड़ में ठीक है। भाग में जो बँट रहा है, वह ऊपर आता है।"
+   }
+  },
+  {
+   "id": "3-02",
+   "kind": "sum",
+   "q": {
+    "en": "How many steps of 1/6 go from 0 to 2?",
+    "hi": "0 से 2 तक 1/6 के कितने क़दम लगेंगे?"
+   },
+   "answer": "12",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "6 steps of 1/6 make 1.",
+     "2 × 6 = 12."
+    ],
+    "hi": [
+     "1/6 के 6 क़दम से 1 बनता है।",
+     "2 × 6 = 12।"
+    ]
+   },
+   "mistake": {
+    "answer": "6",
+    "en": "6 steps are right for reaching 1. The walk goes on to 2.",
+    "hi": "1 तक पहुँचने के लिए 6 क़दम सही हैं। यहाँ 2 तक जाना है।"
+   }
+  },
+  {
+   "id": "3-03",
+   "kind": "sum",
+   "q": {
+    "en": "Write 23/6 as a mixed number.",
+    "hi": "23/6 को मिश्रित भिन्न में लिखिए।"
+   },
+   "answer": "3 5/6",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "23 ÷ 6: 6 goes 3 times (18), 5 left over.",
+     "3 5/6."
+    ],
+    "hi": [
+     "23 ÷ 6: 6 तीन बार गया (18), 5 बचे।",
+     "3 5/6।"
+    ]
+   },
+   "mistake": {
+    "answer": "5 3/6",
+    "en": "3 and 5 are the right numbers in the wrong places. The 3 counts wholes; the 5 counts the sixths left over.",
+    "hi": "3 और 5 सही मिले, पर जगह बदल गई। 3 पूरे गिनता है, 5 बचे हुए छठे हिस्से।"
+   }
+  },
+  {
+   "id": "3-04",
+   "kind": "sum",
+   "q": {
+    "en": "Write 4 3/7 as an improper fraction.",
+    "hi": "4 3/7 को विषम भिन्न में लिखिए।"
+   },
+   "answer": "31/7",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "4 wholes = 4 × 7 = 28 sevenths.",
+     "28 + 3 = 31: 31/7."
+    ],
+    "hi": [
+     "4 पूरे = 4 × 7 = 28 सातवें हिस्से।",
+     "28 + 3 = 31: 31/7।"
+    ]
+   },
+   "mistake": {
+    "answer": "7/7",
+    "en": "Adding 4 and 3 is right when both count the same thing. Here 4 counts wholes and 3 counts sevenths.",
+    "hi": "4 और 3 तब जुड़ते हैं जब दोनों एक ही चीज़ गिनें। यहाँ 4 पूरे गिनता है, 3 सातवें हिस्से।"
+   }
+  },
+  {
+   "id": "3-05",
+   "kind": "sum",
+   "q": {
+    "en": "Which is greater, 5/9 or 7/9?",
+    "hi": "कौन बड़ी है, 5/9 या 7/9?"
+   },
+   "answer": "7/9",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "Both are ninths, so the pieces are equal. 7 pieces beat 5."
+    ],
+    "hi": [
+     "दोनों नौवें हिस्से हैं, टुकड़े एक नाप के। 7 टुकड़े 5 से ज़्यादा।"
+    ]
+   }
+  },
+  {
+   "id": "3-06",
+   "kind": "sum",
+   "q": {
+    "en": "Which is greater, 4/11 or 4/7?",
+    "hi": "कौन बड़ी है, 4/11 या 4/7?"
+   },
+   "answer": "4/7",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "Four pieces each time. Sevenths are bigger pieces than elevenths."
+    ],
+    "hi": [
+     "दोनों बार 4 टुकड़े। सातवाँ हिस्सा ग्यारहवें से बड़ा होता है।"
+    ]
+   },
+   "mistake": {
+    "answer": "4/11",
+    "en": "11 is more than 7 when you count things. At the bottom it counts cuts: more cuts, smaller pieces.",
+    "hi": "चीज़ें गिनें, तो 11, 7 से ज़्यादा है। हर में वह टुकड़ों की गिनती है: जितने ज़्यादा टुकड़े, उतना छोटा हर टुकड़ा।"
+   }
+  },
+  {
+   "id": "3-07",
+   "kind": "sum",
+   "q": {
+    "en": "Which is greater, 5/11 or 4/7?",
+    "hi": "कौन बड़ी है, 5/11 या 4/7?"
+   },
+   "answer": "4/7",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "Half of 11 is 5½, so 5/11 is less than 1/2.",
+     "Half of 7 is 3½, so 4/7 is more than 1/2. 4/7 is greater."
+    ],
+    "hi": [
+     "11 का आधा 5½ है, इसलिए 5/11 आधे से कम।",
+     "7 का आधा 3½ है, इसलिए 4/7 आधे से ज़्यादा। बड़ी 4/7।"
+    ]
+   },
+   "mistake": {
+    "answer": "5/11",
+    "en": "5 pieces beat 4 when the pieces are equal. Elevenths are smaller than sevenths, so check both against 1/2.",
+    "hi": "टुकड़े बराबर हों, तो 5, 4 से ज़्यादा है। ग्यारहवाँ हिस्सा सातवें से छोटा है, इसलिए दोनों को 1/2 से मिलाइए।"
+   }
+  },
+  {
+   "id": "3-08",
+   "kind": "sum",
+   "q": {
+    "en": "Write in order, smallest first: 7/8, 3/8, 7/12, 3/10",
+    "hi": "छोटी से बड़ी के क्रम में लिखिए: 7/8, 3/8, 7/12, 3/10"
+   },
+   "answer": "3/10, 3/8, 7/12, 7/8",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "3/8 and 3/10 are less than 1/2; 7/12 and 7/8 are more.",
+     "Same top 3: tenths are smaller than eighths, so 3/10 < 3/8. Same top 7: 7/12 < 7/8."
+    ],
+    "hi": [
+     "3/8 और 3/10 आधे से कम हैं; 7/12 और 7/8 ज़्यादा।",
+     "अंश 3 वाली: दसवाँ हिस्सा आठवें से छोटा, इसलिए 3/10 < 3/8। अंश 7 वाली: 7/12 < 7/8।"
+    ]
+   }
+  },
+  {
+   "id": "3-09",
+   "kind": "mixed",
+   "q": {
+    "en": "How many steps of 1/10 go from 0 to 30?",
+    "hi": "0 से 30 तक 1/10 के कितने क़दम लगेंगे?"
+   },
+   "answer": "300",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "10 steps make 1, so each ten needs 100 steps.",
+     "30 × 10 = 300."
+    ],
+    "hi": [
+     "10 क़दम से 1 बनता है, यानी हर दहाई के लिए 100 क़दम।",
+     "30 × 10 = 300।"
+    ]
+   },
+   "mistake": {
+    "answer": "3",
+    "en": "30 ÷ 10 = 3 counts steps of 10. A step of 1/10 is much shorter, so many more are needed.",
+    "hi": "30 ÷ 10 = 3 से 10-10 के क़दम गिने गए। 1/10 का क़दम बहुत छोटा है, इसलिए कहीं ज़्यादा लगेंगे।"
+   }
+  },
+  {
+   "id": "3-10",
+   "kind": "mixed",
+   "q": {
+    "en": "Top = 302 − 297. Bottom = 100 − 88. Write the fraction.",
+    "hi": "अंश = 302 − 297। हर = 100 − 88। भिन्न लिखिए।"
+   },
+   "answer": "5/12",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "302 − 297 = 5 and 100 − 88 = 12.",
+     "5/12."
+    ],
+    "hi": [
+     "302 − 297 = 5 और 100 − 88 = 12।",
+     "5/12।"
+    ]
+   }
+  },
+  {
+   "id": "3-11",
+   "kind": "mixed",
+   "q": {
+    "en": "Top = −3 + 8. Bottom = 6 − (−3). Write the fraction.",
+    "hi": "अंश = −3 + 8। हर = 6 − (−3)। भिन्न लिखिए।"
+   },
+   "answer": "5/9",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "−3 + 8 = 5. Taking away −3 adds 3: 6 + 3 = 9.",
+     "5/9."
+    ],
+    "hi": [
+     "−3 + 8 = 5। −3 हटाया, तो 3 बढ़ा: 6 + 3 = 9।",
+     "5/9।"
+    ]
+   },
+   "mistake": {
+    "answer": "5/3",
+    "en": "6 − 3 is 3. But the bottom takes away −3, not 3, so it goes up.",
+    "hi": "6 − 3 तो 3 है। पर हर में 3 नहीं, −3 हट रहा है, इसलिए संख्या बढ़ेगी।"
+   }
+  },
+  {
+   "id": "3-12",
+   "kind": "mixed",
+   "q": {
+    "en": "7 = ?/12",
+    "hi": "7 = ?/12"
+   },
+   "answer": "84",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "1 whole = 12 twelfths.",
+     "7 × 12 = 84."
+    ],
+    "hi": [
+     "1 पूरा = 12 बारहवें हिस्से।",
+     "7 × 12 = 84।"
+    ]
+   },
+   "mistake": {
+    "answer": "7",
+    "en": "7/12 has 7 pieces, less than one whole. 7 wholes need 12 pieces each.",
+    "hi": "7/12 में 7 टुकड़े हैं, एक पूरे से भी कम। 7 पूरों में हर एक के 12 टुकड़े लगेंगे।"
+   }
+  },
+  {
+   "id": "3-13",
+   "kind": "mixed",
+   "q": {
+    "en": "Write 1003/10 as a mixed number.",
+    "hi": "1003/10 को मिश्रित भिन्न में लिखिए।"
+   },
+   "answer": "100 3/10",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "1003 has 100 tens and 3 ones left over.",
+     "100 3/10."
+    ],
+    "hi": [
+     "1003 में 100 दहाई हैं, और 3 बचे।",
+     "100 3/10।"
+    ]
+   },
+   "mistake": {
+    "answer": "10 3/10",
+    "en": "The leftover 3 is right. But 1003 holds 100 tens: 10 tens make only 100.",
+    "hi": "बचा हुआ 3 सही है। पर 1003 में 100 दहाई हैं: 10 दहाई से तो 100 ही बनते हैं।"
+   }
+  },
+  {
+   "id": "3-14",
+   "kind": "mixed",
+   "q": {
+    "en": "How many whole numbers lie between 7/2 and 29/3?",
+    "hi": "7/2 और 29/3 के बीच कितनी पूर्ण संख्याएँ हैं?"
+   },
+   "answer": "6",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "7/2 = 3 1/2 and 29/3 = 9 2/3.",
+     "4, 5, 6, 7, 8, 9: six numbers."
+    ],
+    "hi": [
+     "7/2 = 3 1/2 और 29/3 = 9 2/3।",
+     "4, 5, 6, 7, 8, 9: छह संख्याएँ।"
+    ]
+   },
+   "mistake": {
+    "answer": "5",
+    "en": "9 − 4 = 5 counts the gaps from 4 to 9. The numbers themselves are one more: count both ends.",
+    "hi": "9 − 4 = 5 से 4 और 9 के बीच की दूरी मिली। संख्याएँ एक ज़्यादा हैं: दोनों सिरे भी गिनिए।"
+   }
+  },
+  {
+   "id": "3-15",
+   "kind": "word",
+   "q": {
+    "en": "7 m of cloth is cut into 9 equal pieces. How many metres is each piece?",
+    "hi": "7 मीटर कपड़े के 9 बराबर टुकड़े किए गए। हर टुकड़ा कितने मीटर का है?"
+   },
+   "answer": "7/9",
+   "accept": [],
+   "unit": "m",
+   "solution": {
+    "en": [
+     "7 ÷ 9 = 7/9 m."
+    ],
+    "hi": [
+     "7 ÷ 9 = 7/9 मीटर।"
+    ]
+   }
+  },
+  {
+   "id": "3-16",
+   "kind": "word",
+   "q": {
+    "en": "Rotis of one size are each cut into 6 equal pieces. A family eats 17 pieces. How many rotis is that? Write a mixed number.",
+    "hi": "एक नाप की रोटियों में हर रोटी के 6 बराबर टुकड़े किए गए। घर में 17 टुकड़े खाए गए। यह कितनी रोटियाँ हुईं? मिश्रित भिन्न में लिखिए।"
+   },
+   "answer": "2 5/6",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "17/6: 6 goes 2 times (12), 5 left over.",
+     "2 5/6 rotis."
+    ],
+    "hi": [
+     "17/6: 6 दो बार गया (12), 5 बचे।",
+     "2 5/6 रोटियाँ।"
+    ]
+   }
+  },
+  {
+   "id": "3-17",
+   "kind": "word",
+   "q": {
+    "en": "Two water drums are the same size. One is 5/12 full, the other 4/7 full. What part of the fuller drum is full?",
+    "hi": "पानी के दो ड्रम एक ही नाप के हैं। एक का 5/12 भरा है, दूसरे का 4/7। जिसमें ज़्यादा पानी है, उसका कितना हिस्सा भरा है?"
+   },
+   "answer": "4/7",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "Half of 12 is 6, so 5/12 is less than half. Half of 7 is 3½, so 4/7 is more than half.",
+     "The second drum: 4/7."
+    ],
+    "hi": [
+     "12 का आधा 6 है, इसलिए 5/12 आधे से कम। 7 का आधा 3½ है, इसलिए 4/7 आधे से ज़्यादा।",
+     "दूसरा ड्रम: 4/7।"
+    ]
+   }
+  },
+  {
+   "id": "3-18",
+   "kind": "word",
+   "q": {
+    "en": "A mug holds 1/4 litre. How many mugs of water fill a bucket of 5 3/4 litres?",
+    "hi": "एक मग में 1/4 लीटर पानी आता है। 5 3/4 लीटर की बाल्टी कितने मग से भरेगी?"
+   },
+   "answer": "23",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "5 wholes = 20 quarters, and 3 more quarters.",
+     "20 + 3 = 23 mugs."
+    ],
+    "hi": [
+     "5 पूरे = 20 चौथाई, और 3 चौथाई और।",
+     "20 + 3 = 23 मग।"
+    ]
+   }
+  },
+  {
+   "id": "3-19",
+   "kind": "word",
+   "q": {
+    "en": "A shop has sold 2/5 of its rice sacks. That is 14 sacks. How many sacks were there at first?",
+    "hi": "एक दुकान ने चावल की अपनी बोरियों का 2/5 बेच दिया। ये 14 बोरियाँ थीं। शुरू में कितनी बोरियाँ थीं?"
+   },
+   "answer": "35",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "2 fifths are 14 sacks, so 1 fifth is 7.",
+     "5 fifths: 5 × 7 = 35."
+    ],
+    "hi": [
+     "2 पाँचवें हिस्से 14 बोरियाँ हैं, तो 1 हिस्सा 7।",
+     "5 हिस्से: 5 × 7 = 35।"
+    ]
+   }
+  },
+  {
+   "id": "3-20",
+   "kind": "error",
+   "q": {
+    "en": "Write 3 4/5 as an improper fraction.\nStep 1: 1 whole = 5 fifths.\nStep 2: 3 wholes = 3 + 5 = 8 fifths.\nStep 3: 8 + 4 = 12, so 12/5.\nFind the first wrong step. Give its number, then the right answer.",
+    "hi": "3 4/5 को विषम भिन्न में लिखिए।\nचरण 1: 1 पूरा = 5 पाँचवें हिस्से।\nचरण 2: 3 पूरे = 3 + 5 = 8 पाँचवें हिस्से।\nचरण 3: 8 + 4 = 12, इसलिए 12/5।\nपहला ग़लत चरण ढूँढिए। उसका नंबर लिखिए, फिर सही उत्तर।"
+   },
+   "answer": "2; 19/5",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "3 wholes, each of 5 fifths, make 3 × 5 = 15 fifths.",
+     "15 + 4 = 19: 19/5."
+    ],
+    "hi": [
+     "3 पूरे, हर एक में 5 हिस्से: 3 × 5 = 15।",
+     "15 + 4 = 19: 19/5।"
+    ]
+   }
+  },
+  {
+   "id": "3-21",
+   "kind": "error",
+   "q": {
+    "en": "Which is greater, 5/12 or 3/5?\nStep 1: Half of 12 is 6, so 5/12 is less than 1/2.\nStep 2: Half of 5 is 2½, so 3/5 is less than 1/2.\nStep 3: Both are less than 1/2, and 5 is more than 3, so 5/12 is greater.\nFind the first wrong step. Give its number, then the right answer.",
+    "hi": "कौन बड़ी है, 5/12 या 3/5?\nचरण 1: 12 का आधा 6 है, इसलिए 5/12, 1/2 से कम।\nचरण 2: 5 का आधा 2½ है, इसलिए 3/5, 1/2 से कम।\nचरण 3: दोनों 1/2 से कम हैं, और 5, 3 से ज़्यादा है, इसलिए 5/12 बड़ी।\nपहला ग़लत चरण ढूँढिए। उसका नंबर लिखिए, फिर सही उत्तर।"
+   },
+   "answer": "2; 3/5",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "3 is more than 2½, so 3/5 is more than 1/2.",
+     "5/12 is less than 1/2, so 3/5 is greater."
+    ],
+    "hi": [
+     "3, 2½ से ज़्यादा है, इसलिए 3/5, 1/2 से ज़्यादा है।",
+     "5/12, 1/2 से कम है, इसलिए बड़ी 3/5 है।"
+    ]
+   }
+  },
+  {
+   "id": "3-22",
+   "kind": "error",
+   "q": {
+    "en": "Write 2/9, 2/5, 2/7 in order, smallest first.\nStep 1: The tops are equal, so compare the size of the pieces.\nStep 2: Ninths are the smallest pieces and fifths the largest.\nStep 3: So the order is 2/5, 2/7, 2/9.\nFind the first wrong step. Give its number, then the right answer.",
+    "hi": "2/9, 2/5, 2/7 को छोटी से बड़ी के क्रम में लिखिए।\nचरण 1: अंश बराबर हैं, इसलिए टुकड़ों का नाप देखिए।\nचरण 2: नौवाँ हिस्सा सबसे छोटा है, पाँचवाँ सबसे बड़ा।\nचरण 3: इसलिए क्रम है 2/5, 2/7, 2/9।\nपहला ग़लत चरण ढूँढिए। उसका नंबर लिखिए, फिर सही उत्तर।"
+   },
+   "answer": "3; 2/9, 2/7, 2/5",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "Steps 1 and 2 are right. Step 3 then lists them from largest to smallest.",
+     "Smallest first: 2/9, 2/7, 2/5."
+    ],
+    "hi": [
+     "चरण 1 और 2 सही हैं। चरण 3 में क्रम बड़ी से छोटी का लिख दिया।",
+     "छोटी से बड़ी: 2/9, 2/7, 2/5।"
+    ]
+   }
+  },
+  {
+   "id": "3-23",
+   "kind": "challenge",
+   "q": {
+    "en": "Which is the greatest: 7/8, 11/12 or 9/10?",
+    "hi": "सबसे बड़ी कौन-सी है: 7/8, 11/12 या 9/10?"
+   },
+   "answer": "11/12",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "Look at what each needs to reach 1: 1/8, 1/12, 1/10.",
+     "1/12 is the smallest gap, so 11/12 is nearest to 1 and the greatest."
+    ],
+    "hi": [
+     "देखिए, 1 तक पहुँचने में कितना कम है: 1/8, 1/12, 1/10।",
+     "सबसे छोटी कमी 1/12 की है, इसलिए 11/12, 1 के सबसे पास है और सबसे बड़ी है।"
+    ]
+   }
+  },
+  {
+   "id": "3-24",
+   "kind": "challenge",
+   "q": {
+    "en": "On a number line only 0 and 4/5 are marked. They are 28 cm apart. How far from 0 is 1?",
+    "hi": "एक संख्या रेखा पर सिर्फ़ 0 और 4/5 के निशान हैं। दोनों के बीच 28 सेंटीमीटर हैं। 0 से 1 कितनी दूर होगा?"
+   },
+   "answer": "35",
+   "accept": [],
+   "unit": "cm",
+   "solution": {
+    "en": [
+     "28 cm holds 4 fifths, so each fifth is 7 cm.",
+     "1 is 5 fifths: 5 × 7 = 35 cm."
+    ],
+    "hi": [
+     "28 सेंटीमीटर में 4 पाँचवें हिस्से हैं, तो एक हिस्सा 7 सेंटीमीटर का।",
+     "1 यानी 5 हिस्से: 5 × 7 = 35 सेंटीमीटर।"
+    ]
+   }
+  },
+  {
+   "id": "3-25",
+   "kind": "challenge",
+   "q": {
+    "en": "How many fractions ?/15, with a whole number on top, are greater than 1 and less than 2 1/3?",
+    "hi": "?/15 वाली कितनी भिन्नें, जिनका अंश पूर्ण संख्या हो, 1 से बड़ी और 2 1/3 से छोटी हैं?"
+   },
+   "answer": "19",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "1 = 15/15. One third of 15 pieces is 5 pieces, so 2 1/3 = 35/15.",
+     "The top can be 16 to 34: 34 − 16 + 1 = 19."
+    ],
+    "hi": [
+     "1 = 15/15। 15 टुकड़ों का तिहाई 5 टुकड़े, इसलिए 2 1/3 = 35/15।",
+     "अंश 16 से 34 तक: 34 − 16 + 1 = 19।"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,632 @@
+{
+ "chapter": 1,
+ "title": {
+  "en": "Whole numbers and place value",
+  "hi": "पूर्ण संख्याएँ और स्थानीय मान"
+ },
+ "example": {
+  "en": "Worked example: 6,003 − 458\n1. Write it in expanded form: 6,003 = 6 thousands + 0 hundreds + 0 tens + 3 ones.\n2. 3 ones are fewer than 8, and there are no tens and no hundreds to open. So open 1 thousand into 10 hundreds, 1 of those into 10 tens, and 1 of those into 10 ones.\n3. Now 6,003 = 5 thousands + 9 hundreds + 9 tens + 13 ones.\n4. Subtract place by place: 13 − 8 = 5, 9 − 5 = 4, 9 − 4 = 5, 5 − 0 = 5.\n5. Answer: 5,545. Check by adding: 5,545 + 458 = 6,003.",
+  "hi": "हल किया हुआ उदाहरण: 6,003 − 458\n1. विस्तारित रूप में लिखिए: 6,003 = 6 हज़ार + 0 सैकड़ा + 0 दहाई + 3 इकाई।\n2. 3 इकाई, 8 से कम हैं, और खोलने के लिए न दहाई है, न सैकड़ा। इसलिए 1 हज़ार खोलकर 10 सैकड़े, उनमें से 1 खोलकर 10 दहाई, और उनमें से 1 खोलकर 10 इकाई बनाइए।\n3. अब 6,003 = 5 हज़ार + 9 सैकड़ा + 9 दहाई + 13 इकाई।\n4. हर स्थान पर घटाइए: 13 − 8 = 5, 9 − 5 = 4, 9 − 4 = 5, 5 − 0 = 5।\n5. उत्तर: 5,545। जोड़कर जाँचिए: 5,545 + 458 = 6,003।"
+ },
+ "examples": [
+  {
+   "before": "1-07",
+   "en": "Worked example: bigger places\nEach place is still ten times the one on its right: 10 thousands make one ten thousand, and 10 ten thousands make one lakh (1,00,000, also written 100,000).\n4,07,020 = 4 lakh + 0 ten thousands + 7 thousands + 0 hundreds + 2 tens + 0 ones = 4,00,000 + 7,000 + 20.",
+   "hi": "हल किया हुआ उदाहरण: बड़े स्थान\nहर स्थान अब भी अपने दाएँ वाले का दस गुना है: 10 हज़ार से एक दस हज़ार, और 10 दस हज़ार से एक लाख (1,00,000)।\n4,07,020 = 4 लाख + 0 दस हज़ार + 7 हज़ार + 0 सैकड़ा + 2 दहाई + 0 इकाई = 4,00,000 + 7,000 + 20।"
+  }
+ ],
+ "questions": [
+  {
+   "id": "1-01",
+   "kind": "sum",
+   "q": {
+    "en": "Write the number: 7 hundreds and 5 ones.",
+    "hi": "संख्या लिखिए: 7 सैकड़े और 5 इकाई।"
+   },
+   "answer": "705",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "7 hundreds, 0 tens, 5 ones.",
+     "The empty tens place needs a 0: 705."
+    ],
+    "hi": [
+     "7 सैकड़े, 0 दहाई, 5 इकाई।",
+     "दहाई का स्थान ख़ाली है, वहाँ 0 लिखिए: 705।"
+    ]
+   },
+   "mistake": {
+    "answer": "75",
+    "en": "Writing down only what you hear works when no place is empty: 7 tens and 5 ones is 75. Here the tens are empty, and without a 0 the 7 slides into the tens place.",
+    "hi": "जो सुना, वही लिखना तब चलता है जब कोई स्थान ख़ाली न हो: 7 दहाई और 5 इकाई यानी 75। यहाँ दहाई ख़ाली है। 0 न लिखें, तो 7 खिसककर दहाई में आ जाता है।"
+   }
+  },
+  {
+   "id": "1-02",
+   "kind": "sum",
+   "q": {
+    "en": "46 + 38 = ?",
+    "hi": "46 + 38 = ?"
+   },
+   "answer": "84",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "Ones: 6 + 8 = 14. Write 4 and carry 1 ten.",
+     "Tens: 4 + 3 + 1 = 8. Answer: 84."
+    ],
+    "hi": [
+     "इकाई: 6 + 8 = 14। 4 लिखिए, 1 दहाई हासिल।",
+     "दहाई: 4 + 3 + 1 = 8। उत्तर: 84।"
+    ]
+   },
+   "mistake": {
+    "answer": "714",
+    "en": "Writing each column's total works when it is 9 or less. Here the ones make 14, and one place holds only one digit. Pack 10 ones into 1 ten.",
+    "hi": "हर स्थान का जोड़ सीधे लिखना तब चलता है जब वह 9 या उससे कम हो। यहाँ इकाई का जोड़ 14 है, और एक स्थान पर एक ही अंक आता है। 10 इकाई की 1 दहाई बनाइए।"
+   }
+  },
+  {
+   "id": "1-03",
+   "kind": "sum",
+   "q": {
+    "en": "803 − 5 = ?",
+    "hi": "803 − 5 = ?"
+   },
+   "answer": "798",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "Open 1 hundred into 10 tens, then 1 ten into 10 ones: 7 hundreds, 9 tens, 13 ones.",
+     "13 − 5 = 8. Answer: 798."
+    ],
+    "hi": [
+     "1 सैकड़ा खोलकर 10 दहाई, फिर 1 दहाई खोलकर 10 इकाई: 7 सैकड़े, 9 दहाई, 13 इकाई।",
+     "13 − 5 = 8। उत्तर: 798।"
+    ]
+   },
+   "mistake": {
+    "answer": "802",
+    "en": "Swapping is fine in adding: 3 + 5 = 5 + 3. In subtracting it is not: you must take 5 from 3, not 3 from 5. Open a bigger piece.",
+    "hi": "जोड़ में अदला-बदली चलती है: 3 + 5 = 5 + 3। घटाने में नहीं: 3 में से 5 घटाना है, 5 में से 3 नहीं। बड़ा टुकड़ा खोलिए।"
+   }
+  },
+  {
+   "id": "1-04",
+   "kind": "sum",
+   "q": {
+    "en": "2,000 + 60 + 4 = ?",
+    "hi": "2,000 + 60 + 4 = ?"
+   },
+   "answer": "2064",
+   "accept": [
+    "2,064"
+   ],
+   "unit": "",
+   "solution": {
+    "en": [
+     "2 thousands, 0 hundreds, 6 tens, 4 ones.",
+     "2,064."
+    ],
+    "hi": [
+     "2 हज़ार, 0 सैकड़ा, 6 दहाई, 4 इकाई।",
+     "2,064।"
+    ]
+   },
+   "mistake": {
+    "answer": "264",
+    "en": "Placing the digits side by side works when no place is missing: 200 + 60 + 4 = 264. Here there are no hundreds, so that place needs a 0.",
+    "hi": "अंक साथ-साथ लिखना तब चलता है जब कोई स्थान छूटा न हो: 200 + 60 + 4 = 264। यहाँ सैकड़ा नहीं है, इसलिए वहाँ 0 चाहिए।"
+   }
+  },
+  {
+   "id": "1-05",
+   "kind": "sum",
+   "q": {
+    "en": "367 + 458 = ?",
+    "hi": "367 + 458 = ?"
+   },
+   "answer": "825",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "Ones: 7 + 8 = 15, write 5, carry 1.",
+     "Tens: 6 + 5 + 1 = 12, write 2, carry 1.",
+     "Hundreds: 3 + 4 + 1 = 8. Answer: 825."
+    ],
+    "hi": [
+     "इकाई: 7 + 8 = 15, 5 लिखिए, हासिल 1।",
+     "दहाई: 6 + 5 + 1 = 12, 2 लिखिए, हासिल 1।",
+     "सैकड़ा: 3 + 4 + 1 = 8। उत्तर: 825।"
+    ]
+   },
+   "mistake": {
+    "answer": "715",
+    "en": "Adding each column alone is right when nothing is carried. Here the ones and the tens both pass 9, so 1 goes to the next place each time.",
+    "hi": "हर स्थान अलग जोड़ना तब सही है जब हासिल न आए। यहाँ इकाई और दहाई, दोनों 9 से आगे गए, इसलिए हर बार 1 अगले स्थान पर जाता है।"
+   }
+  },
+  {
+   "id": "1-06",
+   "kind": "sum",
+   "q": {
+    "en": "5,000 − 236 = ?",
+    "hi": "5,000 − 236 = ?"
+   },
+   "answer": "4764",
+   "accept": [
+    "4,764"
+   ],
+   "unit": "",
+   "solution": {
+    "en": [
+     "Open one thousand down to the ones: 4 thousands, 9 hundreds, 9 tens, 10 ones.",
+     "10 − 6 = 4, 9 − 3 = 6, 9 − 2 = 7, and 4 stays: 4,764."
+    ],
+    "hi": [
+     "एक हज़ार को इकाई तक खोलिए: 4 हज़ार, 9 सैकड़े, 9 दहाई, 10 इकाई।",
+     "10 − 6 = 4, 9 − 3 = 6, 9 − 2 = 7, और 4 वैसे ही: 4,764।"
+    ]
+   },
+   "mistake": {
+    "answer": "5236",
+    "en": "Taking the smaller digit from the bigger works only when the bigger one is on top. Here every 0 must first get ten from the place to its left. Also, an answer above 5,000 cannot come from taking away 236.",
+    "hi": "छोटा अंक बड़े में से घटाना तभी चलता है जब बड़ा अंक ऊपर हो। यहाँ हर 0 को पहले बाईं ओर से दस चाहिए। और 5,000 में से 236 घटाकर उत्तर 5,000 से ज़्यादा नहीं आ सकता।"
+   }
+  },
+  {
+   "id": "1-07",
+   "kind": "sum",
+   "q": {
+    "en": "Expanded form: 3,06,050 = 3,00,000 + ? + 50",
+    "hi": "विस्तारित रूप: 3,06,050 = 3,00,000 + ? + 50"
+   },
+   "answer": "6000",
+   "accept": [
+    "6,000"
+   ],
+   "unit": "",
+   "solution": {
+    "en": [
+     "The places are lakh 3, ten thousands 0, thousands 6, hundreds 0, tens 5, ones 0.",
+     "The 6 is worth 6 × 1,000 = 6,000."
+    ],
+    "hi": [
+     "स्थान: लाख 3, दस हज़ार 0, हज़ार 6, सैकड़ा 0, दहाई 5, इकाई 0।",
+     "6 का मान 6 × 1,000 = 6,000।"
+    ]
+   },
+   "mistake": {
+    "answer": "60000",
+    "en": "The place next to lakh is ten thousands, that is true. But a 0 stands there. The 6 is one place further right.",
+    "hi": "लाख के ठीक बाद दस हज़ार आता है, यह सही है। पर वहाँ 0 है। 6 उससे एक स्थान और दाएँ है।"
+   }
+  },
+  {
+   "id": "1-08",
+   "kind": "sum",
+   "q": {
+    "en": "40,050 − 8,765 = ?",
+    "hi": "40,050 − 8,765 = ?"
+   },
+   "answer": "31285",
+   "accept": [
+    "31,285"
+   ],
+   "unit": "",
+   "solution": {
+    "en": [
+     "Ones: open 1 ten, 10 − 5 = 5. Tens now 4: open a ten thousand down to the tens, 14 − 6 = 8.",
+     "Hundreds: 9 − 7 = 2. Thousands: 9 − 8 = 1. Ten thousands: 3.",
+     "31,285."
+    ],
+    "hi": [
+     "इकाई: 1 दहाई खोलिए, 10 − 5 = 5। दहाई में अब 4: एक दस हज़ार को दहाई तक खोलिए, 14 − 6 = 8।",
+     "सैकड़ा: 9 − 7 = 2। हज़ार: 9 − 8 = 1। दस हज़ार: 3।",
+     "31,285।"
+    ]
+   },
+   "mistake": {
+    "answer": "48715",
+    "en": "Smaller from bigger is right only when the bigger digit is on top. In every place except the first, the top digit here is the smaller one.",
+    "hi": "बड़े में से छोटा घटाना तभी सही है जब बड़ा अंक ऊपर हो। यहाँ पहले स्थान को छोड़कर हर जगह ऊपर वाला अंक छोटा है।"
+   }
+  },
+  {
+   "id": "1-09",
+   "kind": "mixed",
+   "q": {
+    "en": "What is the 7 worth in 4,725?",
+    "hi": "4,725 में 7 का स्थानीय मान कितना है?"
+   },
+   "answer": "700",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "The 7 stands in the hundreds place.",
+     "7 × 100 = 700."
+    ],
+    "hi": [
+     "7 सैकड़े के स्थान पर है।",
+     "7 × 100 = 700।"
+    ]
+   },
+   "mistake": {
+    "answer": "7",
+    "en": "7 is the digit itself, and in the ones place it would be worth 7. Here it stands in the hundreds.",
+    "hi": "7 तो अंक है, और इकाई पर होता तो उसका मान 7 ही होता। यहाँ वह सैकड़े पर है।"
+   }
+  },
+  {
+   "id": "1-10",
+   "kind": "mixed",
+   "q": {
+    "en": "How many of these are equal to 640?  0640, 6400, 64, 6040",
+    "hi": "इनमें से कितनी संख्याएँ 640 के बराबर हैं?  0640, 6400, 64, 6040"
+   },
+   "answer": "1",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "A 0 in front moves no other digit: 0640 = 640.",
+     "In the other three, the 6 is in a different place, so its worth has changed. Only 1 is equal."
+    ],
+    "hi": [
+     "आगे लगा 0 किसी अंक को नहीं खिसकाता: 0640 = 640।",
+     "बाक़ी तीनों में 6 का स्थान बदल गया है, इसलिए उसका मान भी बदल गया। बराबर सिर्फ़ 1 है।"
+    ]
+   },
+   "mistake": {
+    "answer": "2",
+    "en": "Dropping a 0 changes nothing at the front: 0640 is 640. At the end it does: in 64 the 6 has moved from hundreds to tens.",
+    "hi": "आगे का 0 हटाने से कुछ नहीं बदलता: 0640 यानी 640। पर आख़िर का 0 हटाया, तो 64 में 6 सैकड़े से दहाई पर आ गया।"
+   }
+  },
+  {
+   "id": "1-11",
+   "kind": "mixed",
+   "q": {
+    "en": "How many tens are there in 3,480 altogether?",
+    "hi": "3,480 में कुल कितनी दहाइयाँ हैं?"
+   },
+   "answer": "348",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "3 thousands = 300 tens, 4 hundreds = 40 tens, and 8 tens more.",
+     "300 + 40 + 8 = 348."
+    ],
+    "hi": [
+     "3 हज़ार = 300 दहाई, 4 सैकड़े = 40 दहाई, और 8 दहाई।",
+     "300 + 40 + 8 = 348।"
+    ]
+   },
+   "mistake": {
+    "answer": "8",
+    "en": "8 is the digit in the tens place: the tens left loose. The thousands and hundreds are made of tens too.",
+    "hi": "8 दहाई के स्थान का अंक है, यानी खुली दहाइयाँ। हज़ार और सैकड़े भी तो दहाइयों से ही बने हैं।"
+   }
+  },
+  {
+   "id": "1-12",
+   "kind": "mixed",
+   "q": {
+    "en": "Write in order, smallest first: 5909, 5099, 5990, 5090",
+    "hi": "छोटी से बड़ी के क्रम में लिखिए: 5909, 5099, 5990, 5090"
+   },
+   "answer": "5090, 5099, 5909, 5990",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "The thousands are all 5. Hundreds: 0 comes before 9, so 5090 and 5099 come first.",
+     "Then compare tens and ones: 5090 < 5099, and 5909 < 5990."
+    ],
+    "hi": [
+     "हज़ार सबमें 5 है। सैकड़ा: 0, 9 से छोटा है, इसलिए 5090 और 5099 पहले।",
+     "फिर दहाई और इकाई देखिए: 5090 < 5099, और 5909 < 5990।"
+    ]
+   }
+  },
+  {
+   "id": "1-13",
+   "kind": "mixed",
+   "q": {
+    "en": "In 52,352, how many times the second 5 is the first 5 worth?",
+    "hi": "52,352 में पहले 5 का मान, दूसरे 5 के मान का कितना गुना है?"
+   },
+   "answer": "1000",
+   "accept": [
+    "1,000"
+   ],
+   "unit": "",
+   "solution": {
+    "en": [
+     "First 5: 50,000. Second 5: 50.",
+     "From tens to ten thousands is 3 places, ten times each: 10 × 10 × 10 = 1,000."
+    ],
+    "hi": [
+     "पहला 5: 50,000। दूसरा 5: 50।",
+     "दहाई से दस हज़ार तक 3 स्थान हैं, हर बार दस गुना: 10 × 10 × 10 = 1,000।"
+    ]
+   },
+   "mistake": {
+    "answer": "100",
+    "en": "Two digits stand between them, but count the moves, not the digits between: tens to hundreds, to thousands, to ten thousands is three moves.",
+    "hi": "बीच में दो अंक हैं, पर अंक नहीं, क़दम गिनिए: दहाई से सैकड़ा, हज़ार, दस हज़ार, यानी तीन क़दम।"
+   }
+  },
+  {
+   "id": "1-14",
+   "kind": "mixed",
+   "q": {
+    "en": "What number is 10 less than 2,00,005?",
+    "hi": "2,00,005 से 10 कम कौन-सी संख्या है?"
+   },
+   "answer": "199995",
+   "accept": [
+    "1,99,995",
+    "199,995"
+   ],
+   "unit": "",
+   "solution": {
+    "en": [
+     "There are no loose tens. Open 1 lakh down to the tens: 1 lakh, 9 ten thousands, 9 thousands, 9 hundreds, 10 tens, 5 ones.",
+     "Take 1 ten: 1,99,995."
+    ],
+    "hi": [
+     "खुली दहाई एक भी नहीं है। 1 लाख को दहाई तक खोलिए: 1 लाख, 9 दस हज़ार, 9 हज़ार, 9 सैकड़े, 10 दहाई, 5 इकाई।",
+     "1 दहाई घटाइए: 1,99,995।"
+    ]
+   }
+  },
+  {
+   "id": "1-15",
+   "kind": "word",
+   "q": {
+    "en": "A school has 348 girls and 275 boys. How many children are there in all?",
+    "hi": "एक स्कूल में 348 लड़कियाँ और 275 लड़के हैं। कुल कितने बच्चे हैं?"
+   },
+   "answer": "623",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "348 + 275.",
+     "Ones 13, tens 4 + 7 + 1 = 12, hundreds 3 + 2 + 1 = 6: 623."
+    ],
+    "hi": [
+     "348 + 275।",
+     "इकाई 13, दहाई 4 + 7 + 1 = 12, सैकड़ा 3 + 2 + 1 = 6: 623।"
+    ]
+   }
+  },
+  {
+   "id": "1-16",
+   "kind": "word",
+   "q": {
+    "en": "You buy vegetables for ₹167 and give a ₹500 note. How much money should come back?",
+    "hi": "आपने ₹167 की सब्ज़ी ली और ₹500 का नोट दिया। कितने रुपये वापस मिलने चाहिए?"
+   },
+   "answer": "333",
+   "accept": [],
+   "unit": "₹",
+   "solution": {
+    "en": [
+     "500 − 167. Open 500 as 4 hundreds, 9 tens, 10 ones.",
+     "10 − 7 = 3, 9 − 6 = 3, 4 − 1 = 3: ₹333."
+    ],
+    "hi": [
+     "500 − 167। 500 को खोलिए: 4 सैकड़े, 9 दहाई, 10 इकाई।",
+     "10 − 7 = 3, 9 − 6 = 3, 4 − 1 = 3: ₹333।"
+    ]
+   }
+  },
+  {
+   "id": "1-17",
+   "kind": "word",
+   "q": {
+    "en": "Pens are packed 10 to a box and 10 boxes to a carton. A shop has 6 full cartons and 8 loose pens. How many pens is that?",
+    "hi": "एक डिब्बे में 10 पेन आते हैं और एक पेटी में 10 डिब्बे। दुकान में 6 भरी पेटियाँ और 8 खुले पेन हैं। कुल कितने पेन हुए?"
+   },
+   "answer": "608",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "One carton holds 10 × 10 = 100 pens, so 6 cartons hold 600.",
+     "There are no loose boxes, so the tens place is 0: 608."
+    ],
+    "hi": [
+     "एक पेटी में 10 × 10 = 100 पेन, तो 6 पेटियों में 600।",
+     "खुला डिब्बा एक भी नहीं, इसलिए दहाई के स्थान पर 0: 608।"
+    ]
+   }
+  },
+  {
+   "id": "1-18",
+   "kind": "word",
+   "q": {
+    "en": "One town has 4,05,300 people and another has 87,650. How many more people live in the first town?",
+    "hi": "एक शहर की आबादी 4,05,300 है और दूसरे की 87,650। पहले शहर में कितने लोग ज़्यादा हैं?"
+   },
+   "answer": "317650",
+   "accept": [
+    "3,17,650",
+    "317,650"
+   ],
+   "unit": "",
+   "solution": {
+    "en": [
+     "4,05,300 − 87,650. Write place under place, starting from the ones.",
+     "3,17,650. Check: 3,17,650 + 87,650 = 4,05,300."
+    ],
+    "hi": [
+     "4,05,300 − 87,650। इकाई के नीचे इकाई रखकर लिखिए।",
+     "3,17,650। जाँच: 3,17,650 + 87,650 = 4,05,300।"
+    ]
+   }
+  },
+  {
+   "id": "1-19",
+   "kind": "word",
+   "q": {
+    "en": "A bank account has two lakh, five thousand and forty rupees. ₹12,675 is taken out. How many rupees are left?",
+    "hi": "एक बैंक खाते में दो लाख पाँच हज़ार चालीस रुपये हैं। उसमें से ₹12,675 निकाले गए। कितने रुपये बचे?"
+   },
+   "answer": "192365",
+   "accept": [
+    "1,92,365",
+    "192,365"
+   ],
+   "unit": "₹",
+   "solution": {
+    "en": [
+     "Two lakh, five thousand and forty is 2,05,040: no ten thousands, no hundreds, no ones.",
+     "2,05,040 − 12,675 = 1,92,365."
+    ],
+    "hi": [
+     "दो लाख पाँच हज़ार चालीस यानी 2,05,040: दस हज़ार, सैकड़ा और इकाई के स्थान पर 0।",
+     "2,05,040 − 12,675 = 1,92,365।"
+    ]
+   }
+  },
+  {
+   "id": "1-20",
+   "kind": "error",
+   "q": {
+    "en": "702 − 48\nStep 1: Ones: 8 − 2 = 6.\nStep 2: Tens: 4 − 0 = 4.\nStep 3: Hundreds: 7. Answer: 746.\nFind the first wrong step. Give its number, then the right answer.",
+    "hi": "702 − 48\nचरण 1: इकाई: 8 − 2 = 6।\nचरण 2: दहाई: 4 − 0 = 4।\nचरण 3: सैकड़ा: 7। उत्तर: 746।\nपहला ग़लत चरण ढूँढिए। उसका नंबर लिखिए, फिर सही उत्तर।"
+   },
+   "answer": "1; 654",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "Step 1 takes 2 from 8. The question takes 8 from 2, so a bigger piece must be opened.",
+     "702 = 6 hundreds, 9 tens, 12 ones. 12 − 8 = 4, 9 − 4 = 5, 6: 654."
+    ],
+    "hi": [
+     "चरण 1 में 8 में से 2 घटाया गया। घटाना 2 में से 8 था, इसलिए बड़ा टुकड़ा खोलना पड़ेगा।",
+     "702 = 6 सैकड़े, 9 दहाई, 12 इकाई। 12 − 8 = 4, 9 − 4 = 5, 6: 654।"
+    ]
+   }
+  },
+  {
+   "id": "1-21",
+   "kind": "error",
+   "q": {
+    "en": "4,000 − 357\nStep 1: Open 1 thousand: 3 thousands, 10 hundreds.\nStep 2: Open 1 hundred: 9 hundreds, 10 tens.\nStep 3: Open 1 ten: 10 tens, 10 ones.\nStep 4: 10 − 7 = 3, 10 − 5 = 5, 9 − 3 = 6, and 3. Answer: 3,653.\nFind the first wrong step. Give its number, then the right answer.",
+    "hi": "4,000 − 357\nचरण 1: 1 हज़ार खोला: 3 हज़ार, 10 सैकड़े।\nचरण 2: 1 सैकड़ा खोला: 9 सैकड़े, 10 दहाई।\nचरण 3: 1 दहाई खोली: 10 दहाई, 10 इकाई।\nचरण 4: 10 − 7 = 3, 10 − 5 = 5, 9 − 3 = 6, और 3। उत्तर: 3,653।\nपहला ग़लत चरण ढूँढिए। उसका नंबर लिखिए, फिर सही उत्तर।"
+   },
+   "answer": "3; 3643",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "Opening 1 of the 10 tens leaves 9 tens, not 10.",
+     "10 − 7 = 3, 9 − 5 = 4, 9 − 3 = 6, and 3: 3,643."
+    ],
+    "hi": [
+     "10 में से 1 दहाई खोली, तो 9 बचीं, 10 नहीं।",
+     "10 − 7 = 3, 9 − 5 = 4, 9 − 3 = 6, और 3: 3,643।"
+    ]
+   }
+  },
+  {
+   "id": "1-22",
+   "kind": "error",
+   "q": {
+    "en": "6,050 + 905, using expanded form\nStep 1: 6,050 = 6,000 + 50.\nStep 2: 905 = 900 + 50.\nStep 3: 6,000 + 900 + 50 + 50 = 7,000.\nFind the first wrong step. Give its number, then the right answer.",
+    "hi": "6,050 + 905, विस्तारित रूप से\nचरण 1: 6,050 = 6,000 + 50।\nचरण 2: 905 = 900 + 50।\nचरण 3: 6,000 + 900 + 50 + 50 = 7,000।\nपहला ग़लत चरण ढूँढिए। उसका नंबर लिखिए, फिर सही उत्तर।"
+   },
+   "answer": "2; 6955",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "In 905 the 5 is in the ones place, so it is worth 5. The tens place is empty.",
+     "6,000 + 900 + 50 + 5 = 6,955."
+    ],
+    "hi": [
+     "905 में 5 इकाई के स्थान पर है, इसलिए उसका मान 5 है। दहाई का स्थान ख़ाली है।",
+     "6,000 + 900 + 50 + 5 = 6,955।"
+    ]
+   }
+  },
+  {
+   "id": "1-23",
+   "kind": "challenge",
+   "q": {
+    "en": "Use the digits 0, 3, 5, 8 once each. Make the largest and the smallest 4-digit numbers. What is their difference?",
+    "hi": "0, 3, 5, 8 अंकों को एक-एक बार लेकर 4 अंकों की सबसे बड़ी और सबसे छोटी संख्या बनाइए। दोनों का अंतर कितना है?"
+   },
+   "answer": "5472",
+   "accept": [
+    "5,472"
+   ],
+   "unit": "",
+   "solution": {
+    "en": [
+     "Largest: 8,530. Smallest: it cannot start with 0, or it would have only 3 digits, so 3,058.",
+     "8,530 − 3,058 = 5,472."
+    ],
+    "hi": [
+     "सबसे बड़ी: 8,530। सबसे छोटी 0 से शुरू नहीं हो सकती, वरना 3 ही अंकों की रह जाएगी, इसलिए 3,058।",
+     "8,530 − 3,058 = 5,472।"
+    ]
+   }
+  },
+  {
+   "id": "1-24",
+   "kind": "challenge",
+   "q": {
+    "en": "6▢03 − 24▢7 = 3816. Find the two missing digits, in order.",
+    "hi": "6▢03 − 24▢7 = 3816। दोनों छूटे हुए अंक क्रम से लिखिए।"
+   },
+   "answer": "3, 8",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "Turn it round: 24▢7 + 3816 = 6▢03. Ones: 7 + 6 = 13, carry 1.",
+     "Tens: ▢ + 1 + 1 must end in 0, so ▢ = 8, carry 1. Hundreds: 4 + 8 + 1 = 13, so the first digit is 3.",
+     "Check: 6303 − 2487 = 3816."
+    ],
+    "hi": [
+     "उलटकर जोड़ बनाइए: 24▢7 + 3816 = 6▢03। इकाई: 7 + 6 = 13, हासिल 1।",
+     "दहाई: ▢ + 1 + 1 के अंत में 0 आना है, इसलिए ▢ = 8, हासिल 1। सैकड़ा: 4 + 8 + 1 = 13, इसलिए पहला अंक 3।",
+     "जाँच: 6303 − 2487 = 3816।"
+    ]
+   }
+  },
+  {
+   "id": "1-25",
+   "kind": "challenge",
+   "q": {
+    "en": "A 0 is written between the two digits of a 2-digit number. The new number is 450 more than the old one. What was the tens digit?",
+    "hi": "दो अंकों की एक संख्या के दोनों अंकों के बीच 0 लिख दिया। नई संख्या पुरानी से 450 ज़्यादा है। पुरानी संख्या में दहाई का अंक क्या था?"
+   },
+   "answer": "5",
+   "accept": [],
+   "unit": "",
+   "solution": {
+    "en": [
+     "The ones digit does not move. The tens digit moves to the hundreds.",
+     "Each ten becomes a hundred, a rise of 90. 450 = 5 × 90, so the digit is 5."
+    ],
+    "hi": [
+     "इकाई का अंक वहीं रहता है। दहाई का अंक सैकड़े पर चला जाता है।",
+     "हर दहाई सैकड़ा बन गई, यानी 90 की बढ़त। 450 = 5 × 90, इसलिए अंक 5 है।"
+    ]
+   }
+  }
+ ]
+}
