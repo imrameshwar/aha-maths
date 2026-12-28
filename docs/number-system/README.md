@@ -1,6 +1,8 @@
 # Not on the Map: number system script
 
-Working draft for the new number system site. Not built yet, and not linked from the live site.
+The finished script for the new number system site. The site is built in `number-system/` in the main folder; it is not linked from the live site.
+
+**Building it? Start with `BUILD-PLAN.md`.**
 
 - `world.md`: the story world, characters, opening and shared rules.
 - `teaching-plan.md`: what each chapter teaches and the common mistakes it targets.
