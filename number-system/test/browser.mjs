@@ -5,7 +5,7 @@
 import { chromium } from 'playwright';
 import { mkdirSync } from 'node:fs';
 
-export const BASE = process.env.BASE || 'http://127.0.0.1:8080/number-system/';
+export const BASE = process.env.BASE || 'http://127.0.0.1:8080/number-system/index.html';
 const SHOTS = new URL('../shots/', import.meta.url).pathname;
 let browser;
 
