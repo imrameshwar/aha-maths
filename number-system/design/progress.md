@@ -4,7 +4,13 @@
 
 **Chapter 1: played by the lead** (See it with its game in 3D English, Work it with games and misses in flat Hindi, Break it): all well, looks good. `#ch1` first load 289 KB English, 345 KB Hindi. Inspected by `inspect-ch1` (6c81441, 2f3ec80, 65d7cc1): six serious faults fixed, none known left. Lead re-ran npm test, ch1 see, and 260 random taps on ch1 twice and loader 1, 3, 4: all well.
 
-**NEXT (after 21:30):** step 4, the ten reviewers, at most five at a time, on the real site at 127.0.0.1:8080; notes in `docs/number-system/reviews/site-round-1/`. Tell them the scope is the opening, Chapters 1 and 2 and the four games, and that later chapters are for the next phase. Small things left in Chapter 1: rivets behind the digits of the 0 to 9 plates at 200% text; the flat beam crosses Vahida and Pakka; 'a slab / a cube / a goat' have words only; crate labels blank for a second between 34 and 304; tablet, wide and Hindi pictures not looked at again after the fixes; the lorry not looked at frame by frame.
+**STATE, 28 Dec 22:35 (paused at 84% of the 5-hour limit, weekly 78%; resets 02:30 IST and 3 Jan 16:30).** Step 4, round 1. Five of ten reviews are in: struggling 7, average 7, bright 8, gamer 8, script critic 6.5 (`docs/number-system/reviews/site-round-1/`). The lead's list there (`lead.md`) says what is to be fixed, by whom, and how. `fix-story` (part A) and `fix-games` (part B) were told to save and stop; continue them by message, one at a time.
+
+**NEXT:** finish the list; the lead looks at S1 to S10, S20 to S23, S33, S34, S41 on screen; private copy refreshed; then psychologist, professor, teacher, parent, coaching head (brief: `docs/number-system/reviews/site-brief.md`; start `node test/hand.mjs serve` and the preview server first), two or three at a time.
+
+**Cost:** five reviewers at once took 54% of a 5-hour window and 8% of the week (150 to 210 calls each, not the 60 to 90 asked). Cap the calls. Round 2: only what changed and what was marked down.
+
+Small things left in Chapter 1 from the design inspection: rivets behind the digits of the 0 to 9 plates at 200% text; the flat beam crosses Vahida and Pakka; 'a slab / a cube / a goat' have words only; crate labels blank for a second between 34 and 304; tablet, wide and Hindi pictures not looked at again.
 
 **Night Loader: accepted by the lead** (levels 1-4, and 5 for Chapter 1's See it path; 3D English, flat Hindi, calm re-run). Chapter 1 by `3d-dev-a` still being built. Then: design leads inspect Chapter 1 and Night Loader (fresh agents, one pass), then ten reviewers (max five at a time; notes in docs/number-system/reviews/site-round-1/).
 
