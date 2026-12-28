@@ -62,7 +62,7 @@
 .card:active{transform:translateY(3px);box-shadow:0 1px 0 var(--night0);transition-duration:0ms}
 .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:.3rem;border-radius:var(--round) 0 0 var(--round);background:var(--night3)}
 .card[aria-checked=true],.card[aria-pressed=true]{background:#134240;box-shadow:0 var(--depth) 0 #0a2a29} .card[aria-checked=true]::before,.card[aria-pressed=true]::before{background:var(--teal);width:.45rem}
-.card .tick{position:absolute;right:.5rem;top:50%;width:1.5rem;height:1.5rem;margin-top:-.75rem;color:var(--teal);opacity:0} .card[aria-checked=true] .tick{opacity:1;stroke-dasharray:24;animation:draw 260ms var(--ease) both} .across>.card .tick{top:.3rem;right:.3rem;margin:0;width:1.1rem;height:1.1rem}
+.card .tick{position:absolute;pointer-events:none;right:.5rem;top:50%;width:1.5rem;height:1.5rem;margin-top:-.75rem;color:var(--teal);opacity:0} .card[aria-checked=true] .tick{opacity:1;stroke-dasharray:24;animation:draw 260ms var(--ease) both} .across>.card .tick{top:.3rem;right:.3rem;margin:0;width:1.1rem;height:1.1rem}
 .card:not(.across>.card){padding-right:2.3rem} .card:disabled{cursor:default} .card:disabled:not([aria-checked=true]):not([aria-pressed=true]){background:none;box-shadow:inset 0 0 0 2px var(--night3);color:var(--chalk2)}
 @keyframes draw{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
 .card .ord{flex:none;width:2.1rem;font:700 1.75rem/1 var(--chalkhand);color:var(--teal);text-align:center} .card .ord:empty::before{content:"";display:block;margin:auto;width:1.1rem;height:3px;border-radius:2px;background:var(--night3)}
@@ -103,7 +103,7 @@
 /* ---------- the chapter screen: picture, words, thumb ---------- */
 .scene{display:flex;flex-direction:column;height:100svh;background:var(--night1);overflow:hidden}
 .pic{position:relative;flex:0 9999 53.2svh;min-height:180px;overflow:hidden;min-width:0;background:var(--night1)} .pic>.host{position:absolute;inset:0} .pic>.host canvas,.pic>.host>svg{display:block;width:100%;height:100%} .pic::after{content:"";position:absolute;inset:auto 0 0;height:2.2rem;background:linear-gradient(transparent,var(--night1));pointer-events:none}
-.bar{position:absolute;z-index:5;inset:var(--top) 0 auto;display:flex;align-items:center;gap:.4rem;padding:.15rem .4rem;background:linear-gradient(#070e18cc,#070e1800)}
+.bar{position:absolute;z-index:5;inset:var(--top) 0 auto;display:flex;align-items:center;gap:.4rem;padding:.15rem .4rem 1.1rem;background:linear-gradient(#070e18f2,#070e18c0 45%,#070e1800);pointer-events:none} .bar>*{pointer-events:auto}
 .speaks{position:absolute;z-index:3;width:3rem;height:1.5rem;margin:-1.7rem 0 0 -1.5rem;pointer-events:none;fill:none;stroke:var(--chalk);stroke-width:2.5;stroke-linecap:round;overflow:visible} .speaks path{stroke-dasharray:14;animation:draw 300ms var(--ease) both} .speaks path+path{animation-delay:60ms} .speaks path+path+path{animation-delay:120ms}
 .sure.off .q{color:var(--chalk2)}
 .words{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:.5rem var(--side) .75rem;display:flex;flex-direction:column;gap:.75rem;scrollbar-width:none} .words>:first-child{margin-top:0}

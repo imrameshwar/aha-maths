@@ -4,16 +4,16 @@ import { button, iconButton, plate, stoneArt, row, say, ask, task, sum, speaks, 
 
 const QUESTION = ['A cage at 3 goes down 5. Where is it?', 'पिंजरा मंज़िल 3 पर है और 5 मंज़िल नीचे जाता है। अब वह कहाँ है?'];
 const GUESSES = [{ big: '2' }, { big: '0' }, { text: ['2 floors below 0', '0 से 2 मंज़िल नीचे'] }], FLOOR = [2, 0, -2];
-const S0 = { cage: 3, balloons: 3, stones: 0, signs: [], guess: null, open: null, lit: [], people: true };
+const S0 = { cage: 3, balloons: 3, stones: 0, signs: [], guess: null, open: null, lit: [] };
 const STEPS = [
   { id: 'q-guess', kind: 'choose' },
   { id: 'q-pakka', who: 'pakka', react: 'stamp', text: ['Three take away five? Not allowed. So I did five take away three. Floor 2. PAKKA!', 'तीन में से पाँच? मना है। तो पाँच में से तीन। मंज़िल 2। पक्का!'] },
   { id: 'q-vahida', who: 'vahida', text: ['Big number first. That has worked every time until now. Let us test it.', 'बड़ी संख्या पहले। अब तक यह हर बार चला है। देखो, यहाँ चलता है या नहीं।'] },
   { id: 's1-parcel', who: 'vahida', text: ['Nobody rides the cage. Pakka is a parcel.', 'पिंजरे में कोई नहीं बैठता। पक्का तो सामान है।'] },
   { id: 's1-hang5', kind: 'do', task: ['Hang 5 stones, one by one.', '5 पत्थर टाँगिए, एक-एक करके।'], need: 5 },
-  { id: 's1-door', who: 'pakka', react: 'proud', text: ['The door says 2! As I said!', 'दरवाज़े पर 2 लिखा है! मैंने कहा था न!'] },
+  { id: 's1-door', who: 'pakka', close: 'close', react: 'stamp', text: ['The door says 2! As I said!', 'दरवाज़े पर 2 लिखा है! मैंने कहा था न!'] },
   { id: 's1-windows', who: 'vahida', text: ['Floor 2 has windows.', 'मंज़िल 2 पर खिड़कियाँ हैं।'] },
-  { id: 's1-bucket', who: 'pakka', text: ['...This one has a bucket.', '...यहाँ तो बाल्टी है।'] },
+  { id: 's1-bucket', who: 'pakka', close: 'close', react: 'doubt', text: ['...This one has a bucket.', '...यहाँ तो बाल्टी है।'] },
   { id: 's1-minus', who: 'vahida', signs: [-2], text: ['Two floors under zero. We write −2.', 'शून्य से दो मंज़िल नीचे। हम लिखते हैं −2।'], sum: true },
 ];
 const mem = { at: 0, guess: null, stones: 0 };                                 // survives a change of language
@@ -28,10 +28,10 @@ export default async function (root, params, app) {
   root.append(el('div.scene', {}, pic, past, words, thumb));
 
   const flat = get('flat', false) || matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const place = await import('../places/ch2.js').catch(() => import('./stand-in.js')).then(m => m.makePlace(host, { flat }));
+  const place = await import('../places/ch2.js').catch(() => import('./stand-in.js')).then(m => m.makePlace(host, { flat, inset: matchMedia('(min-width:1000px) and (min-height:560px)').matches ? { top: 60, right: 90, bottom: 24, left: 16 } : { top: 52, right: 0, bottom: 30, left: 0 } }));
   let picture = {};
   const after = i => i > 4;                                                    // is the learner past the five stones?
-  const state = i => ({ ...S0, guess: i > 0 && i < 4 ? mem.guess : null, stones: after(i) ? 5 : i === 4 ? mem.stones : 0, cage: after(i) ? -2 : 3 - (i === 4 ? mem.stones : 0), open: after(i) ? -2 : null, signs: STEPS[i].signs || [] });
+  const state = i => ({ ...S0, guess: i < 4 ? mem.guess : null, stones: after(i) ? 5 : i === 4 ? mem.stones : 0, cage: after(i) ? -2 : 3 - (i === 4 ? mem.stones : 0), open: after(i) ? -2 : null, signs: STEPS[i].signs || [] });
   const sumNow = n => (n < 4 ? ['3 − ', { mine: `${n}` }, ` = ${num(3 - n)}`] : ['3 − ', { mine: `${n}` }, ' = ?']);
 
   const next = text => button({ text: text || ['Next', 'आगे'], act: 'next', iconAfter: text ? undefined : 'next', wide: true, onclick: () => to(mem.at + 1) });
@@ -49,15 +49,17 @@ export default async function (root, params, app) {
     history(i); place.can(null); speaks(pic, null); wire.set(i < 5 ? 0 : 1);
     if (s.kind === 'choose') choose(); else if (s.kind === 'do') hang(s); else {
       words.replaceChildren(say(s), ...(s.sum ? [sum(['3 − 5 = ', { mine: '−2' }])] : []));
-      thumb.replaceChildren(line(next(i === STEPS.length - 1 && ['From the beginning', 'शुरुआत से'])), tip());
+      thumb.replaceChildren(line(next(i === STEPS.length - 1 && ['Start again', 'फिर से'])), tip());
     }
     picture = state(i);
-    const now = i; await place.show(picture, { animate });
-    if (mem.at === now && s.who) speaks(pic, place.at?.(s.who));
+    const now = i;
+    place.view?.(s.close || (s.who && !after(i) ? 'wide' : null)); if (s.react && animate) place.react?.(s.who, s.react);
+    await place.show(picture, { animate });
+    if (mem.at === now && s.who && s.who !== 'narrator') speaks(pic, place.at?.(s.who));
   }
   function choose() {
     const sure = sureness({ onpick: v => { mem.sure = v; to(1); } }); sure.lock(mem.guess === null);
-    const box = choices({ items: GUESSES, across: true, label: QUESTION, chosen: FLOOR.indexOf(mem.guess), onpick: k => { mem.guess = FLOOR[k]; sure.lock(false); place.show({ guess: mem.guess }); } });
+    const box = choices({ items: GUESSES, across: true, label: QUESTION, chosen: FLOOR.indexOf(mem.guess), onpick: k => { mem.guess = FLOOR[k]; sure.lock(false); place.show(picture = { ...state(0), guess: mem.guess }); } });
     words.replaceChildren(ask(QUESTION), box); thumb.replaceChildren(sure);
   }
   function hang(s) {
@@ -72,7 +74,11 @@ export default async function (root, params, app) {
     };
     words.replaceChildren(task(s.task), wall); draw();
     if (n() < s.need) place.can(['hang:s', 'pull:s']);
-    place.on(e => { if (STEPS[mem.at] !== s) return; mem.stones = e.state.stones; draw(); });
+    place.on(e => {                                                      // the picture reports the touch; the page does the sum
+      if (STEPS[mem.at] !== s) return;
+      mem.stones = Math.max(0, Math.min(s.need, n() + (e.act === 'hang' ? 1 : -1))); draw();
+      place.show(picture = state(mem.at));
+    });
   }
   const keys = e => {
     if (e.target.closest?.('dialog,input') || document.querySelector('dialog[open]')) return;
