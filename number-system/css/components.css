@@ -103,7 +103,7 @@
 /* ---------- the chapter screen: picture, words, thumb ---------- */
 .scene{display:flex;flex-direction:column;height:100svh;background:var(--night1);overflow:hidden}
 .pic{position:relative;flex:0 9999 53.2svh;min-height:180px;overflow:hidden;min-width:0;background:var(--night1)} .pic>.host{position:absolute;inset:0} .pic>.host canvas,.pic>.host>svg{display:block;width:100%;height:100%} .pic::after{content:"";position:absolute;inset:auto 0 0;height:2.2rem;background:linear-gradient(transparent,var(--night1));pointer-events:none}
-.bar{position:absolute;z-index:5;inset:var(--top) 0 auto;display:flex;align-items:center;gap:.4rem;padding:.15rem .4rem 1.1rem;background:linear-gradient(#070e18f2,#070e18c0 45%,#070e1800);pointer-events:none} .bar>*{pointer-events:auto}
+.bar{position:absolute;z-index:5;inset:var(--top) 0 auto;display:flex;align-items:center;gap:.4rem;padding:.15rem .4rem 1.1rem;background:linear-gradient(#0d1826f5,#0d1826c0 45%,#0d182600);pointer-events:none} .bar>*{pointer-events:auto}
 .speaks{position:absolute;z-index:3;width:3rem;height:1.5rem;margin:-1.7rem 0 0 -1.5rem;pointer-events:none;fill:none;stroke:var(--chalk);stroke-width:2.5;stroke-linecap:round;overflow:visible} .speaks path{stroke-dasharray:14;animation:draw 300ms var(--ease) both} .speaks path+path{animation-delay:60ms} .speaks path+path+path{animation-delay:120ms}
 .sure.off .q{color:var(--chalk2)}
 .words{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:.5rem var(--side) .75rem;display:flex;flex-direction:column;gap:.75rem;scrollbar-width:none} .words>:first-child{margin-top:0}
