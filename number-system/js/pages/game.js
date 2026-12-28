@@ -1,5 +1,5 @@
 // #cage-4: any game, any level. #cage-door is the puzzle door's wordless way in.
-const READY = ['cage', 'goat'], DOOR = { cage: 4, goat: 2 };   // the level behind the puzzle door
+const READY = ['cage', 'goat', 'gap'], DOOR = { cage: 4, goat: 2 };   // the level behind the puzzle door
 export default async function (root, params, app) {
   const [id, at] = decodeURIComponent(location.hash.slice(1)).split('-');
   if (!READY.includes(id)) return (await import('./soon.js')).default(root, params, app);
