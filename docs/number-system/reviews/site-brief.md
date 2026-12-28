@@ -31,5 +31,5 @@ Pages: `opening doors map setup family ch1 ch2 loader-1…4 cage-1…10 goat-1�
 
 Check a problem twice before you call it serious. A tool slip (a tap that missed) is not the site's fault. When you name a wrong fact or reason, show the sums.
 
-**Rules.** Change no file except your own review. No git. Do not stop or start servers. Start no agents. Pictures and throw-away files only in `number-system/shots/`. Go carefully with your budget: about 60 to 90 calls of the hand, several taps in one call, and save a first version of your review halfway, so nothing is lost.
+**Rules.** Change no file except your own review. No git. Do not stop or start servers. Start no agents. Pictures and throw-away files only in `number-system/shots/`. **The hand gives you 75 calls and then stops**, so put several taps in one call where you know the way, and open at most about 35 pictures. Save a first version of your review after 40 calls, so nothing is lost.
 Finish with a message of under 200 words: scores, serious problems, the one change you want most.
