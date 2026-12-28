@@ -25,7 +25,7 @@ export default async function (root, params, app) {
   const box = el('section.op', {}, host, about, el('div.bar', {}, skip, el('span.gap'), langs, readIcon, sound), el('div.op-low', {}, $words, $thumb));
   root.append(box); app.title();
 
-  const inset = { get top() { return 56; }, get left() { return wide() ? 24 : 10; }, get right() { return wide() ? Math.round(Math.min(480, Math.max(288, innerWidth * 0.37))) : 10; }, get bottom() { return wide() ? 44 : Math.round(innerHeight * (innerWidth >= 600 ? 0.27 : 0.345)); } };
+  const inset = { get top() { return 56; }, get left() { return wide() ? 24 : 10; }, get right() { return wide() ? Math.round(Math.min(480, Math.max(288, innerWidth * 0.37))) : 10; }, get bottom() { return wide() ? 44 : Math.round(innerHeight * Math.min(0.52, (innerWidth >= 600 ? 0.27 : 0.345) * (parseFloat(getComputedStyle(document.documentElement).fontSize) / 16) ** 0.6)); } };
   const place = await makePlace(host, { flat: get('flat', false) || calm(), inset });
   if (!alive) return { dispose: () => place.dispose() };
   host.append(light);
@@ -75,7 +75,8 @@ export default async function (root, params, app) {
     if (id === 'light') timer = setTimeout(() => step === 'light' && to('window'), 1300);
   }
   const key = e => { if ((e.key === 'ArrowRight' || e.key === ' ') && (document.activeElement === document.body || !document.activeElement)) { const b = $thumb.querySelector('[data-act=next]'); if (b) { e.preventDefault(); b.click(); } } };
-  const size = () => { spot(); if (step === 'choose') speaks(host, place.at('vahida')); };
+  const foot = () => box.style.setProperty('--foot', wide() ? '3.5rem' : inset.bottom + 18 + 'px'); foot();                   // where the paper ends and the words begin
+  const size = () => { foot(); spot(); if (step === 'choose') speaks(host, place.at('vahida')); };
   addEventListener('keydown', key); addEventListener('resize', size);
   window.__aha = { page: 'opening', step, state: () => ({ taps, scene: SCENE[step], slips: sheet?.slips ?? 0, pin: sheet?.pin ?? null, busy: sheet?.busy ?? false }), where: n => { const p = n === 'light' ? place.at('light') : null, r = host.getBoundingClientRect(); return p ? [r.left + p[0] * r.width, r.top + p[1] * r.height] : sheet?.where(n); } };
   to(step, { animate: false });

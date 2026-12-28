@@ -13,7 +13,7 @@ const MAP = `<svg viewBox="0 0 332 196" preserveAspectRatio="none" aria-hidden="
 <g stroke="#2a1c12" stroke-width="1.600" fill="#f8efd8">${LAMPS.map(x => `<path d="M${x} ${Y(x)}v-9"/><circle cx="${x}" cy="${Y(x) - 13}" r="4.600"/>`).join('')}</g>
 <g transform="translate(166 ${Y(166)})"><path fill="#2a1c12" d="M-13 2v-15h26V2zM-17-12 0-25l17 13z"/><path fill="#f1e3c2" d="M-4 2v-9h8v9z"/></g>
 <g transform="translate(294 166)" stroke="#6b4e33" fill="none" stroke-opacity=".7"><circle r="11"/><path d="M0-15 3 0 0 15-3 0zM-15 0 0-3 15 0 0 3z" fill="#6b4e33" fill-opacity=".45"/></g></svg>`;
-const PIN = '<svg viewBox="0 0 56 76" aria-hidden="true"><path d="M27 36h2.600l-1.100 38z" fill="#dfe7ee"/><path d="M28.500 36h1.100l-1.100 38z" fill="#8fa0b0"/><circle cx="28" cy="22" r="16" fill="#1c7f73"/><circle cx="27" cy="20.500" r="14" fill="#57d3be"/><path d="M17 17c1-5 5-8 9-8" fill="none" stroke="#d9fff7" stroke-width="3" stroke-linecap="round"/></svg>';
+const PIN = '<svg viewBox="0 0 56 76" aria-hidden="true"><path d="M27 36h2.600l-1.100 38z" fill="#5d6f80"/><path d="M28.500 36h1.300l-1.300 38z" fill="#26333f"/><circle cx="28" cy="22" r="16" fill="#1c7f73"/><circle cx="27" cy="20.500" r="14" fill="#57d3be"/><path d="M17 17c1-5 5-8 9-8" fill="none" stroke="#d9fff7" stroke-width="3" stroke-linecap="round"/></svg>';
 const TIP = [28, 74];                                                     // where the point is, inside the 56 × 76 drawing
 
 export function mapSheet(box, { light, onslip }) {

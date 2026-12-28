@@ -1,8 +1,8 @@
 // The start page: the valley from index.html, the two ways in, and the nine chapters on their cable.
 import { el, T, get, set, lang, calm } from '../core.js';
 import { button, iconButton, tx } from '../ui/buttons.js';
-import { marks, markArt } from '../ui/where.js';
-import { sheet, openSettings } from '../ui/sheet.js';
+import { markArt } from '../ui/where.js';
+import { openSettings, setting } from '../ui/sheet.js';
 
 export const CHAPTERS = [
   ['The Silence in 304', '304 की चुप्पी'], ['The Floor Under Zero', 'शून्य के नीचे की मंज़िल'], ['Three Rotis, Four Plates', 'तीन रोटी, चार थालियाँ'],
@@ -24,13 +24,11 @@ export default async function (root, params, app) {
   light.dataset.act = 'light';
 
   const who = get('who', null);
-  const mark = who && el('button.btn-icon', { type: 'button', ariaLabel: T('Whose shift?', 'किसकी पाली?'), onclick() {
-    const s = sheet({ title: ['Whose shift?', 'किसकी पाली?'], body: marks({ value: who, onpick: v => { set('who', v); setTimeout(() => { s.shut(); app.redraw(); }, calm() ? 0 : 260); } }) });
-  } });
+  const mark = who && el('button.btn-icon', { type: 'button', ariaLabel: T('Whose shift?', 'किसकी पाली?'), onclick: () => app.go('settings') });
   if (mark) { mark.innerHTML = markArt(who).replace('<svg', '<svg width="36" height="36"'); mark.dataset.act = 'who'; }
 
   const bar = el('div.bar', {}, mark, button({ text: lang() === 'hi' ? 'English' : 'हिंदी', kind: 'text', act: 'lang', onclick() { set('lang', lang() === 'hi' ? 'en' : 'hi'); app.redraw(); } }),
-    iconButton({ icon: 'settings', label: ['Settings', 'सेटिंग'], act: 'settings', onclick: () => openSettings(app) }));
+    iconButton({ icon: 'settings', label: ['Settings', 'सेटिंग'], act: 'settings', onclick: () => openSettings(app, [setting({ text: ['All settings', 'सारी सेटिंग'], act: 'all-settings', onclick: () => { document.querySelector('dialog.sheet')?.close(); app.go('settings'); } })]) }));
   bar.querySelector('[data-act=lang]').lang = lang() === 'hi' ? 'en' : 'hi';
 
   const title = el('div.title', {}, el('h1', {}, ...(lang() === 'hi' ? ['नक्शे ', el('br'), 'पर नहीं'] : ['Not on ', el('br'), 'the Map'])), el('p', {}, T('Someone is signalling to us.', 'कोई हमें इशारा कर रहा है।')));
