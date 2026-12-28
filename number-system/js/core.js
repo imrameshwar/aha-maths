@@ -9,6 +9,19 @@ export function set(k, v) {
   try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch { /* nothing to do */ }
 }
 
+// Up to four people share this phone. These belong to the phone; everything else belongs to whoever is on shift.
+const PHONE = ['lang', 'sound', 'read', 'flat', 'calm', 'text', 'feel', 'who', 'shifts', 'asked-who'];
+const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch { /* nothing to do */ } };
+const split = () => { const phone = {}, mine = {}; for (const k in saved) (PHONE.includes(k) ? phone : mine)[k] = saved[k]; return [phone, mine]; };
+export function shift(who) {                                                // 'kite', 'mango', …: put my work away, take theirs out
+  const [phone, mine] = split(), old = phone.who, all = { ...phone.shifts };
+  if (old === who) return;
+  if (old) all[old] = mine;
+  const theirs = old ? all[who] || {} : { ...all[who], ...mine }; delete all[who];   // the first mark ever picked keeps what is already done
+  saved = { ...phone, who, shifts: all, ...theirs, opened: true }; keep();
+}
+export function forget() { const [phone] = split(); saved = { ...phone, opened: true }; keep(); }   // clears the work of whoever is on shift
+
 export const lang = () => get('lang', (navigator.language || '').startsWith('hi') ? 'hi' : 'en');
 export const T = (en, hi) => (lang() === 'hi' ? hi : en);
 
