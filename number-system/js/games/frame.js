@@ -25,6 +25,7 @@ export function makeFrame(root, { id, title, names, level, story, leave, app }) 
     iconButton({ icon: 'settings', label: ['Settings', 'सेटिंग'], act: 'settings', onPic: true, onclick: () => openSettings(app) })));
   const box = el('div.scene.game', {}, pic, past, words, thumb); box.dataset.game = id; root.append(box);
   let hinted = 0, plan = [], timer = 0, since = 0, end = null, lastMain = '', shut = 0;
+  const guard = () => { base.inert = true; clearTimeout(shut); shut = setTimeout(() => { base.inert = false; }, 400); }; thumb.addEventListener('pointerdown', () => base.inert && guard());   // as long as they go on tapping
   // pointerup, not down: whatever comes next must not be pressed by the same touch
   box.addEventListener('pointerup', e => { if (since && performance.now() - since > 300 && !e.target.closest('.bar')) { f.speed = 4; end?.(); } }, true);
 
@@ -63,7 +64,7 @@ export function makeFrame(root, { id, title, names, level, story, leave, app }) 
       thumb.style.minHeight = kids.length ? '' : `${thumb.offsetHeight}px`;   // nothing to press for a moment: the room stays, so the picture does not jump twice
       base.replaceChildren(...kids);
       // somebody who is still tapping Go must not press what has just taken its place
-      const act = main?.act || ''; if (act !== lastMain && /^(next|again|halve|swap)$/.test(act)) { base.inert = true; clearTimeout(shut); shut = setTimeout(() => { base.inert = false; }, 400); } else if (act !== lastMain) { clearTimeout(shut); base.inert = false; } lastMain = act;
+      const act = main?.act || ''; if (act !== lastMain && /^(next|again|halve|swap)$/.test(act)) guard(); else if (act !== lastMain) { clearTimeout(shut); base.inert = false; } lastMain = act;
     },
     // Hints wait until they are asked for: point, then one step, then all of it. list: [{ text, do }]
     hints(list) { plan = list; hinted = 0; },
