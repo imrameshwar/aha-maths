@@ -204,7 +204,7 @@ export async function playChapter(root, chapter, { scene, app }) {
       if (jump) return put([say({ who: 'vahida', text: lines.crew }), gameReady(chapter.hard.game) && button({ text: W.play, kind: 'text', act: 'hard', onclick: hard })],
         [el('div.three', {}, way(L.nextChapter, 'next-chapter', () => app.go('ch' + (chapter.id + 1))), way(L.break, 'go-break', () => { m.afterJump('break'); after(true); }), way(L.showStory, 'go-story', () => { m.afterJump('story'); after(true); }))]);
       put([el('p.aha', {}, T(...chapter.aha)), row(button({ text: W.book, kind: 'text', act: 'book', onclick: book }))],
-        [nextCh, row(backButton(), v.path !== 'break' ? way(L.break, 'go-break', () => { m.switchPath('break'); after(true); }) : way(W.fromTop, 'from-top', again))]);
+        [nextCh, row(backButton(), v.path === 'break' ? way(W.fromTop, 'from-top', again) : (to => way(L[to], 'go-' + to, () => { m.switchPath(to); after(true); }))(v.path === 'see' ? 'work' : 'break'))]);
     },
     door(v) {
       if (doorPage === 1) return put([el('h1.chapter', {}, T(...chapter.title)), ui.log(chapter.log)], [button({ text: W.start, act: 'open-door', wide: true, onclick: () => { doorPage = 2; render(true); } })]);

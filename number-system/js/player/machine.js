@@ -63,7 +63,7 @@ export function makeMachine(chapter, { saved = {}, random = Math.random } = {}) 
     let now = enter(state, s);
     if (s.kind === 'do') now = after(now, s.answer);
     if (s.face) now = merge(now, { [face(s)]: valueOf(s.id) ?? null });
-    return merge(now, s.then);
+    return merge(merge(now, s.show), s.then);
   };
   function stateBefore(i, path = m.path) {
     return flat[path].slice(0, i).filter(x => meets(x.step)).reduce((s, x) => settle(s, x.step), { ...chapter.first });
@@ -107,6 +107,7 @@ export function makeMachine(chapter, { saved = {}, random = Math.random } = {}) 
   function finish(extra = []) {
     const s = step();
     here.solved = true; here.only = null; here.point = null; here.asking = false;
+    if (s.show) here.state = merge(here.state, s.show);   // the picture answers too, at once (`then` waits for Next)
     const tell = (s.why || []).map(l => (Array.isArray(l) ? { who: 'narrator', text: l } : l));
     here.note = [...extra, ...tell, ...owed(s)];
     if (here.misses >= 3) { here.note.push({ who: 'vahida', text: lines.meetAgain }); if (!m.again.includes(s.id)) m.again.push(s.id); }
@@ -222,6 +223,7 @@ export function makeMachine(chapter, { saved = {}, random = Math.random } = {}) 
       m.path = to; m.base = to === 'jump' ? m.base : to;
       if (from < 0) return;
       if (to === 'break' && old[from].step.kind === 'end') { m.at = chapter.breakFrom; return open(); }
+      if (to === 'work' && old[from].step.kind === 'end') { m.at = other[0].step.id; return open(); }   // See it is over: the same night again, now with numbers
       let k = from, j = -1;
       while (k >= 0 && (j = other.findIndex(x => x.step.id === old[k].step.id)) < 0) k--;
       if (k !== from) j++;
