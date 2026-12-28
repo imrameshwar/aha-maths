@@ -11,6 +11,7 @@ const solvedOf = id => get('done-' + id, []);
 export function makeFrame(root, { id, title, names, level, story, leave, app }) {
   const count = names.length, host = el('div.host'), wall = el('div.wall', { ariaLive: 'off' }), over = el('div.over');
   const words = el('section.words', { ariaLive: 'polite' }), plates = el('div.plates'), base = row(), thumb = el('div.thumb', {}, plates, base), past = el('div.aside-top');
+  const worded = (b, text) => { b.classList.add('worded'); b.append(el('span', { ariaHidden: 'true' }, tx(text))); return b; };
   const go = n => { if (story) return; location.hash = `${id}-${n}`; };
   const openLevels = () => {
     const nav = levels({ count, now: level, done: solvedOf(id), names, onpick: n => { d.shut(); if (n !== level) go(n); } }), called = el('p.level-name', {}, tx(names[level - 1]));
@@ -28,7 +29,7 @@ export function makeFrame(root, { id, title, names, level, story, leave, app }) 
   const f = {
     host, pic, over, words, thumb,
     // the free part of the picture, in px: everything that matters stays inside it
-    get inset() { return wide() ? { top: 66, right: 96, bottom: 66, left: 20 } : { top: 54, right: 4, bottom: 42, left: 4 }; },
+    get inset() { return wide() ? { top: 66, right: 96, bottom: 66, left: 20 } : { top: Math.max(54, pic.querySelector(':scope > .bar').firstChild.offsetHeight + 4), right: innerWidth > innerHeight ? 56 : 4, bottom: 42, left: 4 }; },
 
     // One line at a time: the task, or whatever somebody says instead of it.
     task(text) { f.taskText = text; words.replaceChildren(task(text)); past.replaceChildren(); },
@@ -48,8 +49,8 @@ export function makeFrame(root, { id, title, names, level, story, leave, app }) 
     // the row under the plates: Hint, Undo, and the one amber thing to do
     row({ hint, undo, canUndo = false, main, more }) {
       const kids = [];
-      if (hint) { f.hintButton = iconButton({ icon: 'hint', label: hinted ? ['Another hint', 'एक और इशारा'] : ['Hint', 'इशारा'], act: 'hint', onclick: hint }); kids.push(f.hintButton); }
-      if (undo) kids.push(iconButton({ icon: 'undo', label: ['Undo', 'वापस लीजिए'], act: 'undo', disabled: !canUndo, onclick: undo }));
+      if (hint) { f.hintButton = worded(iconButton({ icon: 'hint', label: hinted ? ['Another hint', 'एक और इशारा'] : ['Hint', 'इशारा'], act: 'hint', onclick: hint }), ['Hint', 'इशारा']); kids.push(f.hintButton); }
+      if (undo) kids.push(worded(iconButton({ icon: 'undo', label: ['Undo', 'वापस लीजिए'], act: 'undo', disabled: !canUndo, onclick: undo }), ['Undo', 'वापस']));
       if (more) kids.push(button({ kind: 'quiet', ...more }));
       if (main) { const b = button({ wide: true, ...main }); b.classList.add('grow'); kids.push(b); }
       base.replaceChildren(...kids);

@@ -11,10 +11,14 @@ const SHAPE = { b: () => P.balloon(), s: () => P.stone(), bag1: () => P.bag(1), 
 export const pops = t => Math.min(1, (t < 0.5 ? 0 : ((t - 0.5) / 1.9) ** 1.7));   // how many of the 61 umbrellas are open: slowly, then all at once
 export const swings = t => (t < 0.4 ? 0 : 0.62 * Math.sin((t - 0.4) * 3.6) * Math.exp(-(t - 0.4) * 0.35));
 
-export async function look3d(host, { top, bottom, kinds }) {
+const BIG = 1.1, PAKKA = 1.22;                                              // the cage and its passenger, larger than in the story: here they are the toy
+// an upright phone never sees the yard beside the house; lying down, or with very large letters, it does
+export const seesYard = () => innerWidth > innerHeight || parseFloat(getComputedStyle(document.documentElement).fontSize) > 22;
+export async function look3d(host, { top, bottom, kinds, long = 4.2 }) {
   const S = await makeStage(host); if (!S) return null; S.canvas.style.touchAction = 'none';
   S.air({ near: 5, far: 34, amount: 1, deep: [-9.5, -15], horizon: 0.45, spread: 0.75, up: '#93a7bc', down: '#3d4a5f', moon: '#6a86a3' });
-  const sh = makeShaft(S, { top, bottom, signed: true }), G = sh.group, rail = makeRail(S, { parent: G, at: [X.rail, 0, 0.1] });
+  const sh = makeShaft(S, { top, bottom, signed: true, outside: seesYard() }), G = sh.group, rail = makeRail(S, { parent: G, at: [X.rail, 0, 0.1] });
+  rail.group.scale.x = long / 4.2; sh.cage.scale.setScalar(BIG); sh.pakka.group.scale.multiplyScalar(PAKKA);
   const things = {}; for (const k of kinds) things[k] = { m: S.mesh(SHAPE[k](), { count: 12, parent: G }), n: 0 };
   const cs = new Shape(); cs.tube([[0, 0, 0], [0, -1, 0]], 0.0125, C.rope, { sides: 4, caps: [false, false] }); const cords = S.mesh(cs, { count: 40, parent: G });
   const hs = new Shape(); hs.tube(Array.from({ length: 13 }, (_, i) => [Math.sin(i / 12 * 6.283) * 0.05, -0.05 + Math.cos(i / 12 * 6.283) * 0.05, 0]), 0.0125, C.rope, { sides: 4, caps: [false, false] }); const loops = S.mesh(hs, { count: 12, parent: G });
@@ -29,15 +33,16 @@ export async function look3d(host, { top, bottom, kinds }) {
     toPage(x, y) { const p = S.project([x, y, 0.2]); return [p.x, p.y]; }, toWorld(px, py) { const p = S.ground({ clientX: px, clientY: py }, 0.2); return [p.x, p.y]; },
     react(who, m) { return { pakka: sh.pakka, vahida }[who]?.play(m); }, lost(f) { S.onLost = f; }, dispose: S.dispose,
     draw(sim, { hint, t }) {
-      const y = sim.cage.y; S.look(sim.shot); sh.setFloor(y, sim.sway.at);
+      const y = sim.cage.y, shot = sim.shot, spill = (shot.box[3] - shot.box[1]) * 0.35, sees = (a, b) => b > shot.box[1] - spill && a < shot.box[3] + spill; S.look(shot); vahida.group.visible = lan.visible = sees(2.9, 4.1); sh.drum.visible = sees(top + 1, top + 2.2);   // nothing is drawn that is out of sight
+      sh.setFloor(y, sim.sway.at);
       for (const [n, o] of sim.floors) { const q = sh.state[n - sh.bottom]; if (q) { q.lit = Math.max(0, o.lit.at); q.open = Math.max(0, o.open.at); q.ring = Math.max(0, o.ring.at); q.mine = false; } } sh.paint();
       const lit = sim.goal, w = sim.win.at; if (lit !== null && lit !== undefined) S.lamp(2, { at: [X.door, lit + 0.75, 0.35], power: (sim.floors.get(lit)?.lit.at || 0) * (0.9 + 1.5 * w), reach: 2 + 3.4 * w }); else S.lamp(2, { power: 0 });
       const on = [...sim.floors].filter(([, o]) => o.lit.goal === 1); beacons.forEach((b, i) => b.set(on[i] ? { at: [X.door, on[i][0] + 0.6, 0.3], power: 0.5 * Math.min(1, on[i][1].lit.at) } : { power: 0 }));
       flood.set({ at: [X.door, (lit ?? 0) + 0.45, 0.4], power: 0.42 * w }); S.lamp(4, { at: [1.8, y + 1.6, 5.5], power: 0.75 + 0.25 * w });
       rail.group.position.y = y + 0.52; rail.bow(sim.bow.at); let ic = 0, il = 0; for (const k in things) things[k].n = 0; const lights = [];
       for (const o of sim.items) {
-        const q = things[o.k]; if (!q || q.n > 11) continue; const up = isUp(o.k), row = Math.floor(Math.max(0, o.slot) / 5), held = o.phase === 'held' || o.grab, z = held ? 0.55 : 0.26 - row * 0.24;
-        q.m.put(q.n, [o.x, y + o.y, z], [0, up ? 0.12 : ((o.id * 37) % 7 - 3) * 0.05, o.r || 0], o.hide ? 0 : o.size * (1 + 0.16 * o.pulse)); q.m.dye(q.n++, '#ffffff'); if (o.pulse > 0.03) lights.push([o.x, y + o.y + (up ? 0.4 : -0.34), z + 0.3, o.pulse]);
+        const q = things[o.k]; if (!q || q.n > 11) continue; const up = isUp(o.k), row = sim.rowOf(Math.max(0, o.slot)), held = o.phase === 'held' || o.grab, z = held ? 0.6 : 0.28 - row * 0.2;
+        q.m.put(q.n, [o.x, y + o.y, z], [0, up ? 0.12 : ((o.id * 37) % 7 - 3) * 0.05, o.r || 0], o.hide ? 0 : sim.k * o.size * (1 + 0.16 * o.pulse)); q.m.dye(q.n++, '#ffffff'); if (o.pulse > 0.03) lights.push([o.x, y + o.y + (up ? 0.4 : -0.34) * sim.k, z + 0.3, o.pulse]);
         if (o.phase === 'on' && o.slot >= 0) { const n = sim.knot({ ...o, a: 0 }); cords.dye(ic, '#ffffff'); cords.put(ic++, [n.hx, y + n.hy, z - 0.06], [0, 0, Math.atan2(o.x - n.hx, n.hy - o.y)], [1, Math.hypot(o.x - n.hx, n.hy - o.y), 1]); }
         if (o.mate && up && o.phase === 'on' && o.mate.phase === 'on') { const m = o.mate; cords.dye(ic, C.vermilion); cords.put(ic++, [o.x, y + o.y, z + 0.06], [0, 0, Math.atan2(m.x - o.x, o.y - m.y)], [3.6, Math.hypot(m.x - o.x, o.y - m.y), 2]); }
       }
@@ -54,7 +59,7 @@ export async function look3d(host, { top, bottom, kinds }) {
 
 // ---- flat ---- the same shaft as a drawing; things, empty strings and surprises are drawn here
 const D = (tag, at, inner = '') => { const e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const k in at) e.setAttribute(k, at[k]); if (inner) e.innerHTML = inner; return e; };
-export async function lookFlat(host, { top, bottom, kinds }) {
+export async function lookFlat(host, { top, bottom, kinds, long = 4.2 }) {
   const f = await makeFlatShaft(host, { top, bottom, signed: true }), { N, pic } = f, F = 'font-family="Yatra One,Mukta,sans-serif" text-anchor="middle"', R = C.rope;
   const bag = (n, k = 1, seal) => `<g transform="scale(${k})"><path d="M-7 4Q0-4 7 4L6 9H-6Z" fill="#8a6843"/><path d="M-6 9C-18 18-30 30-29 43-28 57-16 61 0 61S28 57 29 43C30 30 18 18 6 9Z" fill="${seal ? '#7f6244' : '#b98f58'}"/><path d="M-6 9C-14 18-24 30-24 42" fill="none" stroke="#fff3d6" stroke-opacity=".35" stroke-width="3"/><path d="M-7 9H7" stroke="${seal ? C.vermilion : R}" stroke-width="5"/><rect x="-18" y="27" width="36" height="26" rx="2" fill="${seal ? '#977751' : '#f1e3c2'}"/><text y="48" ${F} font-size="24" fill="#2a1c12">${seal ? '?' : '−' + n}</text></g>`;
   const ball = (x, y, k, t = '') => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-4 4l4-9 4 9Z" fill="#8c3a26"/><ellipse cy="-39" rx="31" ry="34" fill="${f.u('ball')}"/><ellipse cx="-12" cy="-55" rx="6" ry="3.6" fill="#fff2e2" opacity=".75" transform="rotate(-30 -12 -55)"/><text y="-28" ${F} font-size="35" fill="#40160c">${t}</text></g>`;
@@ -64,6 +69,7 @@ export async function lookFlat(host, { top, bottom, kinds }) {
   f.extra.innerHTML = `<g><circle cx="-262" cy="-374" r="120" fill="${f.u('glow')}" opacity=".7"/>${pic(f.thing(P.lantern(0.85), { height: 90 }), -2.62, 3.93, 1)}<ellipse cx="-242" cy="-299" rx="26" ry="4" fill="#02060c" opacity=".5"/>${pic(va, -2.42, 3, 0.45)}</g>`;
   const behind = D('g', { class: 'behind' }), flood = D('circle', { r: 330, fill: f.u('glow'), opacity: 0 }); f.extra.append(flood, behind);
   const cords = D('g', { stroke: R, 'stroke-width': 2.6, fill: 'none' }), things = D('g', {}), hint = D('circle', { r: 58, fill: 'none', stroke: C.amber, 'stroke-width': 5 }); f.over.append(cords, things, hint);
+  const inner = D('g', { transform: `scale(${BIG})` }), pk = f.cage.querySelector('.pakka'); inner.append(...f.cage.childNodes); f.cage.append(inner); pk.setAttribute('transform', `translate(-36 -7) scale(${PAKKA}) translate(36 7)`); const bar = f.hang.querySelector('.bar2');
   const made = new Map(), pick = c => behind.querySelectorAll(c), quiet = { items: [] }; let W = 1, H = 1, ins = null, shown = null, raf = 0;
   const PROP = { '-2': [P.bucket, 0, 1.2], '-3': [P.paper, 0, 1.1], '-5': [P.ink, -0.1, 1.2], 3: [P.kettle, 0, 0.9], 0: [P.lantern, 0, 1.3] };
   function open(n) {
@@ -78,12 +84,12 @@ export async function lookFlat(host, { top, bottom, kinds }) {
     toPage(x, y) { const r = host.getBoundingClientRect(), p = f.toPage(x, y); return [p[0] + r.left, p[1] + r.top]; }, toWorld(px, py) { const r = host.getBoundingClientRect(); return f.toWorld(px - r.left, py - r.top); },
     react(w, m) { f.react(w, m); }, dispose() { cancelAnimationFrame(raf); f.dispose(); },
     draw(sim, { hint: at, t }) {
-      const all = sim.items; sim.items = quiet.items; f.draw(sim, W, H, ins); sim.items = all; const y = sim.cage.y;
+      const all = sim.items; sim.items = quiet.items; f.draw(sim, W, H, ins); sim.items = all; const y = sim.cage.y; let b = ''; for (let i = 0; i <= 8; i++) { const x = X.rail + i / 8 * long; b += `${i ? 'L' : 'M'}${N(x)} ${N(-y - sim.railY(x))}`; } bar.setAttribute('d', b);
       for (const [o, e] of made) if (!all.includes(o)) { e.remove(); made.delete(o); }
       let d = '', tie = '';
       for (const o of all) {
         let e = made.get(o); if (!e) { made.set(o, e = D('g', {}, `<circle class="pu" cy="${isUp(o.k) ? -40 : 34}" r="62" fill="${f.u('glow')}" opacity="0"/>${ART[o.k]}`)); things.append(e); }
-        e.setAttribute('transform', `translate(${N(o.x)} ${N(-y - o.y)}) rotate(${(-(o.r || 0) * 57).toFixed(1)}) scale(${(o.size * (1 + 0.16 * o.pulse)).toFixed(3)})`); e.style.opacity = o.hide ? 0 : 1; e.firstChild.setAttribute('opacity', o.pulse.toFixed(2));
+        e.setAttribute('transform', `translate(${N(o.x)} ${N(-y - o.y)}) rotate(${(-(o.r || 0) * 57).toFixed(1)}) scale(${(sim.k * o.size * (1 + 0.16 * o.pulse)).toFixed(3)})`); e.style.opacity = o.hide ? 0 : 1; e.firstChild.setAttribute('opacity', o.pulse.toFixed(2));
         if (o.phase === 'on' && o.slot >= 0) { const n = sim.knot({ ...o, a: 0 }); d += `M${N(n.hx)} ${N(-y - n.hy)}L${N(o.x)} ${N(-y - o.y)}`; if (o.mate?.phase === 'on' && isUp(o.k)) tie += `M${N(o.x)} ${N(-y - o.y)}L${N(o.mate.x)} ${N(-y - o.mate.y)}`; }
       }
       for (const h of sim.hooks) { const n = sim.knot({ ...h, a: 0 }), s = isUp(h.k) ? 1 : -1, l = Math.min(0.34, n.len), ex = N(n.hx + Math.sin(h.a) * l), ey = N(-y - n.hy - s * Math.cos(h.a) * l), r = 5 + 5 * h.pulse; d += `M${N(n.hx)} ${N(-y - n.hy)}L${ex} ${ey}m${-r} 0a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`; }

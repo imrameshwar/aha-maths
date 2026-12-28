@@ -4,7 +4,7 @@ import { stoneArt, balloonArt } from '../../ui/index.js';
 import { LEVELS, KINDS, SACKS, floorOf, weigh, move, asSum, reach, things } from '../../cage-rules.js';
 import { makeFrame, drag, play, feel } from '../frame.js';
 import { CageSim, X, MID, isUp } from './sim.js';
-import { look3d, lookFlat } from './look.js';
+import { look3d, lookFlat, seesYard } from './look.js';
 import { solve } from './solve.js';
 import { TITLE, NAMES, TASK, HINTS, WHY, THING, DOOR } from './text.js';
 
@@ -23,26 +23,27 @@ export default async function mountGame(root, { level = 1, door = false, story =
   const railOf = s => (L.sacks ? { ...s.rail, b: sacks.b } : { ...s.rail }), reaches = L.stages.map(s => reach({ ...s, rail: railOf(s) }, L.sacks ? { small: 3, big: 6 } : sacks));
   const top = Math.min(7, Math.max(5, ...reaches.map(r => r[1]))), bottom = Math.max(-8, Math.min(-5, ...reaches.map(r => r[0]))), kinds = [...new Set(['b', 's', ...L.stages.flatMap(s => [...Object.keys(s.rail), ...Object.keys(s.box)])])].filter(k => k !== 'pair');
 
-  const flat = get('flat', false) || calm(), view = (flat ? null : await look3d(f.host, { top, bottom, kinds })) || await lookFlat(f.host, { top, bottom, kinds });
+  const sim = new CageSim(0, level), opts = { top, bottom, kinds, long: sim.long }, right = X.rail + sim.long + 0.12, across = right + 4.5;
+  const yard = seesYard(), flat = get('flat', false) || calm(), view = (flat ? null : await look3d(f.host, opts)) || await lookFlat(f.host, opts);
   if (!f.host.isConnected) { view.dispose(); return { dispose() {} }; }
   view.lost(() => app?.redraw());
-  const sim = new CageSim(0);
 
   // ---- time: one step of the numbers, one drawing ----
   let W = 1, H = 1, running = false; const free = () => { const i = f.inset; return [Math.max(40, W - i.left - i.right), Math.max(40, H - i.top - i.bottom)]; };
   function frame() {
     if (zoom === 'door') { const n = sim.show.door ?? from; return { box: [-4.4, n - 0.22, -1.3, n + 1.35], yaw: 0.13, pitch: 0.05, fov: 22 }; }
-    const [w, h] = free(), high = 9.6 * h / w, doors = intro ? [0, 1] : st.doors || [], see = [from, ...doors], y = sim.ride ? sim.ride.to : sim.base;
-    if (zoom === 'win') { const g = sim.goal ?? from, m = high / 2, c = Math.max(bottom + m - 0.8, g + 0.6); return { box: [-4.86, c - m, 4.74, c + m] }; }
-    const many = up => sim.items.filter(t => isUp(t.k) === up && t.slot > 4).length > 0; let y0 = Math.min(...see, y) - 0.95, y1 = Math.max(...see, y) + 1.5; y0 = Math.min(y0, y - (many(false) ? 1.0 : 0.4)); y1 = Math.max(y1, y + (many(true) ? 2.0 : 1.5));
-    const more = high - (y1 - y0); if (more > 0) { y0 -= more * 0.5; y1 += more * 0.5; const lift = Math.max(0, bottom - 0.4 - y0); y0 += lift; y1 += lift; } return { box: [-4.86, y0, 4.74, y1] };
+    const [w, h] = free(), high = across * h / w, doors = intro ? [0, 1] : st.doors || [], see = [from, ...doors, ...(L.sacks ? [2] : [])],   // level 9 has no lit door: show every door it could reach
+      y = sim.ride ? sim.ride.to : sim.base;
+    if (zoom === 'win') { const g = sim.goal ?? from, m = high / 2, c = Math.max(bottom + m - 0.8, g + 0.6); return { box: [-4.5, c - m, right, c + m] }; }
+    let y0 = Math.min(Math.min(...see) - 0.2, y + sim.reach(false) - 0.25), y1 = Math.max(Math.max(...see) + 1.05, y + Math.max(1.45, sim.reach(true)));   // as near as the doors and the hanging things allow
+    const more = high - (y1 - y0); if (more > 0) { y0 -= more * 0.5; y1 += more * 0.5; const lift = Math.max(0, bottom - 0.4 - y0); y0 += lift; y1 += lift; } return { box: [-4.5, y0, right, y1] };
   }
   function step(dt) {
     if (!alive) return false; const on = sim.step(dt); sim.look(frame()); hintT += dt; const s = sim.openDoor; if (s !== null && s !== undefined && !sim.floor(s).open.goal && sim.floor(s).open.at < 0.04) sim.openDoor = null;
     view.draw(sim, { hint: hintAt && spot(hintAt), t: hintT }); running = on || (hintAt && hintT < 9); return running;
   }
   const run = () => { if (!alive) return; if (calm()) { sim.jump(); sim.look(frame(), true); view.draw(sim, { hint: hintAt && spot(hintAt), t: 0.4 }); view.redraw(); } else if (!running) { running = true; view.run(step); } };
-  const size = () => { const w = f.host.clientWidth, h = f.host.clientHeight; if (!w || !h) return; W = w; H = h; view.size(w, h, f.inset); if (st) { sim.look(frame(), true); running = false; run(); } };
+  const size = () => { const w = f.host.clientWidth, h = f.host.clientHeight; if (!w || !h) return; if (view.three && yard !== seesYard()) return app?.redraw(); W = w; H = h; view.size(w, h, f.inset); if (st) { sim.look(frame(), true); running = false; run(); } };
 
   // ---- sound, and small answers from the crew ----
   sim.beat = (name, x) => {
@@ -226,7 +227,7 @@ export default async function mountGame(root, { level = 1, door = false, story =
   f.over.append(stub, marks);
 
   const watch = new ResizeObserver(size); watch.observe(f.host); size();
-  begin(0); if (kept && kept.level === level && performance.now() - kept.at < 2500 && !door) { ({ base, from, given, trip, used, sums, rides } = kept); no = kept.no; st = L.stages[no]; sacks = kept.sacks; state = base; lay(); f.task(TASK[level][no]); for (const m of kept.plan) act(m.op, m.kind); if (kept.chalk !== null) ring(kept.chalk); controls(); run(); } kept = null;
+  begin(0); if (kept && kept.level === level && performance.now() - kept.at < 2500 && !door) { ({ base, from, given, trip, used, sums, rides } = kept); no = kept.no; st = L.stages[no]; sacks = kept.sacks; state = base; dead = rides.length > 0 && !st.watch && !st.predict && !solve(state, st, left(), sacks); lay(); f.task(TASK[level][no]); for (const m of kept.plan) act(m.op, m.kind); if (kept.chalk !== null) ring(kept.chalk); controls(); run(); } kept = null;
   sim.look(frame(), true); run();
   window.__aha.state = () => ({ game: 'cage', level, stage: no, intro, floor: from, rail: { ...state.rail }, box: { ...state.box }, planned: plan.map(m => `${m.op}:${m.kind}`), chalk, lit: st.doors ? left() : [], busy, won, dead, flat: !view.three, cage: +sim.cage.y.toFixed(2) });
   window.__aha.step = `cage-${level}`;

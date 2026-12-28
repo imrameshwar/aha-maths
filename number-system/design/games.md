@@ -10,6 +10,7 @@ Nine games, one frame, nine different weights. **The Cage is the pattern: play `
 `task(text)` · `say(text, who)` (replaces the task; `again()` brings it back) · `sum(parts)` (chalk on the wall) · `plates([…])` · `row({ hint, undo, canUndo, main, more })` · `hints([{ text, do }])` + `hint()` · `point(element)` (a slow breath of light: "touch me") · `nudge(element)` · `done({ sums, line, dare, again, next })` · `inset` (free part of the picture) · `host`, `pic`, `over`.
 `drag(element, { down, move, up })` is the one way to follow a finger. `play.*`, `hum()`, `feel()` come from `js/sound.js`.
 
+**Big enough:** what the hand works with is at least 40 px on a 360 px phone; zoom in before you add scenery.
 **360 × 640:** picture 0–420, bar floats on 0–52, words 420–490, plates 72 px, bottom row 56 px. **From 1000 px:** picture left, the rest in a column at the right. The camera is locked and square-on; it moves by itself only to show a result.
 
 **The loop of a move**
@@ -29,7 +30,7 @@ Nine games, one frame, nine different weights. **The Cage is the pattern: play `
 **Hands.** Everything can be done three ways: tap the plate, drag the thing itself, keyboard. A dragged thing rides 34 px above the thumb. Letting go in the wrong place puts it back; it never costs a move.
 **First ten seconds, no reading.** One place glows (`point` after 1.3 s), one thing can be touched, and it does something physical at once.
 **Undo** takes back the last move, and after a result the whole last try. It is always free.
-**Hint** only when asked: 1 words + where, 2 words + does one step from *here*, 3 plays the rest and leaves **Go** to the learner. Use a solver, not a stored list, so hints are right from any position.
+**Hint** is a button with its word on it (Hint / इशारा; Undo / वापस), made by `row()`. It speaks only when asked: 1 words + where, 2 words + does one step from *here*, 3 plays the rest and leaves **Go** to the learner. Use a solver, not a stored list, so hints are right from any position.
 **A miss** is a place, not a verdict: show what the learner made, true to size, beside what was wanted. If no way on is left, **Start again** becomes the amber button. Never "wrong", never a buzzer, never shake.
 **A win** is a lamp being lit, and light spreading through the picture from that point. No score, stars, confetti or jingle.
 **After it:** the learner's own moves in chalk → one true sentence why → the dare ("5 moves. It can be done in 3.") → **Again** and **Next level**.
@@ -71,6 +72,7 @@ Nine games, one frame, nine different weights. **The Cage is the pattern: play `
 - **Chalk:** asked for once per level; pressing Go a second time rides without it, and after two such rides it no longer asks. Level 9 needs it.
 - **Miss:** the camera goes up to the door you reached: −4, 61 umbrellas open, slowly, then all at once; 1, the swing moves by itself; others a small thing. Carry on from there by touching anything.
 - **Levels:** hang · pull off · balance · make something to pull · the other way · plan a trip · bags · mixed bags · the unknown · bunches. Level 7 hints by itself. `#cage-door`: one balloon, one stone, no words, then level 4.
+- **Size:** the camera comes as near as the doors and the hanging things allow; `GRID` in `sim.js` gives each level its size and spacing. Things hang like bricks, 4, 3, 4, so nothing touches at 12.
 - **Last:** 3 + 2 + (−2) − (−2) = 5. **Flat:** done.
 
 ### 3. Stride / क़दम (`stride`)

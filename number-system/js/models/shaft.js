@@ -81,7 +81,7 @@ export function makeShaft(S, { top = 5, bottom = -8, signed = false, outside = t
   // doors, the lit room behind each, bulbs
   const leafS = new Shape(); leafS.box(0.6, 0.76, 0.045, '#ffffff', { at: [0.3, 0.385, 0], cut: 0 }); for (const y of [0.2, 0.57]) leafS.box(0.44, 0.26, 0.012, '#d9d9d9', { at: [0.3, y, 0.026], cut: 0 }); leafS.ball(0.028, '#ffd27a', { at: [0.53, 0.38, 0.05], sides: 5, rows: 3 });
   const leaf = S.mesh(leafS, { count: n, parent: group }), rs = new Shape(); rs.in({ glow: 0.85 }, () => { rs.panel([-0.31, 0, 0], [0.31, 0, 0], [0.31, 0.8, 0], [-0.31, 0.8, 0], '#ffffff', [0, 0, 1], 3, 4, (x, y) => mix('#ffe0a3', '#b5651e', Math.min(1, Math.hypot(x - 0.5, y - 0.75) * 1.3))); }); const inside = S.mesh(rs, { count: n, parent: group });
-  const bs = new Shape(); bs.in({ glow: 1 }, () => bs.ball(0.055, '#ffffff', { sides: 7, rows: 4 })); const bulbs = S.mesh(bs, { count: n, parent: group });
+  const bs = new Shape(); bs.in({ glow: 1 }, () => bs.ball(0.055, '#ffffff', { sides: 6, rows: 3 })); const bulbs = S.mesh(bs, { count: n, parent: group });
   const glows = floors.map(() => S.halo({ parent: group, power: 0, core: 0.5 })), spill = floors.map(() => S.halo({ parent: group, power: 0, core: 0 }));
 
   // the cage, its rope and the drum
@@ -143,7 +143,7 @@ function makeSecret(S, parent, f) {
 export function makeRail(S, { length = 4.2, parent, at } = {}) {
   const s = new Shape(), n = 14, W = []; s.loft(Array.from({ length: n + 1 }, (_, i) => ({ at: [0, i / n * length, 0], r: 0.042 })), { sides: 8, col: '#d9a552' });
   for (let i = 0; i < s.p.length; i += 3) { [s.p[i], s.p[i + 1]] = [s.p[i + 1], -s.p[i]]; [s.n[i], s.n[i + 1]] = [s.n[i + 1], -s.n[i]]; }
-  s.box(0.26, 0.3, 0.2, '#4a5a6b', { at: [0, 0, -0.05], cut: 0.03 }); s.ball(0.075, C.brass, { at: [length, 0, 0], sides: 10, rows: 7 }); for (const y of [-0.1, 0.1]) s.ball(0.03, C.brass, { at: [0.0, y, 0.06], sides: 6, rows: 4 });
+  s.box(0.26, 0.3, 0.2, '#4a5a6b', { at: [0, 0, -0.05], cut: 0.03 }); s.ball(0.075, C.brass, { at: [length, 0, 0], sides: 8, rows: 5 }); for (const y of [-0.1, 0.1]) s.ball(0.03, C.brass, { at: [0.0, y, 0.06], sides: 5, rows: 3 });
   const g = S.group(at, parent), m = S.mesh(s, { parent: g }), pos = m.geometry.attributes.position, base = pos.array.slice(); m.frustumCulled = false;
   return { group: g, mesh: m, length, y: (x, bow) => bow * 0.34 * Math.max(0, x / length) ** 1.5, bow(v) { for (let i = 0; i < base.length; i += 3) pos.array[i + 1] = base[i + 1] + v * 0.34 * Math.max(0, base[i] / length) ** 1.5; pos.needsUpdate = true; S.redraw(); } };
 }
