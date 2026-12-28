@@ -2,6 +2,7 @@
 .btn-main,.btn-quiet,.btn-stamp,.btn-return{--side-c:var(--ember);--depth:5px;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:3.5rem;padding:.5rem 2rem .55rem;border-radius:var(--round);font:400 1.375rem/var(--lh-tight) var(--sign);text-align:center;text-decoration:none;color:var(--amber-ink);
   background:radial-gradient(circle at .85rem 50%,#0006 0 .14rem,#fff5 .15rem .2rem,transparent .23rem),radial-gradient(circle at calc(100% - .85rem) 50%,#0006 0 .14rem,#fff5 .15rem .2rem,transparent .23rem),linear-gradient(var(--amber-hi),var(--amber) 38%);
   box-shadow:0 var(--depth) 0 var(--side-c),0 calc(var(--depth) + 2px) 2.6rem -.3rem #ffb64855;margin-bottom:var(--depth);transition:transform var(--quick) var(--weight),box-shadow var(--quick) var(--weight),filter var(--quick)}
+:root:lang(en) :is(.btn-main,.btn-quiet,.btn-stamp,.btn-return)>span{padding-top:.14em}
 .btn-main .ico,.btn-stamp .ico,.btn-return .ico{width:1.4rem;height:1.4rem}
 .btn-main.wide,.btn-quiet.wide,.btn-stamp.wide,.btn-return.wide{display:flex;width:100%}
 .btn-quiet{--side-c:var(--night0);--depth:4px;color:var(--chalk);min-height:3.25rem;font-size:1.1875rem;padding:.4rem 1.6rem .45rem;

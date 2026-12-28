@@ -4,6 +4,7 @@ const svg = (body, extra = '') => `<svg class="ico" viewBox="0 0 24 24" ${extra}
 export const art = {
   back: svg('<path d="M15 4.5 7.5 12l7.5 7.5"/>'),
   next: svg('<path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/>'),
+  down: svg('<path d="M5 9.5 12 16l7-6.500"/>'),
   close: svg('<path d="m5.5 5.5 13 13m0-13-13 13"/>'),
   settings: svg('<path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/>'),
   map: svg('<path d="M3 7c5-3 7 2 10 0s4-3 8-1M3 17c4 1 6-3 9-2s5 3 9 1"/><circle cx="12" cy="11.5" r="1.4" fill="currentColor"/>'),

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070E18">
+<meta name="robots" content="noindex">
+<title>Not on the Map · नक्शे पर नहीं</title>
+<meta name="description" content="A number system story with 3D pictures and games. संख्याओं की एक कहानी, 3D तस्वीरों और खेलों के साथ।">
+<script>
+(function(d){var s={};try{s=JSON.parse(localStorage.getItem('aha-number-system'))||{}}catch(e){}
+var hi=s.lang?s.lang==='hi':/^hi/.test(navigator.language||'');d.lang=hi?'hi':'en';if(s.calm)d.dataset.calm='';
+d.dataset.page=(location.hash.slice(1)||'start').split('-')[0];
+(hi?['yatra-deva','mukta-deva']:['yatra-latin','mukta-latin']).forEach(function(f){var l=document.createElement('link');l.rel='preload';l.as='font';l.type='font/woff2';l.crossOrigin='';l.href='fonts/'+f+'.woff2';document.head.appendChild(l)})})(document.documentElement)
+</script>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/pages/start.css">
+<link rel="modulepreload" href="js/app.js"><link rel="modulepreload" href="js/core.js">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23070E18'/%3E%3Cpath d='M0 20h32' stroke='%232C405A' stroke-width='2'/%3E%3Ccircle cx='20' cy='13' r='8' fill='%23FFB648' opacity='.3'/%3E%3Ccircle cx='20' cy='13' r='4' fill='%23FFE0A3'/%3E%3C/svg%3E">
+</head>
+<body>
+<div id="valley" aria-hidden="true">
+<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="v-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#060c15"/><stop offset=".28" stop-color="#0b1828"/><stop offset=".5" stop-color="#1b3850"/></linearGradient>
+<linearGradient id="v-far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c3a52"/><stop offset="1" stop-color="#21425b"/></linearGradient>
+<linearGradient id="v-mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#132a3e"/><stop offset="1" stop-color="#1b3a52"/></linearGradient>
+<linearGradient id="v-near" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1c2c"/><stop offset="1" stop-color="#11263a"/></linearGradient>
+<linearGradient id="v-ledge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050b13"/><stop offset=".45" stop-color="#0D1826"/></linearGradient>
+<radialGradient id="v-glow"><stop offset="0" stop-color="#ffd58f" stop-opacity=".95"/><stop offset=".05" stop-color="#ffbe58" stop-opacity=".66"/><stop offset=".12" stop-color="#ffb044" stop-opacity=".4"/><stop offset=".24" stop-color="#ffa63a" stop-opacity=".2"/><stop offset=".45" stop-color="#ff9e30" stop-opacity=".075"/><stop offset="1" stop-color="#ff9a2a" stop-opacity="0"/></radialGradient>
+<radialGradient id="v-warm"><stop offset="0" stop-color="#ffb648" stop-opacity=".5"/><stop offset="1" stop-color="#ffb648" stop-opacity="0"/></radialGradient>
+<linearGradient id="v-pane" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd58f"/><stop offset="1" stop-color="#f59a30"/></linearGradient>
+<linearGradient id="v-spill" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffb648" stop-opacity=".34"/><stop offset="1" stop-color="#ffb648" stop-opacity="0"/></linearGradient>
+</defs>
+<path fill="url(#v-sky)" d="M-1200-600h4000v1600h-4000z"/>
+<g fill="#d8e4ee"><path opacity=".75" d="M604 96h2v2h-2zM690 214h2v2h-2zM873 70h2.500v2.500h-2.500zM981 178h2v2h-2zM1034 96h2v2h-2zM1190 60h2.500v2.500h-2.500zM1322 190h2v2h-2zM1430 110h2v2h-2zM300 80h2v2h-2zM420 190h2.500v2.500h-2.500zM130 140h2v2h-2zM-120 90h2v2h-2z"/><path opacity=".4" d="M574 262h2v2h-2zM760 128h2v2h-2zM812 248h2v2h-2zM930 34h2v2h-2zM1100 230h2v2h-2zM1254 132h2v2h-2zM1388 46h2v2h-2zM200 230h2v2h-2zM366 40h2v2h-2zM512 60h2v2h-2zM-40 200h2v2h-2z"/></g>
+<path fill="url(#v-far)" d="M-1200 420C-900 330-700 400-420 350c160-28 260 40 420 6 150-32 230-86 380-40 110 34 190 84 330 60 120-20 190 24 270 34 110 12 170-60 300-98 120-36 230 40 370 20 220-30 500-40 1150 40v400h-4000z"/>
+<path fill="#2a5070" opacity=".3" d="M-1200 470c900-60 1500 20 2100-22s1000-30 1900 10v150h-4000z"/>
+<path fill="url(#v-mid)" d="M-1200 500C-700 400-300 500 60 440c180-30 280-10 400 40 120 48 220 70 340 60 120-8 200-46 330-94 150-56 260-20 420 10 330 60 700-60 1250 30v420h-4000z"/>
+<g id="v-light"><circle cx="958" cy="322" r="270" fill="url(#v-glow)" class="v-halo"/><circle cx="958" cy="322" r="5.500" fill="#fff1d2"/></g>
+<path fill="none" stroke="#0c1c2b" stroke-width="2.500" d="M919 349v300"/>
+<path fill="url(#v-near)" d="M-1200 600C-500 520-100 600 200 566c200-22 330 40 500 60 180 20 300-10 440-66 160-64 300-40 460-10 300 54 700-20 1200 30v420h-4000z"/>
+<g fill="none" stroke="#6f8ca6" stroke-linecap="round"><path stroke-width="2.600" d="M756 424C800 418 838 398 872 376"/><path stroke-width="1.300" d="M872 376c20-12 34-20 47-25"/><path stroke-width="1.100" opacity=".55" d="M756 432c48-3 84-24 116-47 18-12 33-21 46-27"/><path stroke="#0a1724" stroke-width="5" d="M872 372v260"/><path stroke="#0a1724" stroke-width="4" d="M860 377h24"/><path stroke-width="1.100" opacity=".4" d="M919 351c10-3 18-4 26-5"/></g>
+<g stroke="#5a758f" stroke-width="1.500"><path d="M790 416v11M822 404v9M850 390v8M886 368v6M900 361v5" /></g>
+<g fill="#33495f" stroke="#86a0b8" stroke-width="1.200"><circle cx="790" cy="433" r="6.500"/><circle cx="822" cy="417.500" r="5.300"/><circle cx="850" cy="401.500" r="4.300"/><circle cx="886" cy="376.500" r="3"/><circle cx="900" cy="368" r="2.400"/></g>
+<path fill="url(#v-ledge)" d="M-1200 720C-600 640-200 700 180 660c150-16 210-70 330-86 60-8 130-9 250-9 60 0 90 2 108 12 24 14 10 34 34 58 50 52 150 40 290 74 240 58 500 30 1700 60v400h-4092z"/>
+<circle cx="664" cy="510" r="170" fill="url(#v-warm)" opacity=".75"/>
+<path fill="url(#v-spill)" d="M716 566l-6-8h150c6 2 12 6 14 12z"/>
+<g><path fill="#101c2a" d="M572 462h150v106H572z"/><path fill="none" stroke="#0a131e" stroke-width="2" d="M572 482h150M572 502h150M572 522h150M572 542h150"/><path fill="#0a131e" d="M722 462h7v106h-7z"/>
+<path fill="#22364b" d="m552 466 26-46h142l24 46z"/><path fill="none" stroke="#35506b" stroke-width="2" d="m568 464 21-42M592 464l14-42M616 464l8-42M640 464v-42M664 464l-6-42M688 464l-12-42M712 464l-19-42"/><path fill="#48667f" d="M551 464h194v4H551z"/><path fill="#0a131e" d="M590 398h13v30h-13z"/>
+<path fill="url(#v-pane)" d="M640 484h62v46h-62z"/><g fill="#3b1c08"><path d="M652 519c0-13 20-13 20 0v7h-20zM650 512l-6-6 2-2 7 5zM657 507a6 6 0 0 1 10 0h-2a4 4 0 0 0-6 0zM679 517h7v9h-7zM690 517h7v9h-7z"/><path d="M640 526h62v4h-62zM669.500 484h3v24h-3zM640 499h62v2.500h-62z"/></g><path fill="none" stroke="#5a3a1c" stroke-width="3" d="M638.500 482.500h65v49h-65z"/>
+<path fill="#0b1622" d="M592 496h32v72h-32z"/><path fill="none" stroke="#2a4058" stroke-width="2" d="M592 568v-72h32v72"/><circle cx="618" cy="534" r="2" fill="#ffb648"/>
+<path fill="#0a131e" d="M744 408h8v160h-8z"/><path fill="none" stroke="#0a131e" stroke-width="6" d="M724 452l26-34"/><circle cx="750" cy="424" r="13" fill="#101c2a" stroke="#48667f" stroke-width="3"/><circle cx="750" cy="424" r="3" fill="#86a0b8"/>
+<path fill="#ffb648" d="M592 473h32v17h-32z"/><path fill="#2a1702" d="M608 475.500c4 0 5.500 3 5.500 6s-1.500 6-5.500 6-5.500-3-5.500-6 1.500-6 5.500-6zm0 2.400c-2 0-2.800 1.600-2.800 3.600s.8 3.600 2.800 3.600 2.800-1.600 2.800-3.600-.8-3.600-2.800-3.600z"/></g>
+<g><path fill="#241a2e" d="M789 568c1-13 0-26 3-34 2-5 6-7 11-7s9 3 10 8c3 9 3 21 5 33z"/><path fill="#8a5b3e" d="M801 512c5-1 9 2 9 6 1 1 2 2 1 3l-1 1c0 4-2 5-5 5l-5-2z"/><path fill="#33243f" d="M810 513c-3-6-14-6-17 2-2 6 0 10-3 16-2 5-1 8-1 11 6-5 12-9 14-16 1-5 1-9 7-13z"/><path fill="none" stroke="#e8a04a" stroke-width="1.300" opacity=".8" d="M789 566c0-14 0-25 3-32M791 527c1-4 0-8 2-12"/><path fill="none" stroke="#33243f" stroke-width="4" stroke-linecap="round" d="M810 535c2 5 5 8 11 9"/><path fill="#ffce7a" d="M820 547h7l1.500 9h-10z"/><path fill="none" stroke="#0a131e" stroke-width="1.500" d="M821 547a2.500 2.500 0 0 1 5 0M818 556.500h11"/><circle cx="823.500" cy="551" r="30" fill="url(#v-warm)"/>
+<path fill="#5a261b" d="M763 547h17v17h-17zM765 533h13v12h-13z"/><path fill="none" stroke="#e8674b" stroke-width="1.500" d="M763.500 564v-17M765.500 545v-12h6"/><path stroke="#5a261b" stroke-width="1.500" d="M771.500 533v-6"/><circle cx="771.500" cy="526" r="1.800" fill="#ffe39a"/><path fill="#0a131e" d="M765 564h5v4h-5zM773 564h5v4h-5z"/><path fill="#ffe39a" d="M774 537h2.500v2.500H774z"/></g>
+</svg>
+</div>
+<main id="app">
+<!-- First paint, before any script. js/pages/start.js draws the same screen again, alive. -->
+<div class="start"><section class="hero"><div class="title"><h1><span class="l-en">Not on <br>the Map</span><span class="l-hi" lang="hi">नक्शे <br>पर नहीं</span></h1><p><span class="l-en">Someone is signalling to us.</span><span class="l-hi" lang="hi">कोई हमें इशारा कर रहा है।</span></p></div>
+<div class="doors"><a class="btn-main wide" href="#ch1"><span class="l-en">From the start</span><span class="l-hi" lang="hi">शुरू से</span></a></div></section></div>
+</main>
+<noscript><p style="position:fixed;bottom:0;padding:1rem 1.25rem;margin:0;background:#070E18">This page needs JavaScript. · यह पेज JavaScript से चलता है।</p></noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

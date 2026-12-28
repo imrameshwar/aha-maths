@@ -58,9 +58,20 @@ def hindi(src, out):
     subprocess.run([sys.executable, '-c', f"from fontTools.ttLib import TTFont as F; f=F({out!r}); f['post'].formatType=3.0; f.save({out!r})"], check=True)
     print(f'{os.path.getsize(out):7d}  after dropping glyph names')
 
+def plain_z(src, out):
+    # Yatra One draws a small z like a 3. On a maths page that misleads, so it gets a small capital Z.
+    from fontTools.ttLib import TTFont
+    from fontTools.pens.ttGlyphPen import TTGlyphPen
+    f = TTFont(src); pen = TTGlyphPen(None)
+    for i, pt in enumerate([(85, 390), (30, 478), (445, 478), (500, 398), (214, 88), (466, 88), (520, 0), (100, 0), (46, 80), (335, 390)]):
+        (pen.lineTo if i else pen.moveTo)(pt)
+    pen.closePath(); f['glyf']['z'] = pen.glyph(); f['hmtx']['z'] = (545, 30); f.save(out); return out
+
 F = here + '/fonts/'
+yatra = plain_z(yatra, F + 'tmp.ttf')
 subset(yatra, F + 'yatra-latin.woff2', LATIN, ['--layout-features=kern,liga,ccmp'])
 subset(mukta, F + 'mukta-latin.woff2', LATIN, ['--layout-features=kern,liga,ccmp'])
 subset(kalam, F + 'kalam-latin.woff2', CHALK, ['--layout-features=kern'])
 hindi(yatra, F + 'yatra-deva.woff2')
 hindi(mukta, F + 'mukta-deva.woff2')
+os.remove(F + 'tmp.ttf')
