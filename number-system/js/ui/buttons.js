@@ -31,8 +31,7 @@ export function plate({ sign = '', art, count, label, act, disabled = false, onc
   b.count = c => { n.textContent = c === undefined ? '' : `×${c}`; };
   b.count(count);
   const up = () => b.classList.remove('is-down');
-  b.addEventListener('pointerdown', () => b.disabled || b.classList.add('is-down'));
-  for (const e of ['pointerup', 'pointercancel']) window.addEventListener(e, up, { passive: true });
+  b.addEventListener('pointerdown', () => { if (b.disabled) return; b.classList.add('is-down'); for (const e of ['pointerup', 'pointercancel']) window.addEventListener(e, up, { passive: true, once: true }); });   // on the window only while pressed: a listener left there keeps the whole old game in memory
   return b;
 }
 export const row = (...kids) => el('div.row', {}, ...kids);
