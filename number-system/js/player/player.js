@@ -5,7 +5,7 @@ import { makeMachine, readAct, nameAct } from './machine.js';
 import { lines, labels as L, words as W } from './words.js';
 import { makeReader } from './read.js';
 import { trays } from './trays.js';
-import { GAMES, gameReady } from '../pages/ready.js';
+import { GAMES, gameReady, chapterReady } from '../pages/ready.js';
 
 const { button, iconButton, plate, row, say, task, ask, sum, choices, sureness, dial, dials, keypad, slider, speaks } = ui;
 const wide = () => matchMedia('(min-width:1000px) and (min-height:560px)').matches;
@@ -210,6 +210,7 @@ export async function playChapter(root, chapter, { scene, app }) {
     game(v) {
       const s = v.step, done = v.solved || v.won.length === s.levels.length, some = v.won.length > 0, name = el('h2.game-title', {}, T(...GAMES[s.game].slice(1)));
       if (!gameReady(s.game)) return put([name, el('p.goal', {}, T(...W.gameSoon))], [nextRow()]);
+      fetchGame(s.game).catch(() => {});                                   // a failure is told when Play is pressed
       const go = done || some && !s.required;                              // one round won is enough: the story goes on, the next round is an offer
       put([name, el('p.goal', {}, T(...(s.goal || ['stop the cage at the lit door.', 'पिंजरे को रोशनी वाले दरवाज़े पर रोकिए।']))), el('div.lamps', { ariaHidden: 'true' }, s.levels.map(l => el('i' + (v.won.includes(l) ? '.on' : '')))), s.required && !done && el('p.quiet', {}, T(...W.required))],
         [button({ text: go ? W.next : W.play, act: go ? 'next' : 'play', wide: true, onclick: go ? next : () => openGame(v.level) }), row(backButton(), done ? button({ text: W.playAgain, kind: 'quiet', act: 'play', onclick: () => openGame(s.levels[0]) }) : go ? button({ text: W.nextRound, kind: 'quiet', act: 'play', onclick: () => openGame(v.level) }) : !s.required && button({ text: W.skipGame, kind: 'text', act: 'skip', onclick: next }))]);
@@ -223,6 +224,7 @@ export async function playChapter(root, chapter, { scene, app }) {
       setTimeout(() => { if (!s.isConnected) return; if (String(a.marks) === String(b.marks)) s.shrink(b.dark, b); else { const lit = ui.strip({ ...a, ...b, dark: [[b.from, b.to]] }); s.replaceWith(lit); lit.shrink(b.dark, b); } }, calm() ? 0 : 700);   // the lamps come out of the fog
     },
     end(v) {
+      if (chapterReady(chapter.id + 1)) app.ahead?.([], chapter.id + 1);
       const nextCh = button({ text: L.nextChapter, act: 'next-chapter', wide: true, onclick: () => app.go('ch' + (chapter.id + 1)) }), jump = v.path === 'jump';
       const way = (text, act, f) => { const b = button({ text, kind: 'quiet', act, onclick: f }); b.classList.add('grow'); return b; }, hard = () => app.go(`${chapter.hard.game}-${chapter.hard.level}`);
       if (jump) return put([say({ who: 'vahida', text: lines.crew }), gameReady(chapter.hard.game) && button({ text: W.play, kind: 'text', act: 'hard', onclick: hard })],
@@ -259,12 +261,14 @@ export async function playChapter(root, chapter, { scene, app }) {
   }
 
   // ---- a game takes the whole screen, and gives it back ----
+  // Fetched while the learner reads the card: after a touch, a browser that is busy with the moving picture lets files wait for seconds.
+  const fetchGame = id => Promise.all([import(`../games/${id}/index.js`).then(x => x.default), app.css('games/frame'), app.css(`games/${id}`)]);
   async function openGame(level) {
     const id = m.view().step.game, s = m.view().step;
     if (game) return;
     game = { level }; reader.stop(); thumb.querySelector('[data-act=play]')?.busy?.(true);
     let mount;
-    try { [mount] = await Promise.all([import(`../games/${id}/index.js`).then(x => x.default), app.css('games/frame'), app.css(`games/${id}`)]); }
+    try { [mount] = await fetchGame(id); }
     catch (e) { console.error(e); game = null; words.append(small({ text: ['The game did not load. Check the connection and tap again.', 'खेल नहीं खुला। इंटरनेट देखकर फिर से दबाइए।'] })); thumb.querySelector('[data-act=play]')?.busy?.(false); return; }
     if (gone) return;
     closePlace(); box.hidden = true;

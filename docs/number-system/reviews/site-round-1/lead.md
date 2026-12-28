@@ -61,3 +61,8 @@ Scores so far: struggling 7, average 7, bright 8, gamer 8, script critic 6.5. Ev
 See "Lines to change" in script-critic.md: a matter of taste or for a native Hindi reader, not wrong.
 
 Left for later: more Night Loader levels, a last open question per game, Goat and Cage levels that bored the bright student.
+
+## D. State after the fixes, 29 Dec 02:55
+
+Looked at on screen by the lead: S1, S2, S4, S5, S7 (3D and flat), S8, S20 (level 1 task), S23, S33, 15, 16, 18, 20, 21 (not seen with seven right), 38. By tests only: S3, S6, S9, S10, S21, S22, S34, S41 and the rest. 13: could not be repeated; the map opens a game once its chapter was visited.
+Found by the lead on the way: after a touch on a moving picture the browser held back new files for 3.6 s, so a game took 3.9 s to open and "Next chapter" 4.7 s. Both are fetched ahead now: 0.3 s and 0.7 s.

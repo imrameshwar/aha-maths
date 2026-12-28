@@ -18,8 +18,14 @@ function css(name) {
   if ([...document.styleSheets].some(s => s.href === href)) return;
   return new Promise(done => document.head.append(el('link', { rel: 'stylesheet', href, onload: done, onerror: done })));
 }
+// Fetches a page before it is asked for. After a touch, a browser that is busy with a moving picture lets new files wait for seconds.
+// next: a chapter that may follow, with its place.
+function ahead(hashes, next) {
+  for (const h of hashes) { const [, name, sheet] = PAGES.find(([r]) => r.test(h)) || []; if (name) { import(`./pages/${name}.js`).catch(() => {}); if (sheet) css(`pages/${sheet}`); } }
+  if (next) import(`./chapters/ch${next}.js`).then(c => c.default.place()).catch(() => {});
+}
 const app = {
-  css,
+  css, ahead,
   go(hash) { if (location.hash.slice(1) === hash) show(); else location.hash = hash; },
   title(en, hi) { document.title = en ? `${T(en, hi)} · ${T('Not on the Map', 'नक्शे पर नहीं')}` : T('Not on the Map', 'नक्शे पर नहीं'); },
   redraw() { show({ keep: true }); },
@@ -39,6 +45,7 @@ async function show({ keep = false } = {}) {
   page = await make(root, hash.split('-').slice(1), app);
   if (me !== turn) return page?.dispose?.();
   scrollTo(0, y); html.dataset.ready = '1';
+  if (/^(opening|chapter|game)$/.test(name)) setTimeout(() => me === turn && ahead(['map', 'setup', 'start']), 2500);
 }
 addEventListener('hashchange', () => show());
 document.addEventListener('touchstart', () => {}, { passive: true });     // lets iPhones show the pressed look

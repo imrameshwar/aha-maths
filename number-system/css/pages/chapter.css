@@ -10,7 +10,7 @@
 .play .thumb .btn-text{justify-self:center} .play .row .btn-main{padding-inline:1.2rem} .play .plate .word{font-size:1.0625rem}
 @media (min-width:700px){.play .words>.say:first-child p{font-size:1.625rem} .play .card{font-size:1.25rem;min-height:4rem} .play .tiles .card{min-height:3.25rem;font-size:1.125rem} .play .plate{min-height:5rem}}
 /* a guess and what happened */
-.guessed-sum{display:flex;align-items:center;gap:.9rem;flex-wrap:wrap} .play .settled{display:flex;align-items:center} .settled .tick{margin-left:.5rem;color:var(--teal);width:1.9rem;height:1.9rem}
+.guessed-sum{display:flex;align-items:center;gap:.9rem;flex-wrap:wrap} .play .settled{display:flex;align-items:center;flex-wrap:wrap} .settled .tick{margin-left:.5rem;color:var(--teal);width:1.9rem;height:1.9rem}
 .measured{display:flex;gap:.5rem;align-items:center;font:400 1.1875rem/1.4 var(--sign);color:var(--chalk);transition:opacity var(--move) var(--ease)} :lang(hi) .measured{line-height:1.5} .measured .tick{color:var(--teal);width:1.6rem;height:1.6rem} .note .late{opacity:0;animation:none}
 .play .thumb .guess-tag{margin-top:-.35rem} .asked{display:grid;gap:.45rem} .asked .ask{font-size:1.25rem}
 /* pictures that lie over the place */

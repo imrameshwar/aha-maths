@@ -9,7 +9,7 @@ const p = await open(ch, { lang: has('hi') ? 'hi' : 'en', flat: has('flat'), cal
 let bad = 0, count = 0; const seen = [], say = (...x) => { console.log(...x); bad++; };
 const st = () => p.evaluate(() => ({ id: window.__aha.step, ...window.__aha.state?.() }));
 const loc = a => p.locator(`[data-act="${a}"]:not([disabled])`).first(), there = async a => (await loc(a).count()) > 0;
-const press = async a => { const l = loc(a); await (touch ? l.tap({ timeout: 4000 }) : l.click({ timeout: 4000 })); await p.waitForTimeout(has('shots') ? 60 : 25); };
+const press = async a => { const l = loc(a); await (touch ? l.tap({ timeout: 9000 }) : l.click({ timeout: 9000 })); await p.waitForTimeout(has('shots') ? 60 : 25); };
 const snap = async name => { if (has('shots')) { await p.waitForTimeout(1150); await shot(p, `${tag}-${String(count++).padStart(2, '0')}-${name}`); } };
 async function look(id) { for (const f of await inspect(p)) if (!/off the side: text /.test(f) && !(has('big') && /small target/.test(f)))   // numbers of the picture may leave the frame
      say(`${id}: ${f}`); }

@@ -51,7 +51,7 @@ export const addF = (a, b) => frac(a.n * b.d + b.n * a.d, a.d * b.d);
 export const sumF = list => list.reduce(addF, { n: 0, d: 1 });
 export const cmpF = (a, b) => a.n * b.d - b.n * a.d;
 export const strF = f => (f.d === 1 ? `${f.n}` : `${f.n}/${f.d}`);
-export const num = n => (n < 0 ? `−${-n}` : `${n}`);
+export const num = n => (n < 0 ? '−' : '') + `${Math.abs(n)}`.replace(/^(\d+)(\d{3})$/, '$1,$2');
 
 // ---- sound: made in the browser, off until asked for ----
 let ctx;

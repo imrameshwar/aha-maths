@@ -23,6 +23,7 @@ const target = want => { const seen = e => { const r = e.getBoundingClientRect()
 
 if (name === 'serve') {
   const people = {};
+  const LIMIT = +(process.env.CALLS || 75), used = {};           // a reviewer's budget; the lead has none
   const act = async (who, [cmd, ...a]) => {
     const me = people[who] ??= { n: 0 }; let p = me.page;
     if (cmd === 'open') { await p?.context().close(); const hash = a.find(x => !/^(hi|flat|calm|tablet|wide|text=.*)$/.test(x)) || '';
@@ -42,7 +43,8 @@ if (name === 'serve') {
     if (cmd !== 'see') await p.waitForTimeout(700);
   };
   createServer((q, r) => { let s = ''; q.on('data', d => { s += d; }); q.on('end', async () => { let out = '';
-    try { const { who, list } = JSON.parse(s); for (const c of list) { const e = await act(who, c); if (e) { out += `! ${e}\n`; break; } }
+    try { const { who, list } = JSON.parse(s); used[who] = (used[who] || 0) + 1; const free = who === 'lead' || who.startsWith('fix');
+      if (!free && used[who] > LIMIT) return void r.end(`Your ${LIMIT} calls are used. Write your review now, and say what you did not reach.\n`); if (!free) out += `call ${used[who]} of ${LIMIT}\n`; for (const c of list) { const e = await act(who, c); if (e) { out += `! ${e}\n`; break; } }
       const me = people[who]; if (me?.page) { const v = await me.page.evaluate(read), png = await shot(me.page, `hand-${who}-${++me.n}`); out += `${v.at || '(start)'}  ${png}\n${v.words.join('\n')}\n${v.buttons.join('  ')}\n${v.more}${me.page.faults.length ? '\nFAULTS ' + me.page.faults.splice(0).join(' | ') : ''}`; }
     } catch (e) { out += '! ' + e.message.split('\n')[0]; } r.end(out + '\n'); }); }).listen(PORT, '127.0.0.1', () => console.log('ready'));
 } else {

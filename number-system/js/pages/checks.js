@@ -22,15 +22,16 @@ export const TOPICS = [
 ];
 // Pure rules, so that a test can walk every path. answers: true (settled), false (a slip), null (not sure)
 export function walk() {
-  let t = 0, k = 0, probing = false, unsure = 0, job = null, done = false;
-  const next = () => { k = 0; probing = false; if (unsure === 2 || ++t === TOPICS.length) { done = true; job ??= 8; } };
+  let t = 0, k = 0, probing = false, unsure = 0, pressed = 0,   // pressed: how often "Not sure" was said
+     job = null, done = false;
+  const next = () => { k = 0; probing = false; if (unsure === 2 || pressed === 2 || ++t === TOPICS.length) { done = true; job ??= 8; } };
   return {
     get q() { return done ? null : probing ? TOPICS[t].probe.q : TOPICS[t].qs[k]; }, get at() { return t; }, get id() { return done ? 'result' : `${TOPICS[t].id}-${probing ? 'probe' : k + 1}`; }, get job() { return done ? job : null; },
     answer(ok) {
-      if (done) return; const T = TOPICS[t];
+      if (done) return; const T = TOPICS[t]; if (ok === null) pressed++;
       if (probing) { job = ok ? T.ch : T.probe.ch; return next(); }
       if (ok) return next(); if (ok === false && k === 0) { k = 1; return; }
-      unsure++; if (job === null) { if (T.probe) { probing = true; return; } job = T.ch; } next();
+      unsure++; if (job === null) { if (T.probe && pressed < 2) { probing = true; return; } job = T.ch; } next();
     },
   };
 }

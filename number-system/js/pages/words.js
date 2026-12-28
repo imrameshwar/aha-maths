@@ -9,7 +9,7 @@ export const doors = {
   soon: own('Still being built', 'अभी बन रहा है'), light: s('Light all you can.', 'जितने जला सकें, जलाइए।'), more: own('Another puzzle?', 'एक और पहेली?'), level: own('Level', 'स्तर'), plank: own('One plank is free.', 'एक तख़्ता मुफ़्त।'), start: own('Start', 'शुरू कीजिए'),
 };
 export const job = {
-  sure: s('Not sure', 'पता नहीं'), here: own('Put it here', 'यहाँ रखिए'), mark: own('Your mark', 'आपका निशान'), your: s('Your first job:', 'आपका पहला काम:'), again: own('Ask me again', 'फिर से पूछिए'),
+  sure: s('Not sure', 'पता नहीं'), calm: own('This is not a test. “Not sure” is a good answer too.', 'यह कोई टेस्ट नहीं है। “पता नहीं” भी अच्छा जवाब है।'), here: own('Put it here', 'यहाँ रखिए'), mark: own('Your mark', 'आपका निशान'), your: s('Your first job:', 'आपका पहला काम:'), again: own('Ask me again', 'फिर से पूछिए'),
   building: own('This chapter is still being built. These are open now:', 'यह अध्याय अभी बन रहा है। अभी ये खुले हैं:'), all: own('Every chapter is open to you. This is only a place to begin.', 'सारे अध्याय आपके लिए खुले हैं। यह बस शुरू करने की एक जगह है।'), map: own('See the map', 'नक्शा देखिए'), chapter: own('Chapter', 'अध्याय'),
   work: {                                                                  // the problem behind each chapter, never a level
     1: own('304 light-cubes to pack, and not one loose ten.', '304 रोशनी-घन बाँधने हैं, और खुली दहाई एक भी नहीं।'), 2: own('a cage at floor 3 has to go down 5.', 'पिंजरा मंज़िल 3 पर है, और उसे 5 मंज़िल नीचे जाना है।'),

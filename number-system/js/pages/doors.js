@@ -47,7 +47,7 @@ async function check(root, app) {
   function draw() {
     window.__aha.step = run.id; picks = []; scrollTo(0, 0); if (run.job) return result(); const q = run.q; wire.set(run.at);
     const ask = question(q.ask), unsure = button({ text: J.sure, kind: 'text', act: 'not-sure', onclick: () => settle(null) });
-    ask.tabIndex = -1; words.replaceChildren(ask); pic.classList.toggle('bare', !q.pic && q.line === undefined);
+    ask.tabIndex = -1; words.replaceChildren(ask, ...(run.at ? [] : [el('p.quiet.calm-line', {}, tx(J.calm))])); pic.classList.toggle('bare', !q.pic && q.line === undefined);
     if (q.line !== undefined) {
       value = 0.2; pic.innerHTML = '<div class="line2"><span class="mk"></span><i></i><b>0</b><b>2</b></div>';
       const mk = pic.querySelector('.mk'), sl = el('input', { type: 'range', min: 0, max: 2, step: 0.01, value }), move = v => { value = +v; mk.style.left = v * 50 + '%'; };
@@ -68,7 +68,8 @@ async function check(root, app) {
     pic.append(el('div.job-card', {}, el('span.nail'), el('h1', {}, tx(J.your)), el('p', {}, tx(J.work[ch])), el('small', {}, `${tx(J.chapter)} ${ch}. ${tx(CHAPTERS[ch - 1])}`)));
     words.replaceChildren(el('p.quiet', {}, tx(open ? J.all : J.building))); aloud([J.your, J.work[ch]]);
     const go = (text, hash, act, kind = 'quiet') => button({ text, kind, act, wide: true, onclick: () => app.go(hash) });
-    const list = open ? [go(D.start, 'ch' + ch, 'start-job', 'main')] : [...other.map((n, i) => go(`${n}. ${tx(CHAPTERS[n - 1])}`, 'ch' + n, 'start-job', i ? 'quiet' : 'main')), go(D.puzzle, 'doors-puzzle', 'puzzle')];
+    const puzzle = kind => go(D.puzzle, 'doors-puzzle', 'puzzle', kind), dare = ch === 8;     // all seven right: the hard door first, until Chapter 8 is there
+    const list = open ? [go(D.start, 'ch' + ch, 'start-job', 'main')] : [dare && puzzle('main'), ...other.map((n, i) => go(`${n}. ${tx(CHAPTERS[n - 1])}`, 'ch' + n, 'start-job', i || dare ? 'quiet' : 'main')), !dare && puzzle()].filter(Boolean);
     base.replaceChildren(...list, el('div.row.quick-ends', {}, button({ text: J.again, kind: 'text', act: 'again', onclick: () => { run = null; app.redraw(); } }), button({ text: J.map, kind: 'text', act: 'map', onclick: () => app.go('map') })));
   }
   draw(); return { dispose() { clearTimeout(timer); aloud(); } };

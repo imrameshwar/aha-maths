@@ -35,3 +35,4 @@
 .shut .gart{stroke:var(--night4)} .shut .gart .a{stroke:var(--chalk2)} .shut .gart .f{fill:#7088a333}
 .soon-mid{margin:auto;display:grid;gap:.75rem;justify-items:center;text-align:center;padding:2rem 0;width:100%} .soon-mid>p{padding-inline:var(--side);font-size:var(--t-say)} .soon-mid>.quiet{margin-top:1.500rem;font-size:var(--t-body)}
 @media (min-width:1000px) and (min-height:560px){.hatches{max-width:62rem;grid-template-columns:repeat(3,1fr);gap:3rem;align-content:center} .hatch{grid-template-columns:1fr;justify-items:center;align-content:start;text-align:center;padding:0;gap:1rem} .arch{width:15rem;height:17rem;border-radius:7.500rem 7.500rem 3px 3px} .arch .gart{width:9rem;height:9rem}}
+.quick-q .calm-line{text-align:center;margin:.6rem 0 .2rem}

@@ -57,6 +57,7 @@ export default async function (root, params, app) {
     pakka() { put([O.pakka], [say({ who: 'pakka', text: O.pakka })], [next('choose')]); },
     choose() {
       set('opened', true); skip.hidden = true;
+      app.ahead?.(['doors', 'ch1'], 1);
       const out = hash => { set('opening', null); firstShift(app, () => app.go(hash)); };
       put([O.find], [say({ who: 'vahida', text: O.find })], [button({ text: O.start, act: 'from-start', wide: true, onclick: () => out('ch1') }), button({ text: O.other, kind: 'quiet', act: 'doors', wide: true, onclick: () => out('doors') })]);
     },
