@@ -13,9 +13,9 @@ export class DepotSim {
   constructor() {
     this.scene = null; this.beat = () => {}; this.queue = []; this.id = 0; this.items = []; this.plates = []; this.cam = null;
     this.tape = [0, 1, 2].map(i => ({ x: S(0), y: S(0), r: S(0, 7, 0.4), s: S(0, 14, 0.6), n: [3, 0, 4][i] }));
-    this.crates = { 34: { y: S(0, 4.6, 0.6), lid: S(0, 6, 0.42) }, 304: { y: S(5, 4.6, 0.6), lid: S(0, 6, 0.42) } }; this.rack = S(0, 2.6, 1); this.base = 0;
+    this.crates = { 34: { y: S(0, 4.6, 0.6), lid: S(0, 6, 0.42) }, 304: { y: S(5, 4.6, 0.6), lid: S(0, 6, 0.42) } }; this.rack = S(0, 3.4, 1); this.gone = 0; this.base = 0;
     this.finder = { y: S(0, 6, 0.55), glow: S(0, 6), shake: 0 }; this.goat = { x: S(0, 2.4, 1), y: S(0, 9), on: false }; this.rope = S(1, 6);
-    this.lid = { y: S(3.6, 7, 0.55), a: S(0, 9, 0.25) }; this.turn = S(0, 4.6, 0.8); this.cx = S(0, 5); this.fold = S(0, 3.6, 0.72);
+    this.lid = { y: S(3.6, 7, 0.55), a: S(0, 9, 0.25) }; this.turn = S(0, 4.6, 0.8); this.cx = S(0, 5); this.fold = S(0, 4.4, 0.72);
     this.beam = { to: 0, power: S(0, 9), white: S(0, 5) }; this.near = S(0, 7, 0.75); this.far = S(9, 4, 0.9); this.pin = S(3, 9, 0.6); this.lamps = Array.from({ length: 10 }, () => S(0, 6)); this.taps = {}; this.sky = S(0, 9); this.flash = S(0, 13); this.pop = S(0, 12, 0.5);
     this.clock = 0; this.held = null;
   }
@@ -105,9 +105,10 @@ export class DepotSim {
         to(c.x, wide ? (i - 1) * CELL / 2 : cut ? -0.74 : x); if (i === 1) { to(c.y, cut ? -1.9 : 0); to(c.r, cut ? 0.2 : 0); }
       });
       if (go && cut && !was.cut) this.beat('snip'); if (go && !cut && was.cut) this.later(0.25, () => this.beat('glue'));
-      const at = s.crate || 34, move = go && was.crate && was.crate !== at; for (const k of [34, 304]) { const c = this.crates[k], here = k === at; if (move && here) { c.y.at = 5; c.y.v = 0; c.y.goal = 5; this.later(1.15, () => { c.y.goal = 0; }); this.later(1.62, () => this.beat('crate')); } else to(c.y, here ? 0 : 5); to(c.lid, here && s.open ? 1 : 0); }
+      const at = s.crate || 34, move = go && was.crate && was.crate !== at; for (const k of [34, 304]) { const c = this.crates[k], here = k === at; if (move && here) { c.y.at = 5; c.y.v = 0; c.y.goal = 5; this.later(1.15, () => { c.y.goal = 0; }); this.later(1.62, () => this.beat('crate')); } else to(c.y, here ? 0 : 5); if (move && !here && was.open) this.later(0.9, () => { c.lid.goal = 0; }); else to(c.lid, here && s.open ? 1 : 0); }
+      this.gone = move && was.cobs || 0; if (this.gone) this.later(0.9, () => { this.gone = 0; this.goat.on = false; });   // what is in the crate goes up with it
       if (move) { this.beat('rush'); this.rack.at = 0; this.rack.goal = 1; } else { this.rack.at = this.rack.goal = 1; this.rack.v = 0; } this.base = at === 304 ? 300 : 0; if (go && s.open && !was.open) this.beat('open');
-      this.goat.on = s.goat !== undefined; to(this.goat.y, s.goat === 'crate' ? (s.open ? 0.1 : -0.42) : 0); this.goat.x.jump(); if (go && s.cobs < was.cobs) this.beat('crunch');
+      this.goat.on = s.goat !== undefined || !!this.gone; if (!this.gone) to(this.goat.y, s.goat === 'crate' ? (s.open ? 0.1 : -0.42) : 0); this.goat.x.jump(); if (go && s.cobs < was.cobs) this.beat('crunch');
       to(this.finder.y, s.finder === 'out' ? 0.6 : s.open ? 0.12 : 0); to(this.finder.glow, s.finder === 'out' ? 0.35 : 0); to(this.rope, s.rope ? 1 : 0); if (go && s.finder === 'out' && was.finder !== 'out') this.beat('lift');
     }
     if (s.scene === 'tray' || s.scene === 'pair') {
@@ -124,7 +125,7 @@ export class DepotSim {
       if (shot) { const n = s.at, k = s.taps?.[n] || 1, t = this.taps[n]; this.beam.power.at = 0; this.beam.power.goal = 1; this.beat('beam'); if ((s.tried || []).includes(n) && fresh !== n) t.jump(); for (let i = 0; i < k; i++) this.later(0.75 + i * 0.42, () => { this.sky.at = 1; this.sky.goal = 0; this.beat('tap', i); }); this.later(0.8, () => { t.goal = 1; }); this.later(1.6, () => { this.beam.power.goal = 0.35; }); } else to(this.beam.power, s.at === undefined ? 0 : 0.35);
       to(this.near, s.near ?? 0); to(this.far, s.far ?? 9); if (go && (s.near ?? 0) !== (was.near ?? 0)) this.later(0.4, () => this.beat('clunk')); if (go && (s.far ?? 9) !== (was.far ?? 9)) this.later(0.75, () => this.beat('clunk')); if (s.pin !== undefined) to(this.pin, s.pin + 0.5); to(this.pop, s.pin !== undefined ? 1 : 0);
     }
-    if (s.scene === 'map') { to(this.fold, s.unfolded ? 1 : 0); if (go && s.unfolded && !was.unfolded) this.beat('paper'); }
+    if (s.scene === 'map') { to(this.fold, s.unfolded ? 1 : 0); if (go && s.unfolded && !was.unfolded) { this.beat('paper'); if (this.fold.at < 0.3) this.fold.v = 2.6; } }
   }
   step(dt) {
     this.clock += dt; let on = false; while (this.queue.length && this.queue[0].at <= this.clock) this.queue.shift().fn(); if (this.queue.length) on = true;

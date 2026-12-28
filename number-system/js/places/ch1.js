@@ -17,11 +17,11 @@ import { DepotSim, BAY, DECK, TAPE, FINDER, LIGHT, CELL, ROWS, PITCH, COLS, mid 
 
 const read = a => { const [act, v] = a.split(':'); return v === undefined ? { act } : /^-?[\d.]+$/.test(v) ? { act, at: +v } : { act, kind: v }; };
 export const CAST = {   // where the crew stands: [x, y, z, turned]
-  depot: { vahida: [-1.12, 0, -0.1, 0.35], pakka: [1.42, 0, 0, -0.4], baaki: [D.BOX.x - 0.02, 0, D.BOX.z - 0.06, -0.25] },
+  depot: { vahida: [-1.12, 0, -0.1, 0.35], pakka: [1.42, 0, 0, -0.4], baaki: [D.BOX.x - 0.1, 0, D.BOX.z - 0.2, -0.75] },
   tray: { vahida: [-1.3, 0.5, -1.15, 0.2], pakka: [-0.42, 0.72, -1.15, 0], baaki: [mid('t') - 0.08, DECK, -0.1, -0.2] },
   line: { vahida: [-2.5, 0.35, 0.9, 0.3, 1.2], pakka: [-1.5, 0.35, 0.9, 0.2, 1.2] }, map: { vahida: [-2.2, 0, 0.1, 0.4], pakka: [2.25, 0, 0.1, -0.4] },
 };
-const FACE = { vahida: [1.42, 0.62], pakka: [0.9, 0.62] };
+const FACE = { vahida: [1.42, 0.62], pakka: [0.9, 0.62] }, TOP = { vahida: 1.76, pakka: 1.24, baaki: 1.3 };
 
 export async function makePlace(host, { flat = false, inset } = {}) {
   if (getComputedStyle(host).position === 'static') host.style.position = 'relative'; host.style.webkitTapHighlightColor = 'transparent';
@@ -34,7 +34,7 @@ export async function makePlace(host, { flat = false, inset } = {}) {
 
   // ---- which part of the world is seen ----
   function frame() {
-    if (state.scene === 'map' && CAST.map[view]) return { box: view === 'pakka' ? [0.35, 0.5, 2.75, 2.35] : [-2.75, 0.6, -0.35, 2.45], pitch: 0.02 };   // who speaks, and that side of the map
+    if (state.scene === 'map' && CAST.map[view]) return { box: view === 'pakka' ? [-0.72, 0.4, 2.72, 2.5] : [-2.72, 0.5, -0.12, 2.5], pitch: 0.02 };   // he sees both Lamp 1s; she speaks of the left side
     const s = state, who = CAST[s.scene === 'pair' ? 'tray' : s.scene]?.[view]; if (who) { const [y, h] = FACE[view], w = h * 1.35; return { box: [who[0] - w / 2, who[1] + y * (who[4] || 1) - h * 0.5, who[0] + w / 2, who[1] + y * (who[4] || 1) + h * 0.5], z: who[2], yaw: 0.1, pitch: 0.03, fov: 26 }; }
     if (s.scene === 'depot') return view === 'tape' ? { box: [-0.75, 1.75, 1.2, 3.42], pitch: 0.02, fov: 24 } : view === 'crate' ? { box: [-0.62, 0.02, 1.22, 1.5], yaw: 0.1, pitch: 0.13, fov: 26 } : view === 'front' ? { box: [-1.75, -0.05, 2.0, 2.75], yaw: 0.1, pitch: 0.05, fov: 28 } : { box: [-1.6, -0.06, 1.86, 2.42], yaw: 0.06, pitch: 0.06, fov: 26 };
     if (s.scene === 'pair') return { box: [-2.1, -0.02, 2.1, 3.26], pitch: 0.05 };
@@ -131,9 +131,9 @@ export async function makePlace(host, { flat = false, inset } = {}) {
     on(f) { fn = f || (() => {}); },
     view(name) { view = name || null; if (!state.scene) return Promise.resolve(); aimNow(); if (calm()) { still(); return Promise.resolve(); } run(); return Promise.resolve(); },
     react(who, move) { return art.react(who, move); },
-    at(name) {   // where someone's face is, 0..1 of the picture, when the camera has arrived
+    at(name) {   // where the top of someone's head is, 0..1 of the picture, when the camera has arrived
       if (!state.scene) return null; aimNow(); const who = CAST[state.scene === 'pair' ? 'tray' : state.scene]?.[name]; if (!who || name === 'baaki' && !sim.goat.on) return null;
-      const [a, b] = art.aimed([who[0], who[1] + ((FACE[name]?.[0] || 1) + 0.1) * (who[4] || 1), who[2]], sim), top = ins().top; return a < 0 || b < top || a > W || b > H ? null : [a / W, b / H];
+      const [a, b] = art.aimed([who[0], who[1] + (TOP[name] || 1.2) * (who[4] || 1), who[2]], sim), top = ins().top; return a < 0 || b < top || a > W || b > H ? null : [a / W, b / H];
     },
     say() {
       const s = state, n = (x, en, hi) => (x ? [T(`${x} ${en}`, `${x} ${hi}`)] : []), tray = x => [...n(x.h, 'slabs', 'तख़्तियाँ'), ...n(x.t, 'rods', 'छड़ें'), ...n(x.u, 'loose cubes', 'खुले घन')].join(', '), both = x => [x, x];
@@ -189,7 +189,7 @@ function make3d(S) {
   const SHOW = { depot: ['hall', 'rack', 'depot'], tray: ['hall', 'rack', 'carta', 'lid', 'stand'], pair: ['hall', 'carta', 'cartb'], side: ['hall', 'boards'], grow: ['hall', 'boards'], line: ['line'], map: ['hall', 'map'] };
   const LAMPS = { depot: [[1.28, 2.62, 0.75, 1.7, 5], [-1.62, 2.1, 0.4, 0.9, 3]], tray: [[0.5, 2.75, 0.9, 1.2, 5], [-1.95, 2.3, -0.7, 0.8, 2.6]], pair: [[0, 3.6, 1.6, 0.9, 5], [0, 1.6, 2.6, 0.7, 4]], side: [[0.6, 2.7, 1.8, 1.5, 6], [-1.6, 2.2, 0.2, 1.2, 4.5]], grow: [[1, 2.4, 1.8, 1.4, 6], [-1.6, 1.9, 0.2, 1.1, 5]], line: [[-1.1, 2.4, 1.6, 1.1, 5], [-2.9, 1.9, 0.6, 0.6, 3]], map: [[0.2, 3.1, 2.7, 1.15, 5.5], [-2.3, 2.3, 0.7, 0.8, 2.6]] };
   let scene = null, st = {}; const RACK = { depot: 1, tray: 1 };
-  S.lamp(2, { at: [0, 0.9, 0.4], power: 0, reach: 2 }); S.lamp(4, { at: [0, 2.6, 6], color: '#ffe2c0', power: 0.42, reach: 13 });
+  S.lamp(2, { at: [-0.75, 1.75, 0.85], color: '#ffc58a', power: 0, reach: 1.7 }); S.lamp(4, { at: [0, 2.6, 6], color: '#ffe2c0', power: 0.42, reach: 13 });
 
   function open(s) {
     scene = s; const need = SHOW[s] || []; for (const n of need) ({ hall, rack, depot, carta: () => cart('a'), cartb: () => cart('b'), lid: lidOf, stand, boards, line, map })[n]();
@@ -204,7 +204,8 @@ function make3d(S) {
     aimed(p, sim) { const now = sim.shot; S.look(sim.aim); const q = this.toPage(p); S.look(now); return q; },
     state(s) { if (s.scene !== scene) open(s.scene); if (s.scene === 'depot' && st.rope && !s.rope) crew.vahida.play('pocket'); if (s.goat === 'bay' && st.goat !== 'bay') goat.play('walk'); st = s; if (s.slip !== slipFor) { if (slipMesh) S.remove(slipMesh); slipMesh = s.slip ? M(D.slip(s.slip), {}) : null; slipFor = s.slip; } if (slipMesh) slipMesh.visible = !!s.beside && s.scene === 'tray'; },
     draw(sim, s, { hint, t }) {
-      S.look(sim.shot); const cart2 = s.scene === 'tray' || s.scene === 'pair', on = Object.fromEntries(Object.keys(piece).map(k => [k, 0])), seen = {};
+      S.look(sim.shot); const [bx0, , bx1] = sim.shot.box; S.lamp(2, { power: s.scene === 'depot' ? 0.9 * Math.max(0, Math.min(1, (1.7 - bx1 + bx0) / 0.8)) : 0 });   // a lamp for her face, only when we come close
+      const cart2 = s.scene === 'tray' || s.scene === 'pair', on = Object.fromEntries(Object.keys(piece).map(k => [k, 0])), seen = {};
       // pieces
       if (s.scene !== 'line' && s.scene !== 'map' && s.scene !== 'depot') for (const it of sim.items) {
         const k = s.five && it.k !== 'u' ? it.k + '5' : it.k, m = copies(k), i = on[k]; if (i >= piece[k][1]) continue; on[k]++; const [x, y, z] = sim.world(it), h = Math.max(0, it.hot.at), n = seen[it.tray + it.k] = (seen[it.tray + it.k] ?? -1) + 1, c = it.k === 'h' && n && s.scene !== 'grow' ? (n % 2 ? 0.66 : 0.84) : 1; m.put(i, [x, y, z], s.scene === 'side' ? [0, sim.spin(), 0] : it.r, Math.max(0.001, it.s.at)); m.dye(i, [c + h * 0.5, c + h * 0.55, c + h * 0.7]);   // every second slab a little darker, so that each can be counted
@@ -220,12 +221,12 @@ function make3d(S) {
       const g = sim.finder.glow.at, shake = sim.finder.shake; fGlass.tone('#ffffff', Math.min(0.95, 0.06 + g * 0.9)); for (let i = 0; i < 6; i++) pips.dye(i, i < (s.fed ?? 0) || s.awake ? [2.6, 1.7, 0.7] : '#46525f');
       if (s.scene === 'depot') {
         const d = sets.depot; sets.rack.lay(sim.rack.at, sim.base); for (const n of [34, 304]) { const c = sim.crates[n], q = d.crates[n]; q.c.visible = c.y.at < 4.6; q.c.position.y = Math.max(-0.02, c.y.at); q.lid.rotation.x = -1.95 * c.lid.at; q.shade.set({ power: 0.8 * Math.max(0, 1 - c.y.at / 2) }); q.warm.set({ power: Math.max(0, c.lid.at) * (n === 34 ? 0.35 : 0.5) * (c.y.at < 1 ? 1 : 0) }); }
-        d.cobs.count = s.cobs ?? 0; d.cobs.visible = !!s.cobs && s.open; sim.tape.forEach((c, i) => { const m = d.tape[i], carried = i === 1 ? Math.min(1, Math.max(0, -c.y.at / 1.9)) : 0; m.visible = c.s.at > 0.02; m.position.set(TAPE.x + c.x.at, TAPE.y + c.y.at, TAPE.z + carried * 0.42); m.rotation.set(-0.25 * carried, 0, c.r.at); m.scale.set(Math.max(0.01, c.s.at), 1, 1); });
+        const cobs = s.open ? s.cobs : sim.gone; d.cobs.count = cobs || 0; d.cobs.visible = !!cobs; sim.tape.forEach((c, i) => { const m = d.tape[i], carried = i === 1 ? Math.min(1, Math.max(0, -c.y.at / 1.9)) : 0; m.visible = c.s.at > 0.02; m.position.set(TAPE.x + c.x.at, TAPE.y + c.y.at, TAPE.z + carried * 0.42); m.rotation.set(-0.25 * carried, 0, c.r.at); m.scale.set(Math.max(0.01, c.s.at), 1, 1); });
         d.wires.forEach((m, i) => { m.visible = !!s.tape; const c = sim.tape[i ? 2 : 0]; m.position.set(TAPE.x + c.x.at + (i ? 1 : -1) * CELL * 0.5, TAPE.y + 0.1, TAPE.z + 0.02); m.tone('#c08a45'); });
         const at34 = sim.crates[34].y.at; finder.visible = !!s.finder; finder.position.set(D.BOX.x + (s.finder === 'out' ? 0 : 0.12), 0.1 + sim.finder.y.at + sim.crates[304].y.at, D.BOX.z - 0.02); finder.rotation.set(0, -0.35, 0); if (goat.group.visible) goat.group.position.y += at34;
         const r = sim.rope.at; d.rope.visible = r > 0.03; d.rope.scale.setScalar(Math.max(0.05, r)); d.rope.position.set(D.BOX.x - 0.3 + (1 - r) * -0.95, D.BOX.h + 0.01 + (1 - r) * 0.35 + sim.crates[304].y.at, D.BOX.z + D.BOX.d / 2 + 0.01); fGlow.set({ power: g * 0.7 }); farLight.set({ power: 0.5 + 0.9 * Math.max(0, sim.flash.at), size: 1.1 + 1.2 * Math.max(0, sim.flash.at) }); beam.set({ power: 0 });
       } else farLight.set({ power: 0 });
-      if (s.scene === 'tray') { const [x, y, z, r] = FINDER.tray, w = sim.beam.white.at; sets.rack.lay(1, 300); finder.position.set(x + Math.sin(t * 60 + shake * 40) * 0.012 * shake, y, z); finder.rotation.set(0, r - 0.35 * w, Math.sin(shake * 26) * 0.07 * shake); fGlow.set({ power: g * 0.9 }); beam.set({ at: [x - 0.16, y + 0.62, z + 0.32], to: [x - 4.2, y + 1.9, z + 0.9], size: [0.5, 2.3], power: w * 1.1, end: 0.25 }); }
+      if (s.scene === 'tray') { const [x, y, z, r] = FINDER.tray, w = sim.beam.white.at; sets.rack.lay(1, 300); finder.position.set(x + Math.sin(t * 60 + shake * 40) * 0.012 * shake, y, z); finder.rotation.set(0, r - 0.35 * w, Math.sin(shake * 26) * 0.07 * shake); fGlow.set({ power: g * 0.9 }); beam.set({ at: [x - 0.12, y + 0.66, z + 0.3], to: [x - 2.3, y + 3.2, z + 0.2], size: [0.5, 1.5], power: w, end: 0.3 }); }   // the beam goes over their heads, towards the window
       if (s.scene === 'line') {
         const q = sets.line, n = sim.beam.to, p = sim.beam.power.at; for (let i = 0; i < 10; i++) { const l = Math.max(0, sim.lamps[i].at), tp = Math.max(0, sim.taps[i]?.at || 0), k = s.taps?.[i] || 0; q.bulbs.put(i, D.lampAt(i)); q.bulbs.dye(i, [0.4 + l * 2.2, 0.45 + l * 1.4, 0.55 + l * 0.4]); q.halo[i].set({ power: l * 0.8 }); q.tags.put(i, [i, 4.15, 0], [0, 0, 0], tp || 0.001); for (let d = 0; d < 2; d++) q.dots.put(i * 2 + d, [i + (k === 2 ? d - 0.5 : 0) * 0.32, 4.29, 0.02], [0, 0, 0], d < k ? tp * 0.72 : 0.001); q.arrows.put(i, [i, 3.97, 0.018], [0, 0, k === 2 ? Math.PI : 0], s.tags && k ? 1.45 : 0.001); }
         beam.set({ at: [FINDER.line[0] + 0.25, FINDER.line[1] + 0.57, -0.4], to: [n, 2.9, -0.02], size: [0.3, n < 1 ? 0.6 : 0.9], power: p * 0.8, end: 0.55 }); fGlow.set({ power: 0.3 + p * 0.5 }); sky.set({ power: Math.max(0, sim.sky.at) * 0.55 }); const closing = can2(s); q.gates.forEach((m, i) => { m.visible = closing; m.position.set((i ? sim.far.at : sim.near.at), 0, 0.3); m.rotation.y = i ? Math.PI : 0; }); q.span.set({ at: [sim.near.at, 0.1, 1.3], to: [sim.far.at, 0.1, 1.3], power: closing ? 0.5 : 0 });
