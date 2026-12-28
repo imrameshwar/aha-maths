@@ -1,0 +1,4 @@
+/* The Cage: only what the frame does not have. */
+.stub{position:absolute;left:.35rem;bottom:.1rem;width:3.25rem;height:3.25rem;display:grid;place-items:center;transition:transform var(--quick) var(--weight)} .stub[hidden]{display:none} .stub svg{width:2.5rem;height:2.5rem;filter:drop-shadow(0 2px 3px #0009)}
+.stub:active{transform:scale(.88)} .stub.hop{animation:hop 640ms var(--weight)} @keyframes hop{20%{transform:translateY(-1.1rem) rotate(-14deg)} 45%{transform:none} 65%{transform:translateY(-.6rem) rotate(9deg)} 85%{transform:none}}
+[data-calm] .stub.hop{animation:none}

@@ -1,0 +1,90 @@
+// The frame round every game: bar, picture, one line of words, plates, Hint, Undo, Go. The same for all nine.
+// A game fills it; it never touches the layout. Guide: design/games.md, section 1.
+import { el, T, get, set } from '../core.js';
+import { tx, button, iconButton, plate, row, say, task, sum, levels, sheet, openSettings } from '../ui/index.js';
+import { play, feel } from '../sound.js';
+
+export const wide = () => matchMedia('(min-width:1000px) and (min-height:560px)').matches;
+const solvedOf = id => get('done-' + id, []);
+
+export function makeFrame(root, { id, title, names, level, story, leave, app }) {
+  const count = names.length, host = el('div.host'), wall = el('div.wall', { ariaLive: 'off' }), over = el('div.over');
+  const words = el('section.words', { ariaLive: 'polite' }), plates = el('div.plates'), base = row(), thumb = el('div.thumb', {}, plates, base), past = el('div.aside-top');
+  const go = n => { if (story) return; location.hash = `${id}-${n}`; };
+  const openLevels = () => {
+    const nav = levels({ count, now: level, done: solvedOf(id), names, onpick: n => { d.shut(); if (n !== level) go(n); } }), called = el('p.level-name', {}, tx(names[level - 1]));
+    const d = sheet({ title, body: [nav, called] });
+  };
+  const name = story ? el('p.game-name', {}, tx(title))
+    : el('button.game-name', { type: 'button', onclick: openLevels }, el('span', {}, tx(title)), el('b', {}, `${level}`));
+  if (!story) { name.dataset.act = 'levels'; name.setAttribute('aria-label', `${tx(title)}. ${T('Level', 'स्तर')} ${level}: ${tx(names[level - 1])}. ${T('All levels', 'सारे स्तर')}`); }
+  const pic = el('div.pic', {}, host, wall, over, el('div.bar', {},
+    iconButton({ icon: story ? 'back' : 'map', label: story ? ['Back to the story', 'कहानी पर वापस'] : ['Map', 'नक्शा'], act: 'leave', onPic: true, onclick: () => leave?.() }), name,
+    iconButton({ icon: 'settings', label: ['Settings', 'सेटिंग'], act: 'settings', onPic: true, onclick: () => openSettings(app) })));
+  const box = el('div.scene.game', {}, pic, past, words, thumb); box.dataset.game = id; root.append(box);
+  let hinted = 0, plan = [], timer = 0;
+
+  const f = {
+    host, pic, over, words, thumb,
+    // the free part of the picture, in px: everything that matters stays inside it
+    get inset() { return wide() ? { top: 66, right: 96, bottom: 66, left: 20 } : { top: 54, right: 4, bottom: 42, left: 4 }; },
+
+    // One line at a time: the task, or whatever somebody says instead of it.
+    task(text) { f.taskText = text; words.replaceChildren(task(text)); past.replaceChildren(); },
+    say(text, who) { words.replaceChildren(say({ who, text })); if (f.taskText) past.replaceChildren(el('p.say.past', {}, tx(f.taskText))); },
+    again() { if (f.taskText) f.task(f.taskText); },
+    // The learner's own moves in chalk, on the wall of the picture. sum(null) wipes it.
+    sum(parts) { const s = parts && sum(parts, { small: true }); if (s && wall.firstChild) s.style.animation = 'none'; wall.replaceChildren(...(s ? [s] : [])); },
+
+    // list: [{ sign, art, count, label, name, act, disabled, onclick, ondown(e) }]
+    plates(list) {
+      const have = [...plates.children], same = have.length === list.length && list.every((p, i) => have[i].dataset.act === p.act);
+      if (same) list.forEach((p, i) => { have[i].disabled = !!p.disabled; have[i].count(p.count); });
+      else plates.replaceChildren(...list.map(p => { const b = plate(p); if (p.ondown) b.addEventListener('pointerdown', e => !b.disabled && e.button < 1 && p.ondown(e, b)); return b; }));
+      plates.hidden = !list.length;
+    },
+    plate: act => [...plates.children].find(b => b.dataset.act === act),
+    // the row under the plates: Hint, Undo, and the one amber thing to do
+    row({ hint, undo, canUndo = false, main, more }) {
+      const kids = [];
+      if (hint) { f.hintButton = iconButton({ icon: 'hint', label: hinted ? ['Another hint', 'एक और इशारा'] : ['Hint', 'इशारा'], act: 'hint', onclick: hint }); kids.push(f.hintButton); }
+      if (undo) kids.push(iconButton({ icon: 'undo', label: ['Undo', 'वापस लीजिए'], act: 'undo', disabled: !canUndo, onclick: undo }));
+      if (more) kids.push(button({ kind: 'quiet', ...more }));
+      if (main) { const b = button({ wide: true, ...main }); b.classList.add('grow'); kids.push(b); }
+      base.replaceChildren(...kids);
+    },
+    // Hints wait until they are asked for: point, then one step, then all of it. list: [{ text, do }]
+    hints(list) { plan = list; hinted = 0; },
+    hint() { const h = plan[Math.min(hinted, plan.length - 1)]; hinted++; if (h) { f.say(h.text); h.do?.(); } return hinted; },
+    // Something quietly asks to be touched. point(null) stops it. No words, so it also works in the first seconds.
+    point(target, after = 0) { clearTimeout(timer); box.querySelectorAll('.here').forEach(e => e.classList.remove('here')); if (target) timer = setTimeout(() => target.classList.add('here'), after); },
+    nudge(e) { e?.animate?.([{ transform: 'none' }, { transform: 'translateX(-4px)' }, { transform: 'translateX(4px)' }, { transform: 'none' }], { duration: 160 }); },
+
+    // The last screen: the learner's moves as sums, one true sentence, the dare. No prize: a lamp is on.
+    done({ sums, line, dare, again, next, nextText }) {
+      const all = solvedOf(id); if (!all.includes(level)) set('done-' + id, [...all, level]);
+      f.point(null); f.sum(null); plates.replaceChildren(); plates.hidden = true; past.replaceChildren(); box.classList.add('is-done');
+      words.replaceChildren(el('div.sums', {}, sums.map(s => sum(s, { small: sums.length > 1 || [s].flat().map(x => (typeof x === 'string' ? x : Object.values(x)[0])).join('').length > 17 }))), line && el('p.why', {}, tx(line)), dare && el('p.dare', {}, tx(dare)));
+      const on = nextText || (story ? ['Back to the story', 'कहानी पर वापस'] : level < count ? ['Next level', 'अगला स्तर'] : ['All levels', 'सारे स्तर']);
+      f.row({ more: { text: ['Again', 'फिर से'], act: 'again', onclick: () => { box.classList.remove('is-done'); again(); } }, main: { text: on, act: 'next', onclick: next || (() => (story ? leave?.() : level < count ? go(level + 1) : openLevels())) } });
+    },
+    fresh() { box.classList.remove('is-done'); },
+    dispose() { clearTimeout(timer); box.remove(); },
+  };
+  return f;
+}
+// ---- one finger on a picture or a plate. Every game uses this, so that all of them answer alike. ----
+//   drag(element, { down(p, e) → anything to hold, or null, move(p, held), up(p, held, moved) })   p = page pixels
+export function drag(target, { down, move, up }) {
+  let held = null, id = null, from = null, moved = false;
+  const p = e => ({ x: e.clientX, y: e.clientY });
+  const on = e => { if (e.pointerId !== id) return; const q = p(e); if (!moved && Math.hypot(q.x - from.x, q.y - from.y) > 7) moved = true; if (moved) move?.(q, held); };
+  const off = e => { if (e.pointerId !== id) return; const h = held; id = held = null; removeEventListener('pointermove', on); removeEventListener('pointerup', off); removeEventListener('pointercancel', off); up?.(p(e), h, moved, e.type === 'pointercancel'); };
+  const start = (e, given) => {
+    if (id !== null || e.button > 0) return; const h = given ?? down?.(p(e), e); if (!h) return;
+    held = h; id = e.pointerId; from = p(e); moved = false; addEventListener('pointermove', on); addEventListener('pointerup', off); addEventListener('pointercancel', off);
+  };
+  target?.addEventListener('pointerdown', start);
+  return { start, get busy() { return id !== null; } };
+}
+export { play, feel };

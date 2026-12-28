@@ -1,0 +1,23 @@
+/* The frame round every game. Picture first; one line of words; the thumb zone. */
+.game .pic{flex:1 1 auto} .game .pic canvas,.game .pic svg{touch-action:none}
+.game .words{flex:0 1 auto;min-height:3.9rem;padding-block:.35rem .4rem;justify-content:center;gap:.35rem} .game .words .say{font-size:1.1875rem;line-height:var(--lh-tight)} .game .words .task{font-size:1.3125rem}
+.game .words:lang(hi) .say{font-size:1.125rem} .game .words:lang(hi) .task{font-size:1.1875rem}
+.game .thumb{padding-top:.25rem;padding-bottom:calc(.65rem + var(--bottom));gap:.5rem} .game .thumb .row{gap:.35rem;flex-wrap:nowrap} .game .thumb .row>.btn-icon{margin-inline:-.15rem}
+.game .thumb .btn-quiet{min-height:3.5rem;padding-inline:1.1rem;font-size:1.125rem}
+.game-name{margin:0 auto;min-height:var(--touch);padding:.2rem .8rem 0;display:flex;align-items:center;gap:.5rem;font:400 1.125rem/1.2 var(--sign);color:var(--chalk);text-shadow:0 0 6px var(--night0)}
+.game-name b{display:grid;place-items:center;min-width:1.9rem;height:1.9rem;padding:.1rem .3rem 0;font-weight:400;border-radius:50%;color:var(--lampcore);box-shadow:inset 0 0 0 2px var(--amber),0 0 .9rem #ffb64860}
+button.game-name:active b{transform:scale(.88)} .level-name{padding:.75rem 0 .25rem;text-align:center;font:400 1.1875rem/1.4 var(--sign);color:var(--lampcore)}
+/* chalk on the wall of the picture */
+.wall{position:absolute;z-index:4;inset:auto 0 .15rem;display:flex;justify-content:center;pointer-events:none} .wall .sum{text-shadow:0 0 5px var(--night1),0 0 10px var(--night1),0 0 2px #f4eddd60}
+.over{position:absolute;z-index:4;inset:0;pointer-events:none} .over>*{pointer-events:auto}
+/* a thing in the hand while the finger is still over the words */
+.in-hand{position:fixed;z-index:20;left:0;top:0;pointer-events:none;will-change:transform} .in-hand svg{display:block;width:3.4rem;height:auto;filter:drop-shadow(0 .5rem .4rem #0008)}
+/* touch me: a slow breath of lamplight, never a jump */
+.here{animation:here 1500ms ease-in-out infinite} @keyframes here{50%{box-shadow:0 var(--depth,4px) 0 var(--night0),0 0 0 3px #ffb648d0,0 0 1.6rem #ffb64866}}
+/* after a win */
+.game .sums{display:grid;gap:0} .game .sums .sum:nth-child(2){animation-delay:.25s} .game .sums .sum:nth-child(3){animation-delay:.5s} .game .why{font-size:var(--t-body);line-height:var(--lh-tight);color:var(--chalk)} .game .dare{font:400 1.0625rem/var(--lh-tight) var(--sign);color:var(--lampcore)}
+.game .plates[hidden]{display:none} .game.is-done .words{padding-bottom:.6rem;justify-content:flex-end} .game .words>*{flex:none}
+@media (min-width:700px){.game .words .say{font-size:var(--t-say)} .game .words .task{font-size:var(--t-task)} .game .words:lang(hi) .say{font-size:1.375rem} .game .words{min-height:5rem}}
+@media (min-width:1000px) and (min-height:560px),(min-width:600px) and (max-height:480px){.game .words{justify-content:flex-end;padding-bottom:1.25rem;min-height:9rem} .wall{inset:auto 0 1rem} .game .thumb{padding-bottom:0}}
+@media (min-width:600px) and (max-height:480px){.game .words{min-height:0}}
+@media (prefers-reduced-motion:reduce){.here{animation:none;box-shadow:0 0 0 3px var(--amber)}} [data-calm] .here{animation:none;box-shadow:0 0 0 3px var(--amber)}
