@@ -3,7 +3,7 @@ import { T, get, set, el, shift, calm } from '../core.js';
 import { button } from '../ui/buttons.js';
 import { marks } from '../ui/where.js';
 import { sheet } from '../ui/sheet.js';
-import { shift as S } from './words.js';
+import { shift as S } from './words-first.js';
 
 export function askShift(then = () => {}) {
   let done = false; const end = () => { if (!done) { done = true; then(); } };

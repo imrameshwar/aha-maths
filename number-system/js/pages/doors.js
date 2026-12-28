@@ -9,7 +9,7 @@ import { play, feel } from '../sound.js';
 import { doors as D, job as J } from './words.js';
 import { HARD, GAMES, gameArt, gameReady, chapterReady, pageReady } from './ready.js';
 import { firstShift } from './shift.js';
-import { top } from './top.js';
+import { top, aloud } from './top.js';
 
 const svg = (box, s) => `<svg viewBox="${box}" aria-hidden="true">${s}</svg>`;
 const INSIDE = {   // what the light behind each door falls on
@@ -33,7 +33,7 @@ export default async function (root, params, app) {
   const go = { job: 'doors-job', puzzle: get('puzzled', false) ? 'doors-puzzle' : HARD[0][2], daily: 'daily-1' };     // the first time, a real level at once
   for (const id of ['job', 'puzzle', 'daily']) { const b = door(id, id !== 'daily' || daily); b.onclick = () => { if (b.classList.contains('opening')) return; b.classList.add('opening'); play.door?.(); feel('soft'); timer = setTimeout(() => { if (id === 'puzzle') set('puzzled', true); firstShift(app, () => app.go(go[id])); }, calm() ? 0 : 420); }; row.append(b); }
   root.append(el('section.planks', {}, top(app), el('h1', {}, tx(D.title)), row));
-  return { dispose() { clearTimeout(timer); } };
+  aloud([D.title, D.job, D.puzzle, D.daily]); return { dispose() { clearTimeout(timer); aloud(); } };
 }
 
 // ---- seven quick moves ----
@@ -60,17 +60,17 @@ async function check(root, app) {
         if (q.rows[1]) c.querySelectorAll('.card').forEach((b, i) => { b.dataset.act = `choice${k + 1}:${i}`; }); return c; });
       base.replaceChildren(...rows, unsure);
     }
-    if (document.activeElement === document.body) ask.focus({ preventScroll: true });
+    aloud([q.ask, ...(q.rows || []).flatMap(r => r.cards.map(c => c.big || c))]); if (document.activeElement === document.body) ask.focus({ preventScroll: true });
   }
   function result() {
     const ch = run.job, open = chapterReady(ch), other = [2].filter(n => n !== ch && chapterReady(n)); wire.style.visibility = 'hidden'; pic.className = 'quick-pic job-done'; pic.innerHTML = '';
     pic.append(el('div.job-card', {}, el('span.nail'), el('h1', {}, tx(J.your)), el('p', {}, tx(J.work[ch])), el('small', {}, `${tx(J.chapter)} ${ch}. ${tx(CHAPTERS[ch - 1])}`)));
-    words.replaceChildren(el('p.quiet', {}, tx(open ? J.all : J.building)));
+    words.replaceChildren(el('p.quiet', {}, tx(open ? J.all : J.building))); aloud([J.your, J.work[ch]]);
     const go = (text, hash, act, kind = 'quiet') => button({ text, kind, act, wide: true, onclick: () => app.go(hash) });
     const list = open ? [go(D.start, 'ch' + ch, 'start-job', 'main')] : [...other.map((n, i) => go(`${n}. ${tx(CHAPTERS[n - 1])}`, 'ch' + n, 'start-job', i ? 'quiet' : 'main')), go(D.puzzle, 'doors-puzzle', 'puzzle')];
     base.replaceChildren(...list, el('div.row.quick-ends', {}, button({ text: J.again, kind: 'text', act: 'again', onclick: () => { run = null; app.redraw(); } }), button({ text: J.map, kind: 'text', act: 'map', onclick: () => app.go('map') })));
   }
-  draw(); return { dispose() { clearTimeout(timer); } };
+  draw(); return { dispose() { clearTimeout(timer); aloud(); } };
 }
 
 // ---- behind the second door ----

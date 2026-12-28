@@ -2,7 +2,7 @@
 import { el, T, calm } from '../core.js';
 import { play, feel } from '../sound.js';
 import { portrait, loadMarks } from '../models/portrait.js';
-import { opening as O } from './words.js';
+import { opening as O } from './words-first.js';
 
 const LAMPS = [28, 74, 120, 212, 258, 304], Y = x => 96 + Math.sin(x / 46) * 7;   // the Depot stands in the middle; nothing says on which side anything is
 const hills = [[30, 52, 1], [64, 36, 0.8], [272, 44, 1], [300, 152, 0.9], [44, 158, 1.1], [150, 162, 0.7], [226, 30, 0.7]];

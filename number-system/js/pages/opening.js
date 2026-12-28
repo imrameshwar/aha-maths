@@ -6,7 +6,7 @@ import { makePlace } from '../places/opening.js';
 import { makeReader } from '../player/read.js';
 import { words as W } from '../player/words.js';
 import { play, setSound, soundOn, feel } from '../sound.js';
-import { opening as O } from './words.js';
+import { opening as O } from './words-first.js';
 import { mapSheet } from './paper.js';
 import { firstShift } from './shift.js';
 

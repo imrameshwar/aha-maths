@@ -2,7 +2,7 @@
 //   node test/opening-play.mjs [hi] [flat] [calm] [wide|tablet|big] [nostore] [shots] [opening]      opening: only the first minute
 import { open, close, inspect, shot } from './browser.mjs';
 const arg = process.argv.slice(2), has = x => arg.includes(x), [w, h] = has('wide') ? [1280, 800] : has('tablet') ? [768, 1024] : [360, 640], touch = w < 800, hi = has('hi');
-const tag = `op-pl${hi ? '-hi' : ''}${has('flat') ? '-flat' : ''}${has('calm') ? '-calm' : ''}${has('big') ? '-big' : ''}${touch ? (w > 700 ? '-t' : '') : '-w'}`, conf = { lang: hi ? 'hi' : 'en', flat: has('flat'), calm: has('calm'), w, h, text: has('big') ? 2 : 1, noStorage: has('nostore') };
+const tag = `op-pl${hi ? '-hi' : ''}${has('flat') ? '-flat' : ''}${has('calm') ? '-calm' : ''}${has('big') ? '-big' : ''}${touch ? (w > 700 ? '-t' : '') : '-w'}`, conf = { lang: hi ? 'hi' : 'en', flat: has('flat'), calm: has('calm'), w, h, save: has('big') ? { text: 2 } : {}, noStorage: has('nostore') };
 let bad = 0, count = 0; const say = (...x) => { console.log(' !', ...x); bad++; }, p = await open('', conf);
 const st = () => p.evaluate(() => ({ page: window.__aha.page, step: window.__aha.step, ...window.__aha.state?.() })), loc = a => p.locator(`[data-act="${a}"]:not([disabled])`).first();
 const press = async a => { const l = loc(a); await (touch ? l.tap({ timeout: 5000 }) : l.click({ timeout: 5000 })).catch(e => say('cannot press', a, e.message.split('\n')[0])); await p.waitForTimeout(80); };
@@ -25,7 +25,7 @@ await atStep('answered'); if ((await st()).taps !== 3) say('taps counted', (awai
 await press('next'); await atStep('map'); await words(S.drag); await until('the map', () => window.__aha.where('pin')); await p.waitForTimeout(1200); await snap('map');
 const map = await where('map'), light = await where('light');
 await drag(await where('pin'), [map[0] - 70, map[1]]); await until('the pin slides off', () => window.__aha.state().slips === 1); await atStep('slipped'); await words(S.no); await snap('slipped');
-await drag(await where('pin'), light); await until('it falls from the light too', () => window.__aha.state().slips === 2 && !window.__aha.state().busy); await tapAt([map[0] - 110, map[1] - 30]); await until('a tap on the paper', () => window.__aha.state().slips === 3 && !window.__aha.state().busy);
+await drag(await where('pin'), light); await until('it falls from the light too', () => window.__aha.state().slips === 2 && !window.__aha.state().busy); await tapAt([map[0] - 110, map[1] - 4]); await until('a tap on the paper', () => window.__aha.state().slips === 3 && !window.__aha.state().busy);
 await loc('pin').focus(); for (let i = 0; i < 4; i++) await p.keyboard.press('ArrowUp'); await p.keyboard.press('Enter'); await until('keys', () => window.__aha.state().slips === 4 && !window.__aha.state().busy);
 if (!has('nostore')) { await p.reload(); await ready('opening'); if ((await st()).step !== 'slipped') say('a reload loses the place', (await st()).step); }
 await press('lang'); await ready('opening'); if ((await st()).step !== 'slipped') say('changing language loses the place'); await press('lang'); await ready('opening');
@@ -49,7 +49,7 @@ await press('puzzle:thread'); await ready('soon'); await snap('soon'); await pre
 await press('skip-story'); await ready('map'); await snap('map'); await press('ch:2'); await until('chapter 2', () => window.__aha.page === 'chapter' && document.documentElement.dataset.ready === '1'); await p.goBack(); await ready('map');
 await press('settings'); await ready('settings'); await snap('settings'); const same = () => ready('settings');
 await press('language'); await same(); if (await p.evaluate(() => document.documentElement.lang) === (hi ? 'hi' : 'en')) say('language did not change'); await press('language'); await same();
-await press('text:3'); await same(); if (await p.evaluate(() => getComputedStyle(document.documentElement).fontSize) !== (has('big') ? '32px' : '24px')) say('text size did not change'); await press('text:1'); await same();
+await press('text:3'); await same(); if (await p.evaluate(() => getComputedStyle(document.documentElement).fontSize) !== '24px') say('text size did not change'); await press('text:1'); await same();
 if (!has('nostore')) {
   const put = v => p.evaluate(v => { const k = 'aha-number-system', s = JSON.parse(localStorage[k]); s.done = v; localStorage[k] = JSON.stringify(s); location.reload(); }, v), all = () => p.evaluate(() => JSON.parse(localStorage['aha-number-system']));
   await put([2]); await p.waitForTimeout(600); await same(); await press('mark:kite'); await p.waitForTimeout(700); await same(); if ((await st()).done.length) say('the kite sees the mango’s work'); await press('mark:mango'); await p.waitForTimeout(700); await same(); if ((await st()).done.length !== 1) say('the mango lost its work');
