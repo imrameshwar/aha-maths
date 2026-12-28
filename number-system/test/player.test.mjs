@@ -1,0 +1,157 @@
+// The chapter player without a page: every path from first to last step, the help ladder, saving, switching.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readdirSync } from 'node:fs';
+import { makeMachine, ASKS } from '../js/player/machine.js';
+import { lines } from '../js/player/words.js';
+import { speakable, pickVoice } from '../js/player/read.js';
+
+const CH = new URL('../js/chapters/', import.meta.url).pathname;
+const chapters = await Promise.all(readdirSync(CH).filter(f => /^ch\d+\.js$/.test(f)).map(async f => [f, (await import(CH + f)).default]));
+const ch2 = chapters.find(([f]) => f === 'ch2.js')[1];
+const said = (v, line) => v.note.some(l => l.text === line);
+
+function answer(m, sure = 'confident') {                                  // the script's own answer, played as a learner would
+  const v = m.view(), s = v.step;
+  if (v.kind === 'do') for (const a of s.answer) assert.ok(m.act(a), `${s.id}: ${a}`);
+  else if (v.kind === 'build') for (const t of s.order) assert.ok(m.put(t), `${s.id}: ${t}`);
+  else if (v.kind === 'game') for (const l of s.levels) m.gameSolved(l);
+  else if (ASKS.includes(v.kind)) { v.rows.forEach((r, i) => assert.ok(m.set(i, r.answer), s.id)); m.check(); if (m.view().asking) m.sure(sure); }
+  if (ASKS.includes(v.kind)) assert.ok(m.view().solved, `${s.id} is solved by its answer`);
+}
+function playAll(m, each = () => {}) {
+  const ids = [];
+  for (let k = 0; k < 400; k++) {
+    const v = m.view(); ids.push(v.id); each(v);
+    if (v.kind === 'end') return ids;
+    answer(m); assert.ok(m.next(), `stuck at ${v.id}`);
+  }
+  assert.fail('no end');
+}
+const at = (path, id, opts) => { const m = makeMachine(ch2, opts); m.start(path); assert.ok(m.goTo(id), id); return m; };
+
+for (const [name, ch] of chapters) {
+  test(`${name}: every path and way plays from first to last step`, () => {
+    for (const path of ['see', 'work', 'break']) for (const mode of ['story', 'skip', 'practise']) {
+      const m = makeMachine(ch); m.setMode(mode); m.start(path);
+      const ids = playAll(m);
+      assert.ok(ids.length > 8, `${path} ${mode}: ${ids.length} steps`);
+      assert.ok(m.save().done);
+    }
+  });
+  test(`${name}: ids are unique in a path, answers and cards agree`, () => {
+    for (const path of ['see', 'work', 'break']) {
+      const ids = ch.paths[path].flatMap(c => c.steps.map(s => s.id));
+      assert.equal(new Set(ids).size, ids.length, `${path}: ${ids.filter((x, i) => ids.indexOf(x) !== i)}`);
+      for (const s of ch.paths[path].flatMap(c => c.steps)) {
+        for (const r of s.rows || []) if (r.cards) assert.ok(r.cards.some(c => c.id === r.answer), s.id);
+        for (const k of ['evidence']) if (s[k]) assert.ok(ids.includes(s[k]), `${s.id}: ${s[k]}`);
+        if (s.onlyIf) assert.ok(ids.includes(s.onlyIf[0]), s.id);
+      }
+    }
+  });
+  test(`${name}: any step can be opened from nothing, with the same picture`, () => {
+    for (const path of ['see', 'work', 'break']) {
+      const m = makeMachine(ch); m.start(path);
+      playAll(m, v => {
+        const again = makeMachine(ch, { saved: JSON.parse(JSON.stringify(m.save())) });
+        assert.equal(again.view().id, v.id); assert.deepEqual(again.view().state, v.state, v.id);
+      });
+    }
+  });
+}
+
+test('the cage is always balloons minus stones', () => {
+  for (const path of ['see', 'work', 'break']) {
+    const m = makeMachine(ch2); m.start(path);
+    playAll(m, ({ state: s, id }) => { if (!s.turned && s.marker === undefined) assert.equal(s.cage, s.b - s.s, `${path} ${id}`); });
+  }
+});
+test('the story spine: every route meets the belt wire and WE ARE COMING', () => {
+  for (const path of ['see', 'work', 'break']) for (const mode of ['story', 'skip', 'practise']) {
+    const m = makeMachine(ch2); m.setMode(mode); m.start(path); const ids = playAll(m);
+    for (const id of ['s4-biscuits', 's4-hooks', 's4-coming']) assert.ok(ids.includes(id), `${path} ${mode} ${id}`);
+  }
+  const m = makeMachine(ch2); m.start('work'); m.jump(); assert.ok(playAll(m).includes('s4-hooks'));
+});
+test('Work it and Break it, and Jump ahead, cannot pass Cage level 7', () => {
+  const m = at('work', 's3-bags'); assert.equal(m.next(), false); m.gameSolved(7); assert.ok(m.next());
+  const j = makeMachine(ch2); j.start('break'); j.jump(); j.goTo('s3-bags'); assert.equal(j.next(), false);
+  const g = at('work', 's3-game'); assert.ok(g.canNext(), 'the other levels may be left');
+});
+test('commit: praise for Maybe waits for the evidence; Confident and not right; silence', () => {
+  const play = (guess, how) => { const m = at('work', 'open-guess'); m.set(0, guess); m.check(); assert.ok(m.view().asking); m.sure(how); const now = m.view(); while (m.at !== 's1-minus') { if (!m.view().solved) answer(m); m.next(); } answer(m); return [now, m.view(), m]; };
+  let [now, later] = play(-2, 'maybe'); assert.equal(now.note.length, 0); assert.ok(said(later, lines.maybeRight));
+  [now, later] = play(2, 'confident'); assert.ok(said(now, lines.worthTesting)); assert.ok(!said(later, lines.maybeRight));
+  [now, later] = play(-2, 'confident'); assert.equal(now.note.length + later.note.length, 0);
+  [now, later] = play(0, 'maybe'); assert.equal(now.note.length + later.note.length, 0);
+});
+test('the learner who chose what Pakka chose hears Vahida; the others do not', () => {
+  const ids = g => { const m = at('work', 'open-guess'); m.set(0, g); m.check(); m.sure('maybe'); m.next(); m.next(); return m.at; };
+  assert.equal(ids(2), 'open-same'); assert.equal(ids(0), 's1-landing');
+});
+test('ladder, moving things: a miss points, then one step together, then the last move', () => {
+  const m = at('work', 's2-pull');
+  m.act('pull:b'); let v = m.view(); assert.equal(v.state.cage, -6); assert.equal(v.point, 'undo'); assert.equal(v.can.length, 0); assert.ok(m.undo());
+  assert.equal(m.view().state.cage, -5); assert.equal(m.view().point, 'pull:s');
+  m.act('pull:b'); v = m.view(); assert.deepEqual(v.can, ['pull:s']); assert.equal(v.state.cage, -5); m.act('pull:s'); assert.equal(m.view().can.length, 2);
+  m.act('pull:b'); v = m.view(); assert.equal(v.state.cage, -4); assert.deepEqual(v.can, ['pull:s']); assert.equal(v.note[0].who, 'vahida');
+  m.act('pull:s'); v = m.view(); assert.ok(v.solved && said(v, lines.meetAgain)); assert.deepEqual(m.save().again, ['s2-pull']);
+});
+test('ladder, dials: the script answers each listed mistake; right rows stay; the last click is the learner’s', () => {
+  const m = at('work', 'quick'), q = ch2.paths.work.flatMap(c => c.steps).find(s => s.id === 'quick');
+  m.set(0, -2); m.set(1, 6); m.check(); m.sure('confident');
+  assert.ok(said(m.view(), q.rows[0].slips[0].text)); assert.ok(said(m.view(), lines.worthTesting));
+  m.set(0, 6); m.check(); let v = m.view(); assert.ok(v.rows[0].locked && !v.rows[1].locked); assert.equal(m.set(0, 1), false);
+  m.check(); v = m.view(); assert.equal(v.only, 'last'); assert.equal(v.rows[1].value, -5); assert.equal(m.set(1, -4), false); assert.ok(m.set(1, -6)); m.check(); assert.ok(m.view().solved);
+});
+test('cards: a missed card is set aside with the script’s reply, and nobody is ever stuck', () => {
+  const m = at('work', 'task-slate');
+  m.set(0, 'plus'); m.check(); let v = m.view(); assert.deepEqual(v.rows[0].out, ['plus']); assert.ok(v.run); assert.equal(m.set(0, 'plus'), false);
+  m.set(0, 'fewer'); m.check(); m.set(0, 'each'); m.check(); assert.ok(m.view().solved);
+});
+test('cards are shuffled, once per visit', () => {
+  const seen = new Set(); for (let i = 0; i < 40; i++) { const m = at('work', 'task-slate'), a = m.view().rows[0].cards.map(c => c.id).join(); assert.equal(a, m.view().rows[0].cards.map(c => c.id).join()); seen.add(a); } assert.ok(seen.size > 3);
+});
+test('proof: the false tile goes away with its reason, a wrong order keeps what was right', () => {
+  const m = at('break', 'bk-build'); ['zero', 'hang', 'false', 'off'].forEach(t => m.put(t)); let v = m.view(); assert.deepEqual(v.chain, ['zero', 'hang']); assert.deepEqual(v.away, ['false']); assert.ok(v.run);
+  m.put('stay'); m.put('off'); assert.deepEqual(m.view().chain, ['zero', 'hang']); assert.equal(m.view().point, 'off'); m.put('off'); m.put('stay'); assert.ok(m.view().solved);
+});
+test('“Want to move things instead?” comes once, after two misses in Work it, and keeps the place', () => {
+  const m = at('work', 'quick'); const miss = () => { m.set(0, 1); m.set(1, 1); m.check(); if (m.view().asking) m.sure('maybe'); };
+  miss(); assert.ok(!m.view().offer); miss(); assert.ok(m.view().offer); m.takeOffer(true); assert.equal(m.path, 'see'); assert.equal(m.view().scene, 's4');
+  m.switchPath('work'); assert.ok(!m.view().offer);
+  const s = at('see', 'quick'); s.set(0, 'on'); s.check(); assert.ok(!s.view().offer);
+});
+test('switching path keeps the place in the story, at every step', () => {
+  for (const [a, b] of [['see', 'work'], ['work', 'see'], ['work', 'break'], ['break', 'see']]) {
+    for (const c of ch2.paths[a]) for (const s of c.steps) {
+      if (s.onlyIf) continue;
+      const m = at(a, s.id); m.switchPath(b); const v = m.view();
+      if (c.id !== 'more' && s.kind !== 'end') assert.equal(v.scene, c.id, `${a}→${b} at ${s.id} lands in ${v.scene}`);
+      answer(m); if (v.kind !== 'end') assert.ok(m.next());
+    }
+  }
+});
+test('Skip story and Practise only can be switched on and off at any step', () => {
+  for (const c of ch2.paths.work) for (const s of c.steps) { if (s.onlyIf) continue; const m = at('work', s.id); m.setMode('practise'); const v = m.view(); assert.ok(v.id); m.setMode('story'); assert.equal(m.view().id, v.id); }
+});
+test('going back never undoes work', () => {
+  const m = at('work', 's1-hang'); answer(m); m.next(); m.back(); assert.equal(m.at, 's1-hang'); assert.ok(m.canNext()); assert.ok(m.next()); assert.equal(m.view().state.s, 5);
+});
+test('Jump ahead: one go. Missed: the chapter opens without a word. Solved: recap, level 7, three ways on', () => {
+  const m = makeMachine(ch2); m.start('work'); m.door(); m.jump(); m.set(0, 1); m.check(); assert.equal(m.at, 'open-taps'); assert.equal(m.view().note.length, 0); assert.ok(m.save().jumped);
+  const j = makeMachine(ch2); j.start('work'); j.jump(); const ids = playAll(j); assert.equal(ids.at(-1), 'jump-end'); assert.ok(ids.includes('s3-bags'));
+  j.afterJump('break'); assert.equal(j.at, 'bk-sacks'); const k = makeMachine(ch2); k.start('see'); k.jump(); playAll(k); k.afterJump('story'); assert.equal(k.at, 'open-taps'); assert.equal(k.path, 'see');
+});
+test('an address opens a scene; an edited chapter does not break a saved place', () => {
+  const m = makeMachine(ch2); m.start('work'); assert.ok(m.goScene('s3')); assert.equal(m.at, 's3-bell');
+  assert.equal(makeMachine(ch2, { saved: { path: 'work', at: 'gone' } }).view().kind, 'door');
+});
+test('reading aloud: signs become words, a phone without the voice says so', () => {
+  assert.equal(speakable('−5 − (−2) = −3', 'en'), 'minus 5 minus minus 2 equals minus 3');
+  assert.equal(speakable('I AM NOT A FAULT.', 'en'), 'i am not a fault.');
+  assert.match(speakable('0 से 2, −1 पर', 'hi'), /माइनस 1/);
+  const v = [{ lang: 'en-IN', localService: true, name: 'a' }, { lang: 'hi-IN', localService: false, name: 'b' }];
+  assert.equal(pickVoice(v, 'en').name, 'a'); assert.equal(pickVoice(v, 'hi'), null);
+});

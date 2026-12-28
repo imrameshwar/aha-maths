@@ -46,7 +46,7 @@ export function makeMachine(chapter, { saved = {}, random = Math.random } = {}) 
     if (s.modes) return s.modes.includes(m.mode) && meets(s);
     if (m.path === 'jump' || m.mode === 'story') return meets(s);
     if (m.mode === 'skip') return (!s.story || !!s.spine) && meets(s);
-    return QUIET.has(s.kind) && !s.story && meets(s);
+    return (s.spine || QUIET.has(s.kind)) && !s.story && meets(s);
   };
 
   const after = (state, acts) => acts.reduce((s, a) => chapter.move(s, readAct(a)) || s, state);
@@ -77,7 +77,7 @@ export function makeMachine(chapter, { saved = {}, random = Math.random } = {}) 
     const before = stateBefore(i);
     here = {
       state: enter(before, s), before, past: [], misses: 0, only: null, point: null, note: [], solved: false, asking: false,
-      values: rowsOf(s).map(r => r.start ?? null), locked: rowsOf(s).map(() => false), out: rowsOf(s).map(() => []),
+      values: rowsOf(s).map(() => null), locked: rowsOf(s).map(() => false), out: rowsOf(s).map(() => []),
       order: rowsOf(s).map(r => (r.cards ? (r.fixed ? r.cards : shuffled(r.cards, random)) : [])),
       tiles: s.kind === 'build' ? shuffled(s.tiles, random) : [], chain: [], away: [], run: s.run ? { from: merge(merge(before, s.set), s.run.from), acts: s.run.acts } : null,
     };
@@ -215,6 +215,7 @@ export function makeMachine(chapter, { saved = {}, random = Math.random } = {}) 
       const old = list(), from = index(), other = flat[to];
       m.path = to; m.base = to === 'jump' ? m.base : to;
       if (from < 0) return;
+      if (to === 'break' && old[from].step.kind === 'end') { m.at = chapter.breakFrom; return open(); }
       let k = from, j = -1;
       while (k >= 0 && (j = other.findIndex(x => x.step.id === old[k].step.id)) < 0) k--;
       if (k !== from) j++;
