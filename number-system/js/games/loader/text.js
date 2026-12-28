@@ -19,7 +19,7 @@ export const SAY = {
   short: (n, rod) => rod ? ['1 rod has to go. Open a bigger piece.', '1 दहाई भेजनी है। कोई बड़ा टुकड़ा खोलिए।'] : n === 1 ? ['1 more cube has to go. Open a bigger piece.', '1 घन और भेजना है। कोई बड़ा टुकड़ा खोलिए।'] : [`${n} more cubes have to go. Open a bigger piece.`, `${n} घन और भेजने हैं। कोई बड़ा टुकड़ा खोलिए।`],   // Hindi of the second sentence §
   nearer: ['The bay beside it still has some. Open one of those.', 'बग़ल के ख़ाने में अभी टुकड़े हैं। उनमें से एक खोलिए।'],
   ready: ['Every card is done. The lid is shut. Press Go.', 'सारे कार्ड हो गए। ढक्कन बंद है। चलाइए।'],
-  few: (n, t) => [`You opened ${n}. It can be done with ${t}.`, `आपने ${n} खोले। काम ${t} में भी हो सकता है।`],
+  few: (n, t) => [`You opened ${n}. It can be done with ${t}.`, `आपने ${n} ${n === 1 ? 'खोला' : 'खोले'}। काम ${t} में भी हो सकता है।`],
   many: (n, t) => [`You opened ${n}. It is possible to open ${t}.`, `आपने ${n} खोले। ${t} भी खुल सकते हैं।`],
 };
 export const BUTTON = { go: ['Go', 'चलाइए'], pack: ['Pack ten into one', 'दस का एक बनाइए'], again: ['Start again', 'फिर से शुरू'] };
