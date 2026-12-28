@@ -1,0 +1,32 @@
+/* The chapter player: what the shared controls do not cover. Colours and sizes from tokens.css. */
+.play[hidden]{display:none} .play .words{gap:.7rem}
+.play .words>.say:first-child p{font-size:1.4375rem;line-height:1.36} .play .words>.say:first-child p:lang(hi),:lang(hi) .play .words>.say:first-child p{line-height:1.5}
+.play .reply{font-size:1.1875rem;line-height:var(--lh)} .play .reply .who{font-size:1rem}
+.play .quiet{color:var(--chalk2);font-size:1rem}
+.play .live:empty,.play .said:empty{display:none} .play .live .sum{animation:none}
+.play .card.aside{text-decoration:line-through;text-decoration-color:var(--night4)}
+.play .cards.across .big+span{font-size:1rem}
+.play .thumb .btn-text{justify-self:center}
+/* pictures that lie over the place */
+.still{position:absolute;inset:0;z-index:2;background:var(--night1)} .still[hidden]{display:none} .trays{position:absolute;inset:3.25rem 0 0;display:grid;place-items:center} .trays svg{width:100%;height:100%;max-width:34rem}
+.play.no-pic .host{opacity:.16;transition:opacity var(--slow) var(--ease)}
+/* a card goes up on the workshop wall */
+.card-up{justify-self:start;align-self:start;padding:.8rem 1.4rem .85rem;color:var(--ink);background:var(--paper);font:400 1.625rem/1.3 var(--sign);border-radius:2px;box-shadow:0 .3rem 0 var(--paper-side);transform:rotate(-1.2deg);animation:nail 340ms var(--weight) both;position:relative}
+.card-up::before{content:"";position:absolute;left:50%;top:.3rem;width:.55rem;height:.55rem;margin-left:-.27rem;border-radius:50%;background:var(--ink2)} :lang(hi) .card-up{line-height:1.5} @keyframes nail{from{transform:rotate(3deg) translateY(1.4rem) scale(1.06);opacity:0}}
+.readouts{display:flex;gap:2rem;margin:0} .readouts div{display:grid} .readouts dt{color:var(--chalk2);font-size:1rem} .readouts dd{margin:0;color:var(--teal);font:400 1.875rem/1.2 var(--sign)}
+.dialcol{display:grid;gap:.5rem;align-content:start;justify-items:center;min-width:0} .dialcol>.ask{justify-self:start} .dialcol .keypad{width:100%} .dialcol .drum{min-width:3.4rem}
+.offer{display:grid;gap:.5rem;padding-left:.8rem;border-left:3px solid var(--amber)} .offer p{font:400 1.1875rem/1.35 var(--sign)} .offer .btn-quiet{flex:1 1 0;padding-inline:.5rem;font-size:1.0625rem}
+.two{display:grid;gap:.45rem} .stamped b{color:var(--lampcore);font-family:var(--sign);font-weight:400}
+.tiles{grid-auto-rows:auto;gap:.5rem} .tiles .card{font-size:1.0625rem;min-height:3rem;padding-left:.7rem;padding-right:.7rem}
+.game-title{font:400 var(--t-title)/var(--lh-sign) var(--sign)} .goal::first-letter{text-transform:uppercase} .goal{font-size:1.1875rem}
+.lamps{display:flex;gap:1.1rem;height:1.2rem;align-items:center} .lamps i{width:.9rem;height:.9rem;border-radius:50%;background:var(--night1);border:2px solid var(--night4)} .lamps i.on{background:var(--amber);border-color:var(--lampcore);box-shadow:0 0 1rem .15rem #ffb64890}
+.three{display:grid;gap:.6rem} .aha{font:400 1.375rem/1.42 var(--read)} :lang(hi) .aha{line-height:1.55}
+/* the door of a chapter */
+.play h1.chapter{font:400 var(--t-title)/var(--lh-sign) var(--sign);text-wrap:balance}
+.starts{display:grid;grid-template-columns:1fr 1fr;gap:.75rem} .start-card{--depth:5px;display:grid;justify-items:center;align-content:center;gap:.1rem;min-height:7.5rem;padding:.7rem .5rem;margin-bottom:var(--depth);border-radius:var(--round);color:var(--chalk);background:linear-gradient(var(--night2-hi),var(--night2) 45%);box-shadow:0 var(--depth) 0 var(--night0);transition:transform var(--quick) var(--weight)}
+.start-card .ico{width:2.6rem;height:2.6rem;color:var(--amber)} .start-card b{font:400 1.375rem/1.3 var(--sign);color:var(--chalk)} .start-card span{color:var(--chalk2);font-size:1.0625rem;line-height:1.35;text-align:center} .start-card:active{transform:translateY(4px);box-shadow:0 1px 0 var(--night0);transition-duration:0ms}
+.mode{flex:1 1 0;min-width:0} .mode[aria-pressed=true]{color:var(--teal);text-decoration-color:var(--teal)} .mode[aria-pressed=true]::before{content:"✓ "}
+.sheet .ways{margin-bottom:.4rem} .book{display:grid;gap:1rem;margin:0} .book dt{font:400 1.25rem/1.35 var(--sign);color:var(--lampcore)} .book dd{margin:0}
+/* much to read: the picture gives way */
+@media (max-width:999px){.play.much .pic{flex-basis:30svh} .play.much .pic{min-height:150px}}
+.game-holder{display:contents}

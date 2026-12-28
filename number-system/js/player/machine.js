@@ -328,7 +328,7 @@ export function makeMachine(chapter, { saved = {}, random = Math.random } = {}) 
     // ---- what the page shows ----
     view() {
       const s = step();
-      if (!s) return { kind: 'door', path: m.path, mode: m.mode, jumped: m.jumped, done: m.done, state: { ...chapter.first } };
+      if (!s) return { kind: 'door', can: [], rows: [], note: [], chain: [], won: [], path: m.path, mode: m.mode, jumped: m.jumped, done: m.done, state: { ...chapter.first } };
       const i = index(), rests = list().filter(x => x.step.kind === 'rest');
       const upTo = list().slice(0, i + 1).filter(x => meets(x.step)).map(x => x.step);
       const won = m.levels[s.id] || [];

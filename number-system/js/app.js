@@ -6,6 +6,7 @@ const PAGES = [                                                           // [ad
   [/^$|^start$/, 'start', 'start'],
   [/^kit$/, 'kit', 'kit'],
   [/^ch2-sample$/, 'sample', null],
+  [/^ch\d$|^ch\d-/, 'chapter', 'chapter'],
   [/^(loader|cage|stride|goat|lens|dive|drop|gap|thread)(-|$)/, 'game', null],
 ];
 let page, turn = 0;
