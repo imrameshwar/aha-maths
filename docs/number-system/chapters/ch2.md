@@ -111,6 +111,7 @@ Vahida folds the paper into her pocket. "Paperwork." / "काग़ज़ी �
 **Miss the door?** The door you reach still opens. −4: Pakka's 61 lost umbrellas / पक्का की 61 खोई छतरियाँ. 1: Vahida's secret swing / वहीदा का छुपा झूला. Retry at once, or carry on from there.
 **Levels:** ten, in Part 2, always open on the map. This chapter plays **1, 2, 4 and 7**. Coming in by the puzzle door, you first hang one balloon, then one stone, no words; then Level 4.
 **Level 7 is a story step, never skipped:** hang 3 bags of 2 stones: down 6. **3 × (−2) = −6**. Then 3 bags come *off*: up 6. **(−3) × (−2) = +6**. One bag of one stone comes off once: up 1. **(−1) × (−1) = 1**. / "2-2 पत्थर की 3 थैलियाँ टाँगीं: 6 नीचे। 3 थैलियाँ हटीं: 6 ऊपर। 1 पत्थर की 1 थैली हटी: 1 ऊपर।"
+*On screen, one line at a time:* "−3: three bags taken off. −2: each bag pulls down 2." / "−3: तीन थैलियाँ हटीं। −2: हर थैली 2 नीचे खींचती है।" On this level only, the story's help ladder runs by itself.
 No clock.
 **Last screen:** your own moves in symbols, always as a pair: "3 stones off: −4 − (−3) = −1. / 2 stones on: −3 − 2 = −5."
 
@@ -200,7 +201,7 @@ Pakka runs the chain from 3, −40 and 1,000. With the false tile he also runs �
 ## Jump ahead / सीधे आगे
 One problem, one go. On See it, only a small link.
 "4 balloons and three sealed sacks, all alike, sit at −5. One sack comes off. Where does the cage stop?" / "4 गुब्बारे और एक जैसी तीन बंद बोरियाँ: पिंजरा −5 पर है। एक बोरी हटी। पिंजरा कहाँ रुकेगा?" (−2: the sacks pull down 9, so 3 each.)
-Solved: printer, Strip, 20-second recap, then **Next chapter / अगला अध्याय · Break it / तोड़िए · Show me the story / कहानी दिखाइए**. "The crew has this. Want the hard cards?" / "यह हम कर लेंगे। मुश्किल वाले कार्ड चाहिए?" (Levels 8–10.)
+Solved: printer, Strip, 20-second recap (the belt wire and "WE ARE COMING" are in it), then Level 7, then **Next chapter / अगला अध्याय · Break it / तोड़िए · Show me the story / कहानी दिखाइए**. "The crew has this. Want the hard cards?" / "यह हम कर लेंगे। मुश्किल वाले कार्ड चाहिए?" (Levels 8–10.)
 
 ## In your textbook / आपकी किताब में
 - **Negative number / ऋणात्मक संख्या:** less than 0, like −2.

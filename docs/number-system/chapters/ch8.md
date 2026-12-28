@@ -17,7 +17,7 @@ There is always one between. And every try misses by one tile. Two sittings.
 
 *Vahida stands on one corner, where something is scratched. She neither answers nor steps off.*
 
-**NOOR:** "A post with no name gets no rescue. I have tested this." / "जिस खंभे का नाम नहीं, उसे बचाने कोई नहीं आता। मैं आज़मा चुकी हूँ।"
+**NOOR:** "A post with no name gets forgotten. I have tested this." / "जिस खंभे का नाम नहीं, उसे लोग भूल जाते हैं। मैं आज़मा चुकी हूँ।"
 
 **PAKKA:** "I shall print every address, in order, and stop at hers." / "मैं सारे पते क्रम से छापूँगा, और इनके पते पर रुक जाऊँगा।"
 
@@ -116,7 +116,7 @@ Vahida shuts the logbook.
 |3 the small one|1 to 1½|thirds to sixths|"Noor, eyes open." / "नूर, आँखें खोलकर।" You start|Only 5/4 is sure|
 |4 the big one|1 to 2|halves to sixths|Noor: "You first, or me?" / "पहले तुम, या मैं?"|Let her start; every opening has an answer|
 
-**After a loss:** the last flag plays again. "You left me the fifths." / "पाँचवें हिस्से मेरे लिए छोड़ दिए।" **Show me her trick / उसकी चाल दिखाइए** is offered at once: she leaves you two sides where no tile fits.
+**After a loss:** the board rewinds to your last turn that could still be won. "It was still open here." / "यहाँ तक बाज़ी खुली थी।" If you chose to start Level 4, there was none: "Going first loses here. Swap?" / "यहाँ पहले चलने वाला हारता है। बारी बदलें?" **Show me her trick / उसकी चाल दिखाइए** is offered at once: she leaves you two sides where no tile fits.
 
 **Two people, one phone:** lay it flat between you. Each end has its own **Go**, lit only on your turn. Rack: halves to eighths, up to 7 turns. Loser chooses who starts next. Each player can show or hide marks, to even up child and parent.
 **A miss:** no mark inside; the tile returns. **Round:** 1–2 min.
@@ -169,7 +169,7 @@ Then plants **three** flags inside. Last, typed, no picture: a number between �
 |Pakka: "What comes next?" A new key|Press **NONE**|none|"My form has no such box." "It does now." / "मेरे फ़ॉर्म में ऐसा ख़ाना ही नहीं है।" "अब है।"|
 |Game: Noor hides a biscuit in the gap|Fold, hear AHEAD or BEHIND, choose a side; found in four folds|1, 2|"You can always fold again." / "फिर से मोड़ना हमेशा हो सकता है।"|
 |The logbook, old names in pencil|Turn the page|none|"Not my handwriting." / "यह मेरी लिखाई नहीं है।"|
-|Two yards with 8 spaces, and 9 tiles. "The right name fills two yards exactly. Try this one." / "सही नाम दो आँगन पूरे भरेगा। इसे आज़माइए।"|Pour|8, 9|"One left over. Not her name." / "एक बाक़ी। यह नाम नहीं।" Baaki eats it. "A goat is not a proof." / "बकरी कोई सबूत नहीं होती।"|
+|Two yards with 8 spaces, and 9 tiles. "One yard is one big square. The right name fills two exactly. Try this one." / "एक आँगन, एक बड़ा वर्ग। सही नाम ऐसे दो पूरे भरेगा। इसे आज़माइए।"|Pour|8, 9|"One left over. Not her name." / "एक बाक़ी। यह नाम नहीं।" Baaki eats it. "A goat is not a proof." / "बकरी कोई सबूत नहीं होती।"|
 |The log, five crossed names|Choose *Never* or *Not found yet*|5|"We are still looking." / "अभी ढूँढ रहे हैं।" (*Never*? "Maybe so. We tried only five." / "हो सकता है। पर आज़माए तो पाँच ही हैं।") "There is always one more to try." "How would you know?" / "एक आज़माओ, तो दूसरी सामने आ जाती है।" "तुम्हें कैसे पता?"|
 
 ## 13. Break it / तोड़िए
@@ -177,7 +177,7 @@ Then plants **three** flags inside. Last, typed, no picture: a number between �
 
 **Pakka's reason / पक्का की वजह.** Pakka: "Nothing comes just after 1/2, because my paper ran out. PAKKA!" / "1/2 के ठीक बाद कुछ नहीं, क्योंकि मेरा काग़ज़ ख़त्म हो गया। पक्का!" Two stamps: answer, then reason.
 
-**A list with no gaps?** By size there is no next. Try another order: top + bottom. 1/1, then 1/2, 2/1, then 1/3, 2/2, 3/1… *Learner* fills the next row and finds the turn of 3/5. Can **every** positive fraction get a turn in *some* list? / क्या किसी सूची में हर धनात्मक भिन्न की बारी आ सकती है? **Yes / हाँ · No / नहीं**
+**A list with no gaps?** By size there is no next. Try another order: top + bottom. 1/1, then 1/2, 2/1, then 1/3, 2/2, 3/1… *Learner* fills the next row and finds the turn of 3/5. Can **every** positive fraction get a turn in *some* list? / क्या किसी सूची में हर धनात्मक भिन्न की बारी आ सकती है? **Yes / हाँ · No / नहीं** Then, either way: "p/q waits in row p + q. Every row ends, so every row gets its turn. 3/5 is number 24." / "p/q की क़तार है p + q। हर क़तार कहीं ख़त्म होती है, इसलिए हर क़तार की बारी आती है। 3/5 का नंबर 24वाँ है।"
 
 **The secret of the margin.** 3/2 → 7/5 → 17/12. *Learner* finds the rule and plants the next two (41/29, 99/70). Rule: p/q → (p + 2q)/(p + q). Why does the miss stay one, and change side? Drag tiles into order; one is false.
 - New top squared / नया ऊपर, वर्ग: (p + 2q)² = p² + 4pq + 4q²
@@ -191,7 +191,7 @@ Does this prove **no** fraction works? No, only this family: 707/500 misses by 1
 
 ## 14. Jump ahead / सीधे आगे
 Plant a flag between −3/5 and −4/7. Then pick the button that works for *any* two flags. One go.
-Solved: Strip, recap, then **Next chapter / अगला अध्याय · Break it / तोड़िए · Show me the story / कहानी दिखाइए**. "The crew has this. Want the hard cards?" / "यह हम कर लेंगे। मुश्किल वाले कार्ड चाहिए?" (Gap Game 3 and 4.)
+Solved: Strip, recap (with the logbook and "Not my handwriting"), then **Next chapter / अगला अध्याय · Break it / तोड़िए · Show me the story / कहानी दिखाइए**. "The crew has this. Want the hard cards?" / "यह हम कर लेंगे। मुश्किल वाले कार्ड चाहिए?" (Gap Game 3 and 4.)
 
 ## 15. In your textbook / आपकी किताब में
 - **Rational number / परिमेय संख्या:** can be written p/q, p and q integers, q not 0. −5/8, 3 and 0.51 all can.
@@ -242,12 +242,13 @@ Solved: Strip, recap, then **Next chapter / अगला अध्याय · B
 - **Two quick ones:** the same gap, and they never run out: 0.25, 3/10, 0.31…
 - **Jump ahead:** −7/12 or −41/70, for example; then Halve the gap.
 - **Pakka's reason:** stamp the answer, send back the reason. Halving is the reason.
-- **The list:** yes. Each top + bottom gives a short row, so every fraction is reached. Next row: 1/4, 2/3, 3/2, 4/1. 3/5 is in the row for 8, turn 24 (repeats such as 2/2 counted).
+- **The list:** yes. Each top + bottom gives a row that ends, so every fraction is reached. Next row: 1/4, 2/3, 3/2, 4/1. 3/5 is in the row for 8, turn 24 (repeats such as 2/2 counted).
 - **Break it:** 3/2, 7/5, 17/12, 41/29, 99/70, 239/169, 577/408. 707² = 499,849; 2 × 500² = 500,000.
 - **Loop Room:** 8 × 3/8 = 3; 4 × 6/8 = 3. First home at 8 needs 1/8, 3/8, 5/8 or 7/8; only 3 × 3/8 = 9/8 lands on 1/8.
 
 **Phone and reduced motion.** Tiles above 17 × 17 are one shaded square with the odd one enlarged. Tower: at most 24 pads, one shape. Fallback: flat SVG; folds and jumps become cuts; every sound has a caption.
 
 **Notes to lead**
+- The rewind always finds a turn, except when the learner starts Level 4 or the Break it gap: there the starter always loses, so show "Swap?".
 - "2 mm" on the Strip is the miss of the last try. The space from 1.414 to 577/408 is still 22 cm, so please label it "miss", not "width".
 - "Irrational" and √2 stay out of Part 1. The scratched letters are not read here.

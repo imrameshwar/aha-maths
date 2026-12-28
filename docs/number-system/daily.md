@@ -1,40 +1,40 @@
 # Questions from daily life / रोज़मर्रा के सवाल
 
-Three plain pages, no characters, no story. Each: guess, move one thing, see, understand, try one more. Links at the foot: **Another question/दूसरा सवाल** · **This number is part of a story. Look?/इस संख्या की एक कहानी भी है। देखें?** Numbers checked by `checks/daily.py`.
+Three plain pages, no characters, no story. Each: guess, move one thing, see, understand, try one more, shown one part at a time. Links at the foot: **Another question/दूसरा सवाल** · **This number is part of a story. Look?/इस संख्या की एक कहानी भी है। देखें?** Numbers checked by `checks/daily.py`.
 
 ---
 
 ## 1. Which sale is cheaper? / कौन-सी छूट में सस्ता पड़ेगा?
 
 ### English
-A jacket costs ₹500. **Shop A:** 30% off. **Shop B:** 20% off, then another 10% off. *Tap: A, B, or the same.*
+A jacket costs ₹1,000. **Shop A:** 40% off. **Shop B:** 30% off, then another 10% off. *Tap: A, B, or the same.*
 
-**Picture:** two paper strips, each ₹500 long, under a ruler marked 0% to 100%.
+**Picture:** two paper strips, each ₹1,000 long, under a ruler marked 0% to 100%.
 
-**Move:** drag to tear each strip. Shop A tears once, at 30%. Shop B tears off 20%; the ruler then shrinks to fit the ₹400 that is left; tear off 10% of that.
+**Move:** drag to tear each strip. Shop A tears once, at 40%. Shop B tears off 30%; the ruler then shrinks to fit the ₹700 that is left; tear off 10% of that.
 
-**You see:** A costs **₹350**. B costs **₹360**. A is ₹10 cheaper.
+**You see:** A costs **₹600**. B costs **₹630**. A is ₹30 cheaper.
 
-**Why:** B's second cut is 10% of ₹400, which is ₹40, not ₹50. Ask every time: **percent of what?** B is really 28% off, not 30%.
+**Why:** B's second cut is 10% of ₹700, which is ₹70, not ₹100. Ask every time: **percent of what?** B is really 37% off, not 40%.
 
-**Guess, then slide:** does B change if the 10% comes first? (No. ₹500 → ₹450 → ₹360.)
+**Guess, then slide:** does B change if the 10% comes first? (No. ₹1,000 → ₹900 → ₹630.)
 
-**Try one:** "50% off, then 50% off". Is it free? (No: ₹500 → ₹250 → ₹125.)
+**Try one:** "50% off, then 50% off". Is it free? (No: ₹1,000 → ₹500 → ₹250.)
 
 ### हिन्दी
-एक जैकेट ₹500 की है। **दुकान A:** 30% की छूट। **दुकान B:** पहले 20% की छूट, फिर 10% और। *चुनिए: A, B, या बराबर।*
+एक जैकेट ₹1,000 की है। **दुकान A:** 40% की छूट। **दुकान B:** पहले 30% की छूट, फिर 10% और। *चुनिए: A, B, या बराबर।*
 
-**चित्र:** ₹500 लंबी दो काग़ज़ की पट्टियाँ, ऊपर 0% से 100% तक का स्केल।
+**चित्र:** ₹1,000 लंबी दो काग़ज़ की पट्टियाँ, ऊपर 0% से 100% तक का स्केल।
 
-**हिलाइए:** खींचकर पट्टी फाड़िए। A में एक बार, 30% पर। B में पहले 20%; फिर स्केल सिकुड़कर बचे हुए ₹400 पर बैठ जाता है; अब उसका 10% फाड़िए।
+**हिलाइए:** खींचकर पट्टी फाड़िए। A में एक बार, 40% पर। B में पहले 30%; फिर स्केल सिकुड़कर बचे हुए ₹700 पर बैठ जाता है; अब उसका 10% फाड़िए।
 
-**क्या दिखा:** A में **₹350** देने पड़े, B में **₹360**। A दस रुपये सस्ता है।
+**क्या दिखा:** A में **₹600** देने पड़े, B में **₹630**। A तीस रुपये सस्ता है।
 
-**क्यों:** B की दूसरी छूट ₹400 का 10% है: ₹40, न कि ₹50। हर बार पूछिए: **किसका प्रतिशत?** B की कुल छूट 28% है, 30% नहीं।
+**क्यों:** B की दूसरी छूट ₹700 का 10% है: ₹70, न कि ₹100। हर बार पूछिए: **किसका प्रतिशत?** B की कुल छूट 37% है, 40% नहीं।
 
-**सोचिए, फिर खिसकाइए:** 10% वाली छूट पहले मिले, तो B का दाम बदलेगा? (नहीं। ₹500 → ₹450 → ₹360.)
+**सोचिए, फिर खिसकाइए:** 10% वाली छूट पहले मिले, तो B का दाम बदलेगा? (नहीं। ₹1,000 → ₹900 → ₹630.)
 
-**एक और:** "50% की छूट, फिर 50% और।" तो क्या मुफ़्त? (नहीं: ₹500 → ₹250 → ₹125.)
+**एक और:** "50% की छूट, फिर 50% और।" तो क्या मुफ़्त? (नहीं: ₹1,000 → ₹500 → ₹250.)
 
 ---
 
@@ -49,7 +49,7 @@ The dots mean the 9s never stop. *Tap: a bit less than 1, exactly 1, or not sure
 
 **You see:** post at 0.9995? Four 9s, 0.9999, are already past it. Move closer: a few more 9s pass you again.
 
-**Why:** one 9 leaves a gap of 0.1; two leave 0.01; three leave 0.001. Whatever gap you choose, enough 9s make a smaller one. So nothing fits between 0.999… and 1. Two different numbers always have room between them: halfway, for a start. No room means **one number, two names**, like 1/2 and 0.5.
+**Why:** one 9 leaves a gap of 0.1; two leave 0.01; three leave 0.001. Whatever gap you choose, enough 9s make a smaller one. So nothing fits between 0.999… and 1. Two different numbers always have room between them: halfway, for a start. No room means **one number, two names**, like 1/2 and 0.5. (Comparing digit by digit fails only here, with endless 9s.)
 
 **Careful:** 0.999 with only three 9s is *not* 1. It is 0.001 short.
 
@@ -66,7 +66,7 @@ The dots mean the 9s never stop. *Tap: a bit less than 1, exactly 1, or not sure
 
 **क्या दिखा:** खंभा 0.9995 पर? चार 9 वाला 0.9999 आगे निकल गया। और पास लाइए: कुछ और 9, और फिर आगे।
 
-**क्यों:** एक 9 पर 1 से दूरी 0.1, दो पर 0.01, तीन पर 0.001। आप जितनी भी दूरी छोड़ें, काफ़ी सारे 9 उससे भी पास पहुँच जाते हैं। इसलिए 0.999… और 1 के बीच कुछ नहीं बैठता। दो अलग संख्याओं के बीच हमेशा जगह होती है, जैसे ठीक बीच में। जगह नहीं, तो **संख्या एक, नाम दो**, जैसे 1/2 और 0.5।
+**क्यों:** एक 9 पर 1 से दूरी 0.1, दो पर 0.01, तीन पर 0.001। आप जितनी भी दूरी छोड़ें, काफ़ी सारे 9 उससे भी पास पहुँच जाते हैं। इसलिए 0.999… और 1 के बीच कुछ नहीं बैठता। दो अलग संख्याओं के बीच हमेशा जगह होती है, जैसे ठीक बीच में। जगह नहीं, तो **संख्या एक, नाम दो**, जैसे 1/2 और 0.5। (एक-एक अंक मिलाने वाला नियम बस वहीं चूकता है, जहाँ 9 कभी ख़त्म नहीं होते।)
 
 **ध्यान रहे:** सिर्फ़ तीन 9 वाला 0.999, 1 *नहीं* है। वह 0.001 कम है।
 

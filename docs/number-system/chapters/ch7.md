@@ -1,6 +1,6 @@
 # Ch7. Percent of What? / किसका प्रतिशत?
 
-*Draft 3*
+*Draft 4*
 
 # Part 1. The chapter
 
@@ -49,7 +49,7 @@ PAKKA: "25% from this tank, 25% from that. So 50% of all the fuel." / "इस �
 *If the learner stamped it,* VAHIDA: "Two quarters of one tank do make half of it. Here each quarter comes from its own tank." / "एक ही टंकी के दो चौथाई होते, तो आधी टंकी होती। यहाँ हर चौथाई अपनी अलग टंकी का है।"
 
 PAKKA: "So if every tank gives 25%, all the fuel together gives 25%." / "यानी हर टंकी 25% दे, तो कुल तेल का भी 25% ही निकलेगा।"
-*Learner:* stamp or send back? Add a third tank and look. (Stamp.)
+*Learner:* stamp or send back? Add a third tank and look. (Stamp.) VAHIDA: "A quarter of each is a quarter of all." / "हर एक का चौथाई, यानी सबका चौथाई।"
 
 *Changes:* 70 L, at 20 metres per litre, drives **1400 m**. Vahida climbs in with a covered plate.
 
@@ -118,7 +118,7 @@ VAHIDA: "Of what?" / "किसका?"
 *Learner* hangs: **of one roti / एक रोटी का**.
 
 PAKKA: "Why were you up there?" / "आप वहाँ गई क्यों थीं?"
-NOOR: "The bulb was dying. I went to change it. Then my rope fell." / "बल्ब जाने वाला था। बदलने गई थी। फिर रस्सी गिर गई।"
+NOOR: "The bulb was dying. I changed it. Then my rope fell." / "बल्ब जाने वाला था। बदल दिया। फिर रस्सी गिर गई।"
 VAHIDA: "Next time, tell someone before you climb." / "अगली बार चढ़ने से पहले किसी को बताना।"
 NOOR: "Next time, have a box for it on the form." / "अगली बार फ़ॉर्म में इसका ख़ाना रखना।"
 
@@ -138,7 +138,7 @@ NOOR: "Evidence?" / "सबूत?"
 PAKKA: "Her beard is wet." / "दाढ़ी गीली है।"
 *Baaki's beard is always wet. / बाक़ी की दाढ़ी हमेशा गीली रहती है।*
 
-*If the learner also said 100,* VAHIDA: "Same up, same down. In rupees, exactly right. Let us see it in water." / "जितना बढ़ा, उतना घटा। रुपयों में यही सही है। अब पानी में देखते हैं।"
+*If the learner also said 100,* VAHIDA: "Up ₹20, down ₹20: that does cancel. Is 20 **percent** the same amount both times? Look at the water." / "₹20 बढ़े, ₹20 घटे: हिसाब बराबर। पर क्या 20 **प्रतिशत** दोनों बार उतना ही होता है? पानी में देखते हैं।"
 
 *Learner:* raise the water 20 marks, past 100, to 120 L. The tape re-stretches over the new whole. Pull down 20 marks. The slice is **24 L**, not 20. It stops at **96**.
 
@@ -193,7 +193,7 @@ A percent is half a sentence. The other half is "of what?"
 - "20% and 10% make 30%, so both cost ₹350." / "20% और 10% मिलकर 30% हुए, तो दोनों ₹350।"
 - "Two cuts, 20% and 10%, beat one of 30%." / "दो बार छूट, 20% और 10%, एक बार की 30% से बेहतर है।"
 
-A ₹350, B ₹360. **Fresh, no picture, typed:** ₹400, 15% off, then 10% off. Price? (₹306.)
+A ₹350, B ₹360. **Fresh, no picture, typed:** ₹400, 15% off, then 10% off. Price? (₹306.) Then: ₹80 becomes ₹100. Up by what percent? / ₹80 से ₹100 हुआ। कितने प्रतिशत बढ़ा? (25%.)
 
 ## 9. Ending hook (Depot gate)
 PAKKA: "I have seen the lamp now. No address, no power. It is on the form." / "अब मैंने लैंप देख लिया है। बिना पते के बिजली नहीं मिलती। फ़ॉर्म में लिखा है।"
@@ -237,7 +237,7 @@ Vahida looks towards the yard. She does not answer.
 
 ## Jump ahead / सीधे आगे
 A price rose 20%. Then a shop took 25% off. Now it is ₹450. What was it at first? / दाम 20% बढ़ा, फिर 25% छूट मिली। अब ₹450 है। शुरू में कितना था? **(₹500.)**
-Solved: the tape, a recap, and "The crew has this. Want the hard cards?" / "यह हम कर लेंगे। मुश्किल वाले कार्ड चाहिए?" Then the story opens at **Scene 3**. The last drop and the rescue are never skipped.
+Solved: the tape, a recap ("25% of 80 L and 25% of 200 L: 70 L in the cart. Your pin waits at 0.75." / "80 L का 25% और 200 L का 25%: गाड़ी में 70 L। आपका निशान 0.75 पर लगा है।"), and "The crew has this. Want the hard cards?" / "यह हम कर लेंगे। मुश्किल वाले कार्ड चाहिए?" Then the story opens at **Scene 3**. The last drop and the rescue are never skipped. The three buttons come after Scene 5.
 
 ## In your textbook / आपकी किताब में
 - **Percent / प्रतिशत:** out of every 100. / हर 100 में से।
@@ -263,7 +263,7 @@ Checked by `checks/ch7.py`.
 - **Drum:** 100 → 120 → 96 (20% of 120 = 24). For any start: 1.2 × 0.8 = 0.96.
 - **Game, whole-number percents, one tank per cart:** L1 15/60 = 25%. L2 20% of 60 = 12, of 150 = 30; only answer. L3 30% of 50 = 15, of 150 = 45; only answer. L4 96 ÷ 1.2 = 80 (pulling 20% off 96 gives 76.8, not the old level). L5 40% of 60, 90, 150 = 24, 36, 60; 60% of 40, 60, 100 = 24, 36, 60; no others.
 - **Pairs:** 50% of 40 = 20; 20% of 40 = 8; 20% of 200 = 40. ₹100 + 20 − 20 = ₹100; up then down 20% = ₹96.
-- **Shop:** 500 − 150 = 350. 500 − 100 − 40 = 360. Fresh: 400 → 340 → 306.
+- **Shop:** 500 − 150 = 350. 500 − 100 − 40 = 360. Fresh: 400 → 340 → 306. 20 more on 80 is 20/80 = 25%.
 - **Break it:** 1 of 2 lit = 50%, 1 dark; 90 of 100 = 90%, 10 dark.
 - **Jump ahead:** 450 ÷ 0.75 = 600; 600 ÷ 1.2 = 500.
 - **See it:** 5/10 = 50%, 5/20 = 25%. Tanks of 40 L and 100 L at half: 20 + 50 = 70 L. 100 → 150 → 75. ₹100 → 50 → 25. 0.5 is five slabs, 0.45 four slabs and five rods.

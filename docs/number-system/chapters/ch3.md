@@ -182,7 +182,7 @@ To shine finer, the Finder must roll out along the rail. You open the back door.
 - "Each roti leaves 1/4. That is 3 more pieces: 6, not 5." / "हर रोटी से 1/4 बचा। यानी 3 टुकड़े और: कुल 6, 5 नहीं।"
 - *False:* "Pieces must all be the same size, so 12 is fewest." / "सारे टुकड़े एक नाप के होने चाहिए, इसलिए 12 ही सबसे कम हैं।"
 
-**Pakka's reason / पक्का की वजह.** Pakka: "3/5 beats 1/2, because 3 beats 1 and 5 beats 2." / "3/5 बड़ा है 1/2 से, क्योंकि 3 बड़ा 1 से, और 5 बड़ा 2 से।" Two stamps: answer? reason? / दो मुहरें: जवाब? वजह? Test the reason: build a fraction whose two numbers beat 1 and 2, but which loses to 1/2. / ऐसी भिन्न बनाइए, जिसका अंश 1 से और हर 2 से बड़ा हो, फिर भी वह 1/2 से छोटी हो। *(2/5. Stamp the answer, send back the reason.)*
+**Pakka's reason / पक्का की वजह.** Pakka: "4/9 beats 1/2, because 4 beats 1 and 9 beats 2." / "4/9 बड़ा है 1/2 से, क्योंकि 4 बड़ा 1 से, और 9 बड़ा 2 से।" Two stamps: answer? reason? / दो मुहरें: जवाब? वजह? *(Send back both: half of 9 is 4½.)* Now build a fraction whose two numbers also beat 1 and 2, and which really does beat 1/2. / अब ऐसी भिन्न बनाइए, जिसका अंश 1 से और हर 2 से बड़ा हो, और जो सचमुच 1/2 से बड़ी हो। *(3/5. So this reason decides nothing.)*
 
 ## Jump ahead / सीधे आगे
 A blank Line shows only 0 and 5/3. Hang Lamp 1. One go. / खाली लाइन पर सिर्फ़ 0 और 5/3 हैं। लैंप 1 टाँगिए। *(Cut the distance in 5; take 3.)*
@@ -219,7 +219,7 @@ Vote: 1/2 or 3/5? Show: both walks from Two quick ones. Notebook: draw a line fr
 - **Stride 3:** unique. 5/3 = 1.667. Halves 1.5, 2; quarters 1.5, 1.75; fifths 1.6, 1.8.
 - **Stride 4:** unique for cuts 2 to 5. 3/4 ÷ 3 = 1/4; 4 × 1/4 = 1. Cutting in 4 and walking 5 lands on 15/16: just short.
 - **Task:** both gaps are 1/4: neither. Accept hanging within 0.08 of a span. **Fresh:** 1 − 5/6 = 1/6; 9/8 − 1 = 1/8, smaller: 9/8. Dial CUT 8, STEPS 1.
-- **Pakka's reason:** the answer is right (6/10 > 5/10), the reason fails: 2/5 has 2 > 1 and 5 > 2, yet 2/5 = 4/10 < 5/10. Also 3/7, 3/8, 4/9.
+- **Pakka's reason:** send back both. 4/9 = 8/18 < 1/2 = 9/18. The same reason fits 3/5 = 6/10 > 5/10, so it decides nothing. Many others work: 2/3, 3/4, 4/7.
 - **Jump ahead:** 5/3 ÷ 5 = 1/3; 3 × 1/3 = 1.
 - **Family:** 2 ÷ 3 = 2/3.
 - **Phone:** disc wedges, 16 cubes or 4 sheets, one bar with marks, Pakka in about 10 solids. Cuts and strides also have − and + buttons. Camera locked in the game. Sound starts off, so every thud is also a footprint.

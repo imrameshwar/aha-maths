@@ -10,6 +10,7 @@ Working draft for the new number system site. Not built yet, and not linked from
 
 - `reviews/round-1/`: ten reviews of draft 1, by AI reviewers playing different roles.
 - `reviews/round-2/`: the same ten reviewers on draft 2.
+- `reviews/round-3/`: the same ten on draft 3, and three checks of the repairs (`*-repairs.md`) that made draft 4.
 - `decisions-draft-2.md`, `decisions-draft-3.md`: what changes in each draft, and why.
 
-**Status:** draft 3 is written; its third review is under way. Draft 1 scored 5.5 to 7 out of 10, draft 2 scored 7 to 8. No real learner has tested it yet, and the Hindi still needs a native speaker.
+**Status:** the story script is finished as draft 4. In round 3 all ten AI reviewers scored it 8 to 9 out of 10 (draft 1: 5.5 to 7; draft 2: 7 to 8), and the serious problems they found are repaired. The Practice Room is still to be written. No real learner has tested the script yet, and the Hindi still needs a native speaker.

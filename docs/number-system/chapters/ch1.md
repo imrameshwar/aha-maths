@@ -159,7 +159,7 @@ Then Pakka speaks: "Six take away four. Two! 302. PAKKA!" / "छह में �
 |1. Tape|Three dots, a box on the floor, four dots|Put the empty box back|3, 0, 4|"Three. Nothing here. Four." / "तीन। यहाँ कुछ नहीं। चार।"|
 |Crate 304|The Finder, and a skipping rope|Lift the Finder out. Vahida pockets the rope|304, read aloud|"How does a fault know my crate numbers?" / "ख़राबी को मेरे बक्सों के नंबर कैसे पता?"|
 |2. Tray|Ten rods, spilling out|Sweep them together|10, 1|"Ten small ones make one big one." / "दस छोटे मिलकर एक बड़ा।"|
-|2. Goat|A goat in an empty bay. "Three-goat-four!"|Slide in the 0 plate|0|"A goat is not a digit." / "बकरी कोई अंक नहीं है।"|
+|2. Goat|A goat in an empty bay. "Three-goat-four!"|Slide in the 0 plate|0|"A goat is not a digit. Zero says: nobody home." / "बकरी कोई अंक नहीं है। शून्य कहता है: घर में कोई नहीं।"|
 |3. Finder|It wants 6. There are 4|Tap a rod (Vahida has opened a slab), then feed six|4, 6, 10|"Not enough? Open a bigger one." / "कम पड़ गए? बड़ा वाला खोलो।"|
 |Game|1 rod, 2 cubes. Cards: ship 5, receive 4|Choose which goes first|12, 5, 4|"Which way opens nothing?" / "किससे कुछ खोलना न पड़े?"|
 |Simulation|A stick that is not a stick|Turn the tray|1 slab|"Look from the front!" / "सामने से देखो!"|

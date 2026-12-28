@@ -1,9 +1,9 @@
 from fractions import Fraction as F
 from math import sqrt
 import os
-A=500*F(70,100); B=500*F(80,100)*F(90,100)
-assert (A,B,B-A)==(350,360,10) and 500*F(90,100)==450 and 450*F(80,100)==360
-assert 1-F(8,10)*F(9,10)==F(28,100) and 400*F(10,100)==40 and 500*F(1,4)==125
+A=1000*F(60,100); B=1000*F(70,100)*F(90,100)
+assert (A,B,B-A)==(600,630,30) and 1000*F(90,100)==900 and 900*F(70,100)==630
+assert 1-F(7,10)*F(9,10)==F(37,100) and 700*F(10,100)==70 and 1000*F(1,4)==250
 nines=lambda n:1-F(1,10**n)
 assert nines(4)>F(9995,10000)>nines(3) and 1-nines(3)==F(1,1000)
 assert nines(7)>F(999999,10**6) and all(1-nines(n)==F(1,10**n) for n in range(1,8))

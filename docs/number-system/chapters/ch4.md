@@ -1,6 +1,6 @@
 # Chapter 4. The Bridge That Fell Short / छोटा पड़ गया पुल
 
-*Draft 3*
+*Draft 4*
 
 # Part 1. The chapter
 
@@ -86,6 +86,7 @@ CUT **6**. Clunk. Saw marks: three pieces, then two. *Learner bolts five.*
 
 **Pakka**, in the same calm voice: "24 fits, so only 24 fits." / "24 बैठता है, तो बस 24 ही बैठता है।"
 **Stamp / मुहर** or **Send back / लौटाइए**? *Learner chooses, then tries smaller CUTs.* **12 fits too.** Send it back.
+*Learner stamped it?* **Vahida:** "24 does work. Is it the only one?" / "24 सही बैठता है। पर क्या बस वही?"
 **Vahida:** "Bigger pieces, same place." / "टुकड़े बड़े, जगह वही।"
 
 The pieces glue in twos: 34/24 = **17/12**. **BEHIND**, only just. *Learner takes one twelfth back:* **16/12. AHEAD.**
@@ -115,7 +116,7 @@ The dark on the Strip shrinks. **16/12 ahead, 17/12 behind. 250 m → 83 m.**
 ## 7. Common wrong answers
 |Answer|Where|What is said|
 |---|---|---|
-|1/2 + 1/5 = 2/7 (or 1/2 + 1/3 = 2/5)|Two quick ones (chalk)|"Adding across works for scores: 1 of 2, then 2 of 3, makes 3 of 5. Here the bridge is shorter than its first plank. Find one CUT that fits both." / "स्कोर में सीधे जोड़ना चलता है: 2 में से 1, फिर 3 में से 2, कुल 5 में से 3। पर यहाँ पुल अपने पहले तख़्ते से भी छोटा रह गया। ऐसी काट ढूँढिए, जिस पर दोनों ठीक बैठें।"|
+|1/2 + 1/5 = 2/7 (or 1/2 + 1/3 = 2/5)|Two quick ones (chalk)|"A score counts tries: 1 of 2, then 1 of 5, makes 2 of 7. A bridge is a length, and this one is shorter than its first plank. Find one CUT that fits both." / "स्कोर में मौक़े गिनते हैं: 2 में से 1, फिर 5 में से 1, कुल 7 में से 2। पुल की तो लंबाई है, और यह अपने पहले तख़्ते से भी छोटा रह गया। ऐसी काट ढूँढिए, जिस पर दोनों ठीक बैठें।"|
 |1/2 + 1/5 = 2/10|Two quick ones|"Tenths fit both. But a half is five of them, not one. Count its marks." / "दसवें हिस्से दोनों पर बैठते हैं। पर आधे में एक नहीं, पाँच दसवें हिस्से हैं। निशान गिनिए।"|
 |1/5 + 2/5 = 3/10|Two quick ones|"Three pieces: yes. Joining did not make them thinner. Tap one to read its size." / "तीन टुकड़े, ठीक है। पर जोड़ने से टुकड़े पतले नहीं हुए। एक को छूकर उसका नाप देखिए।"|
 |3/4 − 1/3 = 2/1|Task|"Counting off pieces works when they match. Here the missing bit came out as 2 m, longer than the gap. Recut both, then count." / "टुकड़े बराबर हों, तो गिनकर घटाना चलता है। यहाँ छूटा हुआ हिस्सा 2 मीटर निकला, पूरी जगह से भी लंबा! पहले दोनों को बराबर टुकड़ों में काटिए, फिर गिनिए।"|
@@ -228,7 +229,7 @@ Every number and every level is searched for all solutions in `checks/ch4.py`.
 - **Task:** 3/4 − 1/3 = 9/12 − 4/12 = 5/12. The 2/12 card leaves the bridge at 4/12 + 2/12 = 6/12, a quarter metre short. 5/6 − 1/4 = 10/12 − 3/12 = 7/12. 4/5 − 1/2 = 8/10 − 5/10 = 3/10.
 - **Break it:** 1/a + 1/b = 1/2 gives (a − 2)(b − 2) = 4, so a, b = 3, 6 (or 4, 4, which are not different). Pakka: 2/6 + 1/6 = 3/6 = 1/2; answer and reason both good. Tiles: 1 and 2 in either order, then 3, then 4. The false tile gives 1/2 − 1/4 = 1/4, the same plank twice.
 - **Jump ahead:** 30/30 − 9/30 − 5/30 = 16/30 = 8/15. HCF of 16 and 30 is 2.
-- **Scores:** 1 of 2 and 1 of 3 is 2 of 5; 1 of 2 and 2 of 3 is 3 of 5. True for scores, not for lengths.
+- **Scores:** 1 of 2 and 1 of 3 is 2 of 5; 1 of 2 and 1 of 5 is 2 of 7. True for scores, not for lengths.
 - **Family:** 1/2 + 1/4 = 3/4. "Two sixths" = 1/3, less than the half.
 
 **Phone and reduced motion.** Everything works with one thumb at 360 px. CUT has big − and + buttons, 2 to 24; plank ends snap with a tick and a click. At most 12 planks, 24 bolts, one simple goat; camera locked. Flat SVG version has the same numbers; hoof-steps become 1, 2, 3 on the pieces.

@@ -1,4 +1,4 @@
-# NOT ON THE MAP / नक्शे पर नहीं: writers' bible, draft 3
+# NOT ON THE MAP / नक्शे पर नहीं: writers' bible, draft 4
 
 Matches `decisions-draft-3.md`, then `decisions-draft-2.md`; the decisions win. Maths: `teaching-plan.md`.
 
@@ -61,19 +61,19 @@ One light on the Line is on no map. The logbook has called it FAULT for forty-fi
 |0–4 s|Night, one amber light far off in fog. **"Someone is signalling to us. / कोई हमें इशारा कर रहा है।"** By second 4: the warm Depot window, a kettle, two mugs. Big button **Read to me/पढ़कर सुनाइए**; language switch; sound off.|
 |4–14 s|"Tap the light. / रोशनी को छूइए।" It copies your taps. Vahida: "In forty-five years, it has never answered back. / पैंतालीस साल में इसने कभी जवाब नहीं दिया।"|
 |14–24 s|The Line runs away from the camera, its lamps dark and unnumbered. A paper map unrolls. "Drag the pin to the light. / पिन को रोशनी तक ले जाइए।" The pin slides off, wherever it is put: **"Not your hand. The map has no such place. / गड़बड़ आपके हाथ की नहीं। नक्शे में ही ऐसी जगह नहीं है।"** Pakka: "Not on the map, so not there."|
-|24–32 s|Vahida: "Tonight you are the Night Engineer. Find it. / आज रात नाइट इंजीनियर की ड्यूटी तुम्हारी। ढूँढो उसे।" Two buttons: **From the start/शुरू से** and **Other ways in/और रास्ते**.|
+|24–32 s|Vahida: "Tonight you are the Night Engineer. Find it. / आज रात नाइट इंजीनियर की ड्यूटी तुम्हारी। ढूँढो उसे।" Two buttons: **From the start/शुरू से** and **Puzzles and other ways in/पहेलियाँ और दूसरे रास्ते**.|
 |32–60 s|One screen on how to start, then the first move.|
 
 Never hint "between 1 and 2" or the side of zero here.
 
-**From the start** opens Ch1. **Other ways in** opens three doors, one size, no ages:
+**From the start** opens Ch1. **Puzzles and other ways in** opens three doors, one size, no ages:
 1. **Find my starting job/मेरा पहला काम ढूँढें:** seven quick moves. First a sure win (which of two numbered lamps is further?), then 3/4 on a 0–2 line, then the plan's other checks. No timer or marks; "Not sure/पता नहीं" always there. Stop after two unsure. The result names a problem, never a level: "Your first job: a bridge came out too short. / आपका पहला काम: एक पुल छोटा पड़ गया।" All seven right: Ch8, after a recap of the rescue. The recap ends on "One wire from tonight is still on the desk. / आज रात का एक तार अब भी मेज़ पर है।": Ch5's clue wire and sealed envelope, in Ch5's exact words, then Ch8 opens. Anyone else reaching Ch8 without them gets the same.
-2. **Give me a puzzle/पहेली दीजिए:** a real game level at once: The Cage, level 4; then Goat Bridge; then Thread & Squeeze, level 9: "Light all you can. / जितने जला सकें, जलाइए।"
+2. **Give me a puzzle/पहेली दीजिए:** a real game level at once: The Cage, level 4; then Goat Bridge, level 2, with one free plank first; then Thread & Squeeze, level 9: "Light all you can. / जितने जला सकें, जलाइए।"
 3. **Questions from daily life/रोज़मर्रा के सवाल:** three plain pages, no characters; see `daily.md`.
 
 **After any story door,** two equal pictures: "How shall we start? **See it**: move things. **Work it**: work out numbers. Change any time. / कैसे शुरू करें? **देखिए**: चीज़ें हिलाकर। **कीजिए**: हिसाब लगाकर। कभी भी बदलिए।" After two misses in Work it, offer the switch once: "Want to move things instead? / चीज़ें हिलाकर देखें?"
 
-**On the start page:** "Nine chapters, 26 short sittings, roughly 2 to 2½ hours in all. / नौ अध्याय, 26 छोटी बैठकें, कुल लगभग दो से ढाई घंटे।"
+**On the start page:** "Nine chapters, 27 short sittings, roughly 2 to 2½ hours in all. / नौ अध्याय, 27 छोटी बैठकें, कुल लगभग दो से ढाई घंटे।" (An estimate until real learners are timed.) One small line opens the daily-life pages: "Got two minutes? 40% off, or 30% and then 10%? / दो मिनट हैं? 40% छूट, या पहले 30%, फिर 10%?" A **For the family/घर वालों के लिए** button lists all nine cards; no playing needed.
 
 **Skip story/कहानी छोड़ें** and **Practise only/सिर्फ़ अभ्यास** sit side by side, always.
 
@@ -101,7 +101,7 @@ Ch8's 2 mm is the nearest try's miss, not the trap's width (about 22 cm). The ca
 
 One copy-the-label warm-up at most; then every level needs a choice or a plan. Script-checked numbers. Instant retries, camera locked, one thumb, 360 px wide.
 
-**Hints only when asked.** Games do not count misses. A **Hint/इशारा** button waits: it points, then does one step, then shows it. Any level can be skipped.
+**Hints only when asked.** Games do not count misses. A **Hint/इशारा** button waits: it points, then does one step, then shows it. Any level can be skipped, except Cage level 7 in the story.
 
 |Ch|Game: core action|3D simulation|
 |---|---|---|
@@ -125,7 +125,7 @@ One copy-the-label warm-up at most; then every level needs a choice or a plan. S
 
 **Controls.** Dragging an object acts. Elsewhere, dragging turns the camera. **Undo**; **Go/चलाइए** commits. Targets 48 px or more. No pinch or tilt.
 
-**Depths, switch any time:** **See it/देखिए** (move it; one idea and 2–3 numbers per screen; plays every story line that has no sum in it) · **Work it/कीजिए** (predict, do, write symbols) · **Break it/तोड़िए** (same scenes, plus one harder problem, **Pakka's reason/पक्का की वजह** with two stamps, answer and reason, and one proof from tiles with a false tile). *Read to me* works everywhere.
+**Depths, switch any time:** **See it/देखिए** (move it; one idea and 2–3 numbers per screen; plays every story line that has no sum in it) · **Work it/कीजिए** (predict, do, write symbols) · **Break it/तोड़िए** (same scenes, plus one harder problem, which opens first after Jump ahead, **Pakka's reason/पक्का की वजह** with two stamps, answer and reason, and one proof from tiles with a false tile). *Read to me* works everywhere.
 
 **Commit first.** The learner always chooses before Pakka speaks. Once per new idea, ask **Maybe/शायद** or **Confident/भरोसा है**. If the learner chose what Pakka chose, nobody jokes and nothing goes CLANG at them. Vahida first gives this chapter's own good reason for the mistake, then the same physical test. ("Every whole number you ever met" is Ch3's only.)
 
@@ -137,13 +137,15 @@ Maybe and right: "You were not sure, and you were right. Remember that. / यक
 
 **Feedback.** Where the rule is good, where it breaks here, one thing to do. Three short sentences. Right answers get a why too. Everything also in natural spoken Hindi.
 
-**Reasons.** Equal-length cards with numbers, shuffled, chosen *before* the evidence. Then one fresh question, no picture. Just before the proof task: **Two quick ones/दो झटपट सवाल**, the diagnostic pair together.
+**Reasons.** Equal-length cards with numbers, shuffled, chosen *before* the evidence. Then one fresh question, no picture. Just before the proof task: **Two quick ones/दो झटपट सवाल**, the diagnostic pair together (on See it, only where the chapter's table lists one).
 
 **Return questions** come after the chapter's first action, with fresh numbers, a picture and **Show me again/फिर से दिखाइए**. Tapping words like span, rail or diagonal shows a picture.
 
-**Jump ahead/सीधे आगे** waits at every chapter door: one hard problem, one go. Solved: the tool, the Strip, a 20-second recap, then three equal buttons: **Next chapter/अगला अध्याय · Break it/तोड़िए · Show me the story/कहानी दिखाइए**. Then, for the game: "The crew has this. Want the hard cards? / यह हम कर लेंगे। मुश्किल वाले कार्ड चाहिए?" Missed: the chapter opens, no comment. On See it, only a small link. **Never skipped:** Ch5's clue wire and envelope; Ch7 from Scene 3 on; Ch9's swing, apology, one full proof and stamp.
+**Jump ahead/सीधे आगे** waits at every chapter door: one hard problem, one go. Solved: the tool, the Strip, a 20-second recap, then three equal buttons: **Next chapter/अगला अध्याय · Break it/तोड़िए · Show me the story/कहानी दिखाइए**. Then, for the game: "The crew has this. Want the hard cards? / यह हम कर लेंगे। मुश्किल वाले कार्ड चाहिए?" Missed: the chapter opens, no comment. On See it, only a small link. **Never skipped:** Ch2's Cage level 7 (Work it, Break it); Ch5's clue wire and envelope; Ch7 from Scene 3 on; Ch9 from "May I?": four yards, swing, apology, one full proof and stamp.
 
-**Rewards.** Tools, and the Address Strip: a dark gap that visibly shrinks, its width always in metres. No streaks, coins, lives, timers or prizes. One rest point per sitting: "Good place to rest. Stop 2 of 3. / रुकने की अच्छी जगह। पड़ाव 2, कुल 3।"
+**Story spine.** Every route keeps these beats, in this order, in a scene or a recap: the pocketed rope · the belt wire · the plate for nobody · the clue wire · "Her name is Noor" · "Not my handwriting" · "Tell them" · the apology · the stamp turned over. Check each route against this list when building.
+
+**Rewards.** Tools, and the Address Strip: a dark gap that visibly shrinks, its width always in metres. No streaks, coins, lives, timers or prizes. One rest point per sitting: "Good place to rest. Stop 2 of 3. / रुकने की अच्छी जगह। पड़ाव 2, कुल 3।" Every stop also says "Your place is saved. / आप यहीं से आगे बढ़ेंगे।"
 
 **Phone.** 300 KB first load, 30,000 triangles, 50 draw calls: to be tested. Fallback: flat SVG, same action and numbers.
 

@@ -155,7 +155,7 @@ Every line is spoken. Return questions here, after row 1: *fold a 1/2 m strip in
 |3|1 metre of copper, 8 clips|Slide the end back to half|8, 4|"Four clips. One for each lens." / "चार क्लिप। हर लेंस के लिए एक।"|
 |4|Last glass block, one ghost lens|Pull the sheet whose offcut matches the ghost. Three times. The ghost turns with each piece|4|"Four lenses, all alike. Nothing left over." / "चार लेंस, चारों एक जैसे। कुछ नहीं बचा।"|
 |5|Thin beam, dark gap|Step along the Line. Stop inside the dark|83 m, 17 m|"The dark is smaller. You did that." / "अँधेरा छोटा हो गया। यह आपने किया।"|
-|Clue|A slip: a square standing on the Line, two tiles beside it|Pour the two tiles into the square; hand the slip to Vahida|2|**WIRE:** "MAKE A SQUARE AS WIDE AS MY ADDRESS. IT IS AS BIG AS TWO TILES." / "मेरे पते जितना चौड़ा वर्ग बनाओ। वह दो टाइलों जितना बड़ा है।" **Vahida:** "Safe there." **Pakka:** "Who is?" **Vahida:** "...The fault." / "वहाँ सुरक्षित है।" "कौन?" "...ख़राबी।"|
+|Clue|A slip: a square standing on the Line, two big squares beside it|Pour the two big squares into it; hand the slip to Vahida|2|**WIRE:** "MAKE A SQUARE AS WIDE AS MY ADDRESS. IT IS AS BIG AS TWO BIG SQUARES." / "मेरे पते जितना चौड़ा वर्ग बनाओ। वह दो बड़े वर्गों जितना बड़ा है।" **Vahida:** "Safe there." **Pakka:** "Who is?" **Vahida:** "...The fault." / "वहाँ सुरक्षित है।" "कौन?" "...ख़राबी।"|
 |Task|A new block|Keep one quarter, any way they like. Then tap: is it more than half, or less?|1/4, 1/2|"Half of a half is less than a half." / "आधे का आधा, आधे से कम होता है।"|
 |End|The cart|Turn a dial ring|0 to 9|"Ten numbers. No halves!" / "दस अंक। आधा कहीं नहीं!"|
 

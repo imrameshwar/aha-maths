@@ -4,7 +4,7 @@
 
 ## 1. Idea and time
 
-The ten-rule keeps going past the ones. Three sittings: ramp, dial, dive.
+The ten-rule keeps going past the ones. Four short sittings: ramp, dial, trays, dive.
 
 **First time here?** Cube, rod, slab, block. "One place left: ten times more. One place right: ten times smaller." / "एक स्थान बाएँ: दस गुना बड़ा। एक स्थान दाएँ: दस गुना छोटा।"
 
@@ -46,14 +46,13 @@ The ramp's side rail is 0.75 m. Two pieces are left: 0.4 and 0.35. Together? *Th
 **Pakka:** "I joined two rails and got less than one of them." / "मैंने दो पटरियाँ जोड़ीं, और जोड़ एक पटरी से भी छोटा निकला।"
 Baaki walks up the ramp. That is her signature.
 
-*Return questions:* 3/4 of 8 m: more or less than 8? (6 m.) Is 7030 equal to 730? (No.) *Stop 1 of 3 / पड़ाव 1, कुल 3.*
+*Return questions:* 3/4 of 8 m: more or less than 8? (6 m.) Is 7030 equal to 730? (No.) *Stop 1 of 4 / पड़ाव 1, कुल 4.*
 
 **Scene 2. The dot.** The cart's dial has only rings of ten digits. 7/5 is 1 and 4 tenths, so Pakka dials 1, then 4. The beam shoots over the hills.
 **WIRE:** "14 KM? THAT IS THE NEXT VALLEY." / "14 किलोमीटर? वह तो अगली घाटी है।"
 Vahida unscrews a cover: three more rings. She holds out a brass dot.
 **Vahida:** "It adds nothing. It shows where the ones stop." / "यह कुछ जोड़ता नहीं। बस बताता है कि इकाई कहाँ ख़त्म हुई।"
 *The learner drops it between 1 and 4.* The beam swings home.
-**Pakka's radio:** "India have batted 4.3 overs." / "भारत ने 4.3 ओवर खेल लिए हैं।" *The learner taps: 4 and 3 tenths, or four and a half?* (Four and a half: 3 balls of 6.)
 
 **Scene 3. One more ring.** The cart's logbook lists three stops: 1.05, 1/3, one torn off.
 **Pakka:** "Between lamps? The map says..." / "लैंपों के बीच? पर नक्शा तो कहता है..."
@@ -65,12 +64,14 @@ Pakka dials 1/3: 3, 3, 3. Out of rings.
 **Pakka:** "One left over. Every time." / "हर बार एक बाक़ी।" *The goat looks up.*
 1/3 = 0.333…, never ending.
 **Pakka:** "I cancel the order." / "ऑर्डर रद्द।"
+*Stop 2 of 4 / पड़ाव 2, कुल 4.*
 
-Now seven trays. *The learner taps every leftover there could be, then shares and taps each one:* 1, 3, 2, 6, 4, 5, **1**. Baaki, circling the trays, stops where she began.
+**Seven trays.** *(Short. **Go to the hunt / सीधे गोते पर** is always there.)* *The learner taps every leftover there could be, and shares twice by hand:* 1, 3, 2. Then the trays run alone: 6, 4, 5… *The learner taps when a leftover comes back:* **1**. Baaki, circling the trays, stops where she began.
 **Vahida:** "What can be left? 1 to 6, or nothing. So within seven steps it ends, or a leftover comes back. Same leftover, same next step: a loop." / "क्या-क्या बच सकता है? 1 से 6, या कुछ नहीं। तो सात क़दम के अंदर या तो बात ख़त्म, या कोई बाक़ी लौट आएगा। वही बाक़ी, वही अगला क़दम: चक्कर।"
-1/7 = 0.142857 142857… Any number of trays works the same way.
+1/7 = 0.142857 142857… Now eight trays: 1, 2, 4, **0**. It ends: 1/8 = 0.125.
+"Any number of blocks, any number of trays: the same." / "ब्लॉक कितने भी हों, थालियाँ कितनी भी: बात वही।"
 **Every fraction's decimal ends or repeats. / हर भिन्न का दशमलव या ख़त्म होता है, या चक्कर काटता है।**
-*Stop 2 of 3 / पड़ाव 2, कुल 3.*
+*Stop 3 of 4 / पड़ाव 3, कुल 4.*
 
 **Scene 4. The hunt.** *The learner dives (section 6).* At 1.05, a tin. At the torn-off stop, a glove marked N; Vahida studies the ceiling.
 **WIRE:** "MY TIN! FORGET ME. SAVE THE TIN." / "मेरा डिब्बा! मुझे छोड़ो, डिब्बा बचाओ!"
@@ -87,7 +88,7 @@ Now seven trays. *The learner taps every leftover there could be, then shares an
 
 **Core action:** the Line lies below, cut into ten gaps, 0 to 9. Slide over one. Go. You fall; the gap swells to fill the world, and has ten gaps too. A ring clunks to your digit. Look up: the kilometre you left is a thread. **Land** if your target is the post at the gap's left end. **⟲** floats you up.
 
-**Asking:** point at a post: AHEAD, BEHIND or FOUND. A counter shows questions used.
+**Asking:** point at a post: the cart's old needle swings to AHEAD, BEHIND or FOUND. A counter shows questions used.
 
 Each fall *is* one decimal place.
 
@@ -100,7 +101,7 @@ Each fall *is* one decimal place.
 
 **Stamp or send back? / मुहर या लौटाइए?** After Level 2, twice:
 **Pakka:** "0.50 and 0.5: same post. The last zero only says 'no hundredths'." / "0.50 और 0.5: वही खंभा। आख़िरी शून्य बस कहता है: 'शतांश नहीं'।" (Stamp.)
-**Pakka:** "So 0.05 is the same post too." / "तो 0.05 भी वही खंभा।" (Send back. Dive: it lands 450 m short.)
+**Pakka:** "So 0.05 is the same post too." / "तो 0.05 भी वही खंभा।" (Send back. Dive: it lands 450 m short.) *Learner stamped it?* **Vahida:** "After the point, a 0 at the very end changes nothing. Where is this one standing?" / "बिंदु के बाद, सबसे आख़िर का 0 कुछ नहीं बदलता। पर यह 0 खड़ा कहाँ है?"
 
 **Pass the phone:** hide a light at three digits. **Last screen:** 1 + 4/10 + 1/100 + 4/1000 = 1.414.
 
@@ -114,7 +115,6 @@ Each fall *is* one decimal place.
 |Ramp; Two quick ones|0.6 > 0.75|"Fewer digits won last time. Here it is 6 tenths against 7." / "पिछली बार कम अंक वाली बड़ी थी। यहाँ 6 दशांश हैं और 7 दशांश।"|
 |Side rail|0.4 + 0.35 = 0.39|"4 counts tenths, 35 counts hundredths. Swap 4 slabs for 40 rods: 75 rods." / "4 दशांश हैं, 35 शतांश। 4 तख़्तियों को 40 छड़ों में बदलिए: कुल 75 छड़ें।"|
 |Dive 1|1.05 = 1.5|"In front of a whole number, 0 changes nothing. Here it holds the tenths place." / "पूर्ण संख्या में सबसे बाईं ओर लगा 0 कुछ नहीं बदलता। यहाँ वह दशांश की जगह सँभालता है।"|
-|Radio|4.3 overs = 4 and 3 tenths|"This dot counts balls, and six make an over. 3 of 6 is half." / "यह बिंदु गेंदें गिनता है, और छह गेंदों का एक ओवर। 6 में से 3, यानी आधा।"|
 
 ## 8. Aha line
 
@@ -143,7 +143,7 @@ Fog. "You can see the light. You cannot see who." / "रोशनी दिख�
 **WIRE:** "ONE METRE. COME AND GET ME. BRING FUEL." / "बस एक मीटर। आओ, मुझे ले जाओ। और ईंधन लाना।"
 Vahida taps the cart's tank. Empty. **You keep:** three small rings.
 **How far will our fuel take us? / हमारा ईंधन हमें कहाँ तक ले जाएगा?**
-*Stop 3 of 3 / पड़ाव 3, कुल 3.* "The light is steady. It can wait." / "रोशनी कहीं नहीं जा रही। आराम से।"
+*Stop 4 of 4 / पड़ाव 4, कुल 4.* "The light is steady. It can wait." / "रोशनी कहीं नहीं जा रही। आराम से।"
 
 # Part 2. Paths and cards
 
@@ -153,7 +153,7 @@ Vahida taps the cart's tank. Empty. **You keep:** three small rings.
 |---|---|---|---|---|
 |1 Ramp|A gap 4 slabs wide. Two rails|Melt both. Load the taller one. Baaki walks up|0.5: five slabs. 0.35: three slabs and a bit|"Five slabs. Three and a bit. Five reaches." / "पाँच तख़्तियाँ। तीन और थोड़ा सा। पाँच वाली पहुँचेगी।"|
 |2 Dot|The beam, lost beyond the hills|Drag the dot between 1 and 4. The beam swings home|14, then 1.4|WIRE: "THAT IS THE NEXT VALLEY." / "वह तो अगली घाटी है।" Then: "One, and four slabs more." / "एक, और चार तख़्तियाँ।"|
-|3 Trays|10 slabs, 3 trays, one goat|Share. Crack the one left over. Share again|10, 3, 1|"One left. Again!" / "एक बाक़ी। फिर से!"|
+|3 Trays|10 slabs, 3 trays, one goat|Share. Crack the one left over. Share again|10, 3, 1|"One left. Again! It will never come out even." / "एक बाक़ी। फिर से! यह कभी पूरा नहीं बँटेगा।"|
 |4 Finds|A tin. A glove marked N|Tap each. Vahida studies the ceiling|none|"MY TIN! FORGET ME. SAVE THE TIN." / "मेरा डिब्बा! मुझे छोड़ो, डिब्बा बचाओ!"|
 |5 Hunt|Ten gaps. The light hides in one|Step a lamp post by post. When the light says BEHIND, tap the gap you just crossed and fall. Three times|1.4, 1.41, 1.414: one new digit a fall|"Every fall, ten times closer." / "हर गोता, दस गुना पास।"|
 |6 End|A dark gap, one big step long. Fog|Lock the dial|1 metre|"ONE METRE. COME AND GET ME. BRING FUEL." / "बस एक मीटर। आओ, मुझे ले जाओ। और ईंधन लाना।"|
@@ -195,13 +195,13 @@ Then the three buttons, and: "The crew has this. Want the hard cards? / यह �
 ## 15. For the family / घर वालों के लिए
 
 **Topic: decimals. / विषय: दशमलव।** Your child compared lengths shorter than a metre, then dived into the Line, ten times closer each time. / बच्चे ने एक मीटर से छोटी लंबाइयों की तुलना की, फिर लाइन में गोता लगाया: हर बार दस गुना पास।
-**Ask (See it):** "Which is taller: five slabs, or three slabs and a bit?" / "कौन ऊँचा है: पाँच तख़्तियाँ, या तीन तख़्तियाँ और थोड़ा सा?" (Five.)
+**Ask (See it):** open **Melt** and ask, "Which stands taller, 0.5 or 0.35?" / "**पिघलाइए** खोलकर पूछिए: कौन ऊँचा है, 0.5 या 0.35?" (0.5.)
 **Ask (other paths):** "Which is longer, 0.5 metre or 0.35 metre?" / "कौन लंबा है: 0.5 मीटर या 0.35 मीटर?" (0.5: it is 50 cm, against 35 cm. / 0.5, क्योंकि वह 50 सेंटीमीटर है, और दूसरा 35।)
 **If you hear "0.35":** 35 and 5 are being read as whole numbers. It is very common. Do not correct; open Melt together. / 35 और 5 को पूर्ण संख्या की तरह पढ़ा जा रहा है। ऐसा अक्सर होता है। टोकिए मत; साथ बैठकर "पिघलाइए" खोलिए।
 
 ## 16. Class view
 
-Vote: 0.6 or 0.75? Show: Melt. Notebook: write two numbers between 0.4 and 0.41.
+Vote: 0.5 or 0.35? 0.6 or 0.75? Show: Melt. Notebook: write two numbers between 0.4 and 0.41.
 
 # Part 3. Answer key and notes
 
@@ -211,9 +211,9 @@ All checked by `checks/ch6.py`.
 - **Return questions:** 3/4 × 8 = 6 m. 7030 is not 730.
 - **Block:** 1 = 10 slabs = 100 rods = 1000 cubes. Five rods = 0.05 = half a slab. 3 × 25 = 75 rods = 0.75 = 7 slabs and 5 rods.
 - **Side rail:** 4 + 3 = 7 slabs and 5 rods: 40 + 35 = 75 hundredths = 0.75. 0.39 is less than 0.4 alone.
-- **Dial:** 7/5 = 14/10 = 1.4. **Radio:** 4 overs 3 balls = 4 + 3/6 = 4.5 overs.
+- **Dial:** 7/5 = 14/10 = 1.4.
 - **1 ÷ 3:** 10 = 3×3 + 1 at every step, so the digit 3 and the leftover 1 repeat for ever. This is a proof, not only zooming. 0.333 is less than 1/3. **3 ÷ 8:** leftovers 6, 4, 0, so 0.375 ends.
-- **1 ÷ 7:** start with 1. 10 = 1×7 + 3; 30 = 4×7 + 2; 20 = 2×7 + 6; 60 = 8×7 + 4; 40 = 5×7 + 5; 50 = 7×7 + 1. Leftovers 1, 3, 2, 6, 4, 5, 1; digits 142857.
+- **1 ÷ 7:** start with 1. 10 = 1×7 + 3; 30 = 4×7 + 2; 20 = 2×7 + 6; 60 = 8×7 + 4; 40 = 5×7 + 5; 50 = 7×7 + 1. Leftovers 1, 3, 2, 6, 4, 5, 1; digits 142857. **1 ÷ 8:** 10 = 1×8 + 2; 20 = 2×8 + 4; 40 = 5×8 + 0; digits 125.
 - **Why every fraction ends or repeats:** sharing by q leaves 0 to q − 1. A 0 ends it. Otherwise only q − 1 leftovers exist, so within q steps one returns, and everything after it repeats. (Checked for every bottom number below 200.)
 - **Level 1:** 0, 5, Land; the only route. 1.5 − 1.05 = 0.45 km = 450 m.
 - **Level 2:** first digits 8 and 6; 3 and 4; 0.480 and 0.482 share 4 and 8; 0.500 = 0.500. The shorter number wins once, the longer twice, and once they tie, so no digit-count rule works. **Stamps:** 0.50 = 0.5, stamp. 0.05 is 5 rods, not 5 slabs; 0.5 − 0.05 = 0.45 km = 450 m, send back.
@@ -230,4 +230,5 @@ All checked by `checks/ch6.py`.
 **Notes to lead**
 1. 0.3 × 0.2 = 0.06 is taught first in the Practice Room, not here.
 2. Rails are in metres, addresses in kilometres. The unit must always show.
-3. In Level 3 the cart's old needle gives the answers, since a glove cannot blink.
+3. The rule here is "fraction, so it ends or repeats". The other way round ("ends or repeats, so it is a fraction") is Ch9's, and √2's digits need that one. Never swap them.
+4. Cricket overs (4.3 overs is 4 overs and 3 balls, not 4 and 3 tenths) go to the Practice Room.
