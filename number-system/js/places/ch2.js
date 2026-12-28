@@ -15,7 +15,7 @@ const CARGO = { printer: [0.36, 0.07, -0.05, 0.62], paper: [0.6, 0.07, 0.24, 0.5
 const num = n => (n < 0 ? `−${-n}` : `${n}`), read = a => { const [act, v] = a.split(':'); return v === undefined ? { act } : /^-?[\d.]+$/.test(v) ? { act, at: +v } : { act, kind: v }; };
 
 export async function makePlace(host, { flat = false, inset } = {}) {
-  if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+  if (getComputedStyle(host).position === 'static') host.style.position = 'relative'; host.style.webkitTapHighlightColor = 'transparent';
   const sim = new ShaftSim(), S = flat ? null : await makeStage(host), art = S ? make3d(S) : await makeFlat(host); if (S) S.onLost = () => host.dispatchEvent(new CustomEvent('no3d', { bubbles: true }));
   let state = {}, can = [], hintAt = null, view = null, fn = () => {}, waiting = [], alive = true, W = 1, H = 1, raf = 0, last = 0, first = true, late = 0;
   const box = () => inset || (H < 420 ? { top: 52, right: 8, bottom: 30, left: 8 } : { top: 60, right: W > 700 && W / H < 1.2 ? 70 : 14, bottom: 44, left: 14 });
