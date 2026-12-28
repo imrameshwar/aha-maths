@@ -102,15 +102,15 @@ export function makeShaft(S, { top = 5, bottom = -8, signed = false, outside = t
   const at = f => f - bottom, st = floors.map(f => ({ lit: 0, open: 0, minus: signed && f < 0 ? 1 : 0, ring: 0, mine: !signed })); let turn = 0;
   const lampPos = (f, k) => [X.door + (X.cage - X.door) * k, f + 0.93 + (MID - 0.93) * k, -0.47 + 0.47 * k];
   function lay(f) {   // put one floor's moving parts in place
-    const i = at(f), o = st[i], k = turn, away = Math.max(0, 1 - k * 2.2), up = [0, 0, k * Math.PI / 2], dx = (LOW - X.plate) * k, grow = 1 + 0.12 * k;
+    const i = at(f), o = st[i], k = turn, away = Math.max(0, 1 - k * 2.2), up = [0, 0, k * Math.PI / 2], dx = (LOW - X.plate) * k, out = 1.85 * Math.min(1, k * 2), grow = 1 + 0.12 * k;
     leaf.put(i, [X.door - 0.3, f + 0.005, -0.565], [0, -1.95 * o.open, 0], away ? [1 - 0.07 * o.lit * (1 - o.open), 1 - 0.05 * o.lit * (1 - o.open), 1] : 0); inside.put(i, [X.door, f, -0.598], [0, 0, 0], away && (o.lit || o.open) ? 1 : 0); inside.dye(i, mix('#3a2c20', '#ffffff', Math.max(o.lit * 0.9, o.open)));
     const l = lampPos(f, k); bulbs.put(i, l, [0, 0, 0], k > 0.02 && Math.abs(f) > 5 ? 0 : 1 + 0.5 * k); leaf.dye(i, f >= 0 ? '#5e7788' : '#40566c'); bulbs.dye(i, mix(f >= 0 ? '#5b4a3c' : '#2c3946', '#ffe3ae', Math.max(o.lit, f === 0 ? 0.75 : 0, o.minus * o.mine * 0.55)));
     const v = Math.max(o.lit, f === 0 ? 0.4 + 0.3 * k : 0, o.minus * o.mine * 0.32); glows[i].set({ at: [l[0], l[1], l[2] + 0.1], size: 0.7 + 1.1 * v + k * 0.9, color: C.amber, power: k > 0.02 && Math.abs(f) > 5 ? 0 : v }); spill[i].set({ at: [X.door, f + 0.36, -0.2], size: [1.5, 1.7], color: '#ff9f3d', power: Math.max(o.lit * 0.62, o.open * 0.6) * away });
-    const far = k > 0.02 && Math.abs(f) > 5 ? 99 : 0; pose[`f${f}`] = [0, 0, up[2], dx + far, 0, 1.85 * k]; const c = Math.cos(up[2]), sn = Math.sin(up[2]), mx = -0.225, my = 0.012; minus.put(i, [X.plate + dx + mx * c - my * sn, f + MID + mx * sn + my * c, -0.445 + 1.85 * k], up, f < 0 && !far ? [Math.max(0.0001, o.minus) * grow, grow * Math.min(1, o.minus * 3), 1] : 0); minus.dye(i, o.mine ? C.teal : '#dfe5e6');
-    ring.put(i, [X.plate + dx, f + MID, -0.42 + 1.85 * k], [0, 0, up[2] + (1 - o.ring) * 1.5], o.ring > 0.01 ? 0.7 + 0.3 * o.ring : 0);
+    const far = k > 0.02 && Math.abs(f) > 5 ? 99 : 0; pose[`f${f}`] = [0, 0, up[2], dx + far, 0, out]; const c = Math.cos(up[2]), sn = Math.sin(up[2]), mx = -0.225, my = 0.012; minus.put(i, [X.plate + dx + mx * c - my * sn, f + MID + mx * sn + my * c, -0.445 + out], up, f < 0 && !far ? [Math.max(0.0001, o.minus) * grow, grow * Math.min(1, o.minus * 3), 1] : 0); minus.dye(i, o.mine ? C.teal : '#dfe5e6');
+    ring.put(i, [X.plate + dx, f + MID, -0.42 + out], [0, 0, up[2] + (1 - o.ring) * 1.5], o.ring > 0.01 ? 0.7 + 0.3 * o.ring : 0);
   }
   const api = {
-    group, cage, pakka, body, lamp, glow, rope, drum, walls, plates, leaf, inside, bulbs, top, bottom, state: st,
+    group, cage, pakka, body, lamp, glow, rope, drum, walls, plates, leaf, inside, bulbs, top, bottom, state: st, gone: 0,
     setFloor(f, lurch = 0) {   // any fraction
       cage.position.y = f + lurch * 0.05; cage.rotation.z = lurch * 0.022; const y0 = cage.position.y + 1.2; rope.position.set(X.cage, y0, -0.08); rope.scale.y = Math.max(0.01, H + 0.6 - y0); drum.rotation.x = f * 3.1; lamp.rotation.z = -lurch * 0.35; S.lamp(0, { at: api.world(X.cage + 0.15, f + 0.72, 0.35) }); S.moved();
     },
@@ -118,7 +118,7 @@ export function makeShaft(S, { top = 5, bottom = -8, signed = false, outside = t
     door(f) { const o = st[at(f)]; return { get lit() { return o.lit; }, light(v) { o.lit = v; lay(f); }, open(v) { o.open = v; lay(f); }, at: [X.door, f + 0.4, -0.5] }; },
     plate(f) { const o = st[at(f)]; return { ring(v) { o.ring = v; lay(f); }, minus(v, mine = true) { o.minus = v; o.mine = mine; lay(f); }, at: [X.plate, f + MID, -0.45] }; },
     paint() { floors.forEach(lay); plates.pose(pose); S.moved(); },
-    lie(k) { turn = k; group.rotation.z = -k * Math.PI / 2; group.updateMatrixWorld(true); const f = Math.min(1, Math.max(0, (k - 0.35) / 0.5)); for (const m of [walls, leaf, inside, rope, drum, body]) m.fade(f); cage.visible = f < 0.6; api.paint(); },
+    lie(k) { turn = k; group.rotation.z = -k * Math.PI / 2; group.updateMatrixWorld(true); const f = Math.min(1, Math.max(0, (k - 0.35) / 0.5)); api.gone = f; for (const m of [walls, leaf, inside, rope, drum, body, pakka.mesh, lamp]) m.fade(f); cage.visible = f < 0.99; api.paint(); },
     floorOfDoorAt(p) { const v = group.worldToLocal(p.clone ? p.clone() : new S.T.Vector3(...p)), f = Math.floor(v.y); return v.x > -4.5 && v.x < -2.2 && f >= bottom && f <= top ? f : null; },
     secret(f) { return secrets[f] ||= makeSecret(S, group, f); },
   };

@@ -25,7 +25,7 @@ export async function makePlace(host, { flat = false, inset } = {}) {
     const s = state, y = s.cage ?? 3, name = view || (s.turned ? 'line' : 'square');
     const k = sim.turn.at;
     if (s.turned || k > 0.02) return k < 0.86 && (sim.drag || sim.turn.goal !== k || !s.turned) ? { box: [-7, -7.2 + 2.4 * k, 8.2, 7.8 - 2.6 * k] } : { box: [-5.3, -2.15, 6.2, 2.1], pitch: 0.1, fov: 22 };
-    if (name === 'wide') return S ? { box: [-4.5, 2.9, -0.36, 4.32], yaw: 0.16, pitch: 0.05, fov: 26 } : { box: [-4.5, 2.88, -0.25, 4.3] };
+    if (name === 'wide') return S ? { box: [-3.3, 2.86, -0.4, 4.3], yaw: 0.16, pitch: 0.05, fov: 26 } : { box: [-3.3, 2.86, -0.4, 4.3] };
     if (name === 'close') return { box: [-3.0, y - 0.22, 0.1, y + 1.45], yaw: 0.2, pitch: 0.06, fov: 26 };
     if (name === 'all') return { box: [-6.5, -8.6, 6.5, 8.4], yaw: 0.12, pitch: 0.05, fov: 24 };
     if (s.marker !== undefined) return { box: [-4.9, -5.35, 1.9, 6.3] };
@@ -37,7 +37,7 @@ export async function makePlace(host, { flat = false, inset } = {}) {
 
   // ---- time: one step for the numbers, then one drawing ----
   const step = dt => {
-    const on = sim.step(dt); sim.look(frame()); if (hintAt) late += dt; art.draw(sim, state, box(), { hint: hintAt && loc(hintAt), t: late, can, loc }); const more = on || (hintAt && late < 6);
+    sim.look(frame()); const on = sim.step(dt); if (hintAt) late += dt; art.draw(sim, state, box(), { hint: hintAt && loc(hintAt), t: late, can, loc }); const more = on || (hintAt && late < 6);
     if (!sim.busy) { const w = waiting; waiting = []; w.forEach(r => r()); } return !!more;
   };
   function tick(now) { raf = 0; if (!alive) return; const dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016; last = now; if (step(dt)) raf = requestAnimationFrame(tick); else last = 0; }
@@ -126,6 +126,7 @@ function make3d(S) {
   const lan = S.mesh(P.lantern(0.85), { parent: G, at: [-2.86, LAND + 0.93, 0.3] }), lanGlow = S.halo({ parent: lan, at: [0, -0.16, 0.06], size: 1.7, color: '#ffb155', power: 0.8, core: 0.8 }), shades = [S.shade({ parent: vahida.group, at: [0, 0.012, 0], size: [0.75, 0.6], power: 0.75 }), S.shade({ parent: goat.group, at: [0, 0.012, 0], size: [1.1, 0.6], power: 0.75 })];
   const cargo = Object.fromEntries(Object.entries(CARGO).map(([n, [x, y, z, k]]) => { const m = S.mesh(P[n](), { parent: sh.cage, at: [x, y, z], k }); m.visible = false; return [n, m]; }));
   const home = S.mesh(P.printer(), { parent: G, at: [-2.96, LAND + 0.003, 0.16], k: 0.66 }), homeGlow = S.halo({ parent: home, at: [0, 0.3, 0.2], size: 0.9, power: 0 }), bucket = S.mesh(P.bucket(), { parent: G, at: [-2.32, -2, 0.16], k: 0.8 }); home.visible = bucket.visible = false;
+  const loads = [balls, stones, cords, rail.mesh, ...Object.values(cargo)];   // they melt away together with the house when it lies down
   // marker, its pale twin, the light on the Line
   const hoop = (col, glow, dash) => { const s = new Shape(), pts = Array.from({ length: 25 }, (_, i) => [Math.cos(i / 12 * Math.PI) * 0.33, Math.sin(i / 12 * Math.PI) * 0.33, 0]); s.in({ glow }, () => { if (dash) for (let i = 0; i < 24; i += 3) s.tube(pts.slice(i, i + 3), 0.022, col, { sides: 5 }); else s.tube(pts, 0.036, col, { sides: 6, caps: [false, false] }); }); return s; };
   const mark = S.mesh(hoop(C.amber, 0.9), { parent: G }), twin = S.mesh(hoop('#b9c9d6', 0.6, true), { parent: G }), mGlow = S.halo({ parent: mark, at: [0, 0, 0.05], size: 1.7, power: 0 }); mark.visible = twin.visible = false;
@@ -146,8 +147,8 @@ function make3d(S) {
     },
     draw(sim, s, ins, { hint, t }) {
       const y = sim.cage.y, k = sim.turn.at; S.look(sim.shot);
-      sh.setFloor(y, sim.sway.at); if (k !== this.k) { this.k = k; sh.lie(k); line.mesh.fade(Math.max(0, Math.min(1, 1.6 - k * 2))); const f = Math.max(0, 1 - k * 2.4); vahida.group.visible = f > 0 && !s.bench; vahida.mesh.fade(1 - f); lan.visible = f > 0; lanGlow.set({ power: 0.8 * f }); sh.glow.set({ power: 0.85 * f }); shades[0].set({ power: 0.75 * f }); S.lamp(1, { power: 0.95 * f }); }
-      sh.cage.visible = !sim.hideCage && k < 0.6; rail.group.visible = balls.visible = stones.visible = cords.visible = sh.cage.visible; if (sim.hideCage) sh.glow.set({ power: 0 }); else if (k === 0) sh.glow.set({ power: 0.85 }); sh.rope.visible = sh.cage.visible;
+      sh.setFloor(y, sim.sway.at); if (k !== this.k) { this.k = k; sh.lie(k); line.mesh.fade(Math.max(0, Math.min(1, 1.6 - k * 3))); line.mesh.position.y = -5.2 * Math.cos(k * Math.PI / 2); for (const m of loads) m.material.uniforms.uFade.value = sh.gone; const f = Math.max(0, 1 - k * 2.4); vahida.group.visible = f > 0 && !s.bench; vahida.mesh.fade(1 - f); lan.visible = f > 0; for (const m of [home, bucket]) m.material.uniforms.uFade.value = 1 - f; home.visible = !!s.home && f > 0; bucket.visible = !!s.bucket && f > 0; homeGlow.set({ power: s.home ? 0.5 * f : 0 }); lanGlow.set({ power: 0.8 * f }); sh.glow.set({ power: 0.85 * f }); shades[0].set({ power: 0.75 * f }); S.lamp(1, { power: 0.95 * f }); }
+      sh.cage.visible = !sim.hideCage && sh.gone < 0.99; rail.group.visible = balls.visible = stones.visible = cords.visible = sh.cage.visible; if (sim.hideCage) sh.glow.set({ power: 0 }); else if (k === 0) sh.glow.set({ power: 0.85 }); sh.rope.visible = sh.cage.visible;
       for (const [n, o] of sim.floors) { const i = n - sh.bottom, q = sh.state[i]; if (q) { q.lit = o.lit.at; q.open = Math.max(0, o.open.at); q.minus = o.minus.at; q.ring = Math.max(0, o.ring.at); } } sh.paint();
       const lit = [s.lit].flat()[0]; if (typeof lit === 'number' && k < 0.4) S.lamp(2, { at: [X.door, lit + 0.75, 0.25], power: 0.9 * (sim.floors.get(lit)?.lit.at || 0), reach: 2 }); else S.lamp(2, { power: 0 }); S.lamp(4, { at: k > 0.5 ? [0.5, 2, 6] : [1.8, y + 1.6, 5.5], power: 0.72 - 0.3 * k }); const real = !s.bench && k < 0.86; sh.walls.visible = real; sh.plates.visible = sh.leaf.visible = sh.inside.visible = sh.bulbs.visible = !s.bench; if (!real) lanGlow.set({ power: 0 });
       rail.group.position.y = y + 0.52; rail.bow(sim.bow.at); let ib = 0, is = 0, ic = 0;
