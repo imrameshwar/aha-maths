@@ -5,7 +5,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 
 const DOCS = new URL('../../docs/number-system/', import.meta.url).pathname, CH = new URL('../js/chapters/', import.meta.url).pathname;
 const files = d => readdirSync(d).flatMap(f => (f === 'reviews' || f === 'checks' ? [] : statSync(d + f).isDirectory() ? files(d + f + '/') : /\.(md|json)$/.test(f) ? [d + f] : []));
-const plain = s => s.replace(/[*_`"“”„]/g, '').replace(/[\s\u00a0]+/g, ' ').replace(/ ([.,?!।:;])/g, '$1').trim().toLowerCase();
+const plain = s => s.replace(/[*_`"“”„]/g, '').replace(/’/g, "'").replace(/[\s\u00a0]+/g, ' ').replace(/ ([.,?!।:;])/g, '$1').trim().toLowerCase();
 const all = files(DOCS).map(f => readFileSync(f, 'utf8')).join('\n');
 const script = plain(all) + ' ' + plain(all.replace(/\*\*/g, '').replace(/([a-z]) \/ [\u0900-\u097F ]+(?=[.,])/g, '$1'));   // second time without "integers / पूर्णांक"
 const has = s => script.includes(plain(s));

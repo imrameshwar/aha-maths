@@ -64,7 +64,7 @@ async function check(root, app) {
     aloud([q.ask, ...(q.rows || []).flatMap(r => r.cards.map(c => c.big || c))]); if (document.activeElement === document.body) ask.focus({ preventScroll: true });
   }
   function result() {
-    const ch = run.job, open = chapterReady(ch), other = [2].filter(n => n !== ch && chapterReady(n)); wire.style.visibility = 'hidden'; pic.className = 'quick-pic job-done'; pic.innerHTML = '';
+    const ch = run.job, open = chapterReady(ch), other = [1, 2].filter(n => n !== ch && chapterReady(n)); wire.style.visibility = 'hidden'; pic.className = 'quick-pic job-done'; pic.innerHTML = '';
     pic.append(el('div.job-card', {}, el('span.nail'), el('h1', {}, tx(J.your)), el('p', {}, tx(J.work[ch])), el('small', {}, `${tx(J.chapter)} ${ch}. ${tx(CHAPTERS[ch - 1])}`)));
     words.replaceChildren(el('p.quiet', {}, tx(open ? J.all : J.building))); aloud([J.your, J.work[ch]]);
     const go = (text, hash, act, kind = 'quiet') => button({ text, kind, act, wide: true, onclick: () => app.go(hash) });

@@ -111,7 +111,7 @@ export class DepotSim {
       to(this.finder.y, s.finder === 'out' ? 0.6 : s.open ? 0.12 : 0); to(this.finder.glow, s.finder === 'out' ? 0.35 : 0); to(this.rope, s.rope ? 1 : 0); if (go && s.finder === 'out' && was.finder !== 'out') this.beat('lift');
     }
     if (s.scene === 'tray' || s.scene === 'pair') {
-      this.pulled = go && s.n !== was.n && (was.n || '').replace(/[ 0]/g, '') === s.n.replace(/[ 0]/g, ''); this.count('a', s, go); this.digits('a', s.n, go, s.mine); this.count('b', s.two || {}, go); this.digits('b', s.two?.n, go);
+      this.pulled = go && s.n !== was.n && (was.n || '').replace(/[ 0]/g, '') === (s.n || '').replace(/[ 0]/g, ''); this.count('a', s, go); this.digits('a', s.n, go, s.mine); this.count('b', s.two || {}, go); this.digits('b', s.two?.n, go);
       const y = s.lid === 'jam' ? DECK + 1.2 : s.lid ? DECK + 1.05 : 3.9; if (go && this.lid.y.goal !== y) { if (s.lid === 'jam') { this.later(0.42, () => { this.beat('jam'); this.lid.a.v = 1.4; }); } else if (s.lid) this.later(0.42, () => this.beat('shut')); } to(this.lid.y, y); to(this.lid.a, s.lid === 'jam' ? 0.05 : 0);
       this.goat.on = s.goat === 'bay'; to(this.goat.x, s.goat === 'bay' ? 0 : 3.2); if (s.goat === 'bay' && !go) this.goat.x.jump(); if (s.goat === 'bay' && was.goat !== 'bay' && go) { this.goat.x.at = 3.2; this.goat.on = true; }
       if (was.goat === 'bay' && !s.goat && go) this.goat.on = true; to(this.goat.y, 0); to(this.finder.y, 0); to(this.finder.glow, s.awake ? 1 : s.fed ? 0.12 + s.fed * 0.05 : 0); to(this.beam.white, s.awake ? 1 : 0); if (go && s.awake && !was.awake) this.beat('awake'); if (go && s.fed !== undefined && was.fed === undefined) { this.finder.shake = 1.6; this.beat('cough'); }

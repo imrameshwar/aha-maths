@@ -42,3 +42,6 @@
 [data-big] .play[data-kind=door] .pic{flex-basis:28svh;min-height:150px} [data-big] .play .row{flex-wrap:wrap} [data-big] .play :is(.thumb,.words)>*,[data-big] .play .words p{min-width:0;max-width:100%;overflow-wrap:break-word}
 [data-big] .play :is(.row>.grow,.mode,.sure .row>button){min-width:min-content} [data-big] .play :is(.btn-main,.row>.btn-quiet,.btn-quiet.wide){padding-inline:1.4rem}
 [data-big] .play .starts,[data-big] .play .dials{grid-template-columns:1fr} [data-big] .play :is(.rest,.cards){overflow-wrap:anywhere} [data-big] .play .rest{grid-template-columns:minmax(0,1fr)} [data-big] .play .rest .mugs{gap:.4rem} [data-big] .play .sum{white-space:pre-wrap}
+/* chapter 1: ten number plates, and the dial of lamps */
+.play .plates.digits{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.45rem} .play .digits .btn-quiet{min-width:0;padding-inline:0;font:400 1.625rem/1.2 var(--sign)}
+.aimer{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.6rem} .aimer .dial{min-width:0;grid-template-columns:auto minmax(3rem,1fr) auto;gap:.4rem} .aimer .btn-main{min-width:0;padding-inline:1.1rem} [data-big] .aimer{grid-template-columns:minmax(0,1fr)}

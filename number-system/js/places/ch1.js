@@ -74,7 +74,7 @@ export async function makePlace(host, { flat = false, inset } = {}) {
       default: return null;
     }
   }
-  const page = p => art.toPage(p), listed = () => can.flatMap(a => (a === 'aim:*' ? Array.from({ length: 10 }, (_, n) => `aim:${n}`) : a === 'pin:*' ? Array.from({ length: 9 }, (_, n) => `pin:${n}`) : [a]));
+  const page = p => art.toPage(p), listed = () => can.flatMap(a => (a === 'aim:*' ? Array.from({ length: 10 }, (_, n) => `aim:${n}`) : a === 'pin:*' ? Array.from({ length: 9 }, (_, n) => `pin:${n}`) : a === 'plate:*' ? [] : [a]));
   const allowed = a => can.includes(a) || can.includes(a.split(':')[0] + ':*');
   function hit(p) {
     let best = null, d0 = 1e9; for (const a of listed()) { const l = loc(a); if (!l) continue; const [x, y] = page(l.p), w = Math.max(24, l.size[0] * art.scale / 2 + 8), h = Math.max(24, l.size[1] * art.scale / 2 + 8), dx = Math.abs(p[0] - x), dy = Math.abs(p[1] - y); if (dx < w && dy < h && dx / w + dy / h < d0) { d0 = dx / w + dy / h; best = a; } } return best;
@@ -212,7 +212,7 @@ function make3d(S) {
       for (const [id, m] of plates) if (!sim.plates.some(p => p.id === id)) { S.remove(m.m); plates.delete(id); }
       for (const p of sim.plates) { let q = plates.get(p.id); if (q && q.mine !== p.mine) { S.remove(q.m); q = null; } if (!q) plates.set(p.id, q = { m: M(D.digit(p.ch, p.mine), {}), mine: p.mine }); q.m.position.set(p.x.at + (s.scene === 'side' ? sim.sideX(p.tray) : 0), p.y.at, p.z.at); q.m.rotation.z = p.r.at; }
       if (cart2) { const [, ay, az] = sim.tray('a'); sets.carta.g.position.set(0, ay, az); if (sets.cartb && s.scene === 'pair') { const [, y, z] = sim.tray('b'); sets.cartb.g.position.set(0, y, z); } }
-      if (s.scene === 'tray') { sets.lid.g.position.y = sim.lid.y.at; sets.lid.g.rotation.z = sim.lid.a.at; sets.lid.g.visible = sim.lid.y.at < 3.6; if (slipMesh) slipMesh.position.set(-1.55, 0.27, 0.62); }
+      if (s.scene === 'tray') { sets.lid.g.position.y = sim.lid.y.at; sets.lid.g.rotation.z = sim.lid.a.at; sets.lid.g.visible = sim.lid.y.at < 3.6; if (slipMesh) slipMesh.position.set(-1.65, 0.27, 0.62); }
       if (s.scene === 'side' || s.scene === 'grow') { const b = sets.boards; b.a.position.set(s.scene === 'side' ? sim.sideX('a') : 0, 0, 0); b.a.rotation.y = s.scene === 'side' ? sim.spin() : 0; b.b.visible = s.scene === 'side' && !!s.two; b.b.position.x = sim.sideX('b'); b.b.rotation.y = sim.spin(); }
       // people and the Finder
       goat.group.visible = sim.goat.on; if (sim.goat.on) { const at = (CAST[s.scene] || CAST.tray).baaki; goat.group.position.set(at[0] + sim.goat.x.at, at[1] + sim.goat.y.at, at[2] - (sim.goat.x.at > 0.3 ? 0.5 : 0)); goat.group.rotation.y = sim.goat.x.goal > 1 ? 0.25 : sim.goat.x.at > 0.2 ? Math.PI + 0.2 : at[3]; } goat.shade.set({ power: sim.goat.on ? 0.6 : 0 });

@@ -32,6 +32,7 @@ export const words = {
   less: ['Less', 'कम'], more: ['More', 'ज़्यादा'], down: ['Down', 'नीचे'], up: ['Up', 'ऊपर'], left: ['Left', 'बाएँ'], right: ['Right', 'दाएँ'],
   sendWire: ['Send', 'भेजिए'], rub: ['Rub out', 'मिटाइए'], restHere: ['Stop here for now', 'अभी यहीं रुकिए'],
   play: ['Play', 'खेलिए'], playAgain: ['Play it again', 'फिर से खेलिए'], skipGame: ['Skip this one', 'इसे छोड़ दीजिए'], required: ['The story needs this one.', 'कहानी के लिए यह ज़रूरी है।'],
+  lamp: ['Lamp number', 'लैंप का नंबर'], gameSoon: ['This game is not ready yet. The story goes on.', 'यह खेल अभी तैयार नहीं है। कहानी आगे चलती है।'],
   theAnswer: ['The answer', 'जवाब'], theReason: ['The reason', 'वजह'], answerIs: ['Answer', 'जवाब'],
   ways: ['How to go on', 'कैसे चलना है'], story: ['Whole story', 'पूरी कहानी'], wholeWay: ['The whole story, with everything in it.', 'पूरी कहानी, सब कुछ साथ।'],
   readOn: ['Reading aloud is on', 'पढ़कर सुनाना चालू है'],

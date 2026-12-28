@@ -2,7 +2,7 @@
 // The page shows view() and calls the learner's moves: next, back, act, undo, set, check, sure, put, help …
 import { lines } from './words.js';
 
-export const ASKS = ['do', 'choose', 'dial', 'stamp', 'build'];
+export const ASKS = ['do', 'choose', 'dial', 'stamp', 'build', 'fork'];
 const SLIDES = /^(light|marker):/;                                          // a slider is its own undo
 const QUIET = new Set(['do', 'choose', 'dial', 'stamp', 'build', 'game', 'end']);
 
@@ -42,7 +42,10 @@ export function makeMachine(chapter, { saved = {}, random = Math.random } = {}) 
   const index = () => list().findIndex(x => x.step.id === m.at);
   const step = () => list()[index()]?.step;
   const valueOf = id => m.picked[id]?.[0];
-  const meets = s => !s.onlyIf || valueOf(s.onlyIf[0]) === s.onlyIf[1];
+  const nots = s => (!s.notIf ? [] : typeof s.notIf[0] === 'string' ? [s.notIf] : s.notIf);
+  const is = ([id, value, row = 0]) => m.picked[id]?.[row] === value;     // [step, card, row]
+  const meets = s => (!s.onlyIf || is(s.onlyIf)) && !nots(s).some(is);
+  const face = s => (s.face === 'floor' ? 'chalk' : s.face);                // the picture shows what is being picked, as state[face]
   const wanted = s => {
     if (s.modes) return s.modes.includes(m.mode) && meets(s);
     if (m.path === 'jump' || m.mode === 'story') return meets(s);
@@ -59,11 +62,11 @@ export function makeMachine(chapter, { saved = {}, random = Math.random } = {}) 
   const settle = (state, s) => {
     let now = enter(state, s);
     if (s.kind === 'do') now = after(now, s.answer);
-    if (s.face === 'floor') now = merge(now, { chalk: valueOf(s.id) ?? null });
+    if (s.face) now = merge(now, { [face(s)]: valueOf(s.id) ?? null });
     return merge(now, s.then);
   };
   function stateBefore(i, path = m.path) {
-    return flat[path].slice(0, i).filter(x => !x.step.onlyIf || meets(x.step)).reduce((s, x) => settle(s, x.step), { ...chapter.first });
+    return flat[path].slice(0, i).filter(x => meets(x.step)).reduce((s, x) => settle(s, x.step), { ...chapter.first });
   }
 
   const rowsOf = s => s.rows || [];
@@ -118,7 +121,7 @@ export function makeMachine(chapter, { saved = {}, random = Math.random } = {}) 
     here.note = (n === 1 && slip ? lineFor(slip, 1) : lineFor(hints[level - 1] || slip, level)) || [];
     here.run = null;
     if (s.kind === 'do') {
-      if (level === 1) here.point = here.past.length && slip && !SLIDES.test(here.past.at(-1).act) ? 'undo' : nextRight();
+      if (level === 1) here.point = s.swap ? null : here.past.length && slip && !SLIDES.test(here.past.at(-1).act) ? 'undo' : nextRight();
       if (level >= 2) {
         const acts = level === 2 ? [] : s.answer.slice(0, -1);
         here.past = [];
@@ -133,7 +136,7 @@ export function makeMachine(chapter, { saved = {}, random = Math.random } = {}) 
         here.values[i] = r.keys ? Math.trunc(r.answer / 10) : r.answer - (r.answer > (r.start ?? 0) ? 1 : -1);
       });
       here.only = 'last';
-      if (s.face === 'floor') here.state = merge(here.state, { chalk: here.values[0] });
+      if (s.face) here.state = merge(here.state, { [face(s)]: here.values[0] });
     }
     if (s.kind === 'dial' && level === 2 && s.demo) here.run = full(here.state, s.demo);
     if (s.kind === 'choose' && level >= 3) {
@@ -156,7 +159,7 @@ export function makeMachine(chapter, { saved = {}, random = Math.random } = {}) 
     m.picked[s.id] = vals;
     here.asking = false;
     const right = isRight(s, vals), sure = m.sure[s.id];
-    if (s.predict || s.kind === 'stamp') {
+    if (s.predict || s.kind === 'stamp' || s.kind === 'fork') {
       finish(sure === 'confident' && !right ? [{ who: 'vahida', text: lines.worthTesting }] : []);
       return right;
     }
@@ -240,6 +243,8 @@ export function makeMachine(chapter, { saved = {}, random = Math.random } = {}) 
       return i >= 0;
     },
     goScene(scene) {
+      const all = list().filter(x => x.scene === scene).map(x => x.step);
+      if (!all.some(wanted)) for (const s of all) for (const [id] of nots(s)) delete m.picked[id];   // a shortcut was taken past it: open the way again
       const i = list().findIndex(x => x.scene === scene && wanted(x.step));
       if (i >= 0) goTo(i);
       return i >= 0;
@@ -286,7 +291,7 @@ export function makeMachine(chapter, { saved = {}, random = Math.random } = {}) 
       }
       if (!r.cards && !r.keys && s.kind === 'dial' && value !== null && (value < (r.min ?? -12) || value > (r.max ?? 12))) return false;
       here.values[row] = value;
-      if (s.face === 'floor') here.state = merge(here.state, { chalk: value });
+      if (s.face) here.state = merge(here.state, { [face(s)]: value });
       return true;
     },
     ready: () => !!here && !here.solved && !here.asking && here.values.length > 0 && here.values.every(v => v !== null),
@@ -318,7 +323,7 @@ export function makeMachine(chapter, { saved = {}, random = Math.random } = {}) 
     unput() { if (!here?.chain?.length || here.solved || here.misses >= 3) return false; here.chain.pop(); return true; },
     help() {                                            // the learner asks: the same ladder, one rung on
       if (!here || here.solved || here.asking || !ASKS.includes(step().kind)) return;
-      if (step().predict || step().kind === 'stamp') { here.note = lineFor(step().hints?.[0], 1) || []; return; }
+      if (step().predict || ['stamp', 'fork'].includes(step().kind)) { here.note = lineFor(step().hints?.[0], 1) || []; return; }
       const miss = m.miss; missed(null, Math.max(0, here.locked.indexOf(false))); m.miss = miss;
     },
     gameSolved(level) {
@@ -339,7 +344,7 @@ export function makeMachine(chapter, { saved = {}, random = Math.random } = {}) 
         kind: s.kind, id: s.id, step: s, scene: list()[i].scene, path: m.path, mode: m.mode, state: here.state, start: here.start,
         note: here.note, solved: here.solved, asking: here.asking, misses: here.misses, sure: m.sure[s.id],
         can: s.kind === 'do' && !here.solved ? (here.point === 'undo' ? [] : here.only ? [here.only] : s.can) : [],
-        point: here.point, only: here.only, undo: s.kind === 'do' && !here.solved && here.past.length > 0 && !SLIDES.test(here.past.at(-1).act),
+        point: here.point, only: here.only, undo: s.kind === 'do' && !here.solved && here.past.length > 0 && !s.swap && !SLIDES.test(here.past.at(-1).act),
         rows: rowsOf(s).map((r, k) => ({ ...r, value: here.values[k], locked: here.locked[k] || here.solved, out: here.out[k], cards: here.order[k] })),
         tiles: here.tiles, chain: here.chain, away: here.away, run: here.run, ready: api.ready(),
         level: s.kind === 'game' ? s.levels.find(l => !won.includes(l)) ?? s.levels.at(-1) : undefined, won,

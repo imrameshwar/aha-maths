@@ -1,6 +1,6 @@
 // What a learner can open today. A new chapter, game or page: add it here and it appears on the map, the doors and the family page.
 // (test/pages.test.mjs checks that this list and the pages agree.)
-export const READY = { chapters: [2], games: ['cage', 'goat', 'gap', 'loader'], pages: [] };             // pages: 'practice', 'daily', 'shop'
+export const READY = { chapters: [1, 2], games: ['cage', 'goat', 'gap', 'loader'], pages: [] };             // pages: 'practice', 'daily', 'shop'
 export const chapterReady = n => READY.chapters.includes(n), gameReady = id => READY.games.includes(id), pageReady = id => READY.pages.includes(id);
 // The nine games of world.md, section 5, with their chapter and the level behind the puzzle door.
 export const GAMES = { loader: [1, 'Night Loader', 'रात की लदाई'], cage: [2, 'The Cage', 'पिंजरा'], stride: [3, 'Stride', 'क़दम'], goat: [4, 'Goat Bridge', 'बकरी का पुल'], lens: [5, 'Lens Cutter', 'लेंस की कटाई'],

@@ -1,11 +1,11 @@
 // Plays a whole chapter with real taps, first step to last, the way a learner does. Every step must be left by tapping.
-//   node test/chapter-play.mjs [see|work|break] [hi] [flat] [calm] [wide|tablet|big] [skip|practise] [jump] [miss] [shots] [nogames] [from=step] [to=step]
+//   node test/chapter-play.mjs [ch1|ch2] [see|work|break] [hi] [flat] [calm] [wide|tablet|big] [skip|practise] [jump] [miss] [shots] [nogames] [from=step] [to=step]
 // miss: gives a wrong answer three times wherever it can. shots: saves every screen in shots/. big: text at 200 %.
 import { open, close, inspect, shot } from './browser.mjs';
 const arg = process.argv.slice(2), has = x => arg.includes(x), opt = k => arg.find(a => a.startsWith(k + '='))?.slice(k.length + 1);
-const path = ['see', 'work', 'break'].find(has) || 'see', mode = ['skip', 'practise'].find(has), [w, h] = has('wide') ? [1280, 800] : has('tablet') ? [768, 1024] : [360, 640], touch = w < 800;
-const tag = `pl-${path}${has('hi') ? '-hi' : ''}${has('flat') ? '-flat' : ''}${has('miss') ? '-miss' : ''}${has('jump') ? '-jump' : ''}${touch ? w > 700 ? '-t' : '' : '-w'}${has('big') ? '-big' : ''}`;
-const p = await open('ch2', { lang: has('hi') ? 'hi' : 'en', flat: has('flat'), calm: has('calm'), w, h, text: has('big') ? 2 : 1 });
+const ch = arg.find(a => /^ch\d$/.test(a)) || 'ch2', path = ['see', 'work', 'break'].find(has) || 'see', mode = ['skip', 'practise'].find(has), [w, h] = has('wide') ? [1280, 800] : has('tablet') ? [768, 1024] : [360, 640], touch = w < 800;
+const tag = `${ch === 'ch2' ? 'pl' : 'c1-pl'}-${path}${has('hi') ? '-hi' : ''}${has('flat') ? '-flat' : ''}${has('miss') ? '-miss' : ''}${has('jump') ? '-jump' : ''}${touch ? w > 700 ? '-t' : '' : '-w'}${has('big') ? '-big' : ''}`;
+const p = await open(ch, { lang: has('hi') ? 'hi' : 'en', flat: has('flat'), calm: has('calm'), w, h, text: has('big') ? 2 : 1 });
 let bad = 0, count = 0; const seen = [], say = (...x) => { console.log(...x); bad++; };
 const st = () => p.evaluate(() => ({ id: window.__aha.step, ...window.__aha.state?.() }));
 const loc = a => p.locator(`[data-act="${a}"]:not([disabled])`).first(), there = async a => (await loc(a).count()) > 0;
@@ -30,11 +30,20 @@ async function cage() { let none = 0;
 }
 const dialTo = async (act, from, to) => { for (let v = from; v !== to; v += Math.sign(to - v)) await press(`${act}:${to > v ? 'up' : 'down'}`); };
 async function slideTo(name, to) { await loc(name).evaluate((i, v) => { i.value = v; i.dispatchEvent(new Event('input', { bubbles: true })); i.dispatchEvent(new Event('change', { bubbles: true })); }, to); await p.waitForTimeout(80); }
+// Night Loader, played as in its best order, two taps to pack ten
+async function loader() {
+  await p.waitForFunction(() => window.__aha.state?.()?.phase, null, { timeout: 12000 }); const { LEVELS, orders, target } = await import('../js/loader-rules.js');
+  const s0 = await st(), L = LEVELS[s0.level - 1], best = orders(L).find(o => o.opens === target(L)).order, at = async w => { const [x, y] = await p.evaluate(w => window.__aha.where(w), w); await (touch ? p.touchscreen.tap(x, y) : p.mouse.click(x, y)); };
+  const calmed = () => p.waitForFunction(() => !window.__aha.state().busy, null, { timeout: 15000 });
+  for (const i of best) { await calmed(); await press(`card:${i}`); for (let k = 0; k < 12; k++) { await p.waitForTimeout(150); await calmed(); const s = await st(); if (s.phase === 'plan' || s.phase === 'ready') break; if (s.phase === 'pack') { await at(`bay:${s.over}:1`); await p.waitForTimeout(350); await at(`bay:${s.over}:3`); } else if (s.phase === 'open') await at(`bay:${s.opener}`); await p.waitForTimeout(400); } }
+  await calmed(); if (await there('go')) await press('go'); await p.waitForFunction(() => document.querySelector('.is-done,[data-act=next]'), null, { timeout: 15000 }); await snap(`loader-${s0.level}`); await p.waitForTimeout(300); await press('next'); await p.waitForTimeout(600);
+}
 async function solve(s, wrong) {
+  if (s.kind === 'fork') { await press(`way:${opt('way') && s.rows[0].cards.includes(opt('way')) ? opt('way') : s.rows[0].cards.includes('yes') && has('hard') ? 'yes' : s.rows[0].answer}`); return true; }
   if (s.kind === 'do') {
     if (await there('undo') && !(await p.locator('.plates').count())) { await press('undo'); await p.waitForTimeout(60); }
-    if (wrong) { if (await there('pull:b')) { await press('pull:b'); return true; } if (await there('light') && s.light === -1) { await slideTo('light', -2); return true; } return false; }
-    for (const a of s.answer) { const now = await st(); if (now.solved || now.id !== s.id) break; const [act, v] = a.split(':'); if (['light', 'marker'].includes(act)) await slideTo(act, v); else await press(a); }
+    if (wrong) { if (await there('pull:b')) { await press('pull:b'); return true; } if (await there('light') && s.light === -1) { await slideTo('light', -2); return true; } for (const a of ['plate:5', 'pin:0']) if (await there(a)) { await press(a); return true; } return false; }
+    for (const a of s.answer) { const now = await st(); if (now.solved || now.id !== s.id) break; const [act, v] = a.split(':'); if (['light', 'marker'].includes(act)) await slideTo(act, v); else if (act === 'aim') { await dialTo('dial', +(await p.locator('.aimer [role=spinbutton],.aimer .drum').first().evaluate(e => e.getAttribute('aria-valuenow') ?? parseInt(e.textContent, 10))), +v); await press('go'); } else await press(a); }
   } else if (s.kind === 'choose') {
     const one = s.rows.length === 1;
     for (const [k, r] of s.rows.entries()) { if (r.locked) continue; let i = r.cards.indexOf(r.answer); if (wrong) for (const j of r.cards.keys()) if (j !== i && await there(one ? `choice:${j}` : `choice${k + 1}:${j}`)) { i = j; break; } await press(one ? `choice:${i}` : `choice${k + 1}:${i}`); }
@@ -54,14 +63,14 @@ if (mode) await press('mode:' + mode);
 if (has('jump')) await press('jump'); else if (path === 'break') { await press('path:work'); await press('settings'); await snap('menu'); await look('menu'); await press('path:break'); } else await press('path:' + path);
 if (mode && has('jump')) await press('mode:' + mode);
 const t0 = Date.now(); let skipping = !!opt('from'), last = null, tries = 0;
-if (skipping) { await p.evaluate(async ([ch, id]) => { const k = 'aha-number-system', s = JSON.parse(localStorage[k]); s.ch2 = { ...s.ch2, path: ch, at: id }; localStorage[k] = JSON.stringify(s); location.reload(); }, [path, opt('from')]); await p.waitForTimeout(2500); }
+if (skipping) { await p.evaluate(async ([ch, id, key]) => { const k = 'aha-number-system', s = JSON.parse(localStorage[k]); s[key] = { ...s[key], path: ch, at: id }; localStorage[k] = JSON.stringify(s); location.reload(); }, [path, opt('from'), ch]); await p.waitForTimeout(2500); }
 for (let k = 0; k < 500; k++) {
-  const s = await st(); if (s.game === 'cage' && s.stage !== undefined) { await cage(); continue; }
+  const s = await st(); if (s.game === 'cage' && s.stage !== undefined) { await cage(); continue; } if (ch === 'ch1' && s.phase) { await loader(); continue; }
   if (s.id !== last) { seen.push(s.id); last = s.id; tries = 0; } else if (++tries > 14) { say('stuck at', s.id, JSON.stringify(s)); break; }
   if (!tries) { await snap(s.id); await look(s.id); }
   if (s.kind === 'end' || s.id === opt('to')) break;
-  if (s.kind === 'game' && !s.solved) { if (has('nogames') && await there('skip')) await press('skip'); else { await press('play'); await cage(); } continue; }
-  if (['do', 'choose', 'dial', 'stamp', 'build'].includes(s.kind) && !s.solved) {
+  if (s.kind === 'game' && !s.solved) { if (has('nogames') && await there('skip')) await press('skip'); else { await press('play'); if (ch === 'ch1') await loader(); else await cage(); } continue; }
+  if (['do', 'choose', 'dial', 'stamp', 'build', 'fork'].includes(s.kind) && !s.solved) {
     let wrong = has('miss') && tries < 4; if (!await solve(s, wrong)) { wrong = false; await solve(s, false); } const now = await st();
     if (now.id === s.id && (now.solved || wrong)) { await snap(s.id + (now.solved ? '-done' : `-miss${tries + 1}`)); await look(s.id + ' after'); } continue; }
   if (await there('next')) await press('next'); else { await p.waitForTimeout(200); }

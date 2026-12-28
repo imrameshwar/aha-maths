@@ -5,6 +5,7 @@ import { makeMachine, readAct, nameAct } from './machine.js';
 import { lines, labels as L, words as W } from './words.js';
 import { makeReader } from './read.js';
 import { trays } from './trays.js';
+import { GAMES, gameReady } from '../pages/ready.js';
 
 const { button, iconButton, plate, row, say, task, ask, sum, choices, sureness, dial, dials, keypad, slider, speaks } = ui;
 const wide = () => matchMedia('(min-width:1000px) and (min-height:560px)').matches;
@@ -17,7 +18,7 @@ const PLATES = {
   'hang:b': { sign: '+', art: ui.balloonArt, label: W.hang, name: ['Hang a balloon', 'गुब्बारा टाँगिए'] }, 'pull:b': { sign: '−', art: ui.balloonArt, label: W.pull, name: ['Pull off a balloon', 'गुब्बारा हटाइए'] },
   pair: { art: both, label: ['Cancel a pair', 'जोड़ी काटिए'] }, turn: { art: lay, label: ['Turn it', 'लिटाइए'] },
 };
-const plateFor = a => PLATES[a] || { sign: '−', art: door(readAct(a).at), label: ['Chalk it', 'लगाइए'], name: [`Chalk a minus on the lower door ${-readAct(a).at}`, `नीचे के दरवाज़े ${-readAct(a).at} पर माइनस लगाइए`] };
+const plateFor = (a, own) => own?.[a] || PLATES[a] || { sign: '−', art: door(readAct(a).at), label: ['Chalk it', 'लगाइए'], name: [`Chalk a minus on the lower door ${-readAct(a).at}`, `नीचे के दरवाज़े ${-readAct(a).at} पर माइनस लगाइए`] };
 
 export async function playChapter(root, chapter, { scene, app }) {
   const key = 'ch' + chapter.id, reader = makeReader();
@@ -64,7 +65,7 @@ export async function playChapter(root, chapter, { scene, app }) {
     const s = v.step, me = ++running, who = s?.who, final = v.run ? v.run.acts.reduce((x, a) => chapter.move(x, readAct(a)) || x, v.run.from) : v.state;
     const act = v.can.length || (v.kind === 'choose' && s.face === 'floor' && !v.solved && !v.asking);
     speaks(pic, null);
-    place.can(v.can.length ? v.can : act ? s.rows[0].cards.map(c => `chalk:${c.id}`) : [], { point: v.point && v.point !== 'undo' && v.point.includes(':') || v.point === 'pair' || v.point === 'turn' ? v.point : null });
+    place.can(v.can.length ? v.can : act ? s.rows[0].cards.map(c => `chalk:${c.id}`) : [], { point: v.kind === 'do' && v.point !== 'undo' ? v.point : null });
     place.view(v.kind === 'door' ? 'front' : s.view || null); place.at('cage');   // at(): the camera learns its new aim now, not a frame later
     const want = JSON.stringify([v.id, v.misses, final]);
     if (want !== shown || v.run) {
@@ -90,6 +91,12 @@ export async function playChapter(root, chapter, { scene, app }) {
   const notes = v => (v.note.length ? el('div.note', {}, v.note.map(small)) : null);
   const offer = v => v.offer && el('div.offer', {}, el('p', {}, T(...lines.offerSee)), button({ text: W.yes, kind: 'quiet', act: 'offer:yes', onclick: () => { m.takeOffer(true); after(true); } }), iconButton({ icon: 'close', label: W.notNow, act: 'offer:no', onclick: () => { m.takeOffer(false); after(); } }));
   const readouts = v => v.step.read && el('dl.readouts', {}, v.step.read(v.state).map(([k, x]) => el('div', {}, el('dt', {}, T(...k)), el('dd', {}, x))));
+  // a dial of numbers and Go: the light goes to that lamp
+  function aimer(v) {
+    const only = v.can.filter(a => a !== 'aim:*').map(a => +a.slice(4)), lo = only.length ? Math.min(...only) : 0, hi = only.length ? Math.max(...only) : 9, at = v.only ? lo : Math.min(hi, Math.max(lo, v.state.at ?? v.step.from ?? 5));
+    let now = at; const d = dial({ value: at, min: lo, max: hi, act: 'dial', label: W.lamp, onchange: x => { now = x; } });
+    return { box: el('div.aimer', {}, d, button({ text: L.go, act: 'go', onclick: () => (place ? place.do(`aim:${now}`) || doAct(`aim:${now}`) : doAct(`aim:${now}`)) })) };
+  }
   const put = (w, t) => { words.replaceChildren(...w.flat().filter(Boolean)); thumb.replaceChildren(...t.flat().filter(Boolean)); words.scrollTop = 0; const n = words.querySelector('.note'); if (n && words.scrollHeight > words.clientHeight + 4) words.scrollTop = Math.max(0, n.offsetTop + n.offsetHeight - words.offsetTop - words.clientHeight + 12); };
 
   const kinds = {
@@ -104,21 +111,23 @@ export async function playChapter(root, chapter, { scene, app }) {
       if (v.solved) return put([task(s.task), wall, said], [nextRow(), tip()]);
       const tools = [backButton(), v.step.hints && helpButton(), v.point !== 'undo' && (s.can.length > 1 || v.undo) ? iconButton({ icon: 'undo', label: W.undo, word: W.undoShort, act: 'undo', disabled: !v.undo, onclick: () => { m.undo(); after(); } }) : null];
       const goOn = v.canNext && el('div.grow', {}, button({ text: W.next, kind: 'quiet', act: 'next', wide: true, onclick: next }));
-      let hand, drag;
+      let hand, drag; const aim = !v.solved && v.can.every(a => a.startsWith('aim:')) && aimer(v);
       if (v.point === 'undo') hand = button({ text: W.undo, icon: 'undo', act: 'undo', wide: true, onclick: () => { m.undo(); after(); } });
       else if (slide) {
         const name = slide.split(':')[0], light = name === 'light', goal = +v.only?.split(':')[1];
         drag = slider({ label: light ? ['Light', 'रोशनी'] : ['Marker', 'निशान'], min: light ? -2 : -5, max: light ? 2 : 5, step: light ? 0.5 : 1, value: v.state[name], show: x => num(x), act: name, oninput: x => place?.show({ ...m.view().state, [name]: x }) });
         drag.input.addEventListener('change', () => { const x = +drag.input.value; doAct(`${name}:${Number.isFinite(goal) && Math.sign(x - m.view().state[name]) === Math.sign(goal - m.view().state[name]) ? goal : x}`); });
         hand = drag;
-      } else hand = el('div.plates', {}, [...v.can].sort((a, b) => /^pull/.test(b) - /^pull/.test(a)).map(a => { const b = plate({ ...plateFor(a), act: a, onclick: () => (place ? place.do(a) || doAct(a) : doAct(a)) }); if (v.point === a) b.classList.add('here'); return b; }));
+      } else if (aim) hand = aim.box;
+      else if (v.can[0] === 'plate:*') hand = el('div.plates.digits', {}, Array.from({ length: 10 }, (_, i) => { const b = button({ text: [`${i}`, `${i}`], kind: 'quiet', act: `plate:${i}`, onclick: () => (place ? place.do(`plate:${i}`) || doAct(`plate:${i}`) : doAct(`plate:${i}`)) }); return b; }));
+      else hand = el('div.plates', {}, [...v.can].sort((a, b) => /^pull/.test(b) - /^pull/.test(a)).map(a => { const b = plate({ ...plateFor(a, chapter.plates), act: a, onclick: () => (place ? place.do(a) || doAct(a) : doAct(a)) }); if (v.point === a) b.classList.add('here'); return b; }));
       put([task(s.task), wall, said, offer(v)], [hand, row(tools.filter(Boolean), goOn || null)]);
       live = x => { fill(x); if (drag) { const k = slide.split(':')[0]; drag.input.value = x.state[k]; } thumb.querySelectorAll('.plate').forEach(b => { const a = b.dataset.act; b.disabled = !chapter.move(x.state, readAct(a)); }); const u = thumb.querySelector('.btn-icon[data-act=undo]'); if (u) u.disabled = !x.undo; };
       live(v);
     },
     choose(v) {
       const s = v.step, one = v.rows.length === 1, sure = s.commit && !v.sure && !v.solved ? sureness({ onpick: how => { if (!m.view().asking) m.check(); m.sure(how); after(); } }) : null;
-      const check = !one && !v.solved && button({ text: W.check, act: 'check', wide: true, disabled: !v.ready, onclick: judge });
+      const check = !one && !v.solved && button({ text: s.go ? L.go : W.check, act: 'check', wide: true, disabled: !v.ready, onclick: judge });
       sure?.lock(!v.ready && !v.asking);
       const rows = v.rows.flatMap((r, k) => {
         const b = choices({ items: r.cards.map(c => (c.big ? c : c.text)), across: r.across, label: r.ask, chosen: r.cards.findIndex(c => c.id === r.value), onpick: i => { if (!m.set(k, r.cards[i].id)) return; if (one && !s.commit) return judge(); save(); paint(); live(m.view()); } });
@@ -177,8 +186,8 @@ export async function playChapter(root, chapter, { scene, app }) {
     },
     game(v) {
       const s = v.step, done = v.solved || v.won.length === s.levels.length;
-      const names = { cage: ['The Cage', 'पिंजरा'], goat: ['Goat Bridge', 'बकरी का पुल'], gap: ['The Gap Game', 'बीच का खेल'] };
-      put([el('h2.game-title', {}, T(...names[s.game])), el('p.goal', {}, T(...(s.goal || ['stop the cage at the lit door.', 'पिंजरे को रोशनी वाले दरवाज़े पर रोकिए।']))), el('div.lamps', { ariaHidden: 'true' }, s.levels.map(l => el('i' + (v.won.includes(l) ? '.on' : '')))), s.required && !done && el('p.quiet', {}, T(...W.required))],
+      if (!gameReady(s.game)) return put([el('h2.game-title', {}, T(...GAMES[s.game].slice(1))), el('p.goal', {}, T(...W.gameSoon))], [nextRow()]);
+      put([el('h2.game-title', {}, T(...GAMES[s.game].slice(1))), el('p.goal', {}, T(...(s.goal || ['stop the cage at the lit door.', 'पिंजरे को रोशनी वाले दरवाज़े पर रोकिए।']))), el('div.lamps', { ariaHidden: 'true' }, s.levels.map(l => el('i' + (v.won.includes(l) ? '.on' : '')))), s.required && !done && el('p.quiet', {}, T(...W.required))],
         [button({ text: done ? W.next : W.play, act: done ? 'next' : 'play', wide: true, onclick: done ? next : () => openGame(v.level) }), row(backButton(), done ? button({ text: W.playAgain, kind: 'quiet', act: 'play', onclick: () => openGame(s.levels[0]) }) : !s.required && button({ text: W.skipGame, kind: 'text', act: 'skip', onclick: next }))]);
     },
     rest(v) {
@@ -187,12 +196,12 @@ export async function playChapter(root, chapter, { scene, app }) {
     strip(v) {
       const a = chapter.strip, b = v.step.strip, s = ui.strip(a);
       put([s], [nextRow(), tip()]);
-      setTimeout(() => s.isConnected && s.shrink(b.dark, b), calm() ? 0 : 700);
+      setTimeout(() => { if (!s.isConnected) return; if (String(a.marks) === String(b.marks)) s.shrink(b.dark, b); else { const lit = ui.strip({ ...a, ...b, dark: [[b.from, b.to]] }); s.replaceWith(lit); lit.shrink(b.dark, b); } }, calm() ? 0 : 700);   // the lamps come out of the fog
     },
     end(v) {
       const nextCh = button({ text: L.nextChapter, act: 'next-chapter', wide: true, onclick: () => app.go('ch' + (chapter.id + 1)) }), jump = v.path === 'jump';
       const way = (text, act, f) => { const b = button({ text, kind: 'quiet', act, onclick: f }); b.classList.add('grow'); return b; }, hard = () => app.go(`${chapter.hard.game}-${chapter.hard.level}`);
-      if (jump) return put([say({ who: 'vahida', text: lines.crew }), button({ text: W.play, kind: 'text', act: 'hard', onclick: hard })],
+      if (jump) return put([say({ who: 'vahida', text: lines.crew }), gameReady(chapter.hard.game) && button({ text: W.play, kind: 'text', act: 'hard', onclick: hard })],
         [el('div.three', {}, way(L.nextChapter, 'next-chapter', () => app.go('ch' + (chapter.id + 1))), way(L.break, 'go-break', () => { m.afterJump('break'); after(true); }), way(L.showStory, 'go-story', () => { m.afterJump('story'); after(true); }))]);
       put([el('p.aha', {}, T(...chapter.aha)), row(button({ text: W.book, kind: 'text', act: 'book', onclick: book }))],
         [nextCh, row(backButton(), v.path !== 'break' ? way(L.break, 'go-break', () => { m.switchPath('break'); after(true); }) : way(W.fromTop, 'from-top', again))]);
@@ -204,6 +213,7 @@ export async function playChapter(root, chapter, { scene, app }) {
         [!v.jumped && chapter.jump && button({ text: L.jump, kind: 'quiet', act: 'jump', wide: true, label: [`${L.jump[0]}. ${W.jumpHow[0]}`, `${L.jump[1]}. ${W.jumpHow[1]}`], onclick: () => { m.start('work', { fresh: true }); m.jump(); after(true); } }), modes()]);
     },
   };
+  kinds.fork = v => put([v.step.text && say(v.step), notes(v)], [el('div.three', {}, v.rows[0].cards.map(c => { const b = button({ text: c.text, kind: 'quiet', act: `way:${c.id}`, wide: true, onclick: () => { m.set(0, c.id); m.check(); next(); } }); return b; })), row(backButton())]);
   kinds.write = kinds.say;
   const again = () => { m.start(m.path === 'jump' ? 'see' : m.path, { fresh: true }); after(true); };
   const setMode = k => { m.setMode(m.mode === k ? 'story' : k); after(true); };
