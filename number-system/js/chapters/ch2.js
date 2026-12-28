@@ -137,7 +137,7 @@ const s3Work = [s3Bell,
   { id: 's3-straw', kind: 'say', story: true, react: ['baaki', 'eat'], text: ['Baaki studies the leftover straw. There is no leftover straw.', 'बाक़ी ग़ौर से देखती है कि कितना पुआल बचा है। कुछ नहीं बचा।'] }, s3Home,
   { id: 's3-card', kind: 'say', card: 2, text: ['Add stones: down.', 'पत्थर जोड़ो: नीचे।'] },
   { id: 's3-stamp', kind: 'stamp', set: { open: null }, offer: ['Now 4 stones off. That is −1.', 'अब 4 पत्थर हटे। यानी −1।'], rows: [{ answer: 'stamp' }] },
-  { id: 's3-pull', kind: 'do', task: own('Pull off 4 stones and see.', '4 पत्थर हटाइए और देखिए।'), can: ['pull:s'], answer: times('pull:s', 4), until: s => s.s === 4, live: s => (s.s === 4 ? ['−5 − (−4) = ', { mine: '−1' }] : ['−5 → ', { mine: n(s.cage) }]) },
+  { id: 's3-pull', kind: 'do', task: own('Pull off 4 stones and see.', '4 पत्थर हटाइए और देखिए।'), can: ['pull:s'], answer: times('pull:s', 4), until: s => s.s === 4, live: s => (s.s === 4 ? ['−5 − (−4) = ', { mine: '−1' }] : [s.s < 8 ? '−5 → ' : '', { mine: n(s.cage) }]) },
   only('s3-stamp', 'send-back', { id: 's3-fair', kind: 'say', who: V, text: own('This time he was right. Do not listen to the voice. Look where it lands.', 'इस बार वह सही था। आवाज़ पर मत जाओ। देखो, कहाँ रुका।') }),
   { id: 's3-game', kind: 'game', game: 'cage', levels: [1, 2, 4] },
   { id: 's3-bags', kind: 'game', game: 'cage', levels: [7], required: true }, { id: 'rest-2', kind: 'rest', stop: 2, of: 3, text: restText(2) }];
@@ -171,7 +171,7 @@ const taskWork = [
       plus: { text: own('Pakka tries it on −3 − 2. The slate says 5. The model lands at −5.', 'पक्का इसे −3 − 2 पर आज़माता है। वजह कहती है 5। नमूना −5 पर रुकता है।'), run: { from: { bench: true, minus: null, b: 3, s: 6, cage: -3, boxS: 2, lit: null, cargo: null }, acts: times('hang:s', 2) } },
       fewer: { text: own('Pakka pulls off a balloon. Fewer things hang, and the model sinks.', 'पक्का एक गुब्बारा हटाता है। चीज़ें कम हुईं, फिर भी नमूना नीचे गया।'), run: { from: { bench: true, minus: null, b: 3, s: 4, cage: -1, lit: null, cargo: null }, acts: ['pull:b'] } } } }],
     why: [own('Pakka tests it both ways on the small model. It holds.', 'पक्का छोटे नमूने पर इसे दोनों तरह से जाँचता है। वजह टिकती है।')] },
-  { id: 'task-pull', kind: 'do', task: own('Now bring it home.', 'अब इसे घर लाइए।'), can: ['pull:s', 'pull:b'], answer: times('pull:s', 4), until: s => s.s === 0 && s.b === 3, live: s => (s.s === 0 && s.b === 3 ? ['−1 − (−4) = ', { mine: '3' }] : ['−1 → ', { mine: n(s.cage) }]), slips: [{ when: fell, text: wasBalloon }], then: { home: true, cargo: null, lit: null },
+  { id: 'task-pull', kind: 'do', task: own('Now bring it home.', 'अब इसे घर लाइए।'), can: ['pull:s', 'pull:b'], answer: times('pull:s', 4), until: s => s.s === 0 && s.b === 3, live: s => (s.s === 0 && s.b === 3 ? ['−1 − (−4) = ', { mine: '3' }] : [s.cage === -1 ? '' : '−1 → ', { mine: n(s.cage) }]), slips: [{ when: fell, text: wasBalloon }], then: { home: true, cargo: null, lit: null },
     hints: [own('What is still pulling down?', 'अब भी कौन-सी चीज़ नीचे खींच रही है?'), own('One step together: one stone off. −1 becomes 0.', 'एक क़दम साथ: एक पत्थर हटा। −1 से 0।'), own('0, 1, 2. One stone is left. You pull it off.', '0, 1, 2। एक पत्थर बचा है। उसे तुम हटाओ।')] },
   { id: 'task-aha', kind: 'say', text: ['A minus on a number is its side. A minus between numbers says take away.', 'संख्या पर लगा माइनस उसकी तरफ़ बताता है। दो संख्याओं के बीच का माइनस कहता है: हटाओ।'] },
   { id: 'task-aha2', kind: 'say', text: ['Take away a stone, and you rise.', 'पत्थर हटा, तो पिंजरा ऊपर।'] },
@@ -222,7 +222,7 @@ const s4Work = [...talk,
   ...lastLines,
   { id: 'sim-five', kind: 'do', set: { turned: null, light: null, home: null, marker: 3 }, task: own('Drag the marker down to −5. Watch its pale twin.', 'निशान को −5 तक खींचिए। उसका हल्का जोड़ीदार देखिए।'), can: ['marker:*'], answer: ['marker:-5'], until: s => s.marker === -5, read },
   { id: 'sim-zero', kind: 'do', task: own('Now bring it slowly to 0.', 'अब उसे धीरे-धीरे 0 तक लाइए।'), can: ['marker:*'], answer: ['marker:0'], until: s => s.marker === 0, read, why: [tr('At 0 the twins meet.', '0 पर दोनों जोड़ीदार मिल जाते हैं।')] },
-  { id: 'sim-ask', kind: 'choose', set: { marker: -3 }, read, rows: [
+  { id: 'sim-ask', kind: 'choose', set: { marker: -3 }, rows: [
     { ask: tr('Which is greater, −5 or −3?', 'कौन-सी संख्या बड़ी है: −5 या −3?'), answer: -3, across: true, fixed: true, cards: [{ id: -5, big: '−5' }, { id: -3, big: '−3' }], replies: { '-5': ['Above zero, further is greater. Below zero, further is lower. Look which door is higher.', 'शून्य के ऊपर, जितना दूर उतना बड़ा। शून्य के नीचे, जितना दूर उतना छोटा। देखिए, कौन-सा दरवाज़ा ऊपर है।'] } },
     { ask: tr('Which is further from 0?', '0 से ज़्यादा दूर कौन-सी है?'), answer: -5, across: true, fixed: true, cards: [{ id: -5, big: '−5' }, { id: -3, big: '−3' }], replies: { '-3': own('Count the steps to 0: 3 from here, 5 from −5.', '0 तक के क़दम गिनिए: यहाँ से 3, −5 से 5।') } }] },
   { id: 'sim-pakka', kind: 'say', story: true, who: P, text: ['One number can lose and still be further away?', 'हारकर भी ज़्यादा दूर?'] },
@@ -254,7 +254,7 @@ export default {
   paths: {
     see: [{ id: 'open', steps: open }, { id: 's1', steps: s1See }, { id: 's2', steps: s2See }, { id: 's3', steps: s3See }, { id: 's4', steps: [...taskSee, ...s4See, end] }],
     work: [{ id: 'open', steps: open }, { id: 's1', steps: s1Work }, { id: 's2', steps: s2Work }, { id: 's3', steps: s3Work }, { id: 's4', steps: [...taskWork, ...s4Work, end] }],
-    break: [{ id: 'open', steps: open }, { id: 's1', steps: s1Work }, { id: 's2', steps: s2Work }, { id: 's3', steps: s3Work }, { id: 's4', steps: [...taskWork, ...s4Work] }, { id: 'more', steps: [...extras, end] }],
+    break: [{ id: 'open', steps: open }, { id: 's1', steps: s1Work }, { id: 's2', steps: s2Work }, { id: 's3', steps: s3Work }, { id: 's4', steps: [...taskWork, ...s4Work] }, { id: 'more', steps: [...extras, { ...end, set: { bench: null, minus: ALL, b: 3, s: 0, cage: 3, home: true } }] }],
   },
   breakFrom: 'bk-sacks',
   jump: { steps: [

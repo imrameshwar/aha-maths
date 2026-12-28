@@ -3,6 +3,7 @@
 import { lines } from './words.js';
 
 export const ASKS = ['do', 'choose', 'dial', 'stamp', 'build'];
+const SLIDES = /^(light|marker):/;                                          // a slider is its own undo
 const QUIET = new Set(['do', 'choose', 'dial', 'stamp', 'build', 'game', 'end']);
 
 export const merge = (state, more = {}) => {
@@ -117,7 +118,7 @@ export function makeMachine(chapter, { saved = {}, random = Math.random } = {}) 
     here.note = (n === 1 && slip ? lineFor(slip, 1) : lineFor(hints[level - 1] || slip, level)) || [];
     here.run = null;
     if (s.kind === 'do') {
-      if (level === 1) here.point = here.past.length && slip ? 'undo' : nextRight();
+      if (level === 1) here.point = here.past.length && slip && !SLIDES.test(here.past.at(-1).act) ? 'undo' : nextRight();
       if (level >= 2) {
         const acts = level === 2 ? [] : s.answer.slice(0, -1);
         here.past = [];
@@ -338,7 +339,7 @@ export function makeMachine(chapter, { saved = {}, random = Math.random } = {}) 
         kind: s.kind, id: s.id, step: s, scene: list()[i].scene, path: m.path, mode: m.mode, state: here.state, start: here.start,
         note: here.note, solved: here.solved, asking: here.asking, misses: here.misses, sure: m.sure[s.id],
         can: s.kind === 'do' && !here.solved ? (here.point === 'undo' ? [] : here.only ? [here.only] : s.can) : [],
-        point: here.point, only: here.only, undo: s.kind === 'do' && !here.solved && here.past.length > 0,
+        point: here.point, only: here.only, undo: s.kind === 'do' && !here.solved && here.past.length > 0 && !SLIDES.test(here.past.at(-1).act),
         rows: rowsOf(s).map((r, k) => ({ ...r, value: here.values[k], locked: here.locked[k] || here.solved, out: here.out[k], cards: here.order[k] })),
         tiles: here.tiles, chain: here.chain, away: here.away, run: here.run, ready: api.ready(),
         level: s.kind === 'game' ? s.levels.find(l => !won.includes(l)) ?? s.levels.at(-1) : undefined, won,

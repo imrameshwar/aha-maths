@@ -90,7 +90,7 @@ export async function playChapter(root, chapter, { scene, app }) {
   const notes = v => (v.note.length ? el('div.note', {}, v.note.map(small)) : null);
   const offer = v => v.offer && el('div.offer', {}, el('p', {}, T(...lines.offerSee)), button({ text: W.yes, kind: 'quiet', act: 'offer:yes', onclick: () => { m.takeOffer(true); after(true); } }), iconButton({ icon: 'close', label: W.notNow, act: 'offer:no', onclick: () => { m.takeOffer(false); after(); } }));
   const readouts = v => v.step.read && el('dl.readouts', {}, v.step.read(v.state).map(([k, x]) => el('div', {}, el('dt', {}, T(...k)), el('dd', {}, x))));
-  const put = (w, t) => { words.replaceChildren(...w.flat().filter(Boolean)); thumb.replaceChildren(...t.flat().filter(Boolean)); words.scrollTop = 0; };
+  const put = (w, t) => { words.replaceChildren(...w.flat().filter(Boolean)); thumb.replaceChildren(...t.flat().filter(Boolean)); words.scrollTop = 0; const n = words.querySelector('.note'); if (n && words.scrollHeight > words.clientHeight + 4) words.scrollTop = Math.max(0, n.offsetTop + n.offsetHeight - words.offsetTop - words.clientHeight + 12); };
 
   const kinds = {
     say(v) {
@@ -135,7 +135,7 @@ export async function playChapter(root, chapter, { scene, app }) {
       const check = !v.solved && !wake && button({ text: W.check, act: 'check', wide: true, disabled: !v.ready, onclick: judge });
       const made = v.rows.map((r, k) => {
         const text = r.ask && ask(r.ask), of = [r.sum].flat()[0] || '';
-        if (r.locked) return el('div.dialcol', {}, text, sum([of ? of + ' = ' : '= ', { mine: num(r.answer) }], { small: v.rows.length > 1 }));
+        if (r.locked) return el('div.dialcol', {}, text, sum([of ? of + ' = ' : '= ', { mine: num(r.answer) }], { small: v.rows.length > 1 && !v.solved }));
         const act = v.rows.length > 1 ? `dial${k + 1}` : 'dial';
         if (r.keys) {
           // when only the last digit is left, the others are already there and stay there
@@ -156,7 +156,7 @@ export async function playChapter(root, chapter, { scene, app }) {
       });
       const again = s.again && !v.solved && !v.offer && button({ text: L.showAgain, kind: 'text', act: 'show-again', onclick: () => { s.opened = !s.opened; stillLife(m.view()); } });
       sure?.lock(!v.ready && !v.asking);
-      put([v.rows.length > 1 ? dials(...made) : made, notes(v), offer(v), again],
+      put([v.rows.length > 1 ? (v.rows.some(r => r.locked) ? el('div.solved-rows', {}, made) : dials(...made)) : made, notes(v), offer(v), again],
         [sure || (v.solved ? nextRow() : [row(backButton(), s.one ? null : helpButton(), el('div.grow', {}, check)), v.canNext ? button({ text: W.next, kind: 'text', act: 'next', onclick: next }) : null])]);
       live = x => { sure?.lock(!x.ready && !x.asking); if (check) check.disabled = !x.ready; };
     },
@@ -173,7 +173,7 @@ export async function playChapter(root, chapter, { scene, app }) {
         const at = v.chain.indexOf(t.id), c = el('button.card', { type: 'button', disabled: v.solved, onclick: () => { if (at >= 0) { while (m.view().chain.length > at) if (!m.unput()) break; } else m.put(t.id); after(); } }, el('span.ord', {}, at < 0 ? '' : `${at + 1}`), el('span', {}, T(...t.text)));
         c.setAttribute('aria-pressed', at >= 0); c.dataset.act = `tile:${t.id}`; if (v.point === t.id) c.classList.add('here'); return c;
       }));
-      put([task(s.task), el('p.quiet', {}, T(...W.buildHow)), notes(v), box2], [v.solved ? nextRow() : row(backButton(), helpButton())]);
+      put([task(s.task), !v.note.length && !v.chain.length && el('p.quiet', {}, T(...W.buildHow)), notes(v), box2], [v.solved ? nextRow() : row(backButton(), helpButton())]);
     },
     game(v) {
       const s = v.step, done = v.solved || v.won.length === s.levels.length;
