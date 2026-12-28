@@ -65,7 +65,7 @@ export async function playChapter(root, chapter, { scene, app }) {
     const act = v.can.length || (v.kind === 'choose' && s.face === 'floor' && !v.solved && !v.asking);
     speaks(pic, null);
     place.can(v.can.length ? v.can : act ? s.rows[0].cards.map(c => `chalk:${c.id}`) : [], { point: v.point && v.point !== 'undo' && v.point.includes(':') || v.point === 'pair' || v.point === 'turn' ? v.point : null });
-    place.view(v.kind === 'door' ? 'wide' : s.view || null); place.at('cage');   // at(): the camera learns its new aim now, not a frame later
+    place.view(v.kind === 'door' ? 'front' : s.view || null); place.at('cage');   // at(): the camera learns its new aim now, not a frame later
     const want = JSON.stringify([v.id, v.misses, final]);
     if (want !== shown || v.run) {
       shown = want;
