@@ -16,13 +16,14 @@ function pack(w, h, d) {
     cells(s, [x, -y, z], [0, 0, -1], [0, 1, 0], d, h, [1, 0, 0], '#e0a050'); cells(s, [-x, -y, z], [0, 0, -1], [0, 1, 0], d, h, [-1, 0, 0], '#e0a050');
   }); return s;
 }
+const thin = s => { for (let i = 0; i < s.p.length; i += 3) { s.p[i] *= 0.88; s.p[i + 2] *= 0.94; } return s; };   // a hair of night between two rods, so that they can be counted
 export const cube = () => { const s = new Shape(); s.in({ glow: 0.16 }, () => { s.box(0.94, 0.94, 0.94, HONEY, { cut: 0.09, top: '#ffdc9c' }); }); return s; };
-export const PIECE = [() => pack(10, 10, 10), () => pack(10, 10, 1), () => pack(1, 10, 1), cube];     // block, slab, rod, cube: the order of the bays
+export const PIECE = [() => pack(10, 10, 10), () => pack(10, 10, 1), () => thin(pack(1, 10, 1)), cube];     // block, slab, rod, cube: the order of the bays
 export const BIG = [[10, 10, 10], [10, 10, 1], [1, 10, 1], [0.94, 0.94, 0.94]];
 // The band round a pack. White, so that it can be dyed: rope as delivered, teal where the learner packed it.
 export function strap(kind) {
   const s = new Shape(), [w, h, d] = BIG[kind], t = 0.07, b = kind === 2 ? 0.34 : 0.42;
-  const ring = y => s.box(w + t * 2, b, d + t * 2, '#ffffff', { at: [0, y, 0], cut: 0.03 });
+  const ring = y => s.box(kind === 2 ? 0.98 : w + t * 2, b, d + t * 2, '#ffffff', { at: [0, y, 0], cut: 0.03 });
   if (kind === 2) { ring(-2.5); ring(2.5); } else { ring(0); s.box(b, h + t * 2, d + t * 2, '#ffffff', { cut: 0.03 }); s.box(1.1, 1.1, 0.24, '#ffffff', { at: [0, 0, d / 2 + 0.12], rot: [0, 0, Math.PI / 4], cut: 0.08 }); }
   return s;
 }
@@ -38,6 +39,7 @@ export const socket = () => { const s = new Shape(); s.in({ glow: 0.7 }, () => {
 const PAINT = '#8f3d2c', TRIM = '#e7b14c', DARK = '#1c2836';
 export function tray(L) {
   const s = new Shape(), q = chance(6), w = L.right - L.left, mid = (L.left + L.right) / 2, wood = '#5b4030';
+  s.panel([L.left, -0.04, 0.5], [L.right, -0.04, 0.5], [L.right, -0.04, -DEEP], [L.left, -0.04, -DEEP], '#1d1614', [0, 1, 0]); s.panel([L.left, 0, -DEEP - 0.05], [L.right, 0, -DEEP - 0.05], [L.right, HIGH, -DEEP - 0.05], [L.left, HIGH, -DEEP - 0.05], '#1d1614', [0, 0, 1]);
   const n = Math.round(w / 1.3); for (let i = 0; i < n; i++) { const x = L.left + w * (i + 0.5) / n, c = dim(wood, 0.82 + q() * 0.3); s.panel([x - w / n / 2 + 0.03, 0, 0.5], [x + w / n / 2 - 0.03, 0, 0.5], [x + w / n / 2 - 0.03, 0, -DEEP], [x - w / n / 2 + 0.03, 0, -DEEP], c, [0, 1, 0], 1, 4, (a, b) => dim(c, 1.05 - 0.6 * b)); }
   for (let r = 0; r < 8; r++) { const y = r * 1.32, c = dim('#46342b', 0.85 + q() * 0.25); s.panel([L.left, y + 0.03, -DEEP], [L.right, y + 0.03, -DEEP], [L.right, y + 1.3, -DEEP], [L.left, y + 1.3, -DEEP], c, [0, 0, 1], 10, 1); }
   for (let b = L.first; b < 5; b++) { const x = b < 4 ? L.x[b] - WALL / 2 : L.right - WALL / 2; s.box(WALL, HIGH, DEEP + 0.4, '#6d4c37', { at: [x, HIGH / 2 - 0.05, -DEEP / 2 + 0.2], cut: 0.08 }); s.box(WALL + 0.12, HIGH + 0.1, 0.25, '#9a6b42', { at: [x, HIGH / 2 - 0.05, 0.5], cut: 0.06 }); }
@@ -82,7 +84,7 @@ export function hoist() {
 // ---- the depot by night ----
 export function yard() {
   const s = new Shape(), q = chance(12), road = '#2c3a49';
-  s.panel([-70, GROUND, 9], [60, GROUND, 9], [60, GROUND, -34], [-70, GROUND, -34], road, [0, 1, 0], 26, 9, (x, y) => { const X = -70 + 130 * x, Z = 9 - 43 * y; return mix(road, '#a37a4c', 0.75 * Math.exp(-((X + 3) ** 2) / 260 - ((Z - 1) ** 2) / 130)); });
+  s.panel([-70, GROUND, 9], [60, GROUND, 9], [60, GROUND, -34], [-70, GROUND, -34], road, [0, 1, 0], 26, 18, (x, y) => { const X = -70 + 130 * x, Z = 9 - 43 * y; return mix(mix(road, '#a37a4c', 0.75 * Math.exp(-((X + 3) ** 2) / 260 - ((Z - 1) ** 2) / 130)), '#070d15', Math.max(0, Math.min(1, (Z - 2) / 7))); });
   s.panel([-70, GROUND, 9.2], [60, GROUND, 9.2], [60, GROUND - 14, 9.2], [-70, GROUND - 14, 9.2], C.night1, [0, 0, 1]);
   const crate = (x, y, z, w, h, c) => { s.box(w, h, 5, c, { at: [x, y + h / 2, z], cut: 0.1 }); for (const k of [0.12, 0.88]) s.box(w + 0.1, 0.5, 5.1, dim(c, 1.25), { at: [x, y + h * k, z], cut: 0.05 }); s.box(w * 0.42, h * 0.3, 0.1, '#c9bd9f', { at: [x, y + h / 2, z + 2.6], cut: 0.03 }); };
   for (let col = -9; col < 9; col++) { let y = GROUND; const top = 2 + Math.floor(q() * 3) + (Math.abs(col) > 3 ? 1 : 0); for (let r = 0; r < top; r++) { const h = 3.9 + q() * 0.9; crate(col * 6.4 + 2 + (q() - 0.5) * 0.7, y, -24 - q() * 2, 5.5 + q() * 0.5, h, mix('#4a3a31', '#33404e', q())); y += h; } }

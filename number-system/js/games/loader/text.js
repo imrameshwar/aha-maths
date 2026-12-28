@@ -16,7 +16,7 @@ export const SAY = {
   cardFirst: ['Take a job card first.', 'पहले एक कार्ड उठाइए।'],
   nine: ['A bay holds nine at most.', 'एक ख़ाने में ज़्यादा से ज़्यादा नौ।'],   // English §
   sweep: ['A bay holds nine at most. Sweep ten together.', 'एक ख़ाने में ज़्यादा से ज़्यादा नौ। दस को एक साथ समेटिए।'],
-  short: n => (n === 1 ? ['1 more has to go. Open a bigger piece.', '1 और भेजना है। कोई बड़ा टुकड़ा खोलिए।'] : [`${n} more have to go. Open a bigger piece.`, `${n} और भेजने हैं। कोई बड़ा टुकड़ा खोलिए।`]),   // Hindi half of the second sentence §
+  short: (n, rod) => rod ? ['1 rod has to go. Open a bigger piece.', '1 दहाई भेजनी है। कोई बड़ा टुकड़ा खोलिए।'] : n === 1 ? ['1 more cube has to go. Open a bigger piece.', '1 घन और भेजना है। कोई बड़ा टुकड़ा खोलिए।'] : [`${n} more cubes have to go. Open a bigger piece.`, `${n} घन और भेजने हैं। कोई बड़ा टुकड़ा खोलिए।`],   // Hindi of the second sentence §
   nearer: ['The bay beside it still has some. Open one of those.', 'बग़ल के ख़ाने में अभी टुकड़े हैं। उनमें से एक खोलिए।'],
   ready: ['Every card is done. The lid is shut. Press Go.', 'सारे कार्ड हो गए। ढक्कन बंद है। चलाइए।'],
   few: (n, t) => [`You opened ${n}. It can be done with ${t}.`, `आपने ${n} खोले। काम ${t} में भी हो सकता है।`],

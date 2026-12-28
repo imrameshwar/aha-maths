@@ -33,7 +33,7 @@ export default async function mountGame(root, { level = 1, story = false, solved
   const settle = async () => { run(); const p = sim.done(); run(); await p; return alive; };
   const light = (b, from = true) => { glow = b; if (from) hintT = 0; };
   sim.beat = (name, x) => {
-    if (sim.quiet && !['one', 'burst', 'lid'].includes(name)) return;
+    if (sim.quiet && !['ten', 'one', 'burst', 'lid'].includes(name)) return;
     if (name === 'catch') { play.tick({ pitch: 1 + 0.06 * x, vol: 0.9 }); feel('tick'); }
     if (name === 'ten') tenHeld(); if (name === 'one') { play.ring({ pitch: 1.35 - 0.2 * (2 - x.kind) }); feel('thud'); }
     if (name === 'land') { if (x.kind < 3) { play.thud({ pitch: 0.7 + 0.25 * x.kind, vol: [1, 0.7, 0.35][x.kind] }); if (x.kind < 2) feel('soft'); } else play.tick({ pitch: 0.7 + Math.random() * 0.2, vol: 0.45 }); }
@@ -75,9 +75,9 @@ export default async function mountGame(root, { level = 1, story = false, solved
     lock(true); if (R.ready(s).length) { const list = R.ready(s).sort((a, b) => a[0] - b[0]); s = R.send(s); sim.box.short = false; sim.send(list, wait); } if (await settle()) next();
   }
   function next() {
-    if (R.ready(s).length) return work(); const b = R.over(s), o = R.opener(s), n = s.job.need.reduce((x, v) => x + v, 0);
+    if (R.ready(s).length) return work(); const b = R.over(s), o = R.opener(s), w = R.short(s);
     if (b >= 0) { sim.over = b; lock(false); light(b); f.say(get('ld-swept', false) ? SAY.nine : SAY.sweep); set_('pack'); if (!knocks++) sim.shut(true); ghost('sweep', b); run(); if (auto) gather(); return; }
-    if (o >= 0) { lock(false); sim.box.short = true; hintT = 0; f.say(SAY.short(n)); set_('open'); ghost('tap', o); if (auto) burst(); return; }
+    if (o >= 0) { lock(false); sim.box.short = true; hintT = 0; f.say(SAY.short(s.job.need[w], w === 2)); set_('open'); ghost('tap', o); if (auto) burst(); return; }
     close();
   }
   async function close() {   // the lid shuts after every job
@@ -118,12 +118,12 @@ export default async function mountGame(root, { level = 1, story = false, solved
   function stir() { clearTimeout(idle); idle = setTimeout(() => { if (alive && !busy && phase === 'plan' && !hist.length && !get('done-loader')) f.point(f.plate(`card:${s.left[0]}`)); }, 1300); }
   // the ghost thumb: shows the sweep and the tap once each, until the learner has done them
   let spirit = null; function ghost(how, b, again) {
-    spirit?.remove(); spirit = null; if (!how || auto || calm() || (!again && get(how === 'sweep' ? 'ld-swept' : 'ld-tapped', false))) return;
+    spirit?.getAnimations().forEach(a => a.cancel()); spirit?.remove(); spirit = null; if (!how || auto || calm() || (!again && get(how === 'sweep' ? 'ld-swept' : 'ld-tapped', false))) return;
     const g = spirit = el('div.ld-ghost', { ariaHidden: 'true' }); g.innerHTML = THUMB; f.over.append(g); const r = f.pic.getBoundingClientRect(), x = sim.L.x[b] + sim.L.w[b] / 2, at = (x, y) => { const p = view.toPage(x, y); return `translate(${p[0] - r.left - 22}px,${p[1] - r.top - 8}px)`; };
     const a = b === 3 ? [at(x + 0.8, 4.6), at(x - 0.8, 2.6), at(x + 0.6, 0.4)] : [at(x - 4.6, 4.5), at(x, 5.2), at(x + 4.4, 4.5)];
     if (how === 'sweep') g.animate([{ transform: a[0], opacity: 0 }, { transform: a[0], opacity: 1, offset: 0.15 }, { transform: a[1], opacity: 1, offset: 0.45 }, { transform: a[2], opacity: 1, offset: 0.75 }, { transform: a[2], opacity: 0 }], { duration: 1900, delay: 500, iterations: 4, easing: 'ease-in-out', fill: 'both' });
     else { const p = b === 2 ? at(sim.L.x[2] + 0.75 + (s.bays[2] - 1), 4.5) : at(x, 4.5); g.animate([{ transform: p + ' translateY(18px)', opacity: 0 }, { transform: p, opacity: 1, offset: 0.3 }, { transform: p + ' scale(.82)', opacity: 1, offset: 0.45 }, { transform: p, opacity: 1, offset: 0.6 }, { transform: p + ' translateY(14px)', opacity: 0 }], { duration: 1500, delay: 600, iterations: 4, fill: 'both' }); }
-    g.getAnimations()[0].finished.then(() => g.remove(), () => {});
+    g.getAnimations()[0].onfinish = () => g.remove();
   }
   function fly(i) {   // the card leaves its place and is pinned on the lorry
     if (calm()) return; const p = f.plate(`card:${i}`), a = (token || p.querySelector('.art')).getBoundingClientRect(), b = box.getBoundingClientRect(), t = view.toPage(sim.L.left + 3, -1.75), g = el('div.ld-fly'); g.innerHTML = cardArt(L.cards[i]); box.append(g); const x = a.left - b.left, y = a.top - b.top;
@@ -136,7 +136,7 @@ export default async function mountGame(root, { level = 1, story = false, solved
   const away = (q, p) => { const [w, h, d] = [[10, 10, 10], [10, 10, 1], [1, 10, 1], [1, 1, 1]][q.kind], z = q.p[2] + d / 2, a = view.toPage(q.p[0] - w / 2, q.p[1] + h / 2, q.p[2] - d / 2), b = view.toPage(q.p[0] + w / 2, q.p[1] - h / 2, z); return Math.hypot(Math.max(a[0] - p.x, p.x - b[0], 0), Math.max(a[1] - p.y, p.y - b[1], 0)); };
   function sweep(p, h) {
     const [x, y] = view.toWorld(p.x, p.y); sim.touch(x, y); h.path += h.last ? Math.hypot(p.x - h.last.x, p.y - h.last.y) : 0; h.last = p;
-    const near = sim.bay[sim.over].filter(q => !sim.want.includes(q)).map(q => [away(q, p), q]).filter(q => q[0] < 26).sort((a, b) => a[0] - b[0] || b[1].p[2] - a[1].p[2]); const each = Math.min(6, 0.42 * view.scale); while (h.path > each && near.length) { h.path -= each; sim.ask(near.shift()[1]); } run();
+    const near = sim.bay[sim.over].filter(q => !sim.want.includes(q)).map(q => [away(q, p), q]).filter(q => q[0] < 30).sort((a, b) => a[0] - b[0] || b[1].p[2] - a[1].p[2]); const each = Math.min(4, 0.3 * view.scale); while (h.path > each && near.length) { h.path -= each; sim.ask(near.shift()[1]); } run();
   }
   let token = null; const hands = drag(f.host, {
     down(p, e) {

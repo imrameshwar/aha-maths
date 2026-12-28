@@ -20,7 +20,7 @@ async function swipe(points) {
 let way = 0;   // ten are packed in turn by one sweep, by two taps, by two short sweeps
 async function packTen(b) {
   const how = way++ % 3, at = h => where(`bay:${b}:${h}`), [x0, y0] = await at(4.5), k = b === 3 ? 0 : 100 * (wide ? 1.6 : 0.5);
-  if (how === 1) { await (wide ? p.mouse.click(...(await at(1))) : p.touchscreen.tap(...(await at(1)))); await p.waitForTimeout(350); const n = (await state()).held; if (n !== 1) fault(`first tap: ${n} in the hand`); await (wide ? p.mouse.click(...(await at(3))) : p.touchscreen.tap(...(await at(3)))); }
+  if (how === 1) { const had = (await state()).held; await (wide ? p.mouse.click(...(await at(1))) : p.touchscreen.tap(...(await at(1)))); await p.waitForTimeout(350); const n = (await state()).held; if (!had && n !== 1) fault(`first tap: ${n} in the hand`); await (wide ? p.mouse.click(...(await at(3))) : p.touchscreen.tap(...(await at(3)))); }
   else { const path = b === 3 ? [await at(5), await at(0.3), await at(4)] : [[x0 - k, y0], [x0 + k, y0], [x0 - k, y0 + 12]]; if (how === 2 && !has('calm')) { await swipe([path[0], path[0].map((v, a) => v + (path[1][a] - v) * 0.3)]); await p.waitForTimeout(400); const s = await state(); if (s.phase === 'pack' && s.held > 9) fault('ten held, not packed'); } if ((await state()).phase === 'pack') await swipe(path); }
 }
 async function job(n, L, { stop } = {}) {   // take a card and do what it asks for

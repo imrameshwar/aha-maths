@@ -113,6 +113,6 @@ export class LoaderSim {
     if (this.roll) { on = 1; const r = this.roll; r.t += dt; const k = Math.min(1, r.t / r.ms), d = r.to - r.from; this.x = r.from + d * (k < 0.15 ? -0.035 * Math.sin(k / 0.15 * Math.PI) : smooth((k - 0.15) / 0.85)); if (k === 1) { this.roll = null; this.bank.v += 0.55; this.bed.v -= 3; this.beat('stop'); } }
     if (this.waiting.length && !this.active) this.tell(); return !!on || this.active;
   }
-  jump() { this.quiet = true; for (let i = 0; i < 900 && this.step(1 / 40); i++); this.quiet = false; }
+  jump() { if (this.quiet) return; this.quiet = true; for (let i = 0; i < 900 && this.step(1 / 40); i++); this.quiet = false; }
 }
 export const top = HIGH, deep = DEEP;
