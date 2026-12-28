@@ -28,3 +28,5 @@
 - OPEN FAULT, level 10: miss at CUT 120, leave to `#start`, return, undo all, tap CUT +: hangs (twice). Level 10 not yet won in a test. Add those steps to `shots/gdbg.mjs` first.
 - Never run yet: flat, Hindi, calm, 768/1280, story mode, `#goat-door`, dragging planks, hint steps. Third look: `shots/goat2.mjs [flat] [hi]`.
 - Shared files changed: `js/pages/game.js` (goat added), `js/goat-rules.js` (`sawOff` added; needs a rule test).
+
+**The Cage: accepted by the lead** (commit 502c8ad). Larger on a phone, Hint and Undo have words, peak 29,963 triangles. Lead re-ran after the last edit: all ten levels won in 3D English and flat Hindi; 34 of 34 tests pass. Open: sounds by ear, real phone; check Goat Bridge with the changed `frame.js`/`frame.css`.
