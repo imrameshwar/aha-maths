@@ -1,0 +1,35 @@
+/* One night, one lamp. Every colour, size and time on the site comes from here. See design/ui.md. */
+@font-face{font-family:"Yatra One";src:url(../fonts/yatra-latin.woff2) format("woff2");font-display:swap;unicode-range:U+0020-007E,U+00A0-00F7,U+03C0,U+2010-2090,U+20B9,U+2200-22FF}
+@font-face{font-family:"Yatra One";src:url(../fonts/yatra-deva.woff2) format("woff2");font-display:swap;unicode-range:U+0900-097F,U+200C-200D,U+25CC}
+@font-face{font-family:"Mukta";src:url(../fonts/mukta-latin.woff2) format("woff2");font-display:swap;unicode-range:U+0020-007E,U+00A0-00F7,U+03C0,U+2010-2090,U+20B9,U+2200-22FF}
+@font-face{font-family:"Mukta";src:url(../fonts/mukta-deva.woff2) format("woff2");font-display:swap;unicode-range:U+0900-097F,U+200C-200D,U+25CC}
+@font-face{font-family:"Kalam";src:url(../fonts/kalam-latin.woff2) format("woff2");font-weight:700;font-display:swap}
+
+:root{
+  /* night */
+  --night0:#070E18; --night1:#0D1826; --night2:#17263A; --night2-hi:#1F3149; --night3:#2C405A; --night4:#7088A3;
+  /* light */
+  --amber:#FFB648; --amber-hi:#FFC977; --lampcore:#FFE0A3; --ember:#B8641A; --amber-ink:#2A1702;
+  --chalk:#F4EDDD; --chalk2:#B8BCBC;
+  /* meaning */
+  --teal:#57D3BE; --teal-ink:#06241F; --teal-deep:#1C7F73;
+  --rust:#F08A5D; --stone:#8FA0B0; --vermilion:#E8674B; --vermilion-side:#9C3520; --vermilion-ink:#260B04; --pakka:#FF9A80;
+  --paper:#F1E3C2; --paper-side:#B9A273; --ink:#2A1C12; --ink2:#6B4E33;
+  /* type */
+  --sign:"Yatra One","Mukta","Noto Sans Devanagari",system-ui,sans-serif;
+  --read:"Mukta","Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif;
+  --chalkhand:"Kalam","Mukta",cursive;
+  --t-hero:clamp(2.75rem,12.6vw,3.6rem); --t-title:1.875rem; --t-task:1.4375rem; --t-say:1.3125rem; --t-body:1.125rem; --t-small:.9375rem; --t-num:2.5rem;
+  --lh:1.42; --lh-sign:1.18; --lh-tight:1.28;
+  /* space: steps of 4 */
+  --s1:.25rem; --s2:.5rem; --s3:.75rem; --s4:1rem; --s5:1.5rem; --s6:2rem; --s7:3rem;
+  --side:1.25rem; --touch:3rem; --round:.3125rem;
+  /* time */
+  --snap:90ms; --quick:180ms; --move:280ms; --slow:520ms;
+  --ease:cubic-bezier(.2,.8,.2,1); --weight:cubic-bezier(.2,1.4,.4,1); --drop:cubic-bezier(.5,0,.9,.6);
+  /* safe edges */
+  --top:env(safe-area-inset-top,0px); --bottom:env(safe-area-inset-bottom,0px);
+}
+:root:lang(hi){ --lh:1.58; --lh-sign:1.36; --lh-tight:1.42; --t-hero:clamp(2.75rem,13vw,3.6rem); }
+@media (min-width:700px){ :root{ --side:2rem; --t-hero:4.75rem; --t-title:2.25rem; --t-task:1.625rem; --t-say:1.5rem; } :root:lang(hi){ --t-hero:4.75rem } }
+@media (min-width:1000px) and (min-height:560px){ :root{ --t-hero:5.75rem; } :root:lang(hi){ --t-hero:5.75rem } }
