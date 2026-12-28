@@ -154,19 +154,19 @@ export class Shape {
     }
     return this;
   }
-  // Painted or chalked numbers facing +z. size = height of a digit. back = colour of what is behind them
-  // (null = nothing: use only with a see-through mesh). curve = radius of a ball they are painted on. Returns the width.
-  mark(text, size, { at = [0, 0, 0], rot, back = C.night2, chalk = false, curve = 0 } = {}) {
+  // Painted or chalked numbers facing +z, just in front of a surface. size = height of a digit.
+  // curve = radius of a ball they are painted on. Returns the width.
+  mark(text, size, { at = [0, 0, 0], rot, ink = C.chalk, chalk = false, curve = 0 } = {}) {
     if (!marks) return 0;
     const L = [...String(text)].map(ch => marks.glyph(ch, chalk)), w = L.reduce((s, g) => s + g.adv, 0) * size, seg = curve ? 4 : 1; let x = -w / 2;
     const Z = (px, py) => (curve ? Math.sqrt(Math.max(0, curve * curve - px * px - py * py)) : 0);
     this.in({ at, rot }, () => {
       for (const g of L) {
-        const cx = x + g.adv * size / 2, h = size * g.cell / 2;
+        const c = Math.min(0.94, (g.adv + 0.12) / g.cell), l = x + g.adv * size / 2 - size * g.cell * c / 2, b = -size * g.cell / 2;
         for (let i = 0; i < seg; i++) for (let j = 0; j < seg; j++) {
-          const q = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]].map(([a, b]) => [a / seg, b / seg]);
-          const P = q.map(([a, b]) => { const px = cx - h + 2 * h * a, py = -h + 2 * h * b; return [px, py, Z(px, py)]; });
-          this.quad(...P, back || C.chalk, [0, 0, 1], { n: P.map(p => (curve ? unit(p) : [0, 0, 1])), uvs: q.map(([a, b]) => [g.u + a * g.s, g.v + b * g.s]) });
+          const q = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]].map(([a, d]) => [a / seg, 0.13 + d / seg * 0.75]);
+          const P = q.map(([a, d]) => { const px = l + size * g.cell * c * a, py = b + size * g.cell * d; return [px, py, Z(px, py)]; });
+          this.quad(...P, ink, [0, 0, 1], { n: P.map(p => (curve ? unit(p) : [0, 0, 1])), uvs: q.map(([a, d]) => [g.u + (0.5 + (a - 0.5) * c) * g.s, g.v + d * g.s]) });
         }
         x += g.adv * size;
       }

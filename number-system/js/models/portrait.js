@@ -36,10 +36,10 @@ export function pictureOf(s, { bones, height = 160, turn = 0, tip = 0.06, lamp =
     for (let v = v0; v <= v1; v++) for (let u = u0; u <= u1; u++) {
       const px = u + 0.5, py = v + 0.5, b1 = ((px - X[0]) * (Y[2] - Y[0]) - (X[2] - X[0]) * (py - Y[0])) / ar, b2 = ((X[1] - X[0]) * (py - Y[0]) - (px - X[0]) * (Y[1] - Y[0])) / ar, b0 = 1 - b1 - b2;
       if (b0 < 0 || b1 < 0 || b2 < 0) continue;
-      const f = (R, i, m = 3) => R[t * m + i] * b0 + R[(t + 1) * m + i] * b1 + R[(t + 2) * m + i] * b2, z = f(P, 2), at = v * w + u; if (z <= Z[at]) continue; Z[at] = z;
-      let c = [f(s.c, 0, 4), f(s.c, 1, 4), f(s.c, 2, 4)]; const glow = f(s.c, 3, 4);
-      if (s.u[t * 2] > 0 && marks) { const mu = Math.floor(f(s.u, 0, 2) * marks.W), mv = Math.floor((1 - f(s.u, 1, 2)) * marks.W), m = marks.data[(mv * marks.W + mu) * 4] / 255, ink = c[0] * 0.3 + c[1] * 0.55 + c[2] * 0.15 > 0.42 ? rgb(C.ink) : [0.96, 0.93, 0.87]; c = c.map((x, i) => x + (ink[i] - x) * m); }
-      const q = unit([f(N, 0), f(N, 1), f(N, 2)]), p = [f(P, 0), f(P, 1), z], d = [lamp[0] - p[0], lamp[1] - p[1], lamp[2] - p[2]], r = Math.hypot(...d), g = Math.max(0, 1 - r / 5), wr = Math.max(0, (q[0] * d[0] + q[1] * d[1] + q[2] * d[2]) / r + 0.32) / 1.32 * g * g;
+      const f = (R, i, m = 3) => R[t * m + i] * b0 + R[(t + 1) * m + i] * b1 + R[(t + 2) * m + i] * b2, z = f(P, 2), at = v * w + u; if (z <= Z[at]) continue;
+      const c = [f(s.c, 0, 4), f(s.c, 1, 4), f(s.c, 2, 4)]; const glow = f(s.c, 3, 4);
+      if (s.u[t * 2] > 0 && marks) { const mu = Math.floor(f(s.u, 0, 2) * marks.W), mv = Math.floor((1 - f(s.u, 1, 2)) * marks.W); if (marks.data[(mv * marks.W + mu) * 4] < 128) continue; }
+      Z[at] = z; const q = unit([f(N, 0), f(N, 1), f(N, 2)]), p = [f(P, 0), f(P, 1), z], d = [lamp[0] - p[0], lamp[1] - p[1], lamp[2] - p[2]], r = Math.hypot(...d), g = Math.max(0, 1 - r / 5), wr = Math.max(0, (q[0] * d[0] + q[1] * d[1] + q[2] * d[2]) / r + 0.32) / 1.32 * g * g;
       const mo = Math.max(0, q[0] * LIGHT.moonD[0] + q[1] * LIGHT.moonD[1] + q[2] * LIGHT.moonD[2]), e1 = 1 - Math.max(0, q[2]), rim = e1 * e1 * e1 * (0.35 + 0.65 * Math.max(0, q[1])), up = q[1] * 0.5 + 0.5;
       for (let i = 0; i < 3; i++) { const al = c[i] ** 2.2; let o = al * (LIGHT.down[i] + (LIGHT.up[i] - LIGHT.down[i]) * up + LIGHT.moon[i] * mo + L[i] * wr) + LIGHT.rim[i] * rim; o += (al * 2.4 - o) * glow; D[at * 4 + i] = 255 * (o * (1 + o * 0.12) / (1 + o * 0.72)) ** 0.4545; }
       D[at * 4 + 3] = 255;

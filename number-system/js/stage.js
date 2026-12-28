@@ -36,14 +36,14 @@ void main(){ vec3 p=position,n=normal; vC=tint; vU=muv;
 
 const FRAG = `
 varying vec3 vP,vN; varying vec4 vC; varying vec2 vU; varying float vD;
-uniform vec4 uLampP[${LAMPS}]; uniform vec3 uLampC[${LAMPS}]; uniform vec3 uUp,uDown,uMoonD,uMoonC,uRim,uInk; uniform vec4 uFog; uniform vec2 uDeep; uniform vec4 uTone; uniform float uFade; uniform sampler2D uMarks;
+uniform vec4 uLampP[${LAMPS}]; uniform vec3 uLampC[${LAMPS}]; uniform vec3 uUp,uDown,uMoonD,uMoonC,uRim; uniform vec4 uFog; uniform vec2 uDeep; uniform vec4 uTone; uniform float uFade; uniform sampler2D uMarks;
 ${SKY}
 void main(){ vec3 a=vC.rgb; float glow=vC.a, alpha=1.;
   if(vU.x>.0){ float m=texture2D(uMarks,vU).r;
 #ifdef CLEAR
     alpha=m;
 #else
-    float d=dot(a,vec3(.3,.55,.15)); a=mix(a,d>.42?uInk:vec3(.96,.93,.87),m);
+    alpha=clamp((m-.5)/max(fwidth(m),.001)+.5,0.,1.); if(alpha<.03) discard;
 #endif
   }
   a=pow(a,vec3(2.2))*uTone.rgb; glow=min(1.,glow+uTone.a);
@@ -98,12 +98,12 @@ export async function makeStage(host, { fov = 18, deep = false } = {}) {
   const V = c => new T.Vector3(...lin(c)), map = new T.CanvasTexture(marks.canvas); map.generateMipmaps = true; map.minFilter = T.LinearMipmapLinearFilter; map.anisotropy = 4; bin.add(map);
   const U = {   // shared by every mesh
     uTop: { value: V('#060c17') }, uMid: { value: V('#1b3347') }, uLow: { value: V(C.night1) }, uRes: { value: new T.Vector4(1, 1, 0.5, 0) }, uHor: { value: new T.Vector2(0.42, 0.7) },
-    uUp: { value: V('#5f7f9f') }, uDown: { value: V('#141c2b') }, uMoonD: { value: new T.Vector3(-0.45, 0.6, 0.66) }, uMoonC: { value: V('#4d6a88') }, uRim: { value: V('#5b87a8') }, uInk: { value: new T.Vector3(...rgb(C.ink)) },
+    uUp: { value: V('#5f7f9f') }, uDown: { value: V('#141c2b') }, uMoonD: { value: new T.Vector3(-0.45, 0.6, 0.66) }, uMoonC: { value: V('#4d6a88') }, uRim: { value: V('#5b87a8') },
     uFog: { value: new T.Vector4(4, 40, 1, 0.6) }, uDeep: { value: new T.Vector2(-9998, -9999) }, uAway: { value: 10 }, uTime: { value: 0 }, uMarks: { value: map },
     uLampP: { value: Array.from({ length: LAMPS }, () => new T.Vector4(0, 0, 0, 0.001)) }, uLampC: { value: Array.from({ length: LAMPS }, () => new T.Vector3()) },
   };
   const material = (o = {}) => {
-    const m = new T.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, defines: { ...(o.bones && { BONED: 1 }), ...(o.clear && { CLEAR: 1 }) }, transparent: !!o.clear, depthWrite: !o.clear, side: o.both ? T.DoubleSide : T.FrontSide,
+    const m = new T.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, defines: { ...(o.bones && { BONED: 1 }), ...(o.clear && { CLEAR: 1 }) }, transparent: !!o.clear, depthWrite: !o.clear, alphaToCoverage: !!o.marked, side: o.both ? T.DoubleSide : T.FrontSide,
       uniforms: { ...U, uTone: { value: new T.Vector4(1, 1, 1, 0) }, uFade: { value: 0 }, ...(o.bones && { uBone: { value: Array.from({ length: BONES * 3 }, (_, i) => new T.Vector4(...ONE.slice(i % 3 * 4, i % 3 * 4 + 4))) } }) } });
     if (o.clear) { m.polygonOffset = true; m.polygonOffsetFactor = m.polygonOffsetUnits = -2; }
     bin.add(m); return m;
@@ -226,7 +226,7 @@ export async function makeStage(host, { fov = 18, deep = false } = {}) {
       if (dp) U.uDeep.value.set(...dp); if (moonFrom) U.uMoonD.value.set(...moonFrom).normalize(); if (vignette !== undefined) U.uRes.value.z = vignette; if (stars !== undefined) skyMesh.material.uniforms.uStars.value = stars; draw();
     },
     lamp(i, { at, color, power, reach }) {   // reach = where its light ends
-      const L = lampState[i] = { color: C.amber, power: 1, ...lampState[i], ...(at && { at }), ...(color && { color }), ...(power !== undefined && { power }), ...(reach && { reach }) };
+      const L = lampState[i] = { color: '#ffcb88', power: 1, ...lampState[i], ...(at && { at }), ...(color && { color }), ...(power !== undefined && { power }), ...(reach && { reach }) };
       U.uLampP.value[i].set(...(L.at || [0, 0, 0]), L.reach || 4); U.uLampC.value[i].set(...lin(L.color)).multiplyScalar(L.power * 3); dirty = true; return L;
     },
     // kind: halo (a glow), mist, shade (soft shadow on the floor), beam (from `at` to `to`, size [start, end])
@@ -239,7 +239,7 @@ export async function makeStage(host, { fov = 18, deep = false } = {}) {
     // A Shape as a mesh. rig = bones → mesh.pose({...}); count = many copies → mesh.put(i, at, rot, k), mesh.dye(i, colour);
     // clear = only the marks are seen, with nothing behind them.
     mesh(s, { at, rot, k, parent = scene, rig, count, clear, both } = {}) {
-      const mat = material({ bones: !!rig, clear, both }), geo = geometry(s, !!rig), m = count ? new T.InstancedMesh(geo, mat, count) : new T.Mesh(geo, mat);
+      const mat = material({ bones: !!rig, clear, both, marked: !clear && s.u.some(v => v > 0) }), geo = geometry(s, !!rig), m = count ? new T.InstancedMesh(geo, mat, count) : new T.Mesh(geo, mat);
       if (at) m.position.set(...at); if (rot) m.rotation.set(...rot); if (k) m.scale.setScalar(k);
       m.tone = (c = '#ffffff', glow = 0) => { mat.uniforms.uTone.value.set(...lin(c), glow); draw(); }; m.fade = v => { mat.uniforms.uFade.value = v; m.visible = v < 0.995; draw(); };
       if (rig) { m.frustumCulled = false; m.pose = p => { bend(rig, p).forEach((b, i) => { for (let r = 0; r < 3; r++) mat.uniforms.uBone.value[i * 3 + r].set(b[r * 4], b[r * 4 + 1], b[r * 4 + 2], b[r * 4 + 3]); }); dirty = true; }; }
