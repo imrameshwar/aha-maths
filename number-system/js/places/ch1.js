@@ -61,9 +61,10 @@ export async function makePlace(host, { flat = false, inset } = {}) {
   sim.beat = (name, x) => { if (alive && !first) SOUND[name]?.(x); };
 
   // ---- places in the picture: the middle [x, y, z] and the size [w, h] of what a touch may meet ----
+  const zeroPlate = () => sim.plates.find(x => x.ch === '0' && x.tray === 'a' && !x.gone);
   function loc(a) {
     const { act, kind, at } = read(a), [ox, oy, oz] = sim.tray('a'), bay = (k, h = 1.15) => ({ p: [mid(k) + ox, oy + DECK + h / 2, oz + 0.2], size: [BAY[k][1] - BAY[k][0], h + 0.3] });
-    const zero = () => { const q = sim.plates.find(x => x.ch === '0' && x.tray === 'a' && !x.gone); return q && { p: [q.x.at + (state.scene === 'side' ? sim.sideX('a') : 0), q.y.at, q.z.at], size: [0.5, 0.5] }; };
+    const zero = () => { const q = zeroPlate(); return q && { p: [q.x.at + (state.scene === 'side' ? sim.sideX('a') : 0), q.y.at, q.z.at], size: [0.5, 0.5] }; };
     switch (act) {
       case 'open': if (kind) return bay(kind); return { p: [D.BOX.x, 0.55, 0.65], size: [1.5, 1.3] };
       case 'lift': return { p: [D.BOX.x, 0.9, 0.3], size: [1.3, 1.1] };
@@ -84,12 +85,13 @@ export async function makePlace(host, { flat = false, inset } = {}) {
 
   // ---- one finger. Rods stick to the thumb, the blank box is carried, the tray turns, the map unfolds ----
   let hand = null; const spot = e => { const r = host.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-  const has = n => can.find(a => a.split(':')[0] === n), DRAGS = ['pack', 'turn', 'unfold', 'glue', 'close', 'grow', 'aim'];
+  const has = n => can.find(a => a.split(':')[0] === n), PULLS = ['open', 'lift', 'pull', 'feed', 'grow'], DRAGS = ['pack', 'turn', 'unfold', 'glue', 'close', 'aim', ...PULLS];   // a pull counts whichever way it goes
   const count = (n, p) => { bubble.textContent = n || ''; bubble.style.opacity = n ? 1 : 0; if (p) bubble.style.transform = `translate(${p[0]}px,${p[1]}px)`; };
   function down(e) {   // a sweep may start beside the pile
     if (e.button || hand) return; const p = spot(e), near = hit(p), a = near || (can.length === 1 && ['pack', 'turn', 'unfold'].includes(can[0].split(':')[0]) ? can[0] : null); hand = { p, a, id: e.pointerId, moved: 0, far: !near }; if (!a) return; feel?.('tap');
     const { act, kind } = read(a); hand.act = act; if (DRAGS.includes(act)) host.setPointerCapture?.(e.pointerId);
-    if (act === 'pack') { sim.held = new Set(); hand.k = kind; move(e); } else if (act === 'open' && kind || act === 'feed') { const it = sim.pile('a', kind || 'u').at(-1); if (it) { it.hot.at = it.hot.goal = 0.45; it.y.v = 0.9; run(); } } else if (act === 'open') { sim.crates[state.crate || 34].lid.v = 1.2; run(); }
+    if (act === 'pack') { sim.held = new Set(); hand.k = kind; move(e); } else if (act === 'open' && kind || act === 'feed') { const it = sim.pile('a', kind || 'u').at(-1); if (it) { it.hot.at = it.hot.goal = 0.45; it.y.v = 0.9; hand.it = act === 'feed' ? it : null; run(); } } else if (act === 'open') { sim.crates[state.crate || 34].lid.v = 1.2; run(); } else if (act === 'lift') { sim.finder.y.v = 0.6; run(); } else if (act === 'pull') { hand.it = zeroPlate(); run(); }
+    if (hand.it) hand.home = [hand.it.x.goal, hand.it.y.goal];
   }
   function move(e) {
     if (!hand?.act || e.pointerId !== hand.id) return; const p = spot(e), dx = p[0] - hand.p[0], dy = p[1] - hand.p[1]; hand.moved = Math.max(hand.moved, Math.hypot(dx, dy)); const w = art.toWorld(p, hand.act === 'glue' ? 0.8 : 0.3);
@@ -98,8 +100,9 @@ export async function makePlace(host, { flat = false, inset } = {}) {
       for (const it of all) { if (sim.held.size > 9) break; const lo = Math.min(prev[0], w[0]) - r, hi = Math.max(prev[0], w[0]) + r; if (!sim.held.has(it) && it.x.at > lo && it.x.at < hi && (hand.k === 't' || Math.abs(it.y.at - w[1]) < 0.3)) sim.held.add(it); }
       hand.w = w; [...sim.held].forEach((it, i, l) => { it.x.w = it.y.w = 16; it.x.goal = w[0] + (i - l.length + 1) * 0.1 * Math.sign(dx || 1) * (hand.k === 't' ? 1 : 0.5); it.y.goal = hand.k === 't' ? DECK + 0.62 : w[1] + (i % 5) * 0.1; it.z.goal = 0.45; it.hot.at = it.hot.goal = 0.35; });
       if (sim.held.size !== before) { play.tick?.({ pitch: 1 + sim.held.size * 0.07 }); feel?.('tap'); } count(sim.held.size, p); run(); if (sim.held.size > 9) { count(0); hand.done = true; const a = hand.a; hand = null; fire(a); sim.held = null; }
-    } else if (hand.act === 'glue') { const c = sim.tape[1]; c.x.goal = w[0] - TAPE.x; c.y.goal = w[1] - TAPE.y; c.x.w = c.y.w = 18; c.r.goal = 0; const near = Math.abs(c.x.goal) < 0.35 && Math.abs(c.y.goal) < 0.35; sim.tape[0].x.goal = near ? -CELL : -CELL / 2; sim.tape[2].x.goal = near ? CELL : CELL / 2; hand.near = near; run(); }
+    } else if (hand.act === 'glue') { const c = sim.tape[1]; c.x.goal = w[0] - TAPE.x; c.y.goal = w[1] - TAPE.y; c.x.w = c.y.w = 18; c.r.goal = 0; const near = Math.abs(c.x.goal) < 0.6 && Math.abs(c.y.goal) < 0.7; sim.tape[0].x.goal = near ? -CELL : -CELL / 2; sim.tape[2].x.goal = near ? CELL : CELL / 2; hand.near = near; run(); }
     else if (hand.act === 'turn') { sim.turn.goal = sim.turn.at = Math.max(0, Math.min(1, Math.abs(dx) / Math.min(240, W * 0.55))); run(); } else if (hand.act === 'unfold') { sim.fold.at = sim.fold.goal = Math.max(0, Math.min(1, -dx / Math.min(260, W * 0.6))); run(); }
+    else if (hand.act === 'lift') { sim.finder.y.goal = Math.max(0.12, Math.min(0.6, 0.12 - dy / art.scale)); run(); } else if (hand.it) { hand.it.x.goal = hand.home[0] + dx / art.scale; hand.it.y.goal = hand.home[1] - dy / art.scale; hand.it.x.w = hand.it.y.w = 18; run(); }   // it comes along with the finger
     else if (hand.act === 'close') { const v = sim[read(hand.a).kind]; v.goal = read(hand.a).kind === 'near' ? Math.max(0, Math.min(1, w[0])) : Math.max(2, Math.min(9, w[0])); run(); }
   }
   function up(e) {
@@ -109,7 +112,7 @@ export async function makePlace(host, { flat = false, inset } = {}) {
     if (h.act === 'turn') { if (tapped || sim.turn.at > 0.3) { sim.turn.goal = 1; return fire(h.a); } sim.turn.goal = 0; return run(); }
     if (h.act === 'unfold') { if (tapped || sim.fold.at > 0.25) return fire(h.a); sim.fold.goal = 0; return run(); }
     if (h.act === 'close') { const k = read(h.a).kind, v = sim[k]; if (tapped || (k === 'near' ? v.goal > 0.5 : v.goal < 3)) return fire(h.a); sim.set(state, true); return run(); }
-    if (h.moved < 26 || h.act === 'grow' || /^open/.test(h.a) && h.act === 'open' && !read(h.a).kind) fire(h.a);
+    if (h.moved < 26 || PULLS.includes(h.act)) fire(h.a);
   }
   // without a sweep: tap the first piece, then the tenth
   let firstTap = 0; function tapTen(h, p) { const all = sim.pile('a', h.k), it = [...all].sort((a, b) => Math.abs(page([a.x.at, 1, 0])[0] - p[0]) - Math.abs(page([b.x.at, 1, 0])[0] - p[0]))[0]; const now = performance.now(); if (now - firstTap < 6000) { firstTap = 0; all.forEach(x => { x.hot.goal = 0; }); return fire(h.a); } firstTap = now; if (it) { it.hot.at = it.hot.goal = 0.5; it.y.v = 1.2; } play.tick?.(); run(); }
