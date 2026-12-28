@@ -13,7 +13,7 @@ const tray = ({ h = 0, t = 0, u = 0 }, x0, w) => {
   for (let i = 0; i < u; i++) out += cube(x + (i % 5) * 10.5, top - 9 - Math.floor(i / 5) * 10.5, i);
   return out;
 };
-const says = o => [[o.h, 'slabs of 100', '100 की परतें'], [o.t, 'rods of 10', '10 की छड़ें'], [o.u, 'loose cubes', 'खुले घन']].filter(x => x[0]).map(([k, en, hi]) => `${k} ${T(en, hi)}`).join(', ');
+const says = o => [[o.h, 'slabs of 100', '100 की तख़्तियाँ'], [o.t, 'rods of 10', '10 की छड़ें'], [o.u, 'loose cubes', 'खुले घन']].filter(x => x[0]).map(([k, en, hi]) => `${k} ${T(en, hi)}`).join(', ');
 export function trays({ left, right }, names = []) {
   const box = el('div.trays', { role: 'img', ariaLabel: [left, right].filter(Boolean).map(says).join(' · ') });
   const wide = left.h && right, W = wide ? 460 : left.h ? 330 : 320, cut = wide ? 268 : 160;
