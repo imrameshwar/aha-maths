@@ -43,7 +43,7 @@ export function strip({ from, to, marks, dark, metres, line, names = {} }) {
       add('text', { x: x(v), y: 70 }, '', names[v] ?? num(v));
     }
   }
-  const words = (a, b) => { m.textContent = a ? `${a} ${T('m', 'मी')}` : ''; l.textContent = b ? tx(b) : ''; };
+  const words = (a, b) => { m.textContent = a ? T(`The dark part is ${a} m long.`, `अँधेरा हिस्सा ${a} मी लंबा है।`).replace(/ (?=m |मी )/, '\u00a0') : ''; l.textContent = b ? tx(b) : ''; };
   draw(dark); words(metres, line);
   box.shrink = (gaps, { metres: a, line: b } = {}) => {
     const old = now, run = k => draw(gaps.map(([p, q]) => { const o = old.find(([c, d]) => c <= p && d >= q) || [p, q]; return [o[0] + (p - o[0]) * k, o[1] + (q - o[1]) * k]; }), old);

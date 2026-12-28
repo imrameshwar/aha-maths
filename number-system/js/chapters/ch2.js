@@ -29,17 +29,26 @@ function move(s, { act, kind, at }) {
   if (act === 'hang' || act === 'pull') { c.cage = (c.b || 0) - (c.s || 0); delete c.open; }
   return c;
 }
-const ALL = [-2, -1, -3, -4, -5];
+const FIVE = [-2, -1, -3, -4, -5], ALL = [...FIVE, -6, -7, -8, -9];           // the doors she is asked to mark; every plate below 0 the picture may show
+const stops = at => own(`You guessed {n}. It stopped at ${n(at)}.`, `आपने {n} सोचा था। पिंजरा ${n(at)} पर रुका।`);
 const twoMinuses = ['Two minus signs sent you up when stones came off. Here nothing comes off. Hang the stones and look.', 'पत्थर हटे थे, तब दो माइनस ने ऊपर भेजा था। यहाँ कुछ हट नहीं रहा। पत्थर टाँगिए और देखिए।'];
 const wasBalloon = own('That was a balloon. It was pulling up, so the cage went down. Take that back.', 'वह गुब्बारा था। वह ऊपर खींच रहा था, इसलिए पिंजरा नीचे गया। उसे वापस लगाइए।');
 const fell = s => s.b < 3;
+
+const SAID = {
+  two: stops(-2), under: own('You guessed 2 floors below 0. That is where it stopped.', 'आपने 0 से 2 मंज़िल नीचे सोचा था। पिंजरा वहीं रुका।'), hang: stops(-5), home: stops(3),
+  stamped: own('You stamped −1. It stopped at −1.', 'आपने −1 पर मुहर लगाई थी। पिंजरा −1 पर रुका।'), sent: own('You sent it back. It did stop at −1.', 'आपने लौटाया था। पिंजरा सच में −1 पर ही रुका।'),
+  side: own('You guessed {n}. The light is from 1 to 2.', 'आपने {n} सोचा था। रोशनी 1 से 2 तक है।'),
+  both: own('You took the answer and sent back the reason. This shows why.', 'आपने जवाब माना, वजह लौटाई। क्यों, यह यहाँ दिखता है।'), reason: own('You stamped his reason. It breaks here.', 'आपने वजह पर मुहर लगाई थी। वह यहाँ टूटती है।'), answer: own('You sent his answer back. The answer 5 stands. The reason does not.', 'आपने जवाब लौटाया था। जवाब 5 सही है। वजह सही नहीं है।'),
+};
+SAID.zero = SAID.two;
 
 // ---- the opening ----
 const open = [
   { id: 'open-taps', kind: 'say', story: true, view: 'wide', text: tr('The light can only tap.', 'रोशनी सिर्फ़ टिमटिमा सकती है।') },
   { id: 'open-far', kind: 'say', story: true, view: 'wide', text: tr('The wire printer would give it words, but it is in the shut workshop, five floors down, too heavy for the stairs.', 'तार वाली मशीन उसे शब्द दे देती। पर वह पाँच मंज़िल नीचे, बंद वर्कशॉप में है, और सीढ़ियों के लिए बहुत भारी है।') },
   { id: 'open-panel', kind: 'say', story: true, text: tr('The panel by the cage gate has four buttons: 3, 2, 1, 0. Below them, bare screw holes.', 'पिंजरे के दरवाज़े पर चार बटन हैं: 3, 2, 1, 0। उनके नीचे बस पेंच के ख़ाली छेद।') },
-  { id: 'open-guess', kind: 'choose', face: 'floor', predict: true, commit: true, evidence: 's1-minus',
+  { id: 'open-guess', kind: 'choose', face: 'floor', predict: true, commit: true, evidence: 's1-minus', told: { 2: SAID.two, 0: SAID.zero, '-2': SAID.under },
     rows: [{ ask: ['A cage at 3 goes down 5. Where is it?', 'पिंजरा मंज़िल 3 पर है और 5 मंज़िल नीचे जाता है। अब वह कहाँ है?'], answer: -2, across: true,
       cards: [{ id: 2, big: '2' }, { id: 0, big: '0' }, { id: -2, text: own('2 floors below 0', '0 से 2 मंज़िल नीचे') }] }] },
   { id: 'open-pakka', kind: 'say', story: true, who: P, react: 'stamp', text: ['Three take away five? Not allowed. So I did five take away three. Floor 2. PAKKA!', 'तीन में से पाँच? मना है। तो पाँच में से तीन। मंज़िल 2। पक्का!'] },
@@ -83,31 +92,33 @@ const s1Work = [...s1Start, hang5, ...s1Doors,
   { id: 's1-write', kind: 'write', lead: true, sum: ['3 − 5 = ', { mine: '−2' }], text: tr('Two stones are left:', 'दो पत्थर बचे:') },
   only('open-guess', 2, { id: 's1-order', kind: 'say', text: ['Swapping works when you add: 3 + 5 is 5 + 3. Taking away has an order. Start at 3 and step down 5.', 'जोड़ में अदला-बदली चलती है: 3 + 5 और 5 + 3 बराबर हैं। घटाने में क्रम मायने रखता है। 3 से शुरू कीजिए और 5 क़दम नीचे जाइए।'] }),
   ...s1Shut,
-  { id: 's1-chalk', kind: 'do', set: { cancelled: null }, task: own('Chalk a − on the other four doors below 0.', '0 के नीचे के बाक़ी चार दरवाज़ों पर भी − लगाइए।'), can: ['minus:-1', 'minus:-3', 'minus:-4', 'minus:-5'], answer: ['minus:-1', 'minus:-3', 'minus:-4', 'minus:-5'], until: s => ALL.every(d => s.minus?.includes(d)),
+  { id: 's1-chalk', kind: 'do', set: { cancelled: null }, task: own('Chalk a − on the other four doors below 0.', '0 के नीचे के बाक़ी चार दरवाज़ों पर भी − लगाइए।'), can: ['minus:-1', 'minus:-3', 'minus:-4', 'minus:-5'], answer: ['minus:-1', 'minus:-3', 'minus:-4', 'minus:-5'], until: s => FIVE.every(d => s.minus?.includes(d)),
     hints: [own('Every door below 0 gets one.', '0 के नीचे हर दरवाज़े पर एक।')] },
-  { id: 'back-burn', kind: 'dial', pic: { left: { h: 6, u: 4 } }, again: { left: { h: 5, t: 9, u: 14 } }, rows: [{ ask: tr('604 cubes, 9 burnt: how many left?', '604 घन थे, 9 जल गए। कितने बचे?'), sum: '604 − 9', answer: 595, keys: true }],
-    hints: [own('4 loose cubes are not enough. Open a slab first.', '4 खुले घन कम हैं। पहले एक तख़्ती खोलिए।'), own('Open one slab: 604 is 590 and 14. Now burn 9 of the 14.', 'एक परत खोली: 604 यानी 590 और 14। अब 14 में से 9 जलाइए।'), own('14 take away 9 is 5. So 590 and 5. You put in the last digit.', '14 में से 9 गए, 5 बचे। यानी 590 और 5। आख़िरी अंक तुम लगाओ।')],
+  { id: 'back-burn', kind: 'dial', pic: { left: { h: 6, u: 4 } }, again: { left: { h: 5, t: 9, u: 14 } }, rows: [{ ask: tr('604 cubes, 9 burnt: how many left?', '604 घन थे, 9 जल गए। कितने बचे?'), sum: '604 − 9', answer: 595, keys: true, slips: [{ value: 505, text: own('The slab became 10 rods. You used 1. Where are the other 9?', 'तख़्ती से 10 छड़ें बनीं। आपने 1 खोली। बची हुई 9 कहाँ गईं?') }, { value: 605, text: own('That took 4 from 9. Here 9 must leave, and only 4 cubes are loose. Open a bigger piece.', 'यहाँ 9 में से 4 घटे। जाने तो 9 हैं, और खुले घन सिर्फ़ 4 हैं। कोई बड़ा टुकड़ा खोलिए।') }] }],
+    hints: [own('4 loose cubes are not enough. Open a slab first.', '4 खुले घन कम हैं। पहले एक तख़्ती खोलिए।'), own('Open one slab: 604 is 590 and 14. Now burn 9 of the 14.', 'एक तख़्ती खोली: 604 यानी 590 और 14। अब 14 में से 9 जलाइए।'), own('14 take away 9 is 5. So 590 and 5. You put in the last digit.', '14 में से 9 गए, 5 बचे। यानी 590 और 5। आख़िरी अंक तुम लगाओ।')],
     why: [own('604 is 590 and 14. 14 − 9 = 5, so 595 are left.', '604 यानी 590 और 14। 14 − 9 = 5, तो 595 बचे।')] },
-  { id: 'back-706', kind: 'choose', pic: { left: { h: 7, u: 6 }, right: { t: 7, u: 6 } }, names: ['706', '76'], rows: [{ ask: tr('Is 706 the same as 76?', 'क्या 706 और 76 एक ही हैं?'), answer: 'no', across: true, fixed: true, cards: [{ id: 'yes', text: own('Yes', 'हाँ') }, { id: 'no', text: own('No', 'नहीं') }], replies: { yes: own('Look at the trays. One has 7 slabs, the other 7 rods.', 'दोनों ट्रे देखिए। एक में 7 परतें हैं, दूसरी में 7 छड़ें।') } }],
+  { id: 'back-706', kind: 'choose', pic: { left: { h: 7, u: 6 }, right: { t: 7, u: 6 } }, names: ['706', '76'], rows: [{ ask: tr('Is 706 the same as 76?', 'क्या 706 और 76 एक ही हैं?'), answer: 'no', across: true, fixed: true, cards: [{ id: 'yes', text: own('Yes', 'हाँ') }, { id: 'no', text: own('No', 'नहीं') }], replies: { yes: own('Look at the trays. One has 7 slabs, the other 7 rods.', 'दोनों ट्रे देखिए। एक में 7 तख़्तियाँ हैं, दूसरी में 7 छड़ें।') } }],
     why: [own('The 0 keeps the 7 in the hundreds place.', '0 की वजह से 7 सैकड़े की जगह पर रहता है।')] },
-  { id: 'back-076', kind: 'choose', pic: { left: { h: 0, t: 7, u: 6 }, right: { t: 7, u: 6 } }, names: ['076', '76'], rows: [{ ask: tr('Is 076?', 'और 076?'), answer: 'yes', across: true, fixed: true, cards: [{ id: 'yes', text: own('Yes', 'हाँ') }, { id: 'no', text: own('No', 'नहीं') }], replies: { no: own('0 hundreds adds nothing. Compare the two trays.', '0 सैकड़ा यानी कुछ नहीं जुड़ा। दोनों ट्रे मिलाइए।') } }],
+  { id: 'back-076', kind: 'choose', pic: { left: { h: 0, t: 7, u: 6 }, right: { t: 7, u: 6 } }, names: ['076', '76'], rows: [{ ask: own('Is 076 the same as 76?', 'क्या 076 और 76 एक ही हैं?'), answer: 'yes', across: true, fixed: true, cards: [{ id: 'yes', text: own('Yes', 'हाँ') }, { id: 'no', text: own('No', 'नहीं') }], replies: { no: own('0 hundreds adds nothing. Compare the two trays.', '0 सैकड़ा यानी कुछ नहीं जुड़ा। दोनों ट्रे मिलाइए।') } }],
     why: [own('0 hundreds, 7 tens, 6 ones: the same 76.', '0 सैकड़ा, 7 दहाई, 6 इकाई: वही 76।')] },
 ];
 
 // ---- scene 2 ----
 const restText = k => [`Good place to rest: stop ${k} of 3. The light is not going anywhere.`, `रुकने की अच्छी जगह: पड़ाव ${k}, कुल 3। रोशनी कहीं नहीं जा रही। आराम से।`];
 const s2Aboard = { id: 's2-aboard', kind: 'say', set: { cancelled: null, minus: ALL, cargo: ['printer'], open: null, chalk: null }, text: tr('The printer is aboard. It needs ink (−5) and paper (−3).', 'मशीन पिंजरे में है। उसे स्याही (−5) और काग़ज़ (−3) चाहिए।') };
+// the lift door on −2 is the door of the shut workshop: here the machine is found
+const s2Found = { id: 's2-found', kind: 'say', story: true, who: P, view: 'close', react: 'doubt', set: { cancelled: null, minus: ALL, chalk: null, open: -2, bucket: null, cargo: ['printer'] }, text: own('Found it, under all that dust! It is heavy. I will not lift it. I am fragile.', 'मिल गई, इतनी धूल के नीचे! भारी है। मैं नहीं उठाऊँगा। मैं नाज़ुक हूँ।') };
 const s2Empty = [
   { id: 's2-empty', kind: 'say', set: { cargo: ['printer', 'ink'], lit: -3, open: null }, text: tr('Now up 2. The balloon box is empty.', 'अब 2 ऊपर जाना है। गुब्बारों का डिब्बा ख़ाली है।') },
   { id: 's2-pakka', kind: 'say', story: true, who: P, react: 'stamp', text: ['No balloons, no up. PAKKA!', 'गुब्बारे नहीं, तो ऊपर जाना नहीं। पक्का!'] },
 ];
 const cardUp = { id: 's2-card', kind: 'say', card: 1, text: ['Take away stones: up.', 'पत्थर हटाओ: ऊपर।'], set: { lit: null, open: -3, cargo: ['printer', 'ink', 'paper'] } };
 const pullOne = (id, s, extra) => ({ id, kind: 'do', task: own('Pull off one stone.', 'एक पत्थर हटाइए।'), can: ['pull:s'], answer: ['pull:s'], until: x => x.s === s, live: x => [{ mine: n(x.cage) }], ...extra });
-const s2See = [{ ...s2Aboard, set: { ...s2Aboard.set, b: 3, s: 8, cage: -5, boxS: null } }, ...s2Empty,
+const s2See = [s2Found, { ...s2Aboard, set: { ...s2Aboard.set, b: 3, s: 8, cage: -5, boxS: null } }, ...s2Empty,
   pullOne('s2-off1', 7, { task: own('The paper is above you. Pull off one stone.', 'काग़ज़ ऊपर है। एक पत्थर हटाइए।') }),
   { id: 's2-gone', kind: 'say', who: V, text: ['The stone was pulling down. Now it is gone.', 'पत्थर नीचे खींच रहा था। अब वह नहीं है।'] },
   pullOne('s2-off2', 6, { task: own('One more.', 'एक और।') }), cardUp, { id: 'rest-1', kind: 'rest', stop: 1, of: 3, text: restText(1) }];
-const s2Work = [s2Aboard,
+const s2Work = [s2Found, s2Aboard,
   { id: 's2-ink', kind: 'do', task: own('Fetch the ink: go down to −5.', 'स्याही लाइए: −5 तक जाइए।'), set: { boxS: 3, lit: -5 }, can: ['hang:s'], answer: times('hang:s', 3), until: s => s.s === 8, live: s => ['−2 − ', { mine: `${s.s - 5}` }, ` = ${n(3 - s.s)}`],
     hints: [own('Each stone on the rail is one floor down.', 'हर पत्थर एक मंज़िल नीचे।')] },
   ...s2Empty,
@@ -117,7 +128,7 @@ const s2Work = [s2Aboard,
   cardUp, { id: 'rest-1', kind: 'rest', stop: 1, of: 3, text: restText(1) }];
 
 // ---- scene 3 ----
-const s3Bell = { id: 's3-bell', kind: 'say', set: { goat: -5, open: null }, text: tr('A goat bell rings: Baaki took the stairs, and she is two floors below the cage.', 'बकरी की घंटी बजी। बाक़ी सीढ़ियों से उतर गई है। वह पिंजरे से दो मंज़िल नीचे है।') };
+const s3Bell = { id: 's3-bell', kind: 'say', set: { goat: -5, open: null }, text: tr('A goat bell rings: Baaki took the stairs, and she is two floors below the cage.', 'घंटी बजी। बकरी बाक़ी सीढ़ियों से नीचे उतर गई है। वह पिंजरे से दो मंज़िल नीचे है।') };
 const s3Hang = { id: 's3-hang', kind: 'do', task: own('Go down to her: hang 2 stones.', 'उसके पास जाइए: 2 पत्थर टाँगिए।'), set: { boxS: 2 }, can: ['hang:s'], answer: times('hang:s', 2), until: s => s.s === 8, live: s => ['−3 − ', { mine: `${s.s - 6}` }, ` = ${n(3 - s.s)}`], then: { chalk: null },
   hints: [own('Hang a stone and watch which way it goes.', 'एक पत्थर टाँगिए और देखिए किधर जाता है।')] };
 const s3Speed = { id: 's3-speed', kind: 'say', story: true, who: P, view: 'close', react: 'doubt', set: { open: -5 }, text: ['I was wrong at great speed. Downwards.', 'मैं ग़लत था, पर तेज़ी से। वह भी नीचे की ओर।'] };
@@ -129,14 +140,14 @@ const s3See = [s3Bell,
   { id: 's3-card', kind: 'say', card: 2, who: V, text: ['Stones on: down. Stones off: up.', 'पत्थर जोड़ो: नीचे। हटाओ: ऊपर।'] },
   { id: 's3-game', kind: 'game', game: 'cage', levels: [1, 2], set: { b: 3, s: 4, cage: -1, open: null } }, { id: 'rest-2', kind: 'rest', stop: 2, of: 3, text: restText(2) }];
 const s3Work = [s3Bell,
-  { id: 's3-guess', kind: 'choose', face: 'floor', predict: true, commit: true, evidence: 's3-hang', rows: [{ ask: tr('The wall asks −3 − 2.', 'दीवार पर लिखा है: −3 − 2।'), sum: ['−3 − 2 = ?'], answer: -5, across: true, cards: [5, 1, -1, -5].map(id => ({ id, big: n(id) })) }] },
+  { id: 's3-guess', kind: 'choose', face: 'floor', predict: true, commit: true, evidence: 's3-hang', told: SAID.hang, rows: [{ ask: tr('The wall asks −3 − 2.', 'दीवार पर लिखा है: −3 − 2।'), sum: ['−3 − 2 = ?'], answer: -5, across: true, cards: [5, 1, -1, -5].map(id => ({ id, big: n(id) })) }] },
   { id: 's3-pakka', kind: 'say', story: true, who: P, react: 'stamp', text: ['Two minuses make a plus! ALWAYS! Plus 5. The goat is on the roof. PAKKA!', 'दो माइनस मिलकर प्लस! हमेशा! प्लस 5। बकरी छत पर है। पक्का!'] },
   only('s3-guess', 5, { id: 's3-same', kind: 'say', who: V, text: ['It worked when stones came off. Is anything coming off now?', 'पत्थर हटे थे, तब चला था। अभी कुछ हट रहा है?'] }),
   only('s3-guess', 5, { id: 's3-look', kind: 'say', text: twoMinuses }),
   s3Hang, s3Speed,
-  { id: 's3-straw', kind: 'say', story: true, react: ['baaki', 'eat'], text: ['Baaki studies the leftover straw. There is no leftover straw.', 'बाक़ी ग़ौर से देखती है कि कितना पुआल बचा है। कुछ नहीं बचा।'] }, s3Home,
+  { id: 's3-straw', kind: 'say', story: true, react: ['baaki', 'eat'], text: ['Baaki studies the leftover straw. There is no leftover straw.', 'बकरी बाक़ी ग़ौर से देखती है कि कितना पुआल बचा है। कुछ नहीं बचा।'] }, s3Home,
   { id: 's3-card', kind: 'say', card: 2, text: ['Add stones: down.', 'पत्थर जोड़ो: नीचे।'] },
-  { id: 's3-stamp', kind: 'stamp', set: { open: null }, offer: ['Now 4 stones off. That is −1.', 'अब 4 पत्थर हटे। यानी −1।'], rows: [{ answer: 'stamp' }] },
+  { id: 's3-stamp', kind: 'stamp', evidence: 's3-pull', told: { stamp: SAID.stamped, 'send-back': SAID.sent }, set: { open: null }, offer: ['Now 4 stones off. That is −1.', 'अब 4 पत्थर हटे। यानी −1।'], rows: [{ answer: 'stamp' }] },
   { id: 's3-pull', kind: 'do', task: own('Pull off 4 stones and see.', '4 पत्थर हटाइए और देखिए।'), can: ['pull:s'], answer: times('pull:s', 4), until: s => s.s === 4, live: s => (s.s === 4 ? ['−5 − (−4) = ', { mine: '−1' }] : [s.s < 8 ? '−5 → ' : '', { mine: n(s.cage) }]) },
   only('s3-stamp', 'send-back', { id: 's3-fair', kind: 'say', who: V, text: own('This time he was right. Do not listen to the voice. Look where it lands.', 'इस बार वह सही था। आवाज़ पर मत जाओ। देखो, कहाँ रुका।') }),
   { id: 's3-game', kind: 'game', game: 'cage', levels: [1, 2, 4] },
@@ -145,20 +156,22 @@ const s3Work = [s3Bell,
 // ---- two quick ones and the task ----
 const up4 = { from: { bench: true, minus: null, b: 6, s: 4, cage: 2, lit: null }, acts: times('pull:s', 4) }, down4 = { from: { bench: true, minus: null, b: 0, s: 2, cage: -2, boxS: 4 }, acts: times('hang:s', 4) };
 const benchOff = { bench: null, minus: ALL, b: 3, s: 4, cage: -1, boxS: null, lit: 3, cargo: ['printer', 'ink', 'paper'] };
+const greater = { ask: tr('Which is greater, −5 or −3?', 'कौन-सी संख्या बड़ी है: −5 या −3?'), answer: -3, across: true, fixed: true, cards: [{ id: -5, big: '−5' }, { id: -3, big: '−3' }], replies: { '-5': ['Above zero, further is greater. Below zero, further is lower. Look which door is higher.', 'शून्य के ऊपर, जितना दूर उतना बड़ा। शून्य के नीचे, जितना दूर उतना छोटा। देखिए, कौन-सा दरवाज़ा ऊपर है।'] } };
 const taskSee = [
   { id: 'quick', kind: 'choose', set: { bench: true, minus: null, b: 3, s: 2, cage: 1, lit: null, cargo: null }, rows: [{ ask: own('The cage is at 1. Which one sends it up?', 'पिंजरा 1 पर है। किससे वह ऊपर जाएगा?'), answer: 'off', across: true, cards: [{ id: 'off', text: tr('one stone off', 'एक पत्थर हटाना') }, { id: 'on', text: tr('one stone on', 'एक पत्थर टाँगना') }],
     replies: { on: own('A stone pulls down. One more stone pulls down more.', 'पत्थर नीचे खींचता है। एक और पत्थर, और नीचे।') } }] },
   { id: 'quick-off', kind: 'say', run: { from: { bench: true, minus: null, b: 3, s: 2, cage: 1 }, acts: ['pull:s'] }, text: own('One stone off: from 1 up to 2.', 'एक पत्थर हटा: 1 से ऊपर, 2 पर।') },
   { id: 'quick-on', kind: 'say', run: { from: { bench: true, minus: null, b: 3, s: 2, cage: 1, boxS: 1 }, acts: ['hang:s'] }, text: own('One stone on: from 1 down to 0.', 'एक पत्थर टँगा: 1 से नीचे, 0 पर।') },
-  { id: 'task-chalk', kind: 'choose', face: 'floor', predict: true, evidence: 'task-pull', set: { ...benchOff, lit: null }, rows: [{ ask: own('All 4 stones come off. Where will the cage stop?', 'चारों पत्थर हटेंगे। पिंजरा कहाँ रुकेगा?'), answer: 3, across: true, cards: [-5, 2, 3].map(id => ({ id, big: n(id) })) }] },
+  { id: 'see-greater', kind: 'choose', set: { ...benchOff, lit: [-5, -3] }, rows: [greater], why: [own('−3 is higher up than −5.', '−3, −5 से ऊपर है।')] },
+  { id: 'task-chalk', kind: 'choose', face: 'floor', predict: true, evidence: 'task-pull', told: SAID.home, set: { ...benchOff, lit: null }, rows: [{ ask: own('All 4 stones come off. Where will the cage stop?', 'चारों पत्थर हटेंगे। पिंजरा कहाँ रुकेगा?'), answer: 3, across: true, cards: [-5, 2, 3].map(id => ({ id, big: n(id) })) }] },
   { id: 'task-pull', kind: 'do', set: { lit: 3 }, task: own('Pull off stones until it arrives.', 'पत्थर हटाते जाइए, जब तक वह पहुँच न जाए।'), can: ['pull:s'], answer: times('pull:s', 4), until: s => s.s === 0, live: s => [{ mine: n(s.cage) }], then: { chalk: null, home: true, cargo: null, lit: null } },
   { id: 'task-home', kind: 'say', who: V, view: 'wide', text: ['You brought the printer home.', 'प्रिंटर तुम्हारी वजह से घर पहुँचा।'] },
 ];
 const taskWork = [
   { id: 'quick', kind: 'dial', commit: true, set: { lit: null, open: null }, rows: [
-    { sum: ['2 − (−4)'], answer: 6, min: -10, max: 10, slips: [{ value: -2, text: ['Taking away makes less when the thing was pulling up. Stones pull down. Pull off 4 and watch.', 'ऊपर खींचने वाली चीज़ हटे, तो संख्या घटती है। पत्थर नीचे खींचते हैं। 4 पत्थर हटाइए और देखिए।'] }],
+    { sum: ['2 − (−4)'], answer: 6, min: -10, max: 10, slips: [{ value: -2, text: ['Taking away makes less when the thing was pulling up. Stones pull down. Pull off 4 and watch.', 'ऊपर खींचने वाली चीज़ हटे, तो संख्या घटती है। पत्थर नीचे खींचते हैं। 4 पत्थर हटाइए और देखिए।'], trial: { text: own('Pull off 4 stones', '4 पत्थर हटाइए'), run: up4 } }],
       hints: [own('The brackets hold 4 stones. They come off.', 'कोष्ठक में 4 पत्थर हैं। वे हट रहे हैं।'), own('One step together: one stone off, and 2 becomes 3.', 'एक क़दम साथ: एक पत्थर हटा, तो 2 से 3।'), own('2, then 3, 4, 5. One stone is still to come off.', '2, फिर 3, 4, 5। अभी एक पत्थर हटना बाक़ी है।')] },
-    { sum: ['−2 − 4'], answer: -6, min: -10, max: 10, slips: [{ value: 6, text: twoMinuses }],
+    { sum: ['−2 − 4'], answer: -6, min: -10, max: 10, slips: [{ value: 6, text: twoMinuses, trial: { text: own('Hang 4 stones', '4 पत्थर टाँगिए'), run: down4 } }],
       hints: [own('No brackets, so nothing comes off. 4 stones go on.', 'कोष्ठक नहीं, तो कुछ हट नहीं रहा। 4 पत्थर टँग रहे हैं।'), own('One step together: one stone on, and −2 becomes −3.', 'एक क़दम साथ: एक पत्थर टँगा, तो −2 से −3।'), own('−2, then −3, −4, −5. One stone is still to go on.', '−2, फिर −3, −4, −5। अभी एक पत्थर टँगना बाक़ी है।')] }] },
   { id: 'quick-off', kind: 'write', run: up4, sum: ['2 − ', { lit: '(−4)' }, ' = ', { mine: '6' }], text: own('4 stones off: up 4.', '4 पत्थर हटे: 4 ऊपर।') },
   { id: 'quick-on', kind: 'write', run: down4, sum: ['−2 − 4 = ', { mine: '−6' }], text: own('4 stones on: down 4.', '4 पत्थर टँगे: 4 नीचे।') },
@@ -191,21 +204,21 @@ const wires = [
 const which = { id: 's4-which', kind: 'say', who: W, view: 'wide', text: ['WHICH SIDE? WORK IT OUT. I AM MORE THAN −1.', 'किस तरफ़? ख़ुद पता करो। मैं −1 से ज़्यादा हूँ।'] };
 const talk = [...wires,
   { id: 's4-faults', kind: 'say', story: true, who: P, view: 'wide', react: 'doubt', text: ['Since when do faults wear belts?', 'ख़राबी पेटी कब से पहनने लगी?'] },
-  { id: 's4-paper', kind: 'say', story: true, view: 'wide', react: ['vahida', 'away'], text: tr('Vahida folds the paper into her pocket.', 'वहीदा काग़ज़ मोड़कर जेब में रख लेती है।') },
+  { id: 's4-paper', kind: 'say', story: true, view: 'wide', react: ['vahida', 'pocket'], text: tr('Vahida folds the paper into her pocket.', 'वहीदा काग़ज़ मोड़कर जेब में रख लेती है।') },
   { id: 's4-paperwork', kind: 'say', story: true, who: V, view: 'wide', text: ['Paperwork.', 'काग़ज़ी कार्रवाई।'] }, which,
-  { id: 's4-turn', kind: 'do', set: { minus: ALL, home: true }, task: own('Turn the shaft on its side.', 'सुरंग को लिटा दीजिए।'), can: ['turn'], answer: ['turn'], until: s => s.turned },
+  { id: 's4-turn', kind: 'do', set: { minus: ALL, home: true }, task: own('Turn the shaft on its side.', 'लिफ़्ट की इस सुरंग को लिटा दीजिए।'), can: ['turn'], answer: ['turn'], until: s => s.turned },
   { id: 's4-integers', kind: 'say', text: tr('0, the lamps on this side and their twins on that side: together, the integers.', '0, इस तरफ़ के लैंप और उस तरफ़ के उनके जोड़ीदार: सब मिलकर पूर्णांक।') },
 ];
 const stripAfter = { from: -2, to: 2, marks: [-2, -1, 0, 1, 2], dark: [[1, 2]], metres: '1,000', line: tr('dark, one side only', 'अँधेरा, अब एक ही तरफ़') };
 const light = { id: 's4-light', kind: 'do', set: { light: -1 }, task: own('Drag the light over every place greater than −1.', 'जो जगहें −1 से ज़्यादा हैं, उन सब पर रोशनी खींचिए।'), can: ['light:*'], answer: ['light:2'], until: s => s.light >= 2, slips: [{ when: s => s.light < -1, text: own('That side was down in the shaft. Those are less than −1.', 'सुरंग में वह तरफ़ नीचे थी। वे −1 से कम हैं।') }],
   hints: [own('Start at −1 and go the way that was up.', '−1 से शुरू कीजिए और उधर जाइए, जिधर ऊपर था।'), own('0 is greater than −1. Pull the light past it.', '0, −1 से बड़ा है। रोशनी को उसके पार ले जाइए।'), own('0, 1, and on to 2. You finish it.', '0, 1, और आगे 2 तक। पूरा तुम करो।')] };
 const lastLines = [
-  { id: 's4-glance', kind: 'say', story: true, text: ['Vahida was already looking that way.', 'वहीदा पहले से उसी तरफ़ देख रही थी।'] },
+  { id: 's4-glance', kind: 'say', story: true, view: 'wide', set: { turned: null }, react: ['vahida', 'away'], text: ['Vahida was already looking that way.', 'वहीदा पहले से उसी तरफ़ देख रही थी।'] },
   { id: 's4-strip', kind: 'strip', strip: stripAfter },
 ];
 const hook = [
   { id: 'hook-wire', kind: 'say', spine: true, who: W, set: { marker: null, light: 2, turned: true }, text: ['RIGHT SIDE. NOW STOP POINTING AT LAMPS. I AM NOT AT ONE OF YOURS.', 'तरफ़ सही है। अब लैंपों की ओर इशारा करना बंद करो। मैं तुम्हारे किसी लैंप पर नहीं हूँ।'] },
-  { id: 'hook-between', kind: 'say', story: true, text: tr('Between Lamp 1 and Lamp 2 there are no doors and no numbers.', 'लैंप 1 और लैंप 2 के बीच न कोई दरवाज़ा है, न कोई संख्या।') },
+  { id: 'hook-between', kind: 'say', story: true, text: ['Between Lamp 1 and Lamp 2 there are no doors and no number plates.', 'लैंप 1 और लैंप 2 के बीच न कोई दरवाज़ा है, न कोई नंबर-प्लेट।'] },
   { id: 'hook-ask', kind: 'say', text: ['What do you call a place in between?', 'बीच की जगह को क्या कहें?'] },
   { id: 'rest-3', kind: 'rest', stop: 3, of: 3, text: restText(3) },
 ];
@@ -214,7 +227,7 @@ const s4See = [...talk, { ...light, task: own('Drag the light the way that was u
   { id: 's4-this-way', kind: 'say', who: V, text: ['More than −1 is this way. So is our light.', '−1 से ज़्यादा इस तरफ़ है। हमारी रोशनी भी।'] }, ...lastLines, ...hook];
 const read = s => [[tr('Address', 'पता'), n(s.marker)], [tr('Steps from 0', '0 से क़दम'), `${Math.abs(s.marker)}`]];
 const s4Work = [...talk,
-  { id: 's4-side', kind: 'choose', predict: true, commit: true, evidence: 's4-light', rows: [{ ask: own('It is more than −1. Which side is the light on?', 'वह −1 से ज़्यादा है। रोशनी किस तरफ़ है?'), answer: 'right', fixed: true, across: true, cards: [{ id: 'left', text: own('from −2 to −1', '−2 से −1 तक') }, { id: 'right', text: own('from 1 to 2', '1 से 2 तक') }] }] },
+  { id: 's4-side', kind: 'choose', predict: true, commit: true, evidence: 's4-light', told: SAID.side, rows: [{ ask: own('It is more than −1. Which side is the light on?', 'वह −1 से ज़्यादा है। रोशनी किस तरफ़ है?'), answer: 'right', fixed: true, across: true, cards: [{ id: 'left', text: own('from −2 to −1', '−2 से −1 तक') }, { id: 'right', text: own('from 1 to 2', '1 से 2 तक') }] }] },
   { id: 's4-pakka', kind: 'say', story: true, who: P, text: ['Two is more than one. So, near −2. PAKKA!', 'दो एक से ज़्यादा है। तो −2 के पास। पक्का!'] },
   only('s4-side', 'left', { id: 's4-same', kind: 'say', who: V, text: ['On the 1, 2, 3 side, that is how it goes. Which way was up in the shaft?', '1, 2, 3 वाली तरफ़ ऐसा ही होता है। सुरंग में ऊपर किधर था?'] }),
   light,
@@ -223,7 +236,7 @@ const s4Work = [...talk,
   { id: 'sim-five', kind: 'do', set: { turned: null, light: null, home: null, marker: 3 }, task: own('Drag the marker down to −5. Watch its pale twin.', 'निशान को −5 तक खींचिए। उसका हल्का जोड़ीदार देखिए।'), can: ['marker:*'], answer: ['marker:-5'], until: s => s.marker === -5, read },
   { id: 'sim-zero', kind: 'do', task: own('Now bring it slowly to 0.', 'अब उसे धीरे-धीरे 0 तक लाइए।'), can: ['marker:*'], answer: ['marker:0'], until: s => s.marker === 0, read, why: [tr('At 0 the twins meet.', '0 पर दोनों जोड़ीदार मिल जाते हैं।')] },
   { id: 'sim-ask', kind: 'choose', set: { marker: -3 }, rows: [
-    { ask: tr('Which is greater, −5 or −3?', 'कौन-सी संख्या बड़ी है: −5 या −3?'), answer: -3, across: true, fixed: true, cards: [{ id: -5, big: '−5' }, { id: -3, big: '−3' }], replies: { '-5': ['Above zero, further is greater. Below zero, further is lower. Look which door is higher.', 'शून्य के ऊपर, जितना दूर उतना बड़ा। शून्य के नीचे, जितना दूर उतना छोटा। देखिए, कौन-सा दरवाज़ा ऊपर है।'] } },
+    greater,
     { ask: tr('Which is further from 0?', '0 से ज़्यादा दूर कौन-सी है?'), answer: -5, across: true, fixed: true, cards: [{ id: -5, big: '−5' }, { id: -3, big: '−3' }], replies: { '-3': own('Count the steps to 0: 3 from here, 5 from −5.', '0 तक के क़दम गिनिए: यहाँ से 3, −5 से 5।') } }] },
   { id: 'sim-pakka', kind: 'say', story: true, who: P, text: ['One number can lose and still be further away?', 'हारकर भी ज़्यादा दूर?'] },
   { id: 'sim-lost', kind: 'say', story: true, who: V, text: ['Ask anyone who has been lost.', 'किसी भटके हुए से पूछो।'] },
@@ -233,8 +246,8 @@ const s4Work = [...talk,
 // ---- Break it: the extra problems, after the third rest ----
 const extras = [
   { id: 'bk-sacks', kind: 'game', game: 'cage', levels: [9, 10], set: { minus: ALL, turned: null, light: null, marker: null, bench: null, home: null, b: 3, s: 0, cage: 3 } },
-  { id: 'bk-reason', kind: 'stamp', offer: ['3 − (−2) = 5, because two minuses always make a plus.', '3 − (−2) = 5, क्योंकि दो माइनस हमेशा प्लस बनाते हैं।'], rows: [{ label: own('His answer: 5', 'उसका जवाब: 5'), answer: 'stamp' }, { label: own('His reason: two minuses always make a plus', 'उसकी वजह: दो माइनस हमेशा प्लस बनाते हैं'), answer: 'send-back' }] },
-  { id: 'bk-because', kind: 'write', run: { from: { bench: true, minus: null, b: 3, s: 6, cage: -3, boxS: 2 }, acts: times('hang:s', 2) }, sum: ['−3 − 2 = ', { mine: '−5' }], text: own('The answer 5 is right. The reason breaks here: two minuses, and the cage goes down.', 'जवाब 5 सही है। वजह यहाँ टूटती है: दो माइनस हैं, फिर भी पिंजरा नीचे गया।') },
+  { id: 'bk-reason', kind: 'stamp', offer: ['3 − (−2) = 5, because two minuses always make a plus.', '3 − (−2) = 5, क्योंकि दो माइनस हमेशा प्लस बनाते हैं।'], evidence: 'bk-because', told: { 'stamp,send-back': SAID.both, 'stamp,stamp': SAID.reason, 'send-back,send-back': SAID.answer, 'send-back,stamp': SAID.answer }, rows: [{ label: own('His answer: 5', 'उसका जवाब: 5'), answer: 'stamp' }, { label: own('His reason: two minuses always make a plus', 'उसकी वजह: दो माइनस हमेशा प्लस बनाते हैं'), answer: 'send-back' }] },
+  { id: 'bk-because', kind: 'write', spine: true, run: { from: { bench: true, minus: null, b: 3, s: 6, cage: -3, boxS: 2 }, acts: times('hang:s', 2) }, sum: ['−3 − 2 = ', { mine: '−5' }], text: own('The answer 5 is right. The reason breaks here: two minuses, and the cage goes down.', 'जवाब 5 सही है। वजह यहाँ टूटती है: दो माइनस हैं, फिर भी पिंजरा नीचे गया।') },
   { id: 'bk-build', kind: 'build', set: { bench: true, minus: null, b: 3, s: 0, cage: 3, boxS: null }, task: tr('from any floor, taking away 2 stones goes up 2.', 'किसी भी मंज़िल से 2 पत्थर हटें, तो 2 ऊपर जाते हैं।'), order: ['zero', 'hang', 'off', 'stay'], tiles: [
     { id: 'zero', text: ['A tied pair is +1 and −1, worth 0.', 'एक बँधी जोड़ी यानी +1 और −1, कुल 0।'] }, { id: 'hang', text: ['Hang 2 pairs. The floor has not changed.', '2 जोड़ियाँ टाँगो। मंज़िल वही रही।'] },
     { id: 'off', text: ['Pull off their 2 stones.', 'उनके 2 पत्थर हटाओ।'] }, { id: 'stay', text: ['2 extra balloons stay: up 2.', '2 गुब्बारे ज़्यादा बचे: 2 ऊपर।'] },
@@ -258,8 +271,8 @@ export default {
   },
   breakFrom: 'bk-sacks',
   jump: { steps: [
-    { id: 'jump-sacks', kind: 'dial', one: true, set: { b: 4, s: 0, cage: -5, minus: ALL, lit: null }, rows: [{ ask: ['4 balloons and three sealed sacks, all alike, sit at −5. One sack comes off. Where does the cage stop?', '4 गुब्बारे और एक जैसी तीन बंद बोरियाँ: पिंजरा −5 पर है। एक बोरी हटी। पिंजरा कहाँ रुकेगा?'], answer: -2, start: -5, min: -12, max: 12 }], why: [tr('the sacks pull down 9, so 3 each.', 'तीनों बोरियाँ मिलकर 9 नीचे खींचती हैं, यानी हर एक 3।')] },
-    { id: 'jump-done', kind: 'say', view: 'wide', set: { b: 3, s: 0, cage: 3, home: true, minus: ALL }, text: ['Went below zero, and found that taking away a downward pull sends you up.', 'शून्य से नीचे गए, और देखा कि नीचे खींचने वाली चीज़ हटे तो ऊपर जाते हैं।'] },
+    { id: 'jump-sacks', kind: 'dial', one: true, set: { b: 4, s: 3, sealed: true, cage: -5, minus: ALL, lit: null }, show: { s: 2, cage: -2 }, missed: own('It is −2. The story shows why.', 'जवाब −2 है। क्यों, यह कहानी दिखाएगी।'), rows: [{ ask: ['4 balloons and three sealed sacks, all alike, sit at −5. One sack comes off. Where does the cage stop?', '4 गुब्बारे और एक जैसी तीन बंद बोरियाँ: पिंजरा −5 पर है। एक बोरी हटी। पिंजरा कहाँ रुकेगा?'], answer: -2, start: -5, min: -12, max: 12 }], why: [tr('the sacks pull down 9, so 3 each.', 'तीनों बोरियाँ मिलकर 9 नीचे खींचती हैं, यानी हर एक 3।')] },
+    { id: 'jump-done', kind: 'say', view: 'wide', set: { b: 3, s: 0, sealed: null, cage: 3, home: true, minus: ALL }, text: ['Went below zero, and found that taking away a downward pull sends you up.', 'शून्य से नीचे गए, और देखा कि नीचे खींचने वाली चीज़ हटे तो ऊपर जाते हैं।'] },
     ...wires, which, { ...light, id: 'jump-light', kind: 'say', set: { turned: true, light: 2 }, who: V, text: ['More than −1 is this way. So is our light.', '−1 से ज़्यादा इस तरफ़ है। हमारी रोशनी भी।'], task: undefined },
     { id: 's4-strip', kind: 'strip', strip: stripAfter }, { id: 's3-bags', kind: 'game', game: 'cage', levels: [7], required: true }, { id: 'jump-end', kind: 'end' }] },
   hard: { game: 'cage', level: 8 },

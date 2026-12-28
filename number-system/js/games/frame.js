@@ -9,7 +9,8 @@ const long = s => { const e = sum(s, { small: true }); if (e.textContent.length 
 const solvedOf = id => get('done-' + id, []);
 
 export function makeFrame(root, { id, title, names, level, story, leave, app }) {
-  const count = names.length, host = el('div.host'), wall = el('div.wall', { ariaLive: 'off' }), over = el('div.over');
+  // story: false, or { at: 2, of: 3 }, the round played inside a chapter
+  const more = story && story.at < story.of, count = names.length, host = el('div.host'), wall = el('div.wall', { ariaLive: 'off' }), over = el('div.over');
   const words = el('section.words', { ariaLive: 'polite' }), plates = el('div.plates'), base = row(), thumb = el('div.thumb', {}, plates, base), past = el('div.aside-top');
   const worded = (b, text) => { b.classList.add('worded'); b.append(el('span', { ariaHidden: 'true' }, tx(text))); return b; };
   const go = n => { if (story) return; location.hash = `${id}-${n}`; };
@@ -78,8 +79,8 @@ export function makeFrame(root, { id, title, names, level, story, leave, app }) 
       const all = solvedOf(id); if (!all.includes(level)) set('done-' + id, [...all, level]);
       f.point(null); f.sum(null); plates.replaceChildren(); plates.hidden = true; past.replaceChildren(); box.classList.add('is-done');
       words.replaceChildren(el('div.sums', {}, sums.map(s => { const e = long(s); if (sums.length < 2 && e.textContent.length < 18) e.classList.remove('small'); return e; })), ...(line ? [el('p.why', {}, tx(line))] : []), ...(dare ? [el('p.dare', {}, tx(dare))] : []));
-      const on = nextText || (story ? ['Back to the story', 'कहानी पर वापस'] : level < count ? ['Next level', 'अगला स्तर'] : ['All levels', 'सारे स्तर']);
-      f.row({ more: { text: ['Again', 'फिर से'], act: 'again', onclick: () => { box.classList.remove('is-done'); again(); } }, main: { text: on, act: 'next', onclick: next || (() => (story ? leave?.() : level < count ? go(level + 1) : openLevels())) } });
+      const on = nextText || (more ? [`Next round (${story.at + 1} of ${story.of})`, `अगला दौर (${story.of} में से ${story.at + 1})`] : story ? ['Back to the story', 'कहानी पर वापस'] : level < count ? ['Next level', 'अगला स्तर'] : ['All levels', 'सारे स्तर']);
+      f.row({ more: { text: ['Again', 'फिर से'], act: 'again', onclick: () => { box.classList.remove('is-done'); again(); } }, main: { text: on, act: 'next', onclick: next || (() => (story ? leave?.(more ? 'next-round' : undefined) : level < count ? go(level + 1) : openLevels())) } });
     },
     fresh() { box.classList.remove('is-done'); },
     dispose() { clearTimeout(timer); clearTimeout(shut); end?.(); box.remove(); },

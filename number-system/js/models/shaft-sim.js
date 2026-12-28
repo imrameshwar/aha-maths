@@ -29,7 +29,7 @@ export class ShaftSim {
   set(s, animate) {
     for (const k of ['b', 's']) {
       const have = this.items.filter(t => t.k === k && t.phase !== 'out'), want = s[k] || 0;
-      for (let i = have.length; i < want; i++) this.items.push({ k, id: this.id++, i, phase: 'in', t: -(i - have.length) * 0.16, a: 0, va: 0, x: 0, y: 0, dim: new Soft(0, 7), at: new Soft(i, 9) });
+      for (let i = have.length; i < want; i++) this.items.push({ k, seal: k === 's' && !!s.sealed, id: this.id++, i, phase: 'in', t: -(i - have.length) * 0.16, a: 0, va: 0, x: 0, y: 0, dim: new Soft(0, 7), at: new Soft(i, 9) });
       for (let i = have.length - 1; i >= want; i--) { const t = have[i]; t.phase = 'out'; t.t = 0; t.vx = k === 's' ? 0.35 : 0.25; t.vy = k === 's' ? 0.6 : 0.4; if (animate) { this.beat(k === 's' ? 'unhook' : 'free', t); this.bow.v += k === 's' ? 1.5 : -1.2; } }
       this.items.filter(t => t.k === k && t.phase !== 'out').forEach((t, i) => { t.i = i; t.at.goal = i; t.dim.goal = i < (s.cancelled || 0) ? 1 : 0; });
     }

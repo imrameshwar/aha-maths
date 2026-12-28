@@ -30,12 +30,17 @@ export async function playChapter(root, chapter, { scene, app }) {
   const host = el('div.host'), still = el('div.still'), words = el('section.words', { ariaLive: 'polite' }), thumb = el('div.thumb'), past = el('div.aside-top');
   const stops = p => m.flat[p].reduce((list, { scene: s, step }, i, all) => { if (i && s !== all[i - 1].scene || !i) list.push({ kind: 'scene', from: i }); if (step.kind === 'rest') list.push({ kind: 'rest', from: i }); return list; }, []);
   let wire = el('span.grow'), wirePath = null;
-  const bar = el('div.bar', {}, iconButton({ icon: 'map', label: W.map, act: 'map', onPic: true, onclick: () => app.go('start') }), wire,
+  const bar = el('div.bar', {}, iconButton({ icon: 'map', label: W.map, act: 'map', onPic: true, onclick: () => app.go('start') }), wire, aloudButton(),
     iconButton({ icon: 'settings', label: W.ways, act: 'settings', onPic: true, onclick: menu }));
   const pic = el('div.pic', {}, host, still, bar), box = el('div.scene.play', {}, pic, past, words, thumb);
   root.append(box);
 
   let place = null, shown = null, running = 0, game = null, gone = false, sig = '', live = () => {}, warned = false, doorPage = 1, heard = '', begun = null;
+  // the little book: the lines are read aloud from here on
+  function aloudButton() {
+    const b = iconButton({ icon: 'read', label: L.readToMe, act: 'read-to-me', onPic: true, pressed: get('read', false), onclick: () => { const on = !get('read', false); set('read', on); b.setAttribute('aria-pressed', on); if (on) { warned = false; readNow(m.view(), true); } else reader.stop(); } });
+    return b;
+  }
   const flat = () => get('flat', false) || calm();
   async function openPlace() {
     const mine = begun = {}, { makePlace } = await chapter.place();
@@ -53,14 +58,17 @@ export async function playChapter(root, chapter, { scene, app }) {
   function back() { m.back(); doorPage = 1; after(true); }
   function doAct(name) {
     const v = m.view();
-    if (v.kind === 'choose' && v.step.face === 'floor') { const at = readAct(name).at, i = v.rows[0].cards.findIndex(c => c.id === at); if (i >= 0) words.querySelector(`[data-act="choice:${i}"]`)?.click(); return; }
+    if (v.kind === 'choose' && v.step.face === 'floor') { const at = readAct(name).at, i = v.rows[0].cards.findIndex(c => c.id === at); if (i >= 0) thumb.querySelector(`[data-act="choice:${i}"]`)?.click(); return; }
     if (m.act(name)) after(); else { paint(); live(m.view()); }
   }
   const judge = () => { m.check(); after(); };
 
   // ---- the picture ----
+  // what a guess is measured by is said when the picture has stopped, not before
+  const settled = () => words.querySelectorAll('.late').forEach(e => e.classList.remove('late'));
   async function paint(animate = true) {
     const v = m.view();
+    if (!place || game || v.step?.pic || v.step?.noPic) settled();
     if (!place || game) return;
     const s = v.step, me = ++running, who = s?.who, final = v.run ? v.run.acts.reduce((x, a) => chapter.move(x, readAct(a)) || x, v.run.from) : v.state;
     const act = v.can.length || (v.kind === 'choose' && s.face === 'floor' && !v.solved && !v.asking);
@@ -76,6 +84,7 @@ export async function playChapter(root, chapter, { scene, app }) {
       } else await place.show(final, { animate });
     }
     if (running !== me || !place) return;
+    settled();
     const [w, move] = Array.isArray(s?.react) ? s.react : [who, s?.react];
     if (move && animate) place.react(w, move);
     if (who && who !== 'narrator' && who !== 'you' && !v.solved) speaks(pic, place.at(who));
@@ -87,7 +96,15 @@ export async function playChapter(root, chapter, { scene, app }) {
   const tip = () => el('p.keys-tip', { ariaHidden: 'true' }, el('kbd', {}, '←'), el('kbd', {}, '→'), T('or the space bar', 'या स्पेस बार'));
   const helpButton = () => iconButton({ icon: 'hint', label: W.help, word: W.hint, act: 'help', onclick: () => { m.help(); after(); } });
   const pair = x => (Array.isArray(x) && typeof x[0] === 'string' && x.length === 2 ? x : null);
-  const small = l => { const e = say(l); e.classList.add('reply'); return e; };
+  const small = l => {
+    const e = l.guess ? el('p.measured' + (l.right ? '.right' : ''), {}, l.right && ui.ico('tick'), el('span', {}, T(...l.text))) : say(l);
+    if (!l.guess) e.classList.add('reply'); if (l.late) e.classList.add('late'); return e;
+  };
+  // "Your guess", in chalk, under what was picked. Its place is kept from the start.
+  const guessTag = v => { const e = el('p.guess-tag', {}, T(...W.guess)); e.show = x => { e.style.visibility = x.rows.some(r => r.value !== null) ? '' : 'hidden'; }; e.show(v); return e; };
+  const typed = (r, of, more) => (r.look === 'right' ? el('p.sum.settled' + (more ? '.small' : ''), {}, of ? of + ' = ' : '= ', el('span.mine', {}, num(r.answer)), ui.ico('tick'))
+    : el('div.guessed-sum', {}, of && sum(of), el('p.sum.ringed' + (r.look === 'tried' ? '.tried' : ''), {}, num(r.value)), el('p.guess-tag', {}, T(...(r.look === 'tried' ? W.tried : W.guess)))));
+  const trial = v => v.trial && button({ text: v.trial.text, kind: 'quiet', act: 'trial', onclick: () => { m.tryIt(); paint(); } });
   const notes = v => (v.note.length ? el('div.note', {}, v.note.map(small)) : null);
   const offer = v => v.offer && el('div.offer', {}, el('p', {}, T(...lines.offerSee)), button({ text: W.yes, kind: 'quiet', act: 'offer:yes', onclick: () => { m.takeOffer(true); after(true); } }), iconButton({ icon: 'close', label: W.notNow, act: 'offer:no', onclick: () => { m.takeOffer(false); after(); } }));
   const readouts = v => v.step.read && el('dl.readouts', {}, v.step.read(v.state).map(([k, x]) => el('div', {}, el('dt', {}, T(...k)), el('dd', {}, x))));
@@ -125,27 +142,29 @@ export async function playChapter(root, chapter, { scene, app }) {
       live = x => { fill(x); if (drag) { const k = slide.split(':')[0]; drag.input.value = x.state[k]; } thumb.querySelectorAll('.plate').forEach(b => { const a = b.dataset.act; b.disabled = !chapter.move(x.state, readAct(a)); }); const u = thumb.querySelector('.btn-icon[data-act=undo]'); if (u) u.disabled = !x.undo; };
       live(v);
     },
+    // The question and the reply stand over the cards; the cards stay by the thumb, so that a reply never moves them.
     choose(v) {
-      const s = v.step, one = v.rows.length === 1, sure = s.commit && !v.sure && !v.solved ? sureness({ onpick: how => { if (!m.view().asking) m.check(); m.sure(how); after(); } }) : null;
-      const check = !one && !v.solved && button({ text: s.go ? L.go : W.check, act: 'check', wide: true, disabled: !v.ready, onclick: judge });
+      const s = v.step, one = v.rows.length === 1, sure = s.commit && !v.sure && !v.solved ? sureness({ onpick: how => { if (!m.view().asking) m.check(); m.sure(how); after(); } }) : null, tag = v.guess && guessTag(v);
+      const check = !one && !v.solved && button({ text: W.check, act: 'check', wide: true, disabled: !v.ready, onclick: judge });
       sure?.lock(!v.ready && !v.asking);
-      const rows = v.rows.flatMap((r, k) => {
+      const cards = v.rows.map((r, k) => {
         const b = choices({ items: r.cards.map(c => (c.big ? c : c.text)), across: r.across, label: r.ask, chosen: r.cards.findIndex(c => c.id === r.value), onpick: i => { if (!m.set(k, r.cards[i].id)) return; if (one && !s.commit) return judge(); save(); paint(); live(m.view()); } });
         if (r.cards.length > 3 && r.across) b.classList.add('four');
-        [...b.children].forEach((c, i) => { c.dataset.act = one ? `choice:${i}` : `choice${k + 1}:${i}`; if (v.solved || r.locked || r.out.includes(r.cards[i].id)) c.disabled = true; if (r.out.includes(r.cards[i].id)) c.classList.add('aside'); });
-        return [ask(r.ask), r.sum && sum(r.sum), b];
+        [...b.children].forEach((c, i) => { c.dataset.act = one ? `choice:${i}` : `choice${k + 1}:${i}`; if (v.solved || r.locked || r.out.includes(r.cards[i].id)) c.disabled = true; if (r.out.includes(r.cards[i].id)) c.classList.add('aside'); if (r.look === 'right' && r.cards[i].id === r.value) c.classList.add('right'); });
+        if (v.solved || v.asking) b.classList.add('drawn');
+        return one ? b : el('div.asked', {}, ask(r.ask), r.sum && sum(r.sum), b);
       });
-      const again = s.again && !v.solved && !v.offer && button({ text: L.showAgain, kind: 'text', act: 'show-again', onclick: () => { v.step.opened = !v.step.opened; stillLife(m.view()); } });
-      put([rows, readouts(v), notes(v), offer(v), again], [sure || (v.solved ? nextRow() : [check, row(backButton(), one || s.hints ? helpButton() : null, v.canNext ? el('div.grow', {}, button({ text: W.next, kind: 'quiet', act: 'next', wide: true, onclick: next })) : null)])]);
-      live = x => { sure?.lock(!x.ready && !x.asking); if (check) check.disabled = !x.ready; };
+      put([one && ask(v.rows[0].ask), one && v.rows[0].sum && sum(v.rows[0].sum), readouts(v), notes(v), offer(v)],
+        [cards, tag, sure || (v.solved ? nextRow() : [check, row(backButton(), one || s.hints ? helpButton() : null, v.canNext ? el('div.grow', {}, button({ text: W.next, kind: 'quiet', act: 'next', wide: true, onclick: next })) : null)])]);
+      live = x => { sure?.lock(!x.ready && !x.asking); if (check) check.disabled = !x.ready; tag?.show?.(x); };
     },
     dial(v) {
-      const s = v.step, wake = !!s.commit && !v.sure && !v.solved, sure = wake ? sureness({ onpick: how => { if (!m.view().asking) m.check(); m.sure(how); after(); } }) : null;
-      const check = !v.solved && !wake && button({ text: W.check, act: 'check', wide: true, disabled: !v.ready, onclick: judge });
+      const s = v.step, one = v.rows.length === 1, wake = !!s.commit && !v.sure && !v.solved, sure = wake ? sureness({ onpick: how => { if (!m.view().asking) m.check(); m.sure(how); after(); } }) : null;
+      const check = !v.solved && !wake && button({ text: W.check, act: 'check', wide: true, disabled: !v.ready, onclick: judge }), looks = [];
       const made = v.rows.map((r, k) => {
-        const text = r.ask && ask(r.ask), of = [r.sum].flat()[0] || '';
-        if (r.locked) return el('div.dialcol', {}, text, sum([of ? of + ' = ' : '= ', { mine: num(r.answer) }], { small: v.rows.length > 1 && !v.solved }));
-        const act = v.rows.length > 1 ? `dial${k + 1}` : 'dial';
+        const of = [r.sum].flat()[0] || '', text = r.ask && !one && ask(r.ask);
+        if (r.locked) return el('div.dialcol', {}, text, typed(r, of, !one && !v.solved));
+        const act = one ? 'dial' : `dial${k + 1}`;
         if (r.keys) {
           // when only the last digit is left, the others are already there and stay there
           let filling = true;
@@ -157,21 +176,24 @@ export async function playChapter(root, chapter, { scene, app }) {
             filling = false;
           } });
           for (const d of r.value === null ? '' : String(r.value)) tapKey(d);
-          filling = false;
-          return el('div.dialcol', {}, text, !r.ask && of && sum(of), pad);
+          filling = false; const note = el('span.beside'); pad.prepend(note);
+          looks.push(x => { const now = x.rows[k]; pad.classList.toggle('tried', now.look === 'tried'); note.replaceChildren(...(x.guess ? [T(...W.guess)] : now.tried.filter(n => n !== now.value).slice(-2).map(n => el('s', {}, num(n))))); });
+          return pad;
         }
-        const d = dial({ value: r.value ?? r.start ?? 0, min: r.min, max: r.max, small: v.rows.length > 1, act, label: of || r.ask, onchange: x => { if (!m.set(k, x)) d.set(m.view().rows[k].value ?? r.start ?? 0); live(m.view()); } });
-        return el('div.dialcol', {}, text, of && sum(of, { small: v.rows.length > 1 }), d);
+        const d = dial({ value: r.value ?? r.start ?? 0, min: r.min, max: r.max, small: !one, act, label: of || r.ask, onchange: x => { if (!m.set(k, x)) d.set(m.view().rows[k].value ?? r.start ?? 0); live(m.view()); } });
+        looks.push(x => d.classList.toggle('tried', x.rows[k].look === 'tried'));
+        return el('div.dialcol', {}, text, of && !one && sum(of, { small: true }), d);
       });
-      const again = s.again && !v.solved && !v.offer && button({ text: L.showAgain, kind: 'text', act: 'show-again', onclick: () => { s.opened = !s.opened; stillLife(m.view()); } });
       sure?.lock(!v.ready && !v.asking);
-      put([v.rows.length > 1 ? (v.rows.some(r => r.locked) ? el('div.solved-rows', {}, made) : dials(...made)) : made, notes(v), offer(v), again],
-        [sure || (v.solved ? nextRow() : [row(backButton(), s.one ? null : helpButton(), el('div.grow', {}, check)), v.canNext ? button({ text: W.next, kind: 'text', act: 'next', onclick: next }) : null])]);
-      live = x => { sure?.lock(!x.ready && !x.asking); if (check) check.disabled = !x.ready; };
+      const numbers = one ? made : v.rows.some(r => r.locked) ? el('div.solved-rows', {}, made) : dials(...made), first = one && [v.rows[0].ask && ask(v.rows[0].ask), v.rows[0].sum && !v.solved && sum(v.rows[0].sum)].filter(Boolean);
+      put([first || null, v.solved && numbers, notes(v), trial(v), offer(v)].flat(),
+        [!v.solved && numbers, sure || (v.solved ? nextRow(v.lost ? L.showStory : null) : [row(backButton(), s.one ? null : helpButton(), el('div.grow', {}, check)), v.canNext ? button({ text: W.next, kind: 'text', act: 'next', onclick: next }) : null])]);
+      live = x => { sure?.lock(!x.ready && !x.asking); if (check) check.disabled = !x.ready; looks.forEach(f => f(x)); };
+      live(v);
     },
     stamp(v) {
       const s = v.step, one = v.rows.length === 1, line = say({ who: 'pakka', text: s.offer });
-      if (v.solved) return put([line, v.rows.map(r => el('p.stamped.' + (r.value === 'stamp' ? 'is-stamp' : 'is-back'), {}, r.label ? T(...r.label) + ': ' : '', el('b', {}, T(...(r.value === 'stamp' ? L.stamp : L.sendBack))))), notes(v)], [nextRow()]);
+      if (v.solved) return put([line, v.rows.map(r => el('p.stamped.' + (r.value === 'stamp' ? 'is-stamp' : 'is-back'), {}, r.label ? T(...r.label) + ': ' : '', el('b', {}, T(...(r.value === 'stamp' ? L.stamp : L.sendBack))))), el('p.guess-tag', {}, T(...W.guess)), notes(v)], [nextRow()]);
       const asks = v.rows.map((r, k) => ui.verdict({ act: one ? '' : `:${k + 1}`, onpick: x => { m.set(k, x); if (m.ready()) judge(); else after(); } }));
       if (one) return put([line], [asks, row(backButton())]);
       put([line, v.rows.map((r, k) => el('div.two', {}, el('p', {}, T(...r.label)), r.value ? el('p.stamped', {}, el('b', {}, T(...(r.value === 'stamp' ? L.stamp : L.sendBack)))) : asks[k]))], [row(backButton())]);
@@ -180,15 +202,17 @@ export async function playChapter(root, chapter, { scene, app }) {
       const s = v.step, box2 = el('div.cards.tiles', { role: 'group' });
       box2.append(...v.tiles.filter(t => !v.away.includes(t.id)).map(t => {
         const at = v.chain.indexOf(t.id), c = el('button.card', { type: 'button', disabled: v.solved, onclick: () => { if (at >= 0) { while (m.view().chain.length > at) if (!m.unput()) break; } else m.put(t.id); after(); } }, el('span.ord', {}, at < 0 ? '' : `${at + 1}`), el('span', {}, T(...t.text)));
-        c.setAttribute('aria-pressed', at >= 0); c.dataset.act = `tile:${t.id}`; if (v.point === t.id) c.classList.add('here'); return c;
+        c.setAttribute('aria-pressed', at >= 0); if (at < v.chain.length - 1 || v.solved) c.classList.add('drawn'); c.dataset.act = `tile:${t.id}`; if (v.point === t.id) c.classList.add('here'); return c;
       }));
-      put([task(s.task), !v.note.length && !v.chain.length && el('p.quiet', {}, T(...W.buildHow)), notes(v), box2], [v.solved ? nextRow() : row(backButton(), helpButton())]);
+      if (v.solved) box2.classList.add('right');
+      put([task(s.task), !v.note.length && el('p.quiet', {}, T(...W.buildHow)), notes(v)], [box2, v.solved ? nextRow() : row(backButton(), helpButton())]);
     },
     game(v) {
-      const s = v.step, done = v.solved || v.won.length === s.levels.length;
-      if (!gameReady(s.game)) return put([el('h2.game-title', {}, T(...GAMES[s.game].slice(1))), el('p.goal', {}, T(...W.gameSoon))], [nextRow()]);
-      put([el('h2.game-title', {}, T(...GAMES[s.game].slice(1))), el('p.goal', {}, T(...(s.goal || ['stop the cage at the lit door.', 'पिंजरे को रोशनी वाले दरवाज़े पर रोकिए।']))), el('div.lamps', { ariaHidden: 'true' }, s.levels.map(l => el('i' + (v.won.includes(l) ? '.on' : '')))), s.required && !done && el('p.quiet', {}, T(...W.required))],
-        [button({ text: done ? W.next : W.play, act: done ? 'next' : 'play', wide: true, onclick: done ? next : () => openGame(v.level) }), row(backButton(), done ? button({ text: W.playAgain, kind: 'quiet', act: 'play', onclick: () => openGame(s.levels[0]) }) : !s.required && button({ text: W.skipGame, kind: 'text', act: 'skip', onclick: next }))]);
+      const s = v.step, done = v.solved || v.won.length === s.levels.length, some = v.won.length > 0, name = el('h2.game-title', {}, T(...GAMES[s.game].slice(1)));
+      if (!gameReady(s.game)) return put([name, el('p.goal', {}, T(...W.gameSoon))], [nextRow()]);
+      const go = done || some && !s.required;                              // one round won is enough: the story goes on, the next round is an offer
+      put([name, el('p.goal', {}, T(...(s.goal || ['stop the cage at the lit door.', 'पिंजरे को रोशनी वाले दरवाज़े पर रोकिए।']))), el('div.lamps', { ariaHidden: 'true' }, s.levels.map(l => el('i' + (v.won.includes(l) ? '.on' : '')))), s.required && !done && el('p.quiet', {}, T(...W.required))],
+        [button({ text: go ? W.next : W.play, act: go ? 'next' : 'play', wide: true, onclick: go ? next : () => openGame(v.level) }), row(backButton(), done ? button({ text: W.playAgain, kind: 'quiet', act: 'play', onclick: () => openGame(s.levels[0]) }) : go ? button({ text: W.nextRound, kind: 'quiet', act: 'play', onclick: () => openGame(v.level) }) : !s.required && button({ text: W.skipGame, kind: 'text', act: 'skip', onclick: next }))]);
     },
     rest(v) {
       put([ui.rest({ stop: v.step.stop, of: v.step.of, text: v.step.text })], [button({ text: W.carryOn, act: 'next', wide: true, onclick: next }), button({ text: W.restHere, kind: 'text', act: 'stop', onclick: () => app.go('start') })]);
@@ -207,7 +231,7 @@ export async function playChapter(root, chapter, { scene, app }) {
         [nextCh, row(backButton(), v.path === 'break' ? way(W.fromTop, 'from-top', again) : (to => way(L[to], 'go-' + to, () => { m.switchPath(to); after(true); }))(v.path === 'see' ? 'work' : 'break'))]);
     },
     door(v) {
-      if (doorPage === 1) return put([el('h1.chapter', {}, T(...chapter.title)), ui.log(chapter.log)], [button({ text: W.start, act: 'open-door', wide: true, onclick: () => { doorPage = 2; render(true); } })]);
+      if (doorPage === 1) return put([el('h1.chapter', {}, ui.glue(chapter.title)), ui.log(chapter.log)], [button({ text: W.start, act: 'open-door', wide: true, onclick: () => { doorPage = 2; render(true); } })]);
       const card = (k, how, i) => { const b = el('button.start-card', { type: 'button', onclick: () => { m.start(k, { fresh: true }); after(true); } }, ui.ico(i), el('b', {}, T(...L[k])), el('span', {}, T(...how))); b.dataset.act = 'path:' + k; return b; };
       put([ask(lines.howStart), el('div.starts', {}, card('see', L.seeHow, 'hand'), card('work', L.workHow, 'chalk')), el('p.quiet', {}, T(...lines.changeAnyTime))],
         [!v.jumped && chapter.jump && button({ text: L.jump, kind: 'quiet', act: 'jump', wide: true, label: [`${L.jump[0]}. ${W.jumpHow[0]}`, `${L.jump[1]}. ${W.jumpHow[1]}`], onclick: () => { m.start('work', { fresh: true }); m.jump(); after(true); } }), modes()]);
@@ -245,19 +269,21 @@ export async function playChapter(root, chapter, { scene, app }) {
     if (gone) return;
     closePlace(); box.hidden = true;
     const holder = el('div.game-holder'); root.append(holder); let won = false;
-    const leave = async () => {
-      game.page?.dispose?.(); holder.remove(); window.__aha.state = tell; window.__aha.where = where; window.__aha.game = null; app.title(...chapter.title); const v = won ? m.view() : null; game = null;
-      if (v && !v.solved) return openGame(v.level);
-      box.hidden = false; sig = ''; if (v?.solved) m.next(); after(true); openPlace();
+    const round = { at: s.levels.indexOf(level) + 1, of: s.levels.length };
+    const leave = async (on) => {                                           // on: the learner asked for the next round
+      game.page?.dispose?.(); holder.remove(); window.__aha.state = tell; window.__aha.where = where; window.__aha.game = null; app.title(...chapter.title); const v = m.view(); game = null;
+      if (on === 'next-round' && !v.solved) return openGame(v.level);
+      box.hidden = false; sig = ''; if (won && (v.solved || !s.required)) m.next(); after(true); openPlace();
     };
-    game.page = await mount(holder, { level, story: true, app, solved: () => { won = true; m.gameSolved(level); save(); }, leave });
+    game.page = await mount(holder, { level, story: round, app, solved: () => { won = true; m.gameSolved(level); save(); }, leave });
     window.__aha.game = level; if (gone) game.page?.dispose?.();
   }
 
   // ---- drawing it all ----
   function stillLife(v) {
     const p = v.step?.pic && (v.step.opened ? v.step.again : v.step.pic);
-    still.replaceChildren(...(p ? [trays(p, v.step.names)] : [])); still.hidden = !p; box.classList.toggle('no-pic', !!v.step?.noPic);
+    const again = v.step?.again && !v.solved && button({ text: L.showAgain, kind: 'text', act: 'show-again', onclick: () => { v.step.opened = !v.step.opened; stillLife(m.view()); } });   // it belongs to the picture, so it stands there
+    still.replaceChildren(...[p && trays(p, v.step.names), again].filter(Boolean)); still.hidden = !p; box.classList.toggle('no-pic', !!v.step?.noPic);
   }
   function history2() {
     const list = m.flat[m.path], i = list.findIndex(x => x.step.id === m.at);
@@ -295,11 +321,11 @@ export async function playChapter(root, chapter, { scene, app }) {
     const b = q => thumb.querySelector(`[data-act="${q}"]`);
     if (e.key === 'ArrowRight' || (e.key === ' ' && !e.target.closest?.('button'))) { if (b('next')) { e.preventDefault(); b('next').click(); } }
     if (e.key === 'ArrowLeft') b('back')?.click();
-    if (/^\d$/.test(e.key)) words.querySelector(`[data-act="key:${e.key}"]`)?.click();
+    if (/^\d$/.test(e.key)) thumb.querySelector(`[data-act="key:${e.key}"]`)?.click();
   };
   addEventListener('keydown', keys);
   words.addEventListener('click', e => { if (!e.target.closest('button,input,.dial') && innerWidth < 700 && ['say', 'write', 'strip'].includes(m.view().kind)) next(); });
-  const tell = () => { const v = m.view(); return { ...v.state, path: v.path, mode: v.mode, kind: v.kind, solved: v.solved, answer: v.step?.answer, rows: v.rows?.map(r => ({ answer: r.answer, value: r.value, cards: r.cards?.map(c => c.id), locked: r.locked })), order: v.step?.order, game: v.level }; };
+  const tell = () => { const v = m.view(); return { ...v.state, path: v.path, mode: v.mode, kind: v.kind, solved: v.solved, answer: v.step?.answer, rows: v.rows?.map(r => ({ answer: r.answer, value: r.value, cards: r.cards?.map(c => c.id), locked: r.locked, look: r.look })), guess: v.guess, note: v.note?.map(l => l.text[0]), won: v.won, order: v.step?.order, game: v.level }; };
   window.__aha.state = tell; const where = window.__aha.where = a => place?.where?.(a);
   render(); save();
   await openPlace().catch(e => { console.error(e); });

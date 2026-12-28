@@ -109,6 +109,7 @@ export async function makePlace(host, { flat = false, inset } = {}) {
     say() {
       const s = state, b = s.b || 0, n = s.s || 0, y = num(s.cage ?? 0); if (s.turned) return [`The shaft lies on its side and is the Line: lamps from −5 to 5.${s.light !== undefined ? ` Light from −1 to ${num(s.light)}.` : ''}${s.marker !== undefined ? ` Marker at ${num(s.marker)}, its twin at ${num(-s.marker)}.` : ''}`, `सुरंग लेटकर लाइन बन गई है: −5 से 5 तक लैंप।${s.light !== undefined ? ` −1 से ${num(s.light)} तक रोशनी।` : ''}${s.marker !== undefined ? ` निशान ${num(s.marker)} पर, जोड़ीदार ${num(-s.marker)} पर।` : ''}`];
       if (s.marker !== undefined) return [`Floors 5 to −5. Marker at ${num(s.marker)}, its twin at ${num(-s.marker)}.`, `मंज़िलें 5 से −5। निशान ${num(s.marker)} पर, जोड़ीदार ${num(-s.marker)} पर।`];
+      if (s.sealed) return [`Cage at floor ${y}. On the rail: ${b} balloons, ${n} sealed sacks.`, `पिंजरा मंज़िल ${y} पर। रेल पर ${b} गुब्बारे, ${n} बंद बोरियाँ।`];
       return [`Cage at floor ${y}. On the rail: ${b} balloons, ${n} stones.${s.goat !== undefined ? ` Baaki is at floor ${num(s.goat)}.` : ''}`, `पिंजरा मंज़िल ${y} पर। रेल पर ${b} गुब्बारे, ${n} पत्थर।${s.goat !== undefined ? ` बाक़ी मंज़िल ${num(s.goat)} पर है।` : ''}`];
     },
     where: a => { const l = loc(a); return l && page(l); },   // page pixel of an action, for tests
@@ -134,7 +135,7 @@ function make3d(S) {
   const ray = S.beam({ parent: G, at: [X.cage, 0, 0.12], to: [X.cage, 0.1, 0.12], size: [0.95, 0.95], power: 0, color: '#ffc36a', end: 1 }), trail = S.beam({ parent: G, at: [X.cage, MID, 0.1], to: [X.cage, MID, 0.1], size: [0.22, 0.22], power: 0, end: 1 }), trail2 = S.beam({ parent: G, at: [X.cage, MID, 0.1], to: [X.cage, MID, 0.1], size: [0.16, 0.16], power: 0, end: 1, color: '#9fb6c8' }), hintGlow = S.halo({ at: [0, 0, 0.7], size: 1.2, power: 0, color: C.amber, core: 0 }), headGlow = S.halo({ parent: G, power: 0, size: 1.6 });
   S.lamp(1, { at: [-2.7, LAND + 0.8, 0.85], power: 1.15, reach: 2.9 }); S.lamp(0, { power: 1.35, reach: 4.2 }); S.lamp(3, { at: [-1, 8, 6], color: '#5d8bb0', power: 0.32, reach: 30 }); S.lamp(4, { at: [0, 3, 5], color: '#ffe2c0', power: 0.6, reach: 13 });
   const mirrors = Array.from({ length: 11 }, (_, i) => S.halo({ at: [i - 5 + MID, line.water - 1.5, 2.2], size: [0.36, 2.6], power: 0, core: 0, near: 9 })), mists = [[-3, -0.7, -3, 9, 1.6], [4, -0.5, -4, 11, 2], [0.5, 1.2, -9, 16, 3.4], [-4, -2.6, 2.4, 9, 1.1]].map(([x, y, z, w, h], i) => S.mist({ at: [x, y, z], size: [w, h], seed: i + 1, power: 0, color: '#355269', drift: 0.03 }));
-  let bench = null, st = {};
+  let bench = null, sacks = null, st = {};   // sacks: made only where a sealed sack hangs (Jump ahead)
   return {
     get scale() { return S.scale; }, size(w, h, ins) { S.inset(ins); }, dispose: S.dispose,
     toPage(x, y) { const r = S.canvas.getBoundingClientRect(), p = S.project([x, y, 0.2]); return [p.x - r.left, p.y - r.top]; },
@@ -154,12 +155,13 @@ function make3d(S) {
       sh.cage.visible = !sim.hideCage && sh.gone < 0.99; rail.group.visible = balls.visible = stones.visible = cords.visible = sh.cage.visible; if (sim.hideCage) sh.glow.set({ power: 0 }); else if (k === 0) sh.glow.set({ power: 0.85 }); sh.rope.visible = sh.cage.visible;
       for (const [n, o] of sim.floors) { const i = n - sh.bottom, q = sh.state[i]; if (q) { q.lit = o.lit.at; q.open = Math.max(0, o.open.at); q.minus = o.minus.at; q.ring = Math.max(0, o.ring.at); } } sh.paint();
       const lit = [s.lit].flat()[0]; if (typeof lit === 'number' && k < 0.4) S.lamp(2, { at: [X.door, lit + 0.75, 0.25], power: 0.9 * (sim.floors.get(lit)?.lit.at || 0), reach: 2 }); else S.lamp(2, { power: 0 }); S.lamp(4, { at: k > 0.5 ? [0.5, 2, 6] : [1.8, y + 1.6, 5.5], power: 0.72 - 0.3 * k }); const real = !s.bench && k < 0.86; sh.walls.visible = real; sh.plates.visible = sh.bulbs.visible = !s.bench; sh.leaf.visible = sh.inside.visible = !s.bench && k < 0.46; if (!real) lanGlow.set({ power: 0 });
-      rail.group.position.y = y + 0.52; rail.bow(sim.bow.at); let ib = 0, is = 0, ic = 0;
+      rail.group.position.y = y + 0.52; rail.bow(sim.bow.at); let ib = 0, is = 0, ic = 0, iq = 0;
+      if (!sacks && sim.items.some(o => o.seal)) loads.push(sacks = fresh(P.bag(1, { sealed: true, k: 1.15 }), 4));
       for (const o of sim.items) {
-        if (ib > 13 || is > 13) break; const up = o.k === 'b', m = up ? balls : stones, i = up ? ib++ : is++, row = Math.floor(o.i / 5), z = 0.26 - row * 0.24, sz = o.hide ? 0 : 1 - 0.1 * o.dim.at; m.put(i, [o.x, y + o.y, z], [0, up ? 0.12 : ((o.id * 37) % 7 - 3) * 0.05, o.r || 0], sz); m.dye(i, mix('#ffffff', '#5b6a7a', o.dim.at * 0.8));
+        if (ib > 13 || is > 13) break; const up = o.k === 'b', m = up ? balls : o.seal ? sacks : stones, i = up ? ib++ : o.seal ? iq++ : is++, row = Math.floor(o.i / 5), z = 0.26 - row * 0.24, sz = o.hide ? 0 : 1 - 0.1 * o.dim.at; m.put(i, [o.x, y + o.y, z], [0, up ? 0.12 : ((o.id * 37) % 7 - 3) * 0.05, o.r || 0], sz); m.dye(i, mix('#ffffff', '#5b6a7a', o.dim.at * 0.8));
         if (o.phase === 'on') { const n = sim.knot(o), a = Math.atan2(o.x - n.hx, n.hy - o.y), len = Math.hypot(o.x - n.hx, n.hy - o.y); cords.put(ic++, [n.hx, y + n.hy, z - 0.06], [0, 0, a], [1, len, 1]); }
       }
-      balls.count = ib; stones.count = is; cords.count = ic;
+      balls.count = ib; stones.count = is; if (sacks) sacks.count = iq; cords.count = ic;
       const gx = sim.goat.x; goat.group.position.x = gx.at; goat.group.visible = gx.at > -5 && k < 0.3; goat.group.rotation.y = gx.goal < -5 ? Math.PI + 0.3 : -0.3;
       const has = s.marker !== undefined, m = sim.marker.at; mark.visible = twin.visible = has; mark.position.set(X.cage, m + MID, 0.34); twin.position.set(X.cage, -m + MID, 0.3); mGlow.set({ power: has ? 0.75 : 0 }); trail.set({ at: [X.cage, MID, 0.2], to: [X.cage, m + MID, 0.2], power: has && Math.abs(m) > 0.05 ? 0.75 : 0 }); trail2.set({ at: [X.cage, MID, 0.2], to: [X.cage, -m + MID, 0.2], power: has && Math.abs(m) > 0.05 ? 0.4 : 0 });
       const li = sim.light.at, on = s.light !== undefined || li > -0.98; ray.set({ at: [X.cage, -1 + MID, 0.12], to: [X.cage, li + MID, 0.12], power: on && Math.abs(li + 1) > 0.03 ? 0.62 : 0 }); headGlow.set({ at: [X.cage, li + MID, 0.2], power: on ? 0.8 : 0 });

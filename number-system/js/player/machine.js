@@ -18,6 +18,10 @@ export const readAct = a => {
 export const nameAct = e => [e.act, e.kind ?? e.at].filter(x => x !== undefined).join(':');
 const allowed = (can, a) => can.includes(a) || can.includes(a.split(':')[0] + ':*');
 
+const signed = v => (typeof v === 'number' && v < 0 ? `−${-v}` : `${v}`);
+// answers that are let through without a word: a guess, a stamp, a way
+export const isGuess = s => !!(s?.predict || s?.kind === 'stamp' || s?.kind === 'fork');
+
 export function shuffled(list, random) {
   const a = [...list];
   for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
@@ -34,6 +38,7 @@ export function makeMachine(chapter, { saved = {}, random = Math.random } = {}) 
     path: 'see', base: 'see', mode: 'story', at: null, far: {}, picked: {}, sure: {}, miss: 0, offered: false,
     again: [], done: false, jumped: false, levels: {}, ...saved,
   };
+  if (m.lost) { m.path = m.base; m.at = null; delete m.lost; }
   if (!flat[m.path]) m.path = 'see';
   if (m.at && !flat[m.path].some(x => x.step.id === m.at)) m.at = null;     // the chapter was edited since
   let here;                                                                  // everything about the open step
@@ -71,20 +76,26 @@ export function makeMachine(chapter, { saved = {}, random = Math.random } = {}) 
 
   const rowsOf = s => s.rows || [];
   const isRight = (s, vals) => rowsOf(s).every((r, i) => vals?.[i] === r.answer);
-  // a guess is praised only when the evidence arrives, some steps later
-  const owed = s => list().filter(x => x.step.evidence === s.id).flatMap(({ step: p }) =>
-    m.sure[p.id] === 'maybe' && isRight(p, m.picked[p.id]) ? [{ who: 'vahida', text: lines.maybeRight }] : []);
+  // A guess is never judged where it is made. When the picture has answered, some steps later, one line sets the guess
+  // beside what happened (told: one line with {n}, or a line for each answer), and only then comes the praise.
+  const proves = (p, id) => (typeof p.evidence === 'object' ? p.evidence[m.picked[p.id]?.join()] : p.evidence) === id;
+  const spoken = (p, v, k) => { const c = rowsOf(p)[k]?.cards?.find(x => x.id === v), t = c?.big ?? c?.text ?? signed(v); return Array.isArray(t) ? t : [t, t]; };
+  const owed = s => list().filter(x => x.step.evidence && m.picked[x.step.id] && meets(x.step) && proves(x.step, s.id)).flatMap(({ step: p }) => {
+    const vals = m.picked[p.id], right = isRight(p, vals), t = Array.isArray(p.told) ? p.told : p.told?.[vals.join()], own = spoken(p, vals[0], 0);
+    return [...(t ? [{ guess: true, right, late: true, text: t.map((x, i) => x.replace('{n}', own[i])) }] : []), ...(right && m.sure[p.id] === 'maybe' ? [{ who: 'vahida', late: true, text: lines.maybeRight }] : [])];
+  });
 
   const full = (state, run) => run && { from: merge(state, run.from), acts: run.acts };
   function open() {
     const s = step(), i = index();
+    delete m.lost;
     if (!s) return;
     const before = stateBefore(i);
     here = {
       state: enter(before, s), before, past: [], misses: 0, only: null, point: null, note: [], solved: false, asking: false,
       values: rowsOf(s).map(() => null), locked: rowsOf(s).map(() => false), out: rowsOf(s).map(() => []),
       order: rowsOf(s).map(r => (r.cards ? (r.fixed ? r.cards : shuffled(r.cards, random)) : [])),
-      tiles: s.kind === 'build' ? shuffled(s.tiles, random) : [], chain: [], away: [], run: s.run ? full(merge(before, s.set), s.run) : null,
+      tiles: s.kind === 'build' ? shuffled(s.tiles, random) : [], chain: [], away: [], tried: rowsOf(s).map(() => []), run: s.run ? full(merge(before, s.set), s.run) : null,
     };
     here.start = here.state;
     const seen = i < (m.far[m.path] ?? -1);
@@ -112,6 +123,14 @@ export function makeMachine(chapter, { saved = {}, random = Math.random } = {}) 
     here.note = [...extra, ...tell, ...owed(s)];
     if (here.misses >= 3) { here.note.push({ who: 'vahida', text: lines.meetAgain }); if (!m.again.includes(s.id)) m.again.push(s.id); }
   }
+  // The three looks of an answer: 'guess' (picked, not judged: chalk) · 'right' (green, with a tick) · 'tried' (not it: struck out)
+  const lookOf = (s, k) => {
+    const v = here.values[k];
+    if (v === null || v === undefined) return null;
+    if (here.lost) return 'tried';
+    if (isGuess(s)) return 'guess';
+    return here.solved || here.locked[k] ? 'right' : here.tried[k].includes(v) ? 'tried' : 'guess';
+  };
   const lineFor = (text, level) => text && [{ who: level >= 3 ? 'vahida' : 'narrator', text }];
 
   // Miss 1 points, miss 2 does one step together, miss 3: Vahida does it aloud and leaves the last move.
@@ -144,10 +163,13 @@ export function makeMachine(chapter, { saved = {}, random = Math.random } = {}) 
       rowsOf(s).forEach((r, i) => { if (!here.locked[i]) here.out[i] = r.cards.map(c => c.id).filter(id => id !== r.answer); });
     }
     if (s.kind === 'build') {
-      if (level === 2) here.point = s.order[here.chain.length];
-      if (level >= 3) { here.chain = s.order.slice(0, -1); here.away = s.tiles.map(t => t.id).filter(id => !s.order.includes(id)); }
+      if (level === 2) here.point = nextTile(s);
+      if (level >= 3) { while (here.chain.length < s.order.length - 1) here.chain.push(nextTile(s)); here.away = s.tiles.map(t => t.id).filter(id => !s.order.includes(id)); }
     }
   }
+  // A reason may be placed once the reasons it leans on are there. s.after names them; without it, the one before.
+  const follows = (s, t, have) => { const i = s.order.indexOf(t); return i >= 0 && !have.includes(t) && (s.after?.[t] || s.order.slice(0, i)).every(x => have.includes(x)); };
+  const nextTile = s => s.order.find(t => follows(s, t, here.chain)) ?? null;
   // the next act on the script's own way that has not been done yet
   function nextRight() {
     const todo = [...step().answer];
@@ -160,13 +182,13 @@ export function makeMachine(chapter, { saved = {}, random = Math.random } = {}) 
     m.picked[s.id] = vals;
     here.asking = false;
     const right = isRight(s, vals), sure = m.sure[s.id];
-    if (s.predict || s.kind === 'stamp' || s.kind === 'fork') {
+    if (isGuess(s)) {
       finish(sure === 'confident' && !right ? [{ who: 'vahida', text: lines.worthTesting }] : []);
       return right;
     }
     if (s.one) {
       m.jumped = true;
-      if (right) finish(); else { delete m.picked[s.id]; m.path = m.base; m.at = null; api.start(m.base, { fresh: true }); }
+      if (right) finish(); else { delete m.picked[s.id]; if (s.show) here.state = merge(here.state, s.show); here.solved = here.lost = m.lost = true; here.note = s.missed ? [{ who: 'narrator', text: s.missed }] : []; }
       return right;
     }
     if (right) { finish(sure === 'maybe' && !here.misses ? [{ who: 'vahida', text: lines.maybeRight }] : []); return true; }
@@ -175,14 +197,15 @@ export function makeMachine(chapter, { saved = {}, random = Math.random } = {}) 
       if (vals[i] === r.answer) here.locked[i] = true;
       else {
         if (first < 0) first = i;
-        if (r.cards) { here.out[i].push(vals[i]); here.values[i] = null; }
+        if (r.cards) { here.out[i].push(vals[i]); here.values[i] = null; } else here.tried[i] = [...new Set([...here.tried[i], vals[i]])];
       }
     });
     const r = rowsOf(s)[first], v = vals[first];
-    const firstTry = here.misses === 0;
+    const firstTry = here.misses === 0, slip = r.slips?.find(x => x.value === v);
     missed(r.replies?.[v]?.text || r.replies?.[v] || r.slips?.find(x => x.value === v)?.text, first);
     if (r.replies?.[v]) here.note = lineFor(r.replies[v].text || r.replies[v], 1);
     if (r.replies?.[v]?.run) here.run = full(here.state, r.replies[v].run);
+    here.trial = here.misses < 3 && slip?.trial || null;
     if (firstTry && sure === 'confident') here.note.unshift({ who: 'vahida', text: lines.worthTesting });
     return false;
   }
@@ -198,7 +221,7 @@ export function makeMachine(chapter, { saved = {}, random = Math.random } = {}) 
       m.path = path; if (path !== 'jump') m.base = path;
       if (fresh || !m.at) { m.at = null; const i = find(-1, 1); if (i >= 0) { m.at = list()[i].step.id; open(); } } else open();
     },
-    door() { m.at = null; here = null; },
+    door() { m.at = null; here = null; delete m.lost; },
     canNext() {
       const s = step();
       if (!s || s.kind === 'end') return false;
@@ -207,6 +230,7 @@ export function makeMachine(chapter, { saved = {}, random = Math.random } = {}) 
     },
     next() {
       if (!api.canNext()) return false;
+      if (here.lost) { api.start(m.base, { fresh: true }); return true; }   // one go, missed: the story shows why
       const i = find(index(), 1);
       if (i < 0) return false;
       goTo(i); return true;
@@ -311,21 +335,22 @@ export function makeMachine(chapter, { saved = {}, random = Math.random } = {}) 
     put(tile) {
       const s = step();
       if (s?.kind !== 'build' || here.solved || here.chain.includes(tile) || here.away.includes(tile)) return false;
-      if (here.misses >= 3 && tile !== s.order[here.chain.length]) return false;
+      if (here.misses >= 3 && tile !== nextTile(s)) return false;
       here.chain.push(tile); here.point = null; here.note = [];
       if (here.chain.length < s.order.length) return true;
-      if (s.order.every((t, i) => here.chain[i] === t)) { finish(); return true; }
-      const bad = here.chain.find(t => !s.order.includes(t)), ok = here.chain.findIndex((t, i) => t !== s.order[i]);
+      if (here.chain.every((t, i) => follows(s, t, here.chain.slice(0, i)))) { finish(); return true; }
+      const bad = here.chain.find(t => !s.order.includes(t)), ok = here.chain.findIndex((t, i) => !follows(s, t, here.chain.slice(0, i)));
       here.chain = here.chain.slice(0, ok);
       if (bad) here.away.push(bad);
       missed(bad ? s.falseReply : null);
       if (bad) { here.note = lineFor(s.falseReply, 1); here.run = full(here.state, s.falseRun) || null; }
       return true;
     },
+    tryIt() { if (!here?.trial || here.solved) return false; here.run = full(here.state, here.trial.run); return true; },   // the moves the reply talks about, played
     unput() { if (!here?.chain?.length || here.solved || here.misses >= 3) return false; here.chain.pop(); return true; },
     help() {                                            // the learner asks: the same ladder, one rung on
       if (!here || here.solved || here.asking || !ASKS.includes(step().kind)) return;
-      if (step().predict || ['stamp', 'fork'].includes(step().kind)) { here.note = lineFor(step().hints?.[0], 1) || []; return; }
+      if (isGuess(step())) { here.note = lineFor(step().hints?.[0], 1) || []; return; }
       const miss = m.miss; missed(null, Math.max(0, here.locked.indexOf(false))); m.miss = miss;
     },
     gameSolved(level) {
@@ -344,11 +369,12 @@ export function makeMachine(chapter, { saved = {}, random = Math.random } = {}) 
       const won = m.levels[s.id] || [];
       return {
         kind: s.kind, id: s.id, step: s, scene: list()[i].scene, path: m.path, mode: m.mode, state: here.state, start: here.start,
-        note: here.note, solved: here.solved, asking: here.asking, misses: here.misses, sure: m.sure[s.id],
+        note: here.note, solved: here.solved, lost: !!here.lost, guess: isGuess(s) && s.kind !== 'fork', asking: here.asking, misses: here.misses, sure: m.sure[s.id],
         can: s.kind === 'do' && !here.solved ? (here.point === 'undo' ? [] : here.only ? [here.only] : s.can) : [],
         point: here.point, only: here.only, undo: s.kind === 'do' && !here.solved && here.past.length > 0 && !s.swap && !SLIDES.test(here.past.at(-1).act),
-        rows: rowsOf(s).map((r, k) => ({ ...r, value: here.values[k], locked: here.locked[k] || here.solved, out: here.out[k], cards: here.order[k] })),
-        tiles: here.tiles, chain: here.chain, away: here.away, run: here.run, ready: api.ready(),
+        rows: rowsOf(s).map((r, k) => ({ ...r, value: here.values[k], locked: here.locked[k] || here.solved, out: here.out[k], tried: here.tried[k], cards: here.order[k],
+          look: lookOf(s, k) })),
+        tiles: here.tiles, chain: here.chain, away: here.away, run: here.run, trial: here.trial && !here.solved ? here.trial : null, ready: api.ready(),
         level: s.kind === 'game' ? s.levels.find(l => !won.includes(l)) ?? s.levels.at(-1) : undefined, won,
         canNext: api.canNext(), canBack: true, seen: here.seen,
         offer: m.path === 'work' && m.miss >= 2 && !m.offered && !here.solved && !here.asking,

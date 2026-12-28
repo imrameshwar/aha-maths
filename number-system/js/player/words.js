@@ -28,6 +28,7 @@ export const words = {
   jumpHow: ['One hard problem, one go.', 'एक मुश्किल सवाल, एक मौक़ा।'], jumpSmall: ['One hard problem instead', 'सीधे एक मुश्किल सवाल'],
   check: ['Check', 'जाँचिए'], howSure: ['How sure are you?', 'कितना भरोसा है?'], help: ['Hint: show me how', 'इशारा: तरीक़ा दिखाइए'], hint: ['Hint', 'इशारा'], undoShort: ['Undo', 'वापस'],
   yes: ['Yes', 'हाँ'], no: ['No', 'नहीं'], notNow: ['No, carry on', 'नहीं, ऐसे ही ठीक है'],
+  guess: ['Your guess', 'आपका अंदाज़ा'], tried: ['You wrote', 'आपने लिखा'], nextRound: ['Next round', 'अगला दौर'],
   hang: ['Hang', 'टाँगिए'], pull: ['Pull off', 'हटाइए'], stone: ['stone', 'पत्थर'], balloon: ['balloon', 'गुब्बारा'],
   less: ['Less', 'कम'], more: ['More', 'ज़्यादा'], down: ['Down', 'नीचे'], up: ['Up', 'ऊपर'], left: ['Left', 'बाएँ'], right: ['Right', 'दाएँ'],
   sendWire: ['Send', 'भेजिए'], rub: ['Rub out', 'मिटाइए'], restHere: ['Stop here for now', 'अभी यहीं रुकिए'],

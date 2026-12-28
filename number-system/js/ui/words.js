@@ -5,7 +5,9 @@ import { ico } from './icons.js';
 const PEOPLE = { vahida: [['Vahida', 'वहीदा'], 'lantern'], pakka: [['Pakka', 'पक्का'], 'stamp'], noor: [['Noor', 'नूर'], 'person'], you: [['You', 'आप'], 'person'], wire: [['WIRE', 'तार'], 'wire'] };
 // Keeps a number with the word before it: 'Floor 2' never breaks. (Tests: treat U+00A0 as a space.)
 // And a Hindi pair like कौन-सी stays on one line.
-const glue = t => tx(t).replace(/ (?=−?\d+[.,?!।]?(\s|$))/g, '\u00a0').split(/([\u0900-\u097f]+-[\u0900-\u097f]+)/).map((x, i) => (i % 2 ? el('span.nb', {}, x) : x));
+// In the sign face the dot of मं runs into the ि of ज़ि and is lost: a little room between them (.am) keeps it.
+const dots = x => x.split(/(मं)(?=ज़ि|ज़ि)/).map((y, i) => (i % 2 ? el('span.am', {}, y) : y));
+export const glue = t => tx(t).replace(/ (?=−?\d+[.,?!।]?(\s|$))/g, '\u00a0').split(/([\u0900-\u097f]+-[\u0900-\u097f]+)/).flatMap((x, i) => (i % 2 ? [el('span.nb', {}, x)] : dots(x)));
 export const nameOf = who => (PEOPLE[who] ? T(...PEOPLE[who][0]) : '');
 
 // One spoken line. who: vahida, pakka, noor, you, wire (a printed telegram) or narrator.

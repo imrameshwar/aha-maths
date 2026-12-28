@@ -5,5 +5,5 @@ export default async function (root, params, app) {
   if (!READY.includes(id)) return (await import('./soon.js')).default(root, params, app);
   await Promise.all([app.css('games/frame'), app.css(`games/${id}`)]);
   const { default: mount } = await import(`../games/${id}/index.js`);
-  return mount(root, { level: at === 'door' ? DOOR[id] : Math.max(1, +at || 1), door: at === 'door', story: false, app, solved() {}, leave: () => app.go('start') });
+  return mount(root, { level: at === 'door' ? DOOR[id] : Math.max(1, +at || 1), door: at === 'door', story: false, app, solved() {}, leave: () => app.go('map') });
 }

@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync } from 'node:fs';
-import { makeMachine, ASKS } from '../js/player/machine.js';
+import { makeMachine, ASKS, isGuess } from '../js/player/machine.js';
 import { lines } from '../js/player/words.js';
 import { speakable, pickVoice } from '../js/player/read.js';
 
@@ -46,7 +46,7 @@ for (const [name, ch] of chapters) {
       assert.equal(new Set(ids).size, ids.length, `${path}: ${ids.filter((x, i) => ids.indexOf(x) !== i)}`);
       for (const s of ch.paths[path].flatMap(c => c.steps)) {
         for (const r of s.rows || []) if (r.cards) assert.ok(r.cards.some(c => c.id === r.answer), s.id);
-        for (const k of ['evidence']) if (s[k]) assert.ok(ids.includes(s[k]), `${s.id}: ${s[k]}`);
+        for (const e of [s.evidence].flat().flatMap(x => (x && typeof x === 'object' ? Object.values(x) : x || []))) assert.ok(ids.includes(e), `${s.id}: ${e}`);
         if (s.onlyIf) assert.ok(ids.includes(s.onlyIf[0]), s.id);
       }
     }
@@ -80,12 +80,13 @@ test('Work it and Break it, and Jump ahead, cannot pass Cage level 7', () => {
   const j = makeMachine(ch2); j.start('break'); j.jump(); j.goTo('s3-bags'); assert.equal(j.next(), false);
   const g = at('work', 's3-game'); assert.ok(g.canNext(), 'the other levels may be left');
 });
+const praise = v => v.note.filter(l => !l.guess).length;
 test('commit: praise for Maybe waits for the evidence; Confident and not right; silence', () => {
   const play = (guess, how) => { const m = at('work', 'open-guess'); m.set(0, guess); m.check(); assert.ok(m.view().asking); m.sure(how); const now = m.view(); while (m.at !== 's1-minus') { if (!m.view().solved) answer(m); m.next(); } answer(m); return [now, m.view(), m]; };
   let [now, later] = play(-2, 'maybe'); assert.equal(now.note.length, 0); assert.ok(said(later, lines.maybeRight));
   [now, later] = play(2, 'confident'); assert.ok(said(now, lines.worthTesting)); assert.ok(!said(later, lines.maybeRight));
-  [now, later] = play(-2, 'confident'); assert.equal(now.note.length + later.note.length, 0);
-  [now, later] = play(0, 'maybe'); assert.equal(now.note.length + later.note.length, 0);
+  [now, later] = play(-2, 'confident'); assert.equal(praise(now) + praise(later), 0);
+  [now, later] = play(0, 'maybe'); assert.equal(praise(now) + praise(later), 0);
 });
 test('the learner who chose what Pakka chose hears Vahida; the others do not', () => {
   const ids = g => { const m = at('work', 'open-guess'); m.set(0, g); m.check(); m.sure('maybe'); m.next(); m.next(); return m.at; };
@@ -140,8 +141,9 @@ test('Skip story and Practise only can be switched on and off at any step', () =
 test('going back never undoes work', () => {
   const m = at('work', 's1-hang'); answer(m); m.next(); m.back(); assert.equal(m.at, 's1-hang'); assert.ok(m.canNext()); assert.ok(m.next()); assert.equal(m.view().state.s, 5);
 });
-test('Jump ahead: one go. Missed: the chapter opens without a word. Solved: recap, level 7, three ways on', () => {
-  const m = makeMachine(ch2); m.start('work'); m.door(); m.jump(); m.set(0, 1); m.check(); assert.equal(m.at, 'open-taps'); assert.equal(m.view().note.length, 0); assert.ok(m.save().jumped);
+test('Jump ahead: one go. Missed: one calm line with the answer, then the chapter opens. Solved: recap, level 7, three ways on', () => {
+  const m = makeMachine(ch2); m.start('work'); m.door(); m.jump(); m.set(0, 1); m.check(); let v = m.view(); assert.equal(v.id, 'jump-sacks'); assert.ok(v.lost && v.note.length === 1 && v.note[0].text[0].startsWith('It is −2.')); assert.equal(v.rows[0].value, 1); assert.equal(v.rows[0].look, 'tried'); assert.equal(v.state.cage, -2);
+  assert.equal(makeMachine(ch2, { saved: m.save() }).view().kind, 'door', 'no second go after a reload'); m.next(); assert.equal(m.at, 'open-taps'); assert.equal(m.view().note.length, 0); assert.ok(m.save().jumped);
   const j = makeMachine(ch2); j.start('work'); j.jump(); const ids = playAll(j); assert.equal(ids.at(-1), 'jump-end'); assert.ok(ids.includes('s3-bags'));
   j.afterJump('break'); assert.equal(j.at, 'bk-sacks'); const k = makeMachine(ch2); k.start('see'); k.jump(); playAll(k); k.afterJump('story'); assert.equal(k.at, 'open-taps'); assert.equal(k.path, 'see');
 });
@@ -170,7 +172,7 @@ test('Chapter 1: 298 opens the choice; aiming at once goes past the loading, bot
   const n = one('ahead'); n.set(0, 302); n.check(); n.sure('maybe'); n.next(); assert.equal(n.at, 'ahead-see'); n.next(); assert.equal(n.at, 's2-bays');
 });
 test('Chapter 1: the first dial is kept, and answered only beside the tray', () => {
-  for (const [v, want] of [[34, ['s2-was-34', 's2-was-34b']], [3004, ['s2-was-3004']], [340, ['s2-was-340']], [304, []], [7, []]]) {
+  for (const [v, want] of [[34, ['s2-was-34', 's2-was-34b', 's2-was-34c']], [3004, ['s2-was-3004']], [340, ['s2-was-340']], [304, []], [7, []]]) {
     const m = one('open-dial'); m.set(0, v); m.check(); assert.equal(m.view().note.length, 0); const ids = ids1(m, 's2-034'); assert.deepEqual(ids.filter(x => x.startsWith('s2-was')), want); assert.equal(ids.includes('open-same'), v === 34);
     const b = one('s2-shut', { 'open-dial': [v] }); assert.equal(b.view().state.slip, v);
   }
@@ -185,4 +187,37 @@ test('Chapter 1: the light always answers one tap at 0 and 1, two from 2 on; the
 });
 test('Chapter 1: 120 in pieces is 3, 12, 21 or 30, whatever is opened', () => {
   for (const w of [['h', 't', 't'], ['t', 't', 'h'], ['t', 'h', 't']]) { const m = one('open-dial'); m.start('break', { fresh: true }); m.goTo('bk-try'); w.forEach((k, i) => { m.act('open:' + k); const s = m.view().state; assert.equal(s.h + s.t + s.u, 12 + 9 * i); }); assert.ok(m.view().solved); }
+});
+
+// ---- a guess is never judged where it is made (site review, round 1: S1 to S3, S6) ----
+for (const [name, ch] of chapters) test(`${name}: a wrong guess keeps the learner's own answer, gets no tick, and is set beside what happened`, () => {
+  let count = 0;
+  for (const path of ['see', 'work', 'break']) for (const mode of ['story', 'practise']) for (const right of [false, true]) {
+    const m = makeMachine(ch); m.setMode(mode); m.start(path); const open = {};
+    for (let k = 0; k < 400; k++) {
+      const v = m.view(), s = v.step; for (const l of v.note) if (l.guess) { assert.equal(l.right, right, v.id); assert.ok(!/\{|undefined/.test(l.text.join()), l.text[0]); }
+      if (v.kind === 'end') break;
+      if (isGuess(s) && s.kind !== 'fork') {
+        count++; const mine = v.rows.map(r => (right ? r.answer : s.kind === 'stamp' ? (r.answer === 'stamp' ? 'send-back' : 'stamp') : r.cards.length ? r.cards.find(c => c.id !== r.answer).id : 34));
+        mine.forEach((x, i) => m.set(i, x)); assert.ok(m.view().rows.every(r => r.look === 'guess')); m.check(); if (m.view().asking) m.sure('maybe');
+        const now = m.view(); assert.ok(now.solved); assert.deepEqual(now.rows.map(r => r.value), mine, `${v.id}: the answer was changed`); assert.ok(now.rows.every(r => r.look === 'guess'), `${v.id}: judged too early`);
+        open[v.id] = true; assert.ok(s.evidence && s.told, `${v.id}: nothing answers this guess`);
+      } else if (!v.solved) answer(m);
+      const at = m.view(); for (const { step: g } of m.flat[path]) if (open[g.id] && [g.evidence, ...Object.values(Object(g.evidence))].includes(at.id) && at.note.some(l => l.guess)) delete open[g.id];
+      m.next();
+    }
+    assert.deepEqual(Object.keys(open), [], `${path} ${mode}: a guess that nobody came back to`);
+  }
+  assert.ok(count > 10);
+});
+test('a question that is judged: picked is chalk, right is right, a missed number stays as written', () => {
+  const m = one('fresh'); m.set(0, 405); assert.equal(m.view().rows[0].look, 'guess'); m.check(); let v = m.view(); assert.equal(v.rows[0].look, 'tried'); assert.equal(v.rows[0].value, 405); assert.match(v.note[0].text[0], /other 9/);
+  m.set(0, 495); assert.equal(m.view().rows[0].look, 'guess'); m.check(); v = m.view(); assert.equal(v.rows[0].look, 'right'); assert.deepEqual(v.rows[0].tried, [405]);
+});
+test('proof: the first two reasons of Chapter 1 may come in either order; a reason still needs what it leans on', () => {
+  for (const w of [['three', 'nine', 'counts', 'none'], ['nine', 'three', 'counts', 'none']]) { const m = one('open-dial'); m.start('break', { fresh: true }); m.goTo('bk-build'); w.forEach(t => m.put(t)); assert.ok(m.view().solved && !m.view().misses, w.join()); }
+  const m = one('open-dial'); m.start('break', { fresh: true }); m.goTo('bk-build'); ['nine', 'counts', 'three', 'none'].forEach(t => m.put(t)); assert.deepEqual(m.view().chain, ['nine']);
+});
+test('the moves a reply speaks of can be played: 4 stones off, 4 stones on', () => {
+  const m = at('work', 'quick'); m.set(0, -2); m.set(1, -6); m.check(); m.sure('maybe'); assert.ok(m.view().trial); assert.ok(m.tryIt()); assert.equal(m.view().run.acts.length, 4);
 });

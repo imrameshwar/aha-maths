@@ -66,7 +66,7 @@ Paper loaded. A goat bell rings: Baaki took the stairs, and she is two floors *b
 
 *Learner* hangs 2 stones. The cage drops to **−5**.
 **Pakka:** "I was wrong at great speed. Downwards." / "मैं ग़लत था, पर तेज़ी से। वह भी नीचे की ओर।"
-*Baaki studies the leftover straw. There is no leftover straw. / बाक़ी ग़ौर से देखती है कि कितना पुआल बचा है। कुछ नहीं बचा।* She walks home by the stairs.
+*Baaki studies the leftover straw. There is no leftover straw. / बकरी बाक़ी ग़ौर से देखती है कि कितना पुआल बचा है। कुछ नहीं बचा।* She walks home by the stairs.
 Card two: **Add stones: down. / पत्थर जोड़ो: नीचे।**
 
 **Pakka,** carefully: "Now 4 stones off. That is −1." / "अब 4 पत्थर हटे। यानी −1।" *Learner* chooses **Stamp / मुहर** or **Send back / लौटाइए**, then pulls off 4 and sees.
@@ -142,7 +142,7 @@ He runs it on a bench model. The first sends him to 5 for −3 − 2; the model 
 
 ## Ending hook
 **WIRE:** "RIGHT SIDE. NOW STOP POINTING AT LAMPS. I AM NOT AT ONE OF YOURS." / "तरफ़ सही है। अब लैंपों की ओर इशारा करना बंद करो। मैं तुम्हारे किसी लैंप पर नहीं हूँ।"
-Between Lamp 1 and Lamp 2 there are no doors and no numbers. What do you call a place in between? / बीच की जगह को क्या कहें?
+Between Lamp 1 and Lamp 2 there are no doors and no number plates. / लैंप 1 और लैंप 2 के बीच न कोई दरवाज़ा है, न कोई नंबर-प्लेट। What do you call a place in between? / बीच की जगह को क्या कहें?
 "Good place to rest: stop 3 of 3. The light is not going anywhere. / रुकने की अच्छी जगह: पड़ाव 3, कुल 3। रोशनी कहीं नहीं जा रही। आराम से।"
 
 # PART 2. PATHS AND CARDS
