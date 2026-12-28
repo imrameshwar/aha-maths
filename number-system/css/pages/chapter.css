@@ -15,7 +15,7 @@
 .card-up{justify-self:start;align-self:start;padding:.8rem 1.4rem .85rem;color:var(--ink);background:var(--paper);font:400 1.625rem/1.3 var(--sign);border-radius:2px;box-shadow:0 .3rem 0 var(--paper-side);transform:rotate(-1.2deg);animation:nail 340ms var(--weight) both;position:relative}
 .card-up::before{content:"";position:absolute;left:50%;top:.3rem;width:.55rem;height:.55rem;margin-left:-.27rem;border-radius:50%;background:var(--ink2)} :lang(hi) .card-up{line-height:1.5} @keyframes nail{from{transform:rotate(3deg) translateY(1.4rem) scale(1.06);opacity:0}}
 .readouts{display:flex;gap:2rem;margin:0} .readouts div{display:grid} .readouts dt{color:var(--chalk2);font-size:1rem} .readouts dd{margin:0;color:var(--teal);font:400 1.875rem/1.2 var(--sign)}
-.dialcol{display:grid;gap:.5rem;align-content:start;justify-items:center;min-width:0} .dialcol>.ask,.play .words>.dialcol>.sum{justify-self:start} .dialcol .keypad{width:100%} .dialcol .drum{min-width:3.4rem}
+.dialcol{display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem;align-content:start;justify-items:center;min-width:0} .dialcol>.ask,.play .words>.dialcol>.sum{justify-self:start} .dialcol .keypad{width:100%} .dialcol .drum{min-width:3.4rem}
 .offer{display:flex;align-items:center;gap:.5rem;padding-left:.8rem;border-left:3px solid var(--amber)} .offer p{flex:1 1 auto;font:400 1.125rem/1.3 var(--sign)} :lang(hi) .offer p{line-height:1.45} .offer .btn-quiet{flex:none;min-width:4.5rem;padding-inline:.8rem}
 @media (max-width:699px){.play .dials{grid-template-columns:1fr 1fr;gap:.5rem} .play .dials .dial.small{grid-template-columns:2.75rem minmax(3rem,1fr) 2.75rem;gap:.2rem;width:100%} .play .dials .dial.small .btn-quiet{width:2.75rem} .play .dials .drum{min-width:0}}
 @media (max-width:330px){.play .dials{grid-template-columns:1fr}}
@@ -36,3 +36,8 @@
 @media (max-width:999px){.play.much .pic{flex-basis:30svh} .play.much .pic{min-height:150px}}
 @media (max-width:699px){.play[data-kind=build] .pic{min-height:6.5rem;flex-basis:6.5rem}.play[data-kind=build] .words{gap:.5rem;padding-bottom:.4rem}.tiles .card{padding-block:.3rem .35rem}}
 .game-holder{display:contents}
+/* very large text: rows break, and the page scrolls under a button that stays */
+[data-big] .scene.play{height:auto;min-height:100svh;overflow:clip visible} [data-big] .play .words{flex:1 0 auto;overflow:visible} [data-big] .play .thumb:not(:has(>*+*)){position:sticky;bottom:0;z-index:3}
+[data-big] .play .row{flex-wrap:wrap} [data-big] .play :is(.thumb,.words)>*,[data-big] .play .words p{min-width:0;max-width:100%;overflow-wrap:break-word}
+[data-big] .play :is(.row>.grow,.mode,.sure .row>button){min-width:min-content} [data-big] .play :is(.btn-main,.row>.btn-quiet,.btn-quiet.wide){padding-inline:1.4rem}
+[data-big] .play .starts,[data-big] .play .dials{grid-template-columns:1fr} [data-big] .play :is(.rest,.cards){overflow-wrap:anywhere} [data-big] .play .rest{grid-template-columns:minmax(0,1fr)} [data-big] .play .rest .mugs{gap:.4rem} [data-big] .play .sum{white-space:pre-wrap}

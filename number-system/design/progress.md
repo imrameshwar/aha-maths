@@ -1,5 +1,16 @@
 # Progress (lead's note, for picking the work up again)
 
+**28 Dec 2026, evening window (resets 21:30 IST).** Every piece of the slice exists. Gate 1 inspection by three design leads (`inspect-ui`, `inspect-3d`, `inspect-game`) is running; then the private link.
+
+- **Goat Bridge: accepted by the lead.** Level 10 hang fixed (CUT spring overshot below zero). All ten levels won in 3D English and flat Hindi; 1, 4, 7, 10 calm Hindi; 1, 2, 8, 10 wide. Hints, dragging and the puzzle door tried.
+- **Chapter 2: played by the lead.** See it, Work it, Break it in both languages, 3D and flat, with misses, tablet, wide, 200% text (games skipped at 200%). `html[data-big]` is set by app.js when text is large.
+- **Opening, doors, map, settings, family** by ui-dev-a; **The Gap Game** by game-dev-c: both looked at by the lead.
+- First load (test/weight.mjs): start 68/98 KB (en/hi), opening 268/298, Chapter 2 285/341 (over 300 in Hindi when opened directly; accepted for now).
+- For step 3: `#doors-job` with all right needs the Ch8 recap; Ch1 is where "From the start" goes; Pakka's Hindi line in the opening is ours.
+
+---
+Older notes:
+
 **Paused 28 Dec 2026, 12:47 IST** at 84% of the 5-hour limit (weekly 53%). Resets 16:30 IST. About 1% of the 5-hour limit per agent every 3 minutes; a full window costs about 13% of the week.
 
 **Step 1 (design): done.** Guides `ui.md`, `3d.md`, `games.md`; start page, `#kit`, `#ch2-sample`, `#models`; places ch2 and opening. Owner has been sent the screens.

@@ -14,14 +14,14 @@ const snap = async name => { if (has('shots')) { await p.waitForTimeout(1150); a
 async function look(id) { for (const f of await inspect(p)) if (!/off the side: text /.test(f) && !(has('big') && /small target/.test(f)))   // numbers of the picture may leave the frame
      say(`${id}: ${f}`); }
 
-async function cage() {
+async function cage() { let none = 0;
   await p.waitForFunction(() => window.__aha.state?.()?.stage !== undefined && !document.querySelector('.play:not([hidden])'), null, { timeout: 9000 });
   for (let i = 0; i < 60; i++) {
     const s = await st();
     if (s.won) { if (await p.locator('.is-done').count()) break; if (await there('next')) await press('next'); await p.waitForTimeout(300); continue; }
     if (s.busy) { await p.waitForTimeout(150); continue; }
     const r = await p.evaluate(async () => { const { solve } = await import('./js/games/cage/solve.js'), { LEVELS, SACKS } = await import('./js/cage-rules.js'), s = window.__aha.state(), L = LEVELS[s.level - 1], k = SACKS[((JSON.parse(localStorage.getItem('aha-number-system')) || {})['cage-sacks'] || 0) % 4]; return { ...solve(s, L.stages[s.stage], s.lit, k), predict: L.stages[s.stage].predict ? k.b - k.small : null }; });
-    if (!r.moves) return say('cage: no way from here', JSON.stringify(s));
+    if (!r.moves) { if (++none > 20) return say("cage: no way from here", JSON.stringify(s)); await p.waitForTimeout(300); continue; }
     for (const x of r.moves) { await press(`${x.op}:${x.kind}`); await p.waitForTimeout(60); }
     const d = r.predict ?? r.door; if (d !== null) { const [x, y] = await p.evaluate(d => window.__aha.where(`door:${d}`), d); await (touch ? p.touchscreen.tap(x, y) : p.mouse.click(x, y)); await p.waitForTimeout(60); }
     await press('go'); await p.waitForFunction(() => !window.__aha.state().busy, null, { timeout: 9000 }); await p.waitForTimeout(1300);

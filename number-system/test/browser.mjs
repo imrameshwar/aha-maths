@@ -16,7 +16,7 @@ export async function open(hash = '', { w = 360, h = 640, dpr = 2, lang = 'en', 
   await ctx.addInitScript(([s, none]) => {
     if (none) Object.defineProperty(window, 'localStorage', { get() { throw new Error('storage is off'); } });
     else if (!localStorage.getItem('aha-number-system')) localStorage.setItem('aha-number-system', JSON.stringify(s));
-  }, [{ lang, flat, ...save }, noStorage]);
+  }, [{ lang, flat, ...(text !== 1 && { text }), ...save }, noStorage]);
   const page = await ctx.newPage();
   page.faults = [];
   page.on('pageerror', e => page.faults.push('error: ' + e.message));
@@ -25,7 +25,6 @@ export async function open(hash = '', { w = 360, h = 640, dpr = 2, lang = 'en', 
   page.on('response', r => { if (r.status() >= 400) page.faults.push(r.status() + ': ' + r.url()); });
   if (slow > 1) { const c = await ctx.newCDPSession(page); await c.send('Emulation.setCPUThrottlingRate', { rate: slow }); }
   await page.goto(BASE + (hash ? '#' + hash : ''), { waitUntil: 'load' });
-  if (text !== 1) await page.addStyleTag({ content: `html{font-size:${text * 100}%!important}` });
   await page.waitForFunction(() => document.documentElement.dataset.ready === '1', null, { timeout: 8000 }).catch(() => page.faults.push('never became ready'));
   return page;
 }

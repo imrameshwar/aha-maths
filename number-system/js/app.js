@@ -28,7 +28,7 @@ async function show({ keep = false } = {}) {
   const me = ++turn, hash = here();
   const [, name, sheet] = PAGES.find(([r]) => r.test(hash)) || [null, 'soon', null];
   delete html.dataset.ready;
-  html.lang = lang(); html.toggleAttribute('data-calm', get('calm', false)); html.style.fontSize = get('text', 1) === 1 ? '' : get('text') * 100 + '%';
+  html.lang = lang(); html.toggleAttribute('data-calm', get('calm', false)); html.style.fontSize = get('text', 1) === 1 ? '' : get('text') * 100 + '%'; html.toggleAttribute('data-big', innerWidth / parseFloat(getComputedStyle(html).fontSize) < 17);
   let make;
   try { [make] = await Promise.all([import(`./pages/${name}.js`).then(m => m.default), sheet && css(`pages/${sheet}`)]); }
   catch (e) { console.error(e); if (me === turn) root.replaceChildren(el('p', { style: 'padding:2rem 1.25rem' }, T('This page did not load. Check the connection and tap again.', 'यह पेज नहीं खुला। इंटरनेट देखकर फिर से दबाइए।'))); return; }
