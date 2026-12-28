@@ -23,21 +23,22 @@ export async function makePlace(host, { flat = false, inset } = {}) {
   // ---- which part of the world is seen ----
   function frame() {
     const s = state, y = s.cage ?? 3, name = view || (s.turned ? 'line' : 'square');
-    if (s.turned) return sim.turn.at < 0.9 && sim.turn.goal !== sim.turn.at ? { box: [-6.2, -6.2, 6.8, 6.2] } : { box: [-5.3, -2.15, 6.2, 2.1], pitch: 0.1, fov: 22 };
-    if (name === 'wide') return { box: [-3.72, 2.9, 0.1, 4.36], yaw: 0.16, pitch: 0.05, fov: 26 };
+    const k = sim.turn.at;
+    if (s.turned || k > 0.02) return k < 0.86 && (sim.drag || sim.turn.goal !== k || !s.turned) ? { box: [-7, -7.2 + 2.4 * k, 8.2, 7.8 - 2.6 * k] } : { box: [-5.3, -2.15, 6.2, 2.1], pitch: 0.1, fov: 22 };
+    if (name === 'wide') return S ? { box: [-4.5, 2.9, -0.36, 4.32], yaw: 0.16, pitch: 0.05, fov: 26 } : { box: [-4.5, 2.88, -0.25, 4.3] };
     if (name === 'close') return { box: [-3.0, y - 0.22, 0.1, y + 1.45], yaw: 0.2, pitch: 0.06, fov: 26 };
     if (name === 'all') return { box: [-6.5, -8.6, 6.5, 8.4], yaw: 0.12, pitch: 0.05, fov: 24 };
-    if (s.marker !== undefined) return { box: [-5.2, -5.35, 1.9, 6.3] };
+    if (s.marker !== undefined) return { box: [-4.9, -5.35, 1.9, 6.3] };
     const see = [y, ...[s.lit].flat(), s.goat, s.chalk, ...can.filter(a => /^(minus|chalk):-?\d/.test(a)).map(a => +a.split(':')[1])].filter(v => typeof v === 'number');
     if (can.includes('chalk:*')) see.push(3, -2);
     let y0 = Math.min(...see) - 0.12, y1 = Math.max(...see) + 1; const n = s.s || 0, b = s.b || 0; if (n) y0 = Math.min(y0, y - (n > 5 ? 0.95 : 0.35)); if (b) y1 = Math.max(y1, y + (b > 5 ? 2.0 : 1.45));
-    if (y1 - y0 < 6) { const m = 6 - (y1 - y0), up = Math.max(0.2, Math.min(0.8, 0.5 + (y - (y0 + y1) / 2) * -0.12)); y0 -= m * (1 - up); y1 += m * up; } return { box: [-4.62, y0, 4.62, y1] };
+    if (y1 - y0 < 6) { const m = 6 - (y1 - y0), up = Math.max(0.2, Math.min(0.8, 0.5 + (y - (y0 + y1) / 2) * -0.12)); y0 -= m * (1 - up); y1 += m * up; } return { box: [-4.86, y0, 4.76, y1] };
   }
 
   // ---- time: one step for the numbers, then one drawing ----
   const step = dt => {
     const on = sim.step(dt); sim.look(frame()); if (hintAt) late += dt; art.draw(sim, state, box(), { hint: hintAt && loc(hintAt), t: late, can, loc }); const more = on || (hintAt && late < 6);
-    if (!on) { const w = waiting; waiting = []; w.forEach(r => r()); } return !!more;
+    if (!sim.busy) { const w = waiting; waiting = []; w.forEach(r => r()); } return !!more;
   };
   function tick(now) { raf = 0; if (!alive) return; const dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016; last = now; if (step(dt)) raf = requestAnimationFrame(tick); else last = 0; }
   const run = () => { if (!alive) return; if (S) S.frame(step); else if (!raf) raf = requestAnimationFrame(tick); };
@@ -100,14 +101,15 @@ export async function makePlace(host, { flat = false, inset } = {}) {
     view(name) { view = name || null; if (calm()) { still(); return Promise.resolve(); } return new Promise(r => { waiting.push(r); setTimeout(r, 1600); run(); }); },
     react(who, move) { return art.react(who, move); },   // 'pakka','stamp' · 'vahida','away' · 'baaki','eat'
     at(name) {   // where someone or something is, 0..1 of the picture, for the tick from the words to the speaker
-      const y = sim.cage.y, p = { vahida: [-2.4, LAND + 0.9], pakka: [X.cage - 0.36, y + 0.84], cage: [X.cage, y + 0.5], rail: [2.4, y + 0.5], wire: state.home ? [-3.55, LAND + 0.4] : [X.cage + 0.36, y + 0.4], baaki: state.goat !== undefined ? [-3.2, state.goat + 0.45] : null }[name] || (name.startsWith('door:') ? [X.door, +name.slice(5) + 0.45] : null);
-      if (!p || state.turned) return null; const [a, b] = page(p); return a < 0 || b < 0 || a > W || b > H ? null : [a / W, b / H];
+      sim.look(frame()); const y = sim.cage.goal, p = { vahida: [-2.4, LAND + 0.9], pakka: [X.cage - 0.36, y + 0.84], cage: [X.cage, y + 0.5], rail: [2.4, y + 0.5], wire: state.home ? [-3.55, LAND + 0.4] : [X.cage + 0.36, y + 0.4], baaki: state.goat !== undefined ? [-3.2, state.goat + 0.45] : null }[name] || (name.startsWith('door:') ? [X.door, +name.slice(5) + 0.45] : null);
+      if (!p || state.turned) return null; const [a, b] = art.aimed(p, sim, W, H, box()); return a < 0 || b < 0 || a > W || b > H ? null : [a / W, b / H];
     },
     say() {
       const s = state, b = s.b || 0, n = s.s || 0, y = num(s.cage ?? 0); if (s.turned) return [`The shaft lies on its side and is the Line: lamps from −5 to 5.${s.light !== undefined ? ` Light from −1 to ${num(s.light)}.` : ''}${s.marker !== undefined ? ` Marker at ${num(s.marker)}, its twin at ${num(-s.marker)}.` : ''}`, `सुरंग लेटकर लाइन बन गई है: −5 से 5 तक लैंप।${s.light !== undefined ? ` −1 से ${num(s.light)} तक रोशनी।` : ''}${s.marker !== undefined ? ` निशान ${num(s.marker)} पर, जोड़ीदार ${num(-s.marker)} पर।` : ''}`];
       if (s.marker !== undefined) return [`Floors 5 to −5. Marker at ${num(s.marker)}, its twin at ${num(-s.marker)}.`, `मंज़िलें 5 से −5। निशान ${num(s.marker)} पर, जोड़ीदार ${num(-s.marker)} पर।`];
       return [`Cage at floor ${y}. On the rail: ${b} balloons, ${n} stones.${s.goat !== undefined ? ` Baaki is at floor ${num(s.goat)}.` : ''}`, `पिंजरा मंज़िल ${y} पर। रेल पर ${b} गुब्बारे, ${n} पत्थर।${s.goat !== undefined ? ` बाक़ी मंज़िल ${num(s.goat)} पर है।` : ''}`];
     },
+    where: a => { const l = loc(a); return l && page(l); },   // page pixel of an action, for tests
     sim, get state() { return state; }, stage: S,
     dispose() { alive = false; cancelAnimationFrame(raf); watch.disconnect(); token.remove(); host.removeEventListener('pointerdown', down); host.removeEventListener('pointermove', move); host.removeEventListener('pointerup', up); waiting.forEach(r => r()); art.dispose(); },
   };
@@ -128,10 +130,12 @@ function make3d(S) {
   const mark = S.mesh(hoop(C.amber, 0.9), { parent: G }), twin = S.mesh(hoop('#b9c9d6', 0.6, true), { parent: G }), mGlow = S.halo({ parent: mark, at: [0, 0, 0.05], size: 1.7, power: 0 }); mark.visible = twin.visible = false;
   const ray = S.beam({ parent: G, at: [X.cage, 0, 0.12], to: [X.cage, 0.1, 0.12], size: [0.95, 0.95], power: 0, color: '#ffc36a', end: 1 }), trail = S.beam({ parent: G, at: [X.cage, MID, 0.1], to: [X.cage, MID, 0.1], size: [0.22, 0.22], power: 0, end: 1 }), trail2 = S.beam({ parent: G, at: [X.cage, MID, 0.1], to: [X.cage, MID, 0.1], size: [0.16, 0.16], power: 0, end: 1, color: '#9fb6c8' }), hintGlow = S.halo({ at: [0, 0, 0.7], size: 1.2, power: 0, color: C.amber, core: 0 }), headGlow = S.halo({ parent: G, power: 0, size: 1.6 });
   S.lamp(1, { at: [-2.7, LAND + 0.8, 0.85], power: 1.15, reach: 2.9 }); S.lamp(0, { power: 1.35, reach: 4.2 }); S.lamp(3, { at: [-1, 8, 6], color: '#5d8bb0', power: 0.32, reach: 30 }); S.lamp(4, { at: [0, 3, 5], color: '#ffe2c0', power: 0.6, reach: 13 });
+  const mirrors = Array.from({ length: 11 }, (_, i) => S.halo({ at: [i - 5 + MID, line.water - 1.5, 2.2], size: [0.36, 2.6], power: 0, core: 0, near: 9 })), mists = [[-3, -0.7, -3, 9, 1.6], [4, -0.5, -4, 11, 2], [0.5, 1.2, -9, 16, 3.4], [-4, -2.6, 2.4, 9, 1.1]].map(([x, y, z, w, h], i) => S.mist({ at: [x, y, z], size: [w, h], seed: i + 1, power: 0, color: '#355269', drift: 0.03 }));
   let bench = null, st = {};
   return {
     get scale() { return S.scale; }, size(w, h, ins) { S.inset(ins); }, dispose: S.dispose,
     toPage(x, y) { const r = S.canvas.getBoundingClientRect(), p = S.project([x, y, 0.2]); return [p.x - r.left, p.y - r.top]; },
+    aimed(p, sim) { const now = sim.shot; S.look(sim.aim); const q = this.toPage(...p); S.look(now); return q; },   // where p will be when the camera has arrived
     toWorld(px, py) { const r = S.canvas.getBoundingClientRect(), p = S.ground({ clientX: px + r.left, clientY: py + r.top }, 0.2); return [p.x, p.y]; },
     react(who, m) { if (m === 'land') return; return { pakka: sh.pakka, vahida, baaki: goat }[who]?.play(m); },
     state(s, go) {
@@ -154,6 +158,7 @@ function make3d(S) {
       const gx = sim.goat.x; goat.group.position.x = gx.at; goat.group.visible = gx.at > -5 && k < 0.3; goat.group.rotation.y = gx.goal < -5 ? Math.PI + 0.3 : -0.3;
       const has = s.marker !== undefined, m = sim.marker.at; mark.visible = twin.visible = has; mark.position.set(X.cage, m + MID, 0.34); twin.position.set(X.cage, -m + MID, 0.3); mGlow.set({ power: has ? 0.75 : 0 }); trail.set({ at: [X.cage, MID, 0.2], to: [X.cage, m + MID, 0.2], power: has && Math.abs(m) > 0.05 ? 0.75 : 0 }); trail2.set({ at: [X.cage, MID, 0.2], to: [X.cage, -m + MID, 0.2], power: has && Math.abs(m) > 0.05 ? 0.4 : 0 });
       const li = sim.light.at, on = s.light !== undefined || li > -0.98; ray.set({ at: [X.cage, -1 + MID, 0.12], to: [X.cage, li + MID, 0.12], power: on && Math.abs(li + 1) > 0.03 ? 0.62 : 0 }); headGlow.set({ at: [X.cage, li + MID, 0.2], power: on ? 0.8 : 0 });
+      for (let i = 0; i < 11; i++) { const n = i - 5, lit = Math.max(n === 0 ? 0.7 : 0, sim.floors.get(n)?.minus.at * 0.4 || 0, s.light !== undefined && n >= Math.min(-1, li) - 0.1 && n <= li + 0.1 ? 0.8 : 0); mirrors[i].set({ power: lit * 0.5 * Math.max(0, k * 2 - 1) }); } mists.forEach((m, i) => m.set({ power: (0.34 + 0.05 * i) * Math.max(0, k * 2 - 1) }));
       hintGlow.set(hint ? { at: [hint[0], hint[1], 0.75], power: 0.35 + 0.3 * Math.sin(t * 4.2), size: 1.25 } : { power: 0 });
     },
   };
@@ -166,19 +171,19 @@ function makeBench(S, parent) {
 
 // ---- flat ----
 async function makeFlat(host) {
-  const f = await makeFlatShaft(host), { N, pic } = f, va = f.person('vahida', { turn: 0.35 }), go = f.person('baaki', { turn: -0.3, height: 170 }), pr = f.thing(P.printer()), parts = { printer: pr, paper: f.thing(P.paper(), { height: 90 }), ink: f.thing(P.ink(), { height: 90 }) }, bk = f.thing(P.bucket(), { height: 90 }); let W = 1, H = 1, st = null;
+  const f = await makeFlatShaft(host), { N, pic } = f, va = f.person('vahida', { turn: 0.35, lamp: [-0.7, 1.7, 2.6], power: 5.6, color: '#ffe2bd' }), go = f.person('baaki', { turn: -0.3, height: 170 }), pr = f.thing(P.printer()), parts = { printer: pr, paper: f.thing(P.paper(), { height: 90 }), ink: f.thing(P.ink(), { height: 90 }) }, bk = f.thing(P.bucket(), { height: 90 }); let W = 1, H = 1, st = null;
   f.extra.innerHTML = `<g class="land"><circle cx="-262" cy="-374" r="120" fill="${f.u('glow')}" opacity=".7"/>${pic(f.thing(P.lantern(0.85), { height: 90 }), -2.62, LAND + 0.93, 1)}<ellipse cx="-242" cy="-299" rx="26" ry="4" fill="#02060c" opacity=".5"/>${pic(va, -2.42, LAND, 0.45)}</g><g class="home">${pic(pr, -3.55, LAND, 0.8)}</g><g class="bucket">${pic(bk, -2.32, -2, 0.8)}</g><g class="goat">${pic(go, 0, 0, 0.5)}</g><g class="bench"></g>`;
   f.over.innerHTML = `<rect class="ray" fill="${f.u('beam')}" width="90"/><path class="trail" stroke="${C.amber}" stroke-width="7" opacity=".7"/><path class="trail2" stroke="#9fb6c8" stroke-width="5" opacity=".6" stroke-dasharray="8 8"/><g class="mark"><circle r="70" fill="${f.u('glow')}"/><circle r="33" fill="none" stroke="${C.amber}" stroke-width="7"/></g><circle class="twin" r="33" fill="none" stroke="#b9c9d6" stroke-width="4.5" stroke-dasharray="13 9"/><circle class="hint" r="58" fill="none" stroke="${C.amber}" stroke-width="5"/>`;
   f.cargo.innerHTML = Object.entries(CARGO).map(([n, [x, y, , k]]) => `<g class="c-${n}">${pic(parts[n], x, y, k)}</g>`).join('');
   const $ = c => f.svg.querySelector('.' + c), on = (e, v) => { e.style.display = v ? '' : 'none'; }, A = (e, o) => { for (const k in o) e.setAttribute(k, o[k]); };
   return {
-    get scale() { return f.scale; }, size(w, h) { W = w; H = h; }, toPage: f.toPage, toWorld: f.toWorld, dispose: f.dispose, react(w, m) { if (m !== 'land') f.react(w, m); },
+    get scale() { return f.scale; }, size(w, h) { W = w; H = h; }, toPage: f.toPage, aimed: (p, sim, w, h, i) => f.aimed(p[0], p[1], sim, w, h, i), toWorld: f.toWorld, dispose: f.dispose, react(w, m) { if (m !== 'land') f.react(w, m); },
     state(s) { for (const n in CARGO) on($('c-' + n), !s.home && s.cargo?.includes(n)); on($('home'), s.home); on($('bucket'), s.bucket); on($('land'), !s.bench && !s.turned); f.walls.style.display = s.bench ? 'none' : ''; f.doorsG.style.display = s.bench ? 'none' : ''; const b = $('bench'); on(b, s.bench);
       if (s.bench && !b.innerHTML) { let d = `<rect x="-480" y="-700" width="960" height="1760" rx="12" fill="#6d4c32"/>`; for (let i = 0; i < 6; i++) d += `<rect x="${-475 + i * 160}" y="-690" width="150" height="1740" fill="#7f5b3b" opacity="${0.4 + (i % 3) * 0.2}"/>`; for (let n = -10; n <= 6; n++) d += `<path d="M${n ? -365 : -470} ${-n * 100}H${n ? -215 : 470}" stroke="${n ? '#c79a5a' : '#ffc665'}" stroke-width="${n ? 3 : 6}"/><text x="-385" y="${-n * 100 - 22}" text-anchor="middle" font-family="Yatra One" font-size="58" fill="${n ? '#f4e4c4' : '#ffd58d'}">${num(n)}</text>`; b.innerHTML = d; f.extra.prepend(b); } st = s; f.svg.setAttribute('data-s', JSON.stringify(st).length); },
     draw(sim, s, ins, { hint, t }) {
       f.draw(sim, W, H, ins); const k = sim.turn.at; f.extra.style.opacity = Math.max(0, 1 - k * 2.4); on($('goat'), sim.goat.x.at > -5); A($('goat'), { transform: `translate(${N(sim.goat.x.at)} ${N(-sim.goat.y)})` });
       const has = s.marker !== undefined, m = sim.marker.at, cx = N(X.cage); for (const c of ['mark', 'twin', 'trail', 'trail2']) on($(c), has); if (has) { A($('mark'), { transform: `translate(${cx} ${N(-m - MID)})` }); A($('twin'), { cx, cy: N(m - MID) }); A($('trail'), { d: `M${cx} ${N(-MID)}V${N(-m - MID)}` }); A($('trail2'), { d: `M${cx} ${N(-MID)}V${N(m - MID)}` }); }
-      const li = sim.light.at, lo = Math.min(-1, li), hi = Math.max(-1, li); on($('ray'), s.light !== undefined && hi - lo > 0.02); A($('ray'), { x: cx - 45, y: N(-hi - MID), height: Math.max(1, N(hi - lo)) });
+      const li = sim.light.at, lo = Math.min(-1, li), hi = Math.max(-1, li); on($('ray'), (s.light !== undefined || li > -0.98) && hi - lo > 0.02); A($('ray'), { x: cx - 45, y: N(-hi - MID), height: Math.max(1, N(hi - lo)) });
       on($('hint'), !!hint); if (hint) { const a = k * Math.PI / 2, c = Math.cos(a), q = Math.sin(a), x = hint[0] * c - hint[1] * q, y = hint[0] * q + hint[1] * c; A($('hint'), { cx: N(x), cy: N(-y), r: 50 + 8 * Math.sin(t * 4.2) }); }
     },
   };

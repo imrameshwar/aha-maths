@@ -13,24 +13,24 @@ function room(s, f, q) {   // one floor of the house, cut open
   wall(-4.5, -2.2, -0.62, 5); wall(-2.2, 4.5, -0.95, 10, 0.8);
   s.panel([-2.2, f, -0.62], [-2.2, f, -0.95], [-2.2, f + 1, -0.95], [-2.2, f + 1, -0.62], dim(wallTone(f, 0, 0.5, 0.5), 0.7), [1, 0, 0]);
   // stones and patches in the wall
-  for (let i = 0; i < 9; i++) { const left = i < 3, x = left ? -4.4 + q() * 2 : -1.9 + q() * 6.2, y = f + 0.12 + q() * 0.75, w = above ? 0.18 + q() * 0.12 : 0.26 + q() * 0.3, h = above ? 0.07 : 0.13 + q() * 0.08; if (above && i > 5) continue; s.box(w, h, 0.05, dim(wallTone(f, 0, y - f, q()), left ? 0.98 : 0.8), { at: [x, y, left ? -0.63 : -0.96], cut: 0.014 }); }
+  for (let i = 0; i < 9; i++) { const left = i < 3, x = left ? -4.4 + q() * 2 : -1.9 + q() * 6.2, y = f + 0.12 + q() * 0.75, w = above ? 0.18 + q() * 0.12 : 0.26 + q() * 0.3, h = above ? 0.07 : 0.13 + q() * 0.08; if (above && i > 5) continue; s.box(w, h, 0.05, dim(wallTone(f, 0, y - f, q()), left ? 0.98 : 0.8), { at: [x, y, left ? -0.63 : -0.96], cut: 0 }); }
   // landing
   const deck = above ? '#7d583a' : '#5d6e80';
   s.box(2.42, 0.085, 1.0, deck, { at: [-3.3, f - 0.0425, -0.14], cut: 0.014, top: dim(deck, 0.92) });
-  for (const x of [-4.1, -2.35]) s.box(0.07, 0.16, 0.7, dim(deck, 0.7), { at: [x, f - 0.15, -0.26], cut: 0.01 });
+  for (const x of [-4.1, -2.35]) s.box(0.07, 0.16, 0.7, dim(deck, 0.7), { at: [x, f - 0.15, -0.26], cut: 0 });
   // door
   const jamb = above ? '#a57c4e' : '#7f909f', D = X.door;
   s.panel([D - 0.31, f, -0.6], [D + 0.31, f, -0.6], [D + 0.31, f + 0.8, -0.6], [D - 0.31, f + 0.8, -0.6], '#070b12', [0, 0, 1]);
-  for (const x of [-0.35, 0.35]) s.box(0.085, 0.84, 0.12, jamb, { at: [D + x, f + 0.41, -0.57], cut: 0.014 }); s.box(0.86, 0.085, 0.15, jamb, { at: [D, f + 0.85, -0.56], cut: 0.014 });
-  s.box(0.15, 0.035, 0.15, '#2d3036', { at: [D, f + 0.965, -0.47], cut: 0.008 }); s.tube([[D, f + 0.965, -0.56], [D, f + 0.965, -0.47]], 0.012, '#2d3036', { sides: 5 });   // lamp shade
+  for (const x of [-0.35, 0.35]) s.box(0.085, 0.84, 0.12, jamb, { at: [D + x, f + 0.41, -0.57], cut: 0 }); s.box(0.86, 0.085, 0.15, jamb, { at: [D, f + 0.85, -0.56], cut: 0 });
+  s.box(0.15, 0.035, 0.15, '#2d3036', { at: [D, f + 0.965, -0.47], cut: 0 }); s.tube([[D, f + 0.965, -0.56], [D, f + 0.965, -0.47]], 0.012, '#2d3036', { sides: 3 });   // lamp shade
 }
 function windowAt(s, x, f, q) {   // an arched window with the night behind it
   const w = 0.42, y = f + 0.24, h = 0.36, z = -0.93, pts = []; for (let i = 0; i <= 8; i++) { const a = Math.PI * i / 8; pts.push([x + Math.cos(a) * w, y + h + Math.sin(a) * 0.24]); }
   s.in({ glow: 0.62 }, () => { const sky = (px, py) => mix('#2b5877', '#0d1f38', Math.min(1, Math.max(0, (py - y) / 0.6))), c = [x, y + h * 0.6];
     const ring = [[x - w, y], [x + w, y], ...pts]; ring.forEach((p, i) => { const r = ring[(i + 1) % ring.length]; s.tri([...c, z], [...p, z], [...r, z], null, [0, 0, 1], { cs: [sky(...c), sky(...p), sky(...r)] }); });
     for (let i = 0; i < 4; i++) s.box(0.013, 0.013, 0.005, '#dce8f2', { at: [x - 0.32 + q() * 0.64, y + 0.25 + q() * 0.28, z + 0.004], cut: 0 }); });
-  s.tube([[x - w, y - 0.02, z], [x - w, y + h, z], ...pts.slice(1, -1).reverse().map(p => [...p, z]), [x + w, y + h, z], [x + w, y - 0.02, z]], 0.038, '#a57c4e', { sides: 6 });
-  s.box(0.02, 0.58, 0.02, '#8a6641', { at: [x, y + 0.28, z + 0.01], cut: 0 }); s.box(0.82, 0.02, 0.02, '#8a6641', { at: [x, y + 0.3, z + 0.01], cut: 0 }); s.box(1.0, 0.05, 0.14, '#a57c4e', { at: [x, y - 0.035, z + 0.05], cut: 0.01 });
+  s.tube([[x - w, y - 0.02, z], [x - w, y + h, z], ...pts.slice(1, -1).reverse().map(p => [...p, z]), [x + w, y + h, z], [x + w, y - 0.02, z]], 0.038, '#a57c4e', { sides: 4, flat: true });
+  s.box(0.02, 0.58, 0.02, '#8a6641', { at: [x, y + 0.28, z + 0.01], cut: 0 }); s.box(0.82, 0.02, 0.02, '#8a6641', { at: [x, y + 0.3, z + 0.01], cut: 0 }); s.box(1.0, 0.05, 0.14, '#a57c4e', { at: [x, y - 0.035, z + 0.05], cut: 0 });
 }
 const bake = (s, lamps, from = 0) => s.bake((p, n, c, g) => {   // warm pools that never move are painted on
   if (g > 0.3) return null; let k = 0; for (const [x, y, z, r, w] of lamps) { const d = [x - p[0], y - p[1], z - p[2]], l = Math.hypot(...d); if (l < r) k += w * (1 - l / r) ** 2 * Math.max(0, (n[0] * d[0] + n[1] * d[1] + n[2] * d[2]) / l + 0.3); }
@@ -46,7 +46,7 @@ export function makeShaft(S, { top = 5, bottom = -8, signed = false, outside = t
   s.box(9.9, 0.05, 0.06, '#e0a94f', { at: [0, -0.012, 0.36], cut: 0.01 }); s.in({ glow: 0.8 }, () => s.box(9.9, 0.016, 0.01, '#ffc665', { at: [0, -0.012, 0.394], cut: 0 }));
   // guides of the cage (iron) and of the rail (brass)
   for (const x of [-2.1, -0.3]) s.tube([[x, bottom, -0.35], [x, H + 0.3, -0.35]], 0.035, '#5d6a78', { sides: 6 }); s.tube([[X.rail, bottom, -0.2], [X.rail, H + 0.3, -0.2]], 0.04, C.brass, { sides: 8 });
-  for (const f of floors) for (const x of [-2.1, -0.3, X.rail]) s.box(0.14, 0.05, 0.62, '#39434f', { at: [x, f + 0.02, -0.62], cut: 0.008 });
+  for (const f of floors) for (const x of [-2.1, -0.3, X.rail]) s.box(0.14, 0.05, 0.62, '#39434f', { at: [x, f + 0.02, -0.62], cut: 0 });
   // below the ground: pipes, roots, a drip
   if (bottom < 0) { s.tube([[4.15, 0, -0.75], [4.15, bottom + 1.3, -0.75], [3.7, bottom + 1, -0.75], [3.7, bottom, -0.75]], 0.07, '#4e6173', { sides: 8 }); s.tube([[3.9, 0, -0.8], [3.9, -2.6, -0.8], [2.4, -2.9, -0.8], [2.4, bottom, -0.8]], 0.045, '#8a5f3d', { sides: 7 }); for (let i = 0; i < 9; i++) { const x = 0.4 + q() * 3.6, l = 0.3 + q() * 0.7; s.tube([[x, 0, -0.85], [x + q() * 0.2 - 0.1, -l * 0.5, -0.84], [x + q() * 0.4 - 0.2, -l, -0.86]], [0.03, 0.017, 0.003], '#6b5140', { sides: 5 }); } }
   // roof, winding house
@@ -56,10 +56,11 @@ export function makeShaft(S, { top = 5, bottom = -8, signed = false, outside = t
   for (const x of [-1.55, -0.85]) s.box(0.08, 0.72, 0.5, '#7d583a', { at: [x, H + 0.4, -0.35], cut: 0.012 });
   s.box(0.5, 0.9, 0.5, '#7b5a48', { at: [3.4, H + 1.1, -0.6], cut: 0.02 }); s.box(0.62, 0.1, 0.62, '#8f6d58', { at: [3.4, H + 1.56, -0.6], cut: 0.02 });
   if (outside) {   // the earth, the yard, the hills
-    const earth = (x0, x1, dir) => { for (let i = 0; i < 6; i++) { const y1 = -i * (-bottom + 2) / 6, y0 = y1 - (-bottom + 2) / 6; s.panel([x0, y0, 0.1], [x1, y0, 0.1], [x1, y1, 0.1], [x0, y1, 0.1], null, [0, 0, 1], 5, 1, (x, y) => mix(i % 2 ? '#34414f' : '#2b3745', C.night1, Math.min(1, (dir > 0 ? x : 1 - x) * 0.9 + 0.1 * (1 - y)))); } for (let i = 0; i < 16; i++) { const t = q(); s.rock(0.3 + q() * 0.6, 0.2 + q() * 0.35, 0.3, mix('#4a5b6c', C.night1, t * 0.8), { at: [dir > 0 ? x0 + 0.3 + t * (x1 - x0) : x1 - 0.3 - t * (x1 - x0), bottom * q() - 0.3, 0.1], seed: i + 3 }); } };
+    const earth = (x0, x1, dir) => { for (let i = 0; i < 6; i++) { const y1 = -i * (-bottom + 2) / 6, y0 = y1 - (-bottom + 2) / 6; s.panel([x0, y0, 0.1], [x1, y0, 0.1], [x1, y1, 0.1], [x0, y1, 0.1], null, [0, 0, 1], 5, 1, (x, y) => mix(i % 2 ? '#34414f' : '#2b3745', C.night1, Math.min(1, (dir > 0 ? x : 1 - x) * 0.9 + 0.1 * (1 - y)))); } for (let i = 0; i < 11; i++) { const t = q(); s.rock(0.3 + q() * 0.6, 0.2 + q() * 0.35, 0.3, mix('#4a5b6c', C.night1, t * 0.8), { at: [dir > 0 ? x0 + 0.3 + t * (x1 - x0) : x1 - 0.3 - t * (x1 - x0), bottom * q() - 0.3, 0.1], seed: i + 3 }); } };
     earth(4.94, 14, 1); earth(-14, -4.94, -1);
     for (const d of [-1, 1]) { s.box(9.2, 0.16, 5, '#3c4a4c', { at: [d * 9.5, -0.08, -2.2], cut: 0.03, top: '#46575a' }); for (let i = 0; i < 22; i++) { const x = d * (5.1 + q() * 7), h = 0.08 + q() * 0.14; s.tri([x - 0.03, 0, 0.2 - q()], [x + 0.03, 0, 0.2 - q()], [x + q() * 0.1 - 0.05, h, 0.1], '#5d7268', [0, 0, 1]); } }
-    for (const [z, h, c] of [[-14, 2.6, '#1d3244'], [-22, 4.6, '#1a2f44']]) { let y = h; for (let x = -34; x < 34; x += 3) { const y2 = h * (0.5 + q() * 0.7); s.quad([x, -3, z], [x + 3, -3, z], [x + 3, y2, z], [x, y, z], c, [0, 0, 1]); y = y2; } }
+    for (let i = 0; i < 5; i++) { const x = 6.3 + i * 1.7; s.box(0.07, 1.7, 0.07, '#54677a', { at: [x, 0.85, -1.2], cut: 0 }); s.ball(0.07, '#56606a', { at: [x, 1.62, -1.05], sides: 6, rows: 4 }); s.tube(Array.from({ length: 5 }, (_, j) => [x + j / 4 * 1.7, 1.68 - Math.sin(j / 4 * Math.PI) * 0.16, -1.2]), 0.012, '#7f93a6', { sides: 3 }); }   // the Line sets out, dark
+    for (const [z, h, c] of [[-14, 2.6, '#22394d'], [-22, 4.6, '#1d344a']]) { let y = h; for (let x = -34; x < 34; x += 3) { const y2 = h * (0.5 + q() * 0.7); s.quad([x, -3, z], [x + 3, -3, z], [x + 3, y2, z], [x, y, z], c, [0, 0, 1]); y = y2; } }
   }
   bake(s, [...floors.map(f => [X.door, f + 0.92, 0.1, f >= 0 ? 1.9 : 1.2, f >= 0 ? 0.8 : 0.16]), [-2.3, 3.9, 0.3, 2.6, 0.75], [-1.2, H + 0.7, 0.2, 2.6, 0.9], ...floors.filter(f => f >= 0 && f % 2 === 1).map(f => [2.2, f + 0.9, 0.7, 2.6, 0.34])]);
   const walls = S.mesh(s, { parent: group });
@@ -68,19 +69,19 @@ export function makeShaft(S, { top = 5, bottom = -8, signed = false, outside = t
   const pl = new Shape(), rig = floors.map(f => ({ name: `f${f}`, at: [X.plate, f + MID, -0.5] }));
   floors.forEach((f, i) => pl.in({ bone: i, at: [X.plate, f + MID, -0.5] }, () => {
     const low = f < 0, face = low ? '#1c2836' : f === 0 ? '#e29a3e' : '#20303f', t = String(Math.abs(f));
-    pl.in({ glow: f === 0 ? 0.4 : 0.1 }, () => { pl.box(0.98, 0.74, 0.07, low ? '#64788a' : '#b08a58', { cut: 0.03 }); pl.box(0.88, 0.64, 0.03, face, { at: [0, 0, 0.03], cut: 0.01 }); });
-    for (const x of [-0.4, 0.4]) for (const y of [-0.28, 0.28]) pl.box(0.034, 0.034, 0.012, low ? '#0b1119' : '#e4c48f', { at: [x, y, 0.045], cut: 0.004 });   // below zero only the screw holes are left
-    pl.in({ glow: 0.5 }, () => pl.mark(t, 0.45, { at: [low ? 0.13 : 0, -0.012, 0.0495], ink: f === 0 ? '#2a1702' : low ? '#dfe5e6' : C.chalk, chalk: low }));
+    pl.in({ glow: f === 0 ? 0.4 : 0.1 }, () => { pl.box(0.98, 0.74, 0.07, low ? '#64788a' : '#b08a58', { cut: 0.03 }); pl.box(0.88, 0.64, 0.03, face, { at: [0, 0, 0.03], cut: 0 }); });
+    for (const x of [-0.4, 0.4]) for (const y of [-0.28, 0.28]) pl.box(0.034, 0.034, 0.012, low ? '#0b1119' : '#e4c48f', { at: [x, y, 0.045], cut: 0 });   // below zero only the screw holes are left
+    pl.in({ glow: 0.5 }, () => pl.mark(t, 0.45, { at: [low ? 0.16 : 0, -0.012, 0.0495], ink: f === 0 ? '#2a1702' : low ? '#dfe5e6' : C.chalk, chalk: low }));
   }));
   const plates = S.mesh(pl, { rig, parent: group }), pose = {}, minusAt = f => [X.plate - 0.25, f + MID + 0.012, -0.443];
-  const ms = new Shape(); ms.in({ glow: 0.75 }, () => ms.mark('−', 0.5, { ink: '#ffffff', chalk: true })); const minus = S.mesh(ms, { count: n, parent: group, clear: true }), ringS = new Shape();
+  const ms = new Shape(); ms.in({ glow: 0.75 }, () => ms.mark('−', 0.42, { ink: '#ffffff', chalk: true })); const minus = S.mesh(ms, { count: n, parent: group, clear: true }), ringS = new Shape();
   ringS.in({ glow: 0.8 }, () => { const loop = (r, w) => Array.from({ length: 25 }, (_, i) => { const a = i / 24 * 6.6 + 0.6, e = 1 + 0.05 * Math.sin(a * 2.3 + r * 9); return [Math.cos(a) * r * e, Math.sin(a) * r * 0.76 * e, 0]; }); ringS.tube(loop(0.62), 0.021, C.chalk, { sides: 4 }); ringS.tube(loop(0.655).slice(3, 20), 0.012, C.chalk2, { sides: 4 }); });
   const ring = S.mesh(ringS, { count: n, parent: group });
 
   // doors, the lit room behind each, bulbs
-  const leafS = new Shape(); leafS.box(0.6, 0.76, 0.045, '#ffffff', { at: [0.3, 0.385, 0], cut: 0.012 }); for (const y of [0.2, 0.57]) leafS.box(0.44, 0.26, 0.012, '#d9d9d9', { at: [0.3, y, 0.026], cut: 0.008 }); leafS.ball(0.028, '#ffd27a', { at: [0.53, 0.38, 0.05], sides: 7, rows: 5 });
+  const leafS = new Shape(); leafS.box(0.6, 0.76, 0.045, '#ffffff', { at: [0.3, 0.385, 0], cut: 0 }); for (const y of [0.2, 0.57]) leafS.box(0.44, 0.26, 0.012, '#d9d9d9', { at: [0.3, y, 0.026], cut: 0 }); leafS.ball(0.028, '#ffd27a', { at: [0.53, 0.38, 0.05], sides: 5, rows: 3 });
   const leaf = S.mesh(leafS, { count: n, parent: group }), rs = new Shape(); rs.in({ glow: 0.85 }, () => { rs.panel([-0.31, 0, 0], [0.31, 0, 0], [0.31, 0.8, 0], [-0.31, 0.8, 0], '#ffffff', [0, 0, 1], 3, 4, (x, y) => mix('#ffe0a3', '#b5651e', Math.min(1, Math.hypot(x - 0.5, y - 0.75) * 1.3))); }); const inside = S.mesh(rs, { count: n, parent: group });
-  const bs = new Shape(); bs.in({ glow: 1 }, () => bs.ball(0.055, '#ffffff', { sides: 10, rows: 6 })); const bulbs = S.mesh(bs, { count: n, parent: group });
+  const bs = new Shape(); bs.in({ glow: 1 }, () => bs.ball(0.055, '#ffffff', { sides: 7, rows: 4 })); const bulbs = S.mesh(bs, { count: n, parent: group });
   const glows = floors.map(() => S.halo({ parent: group, power: 0, core: 0.5 })), spill = floors.map(() => S.halo({ parent: group, power: 0, core: 0 }));
 
   // the cage, its rope and the drum
@@ -102,11 +103,11 @@ export function makeShaft(S, { top = 5, bottom = -8, signed = false, outside = t
   const lampPos = (f, k) => [X.door + (X.cage - X.door) * k, f + 0.93 + (MID - 0.93) * k, -0.47 + 0.47 * k];
   function lay(f) {   // put one floor's moving parts in place
     const i = at(f), o = st[i], k = turn, away = Math.max(0, 1 - k * 2.2), up = [0, 0, k * Math.PI / 2], dx = (LOW - X.plate) * k, grow = 1 + 0.12 * k;
-    leaf.put(i, [X.door - 0.3, f + 0.005, -0.565], [0, -1.95 * o.open, 0], away ? 1 : 0); inside.put(i, [X.door, f, -0.598], [0, 0, 0], away && (o.lit || o.open) ? 1 : 0); inside.dye(i, mix('#3a2c20', '#ffffff', Math.max(o.lit * 0.9, o.open)));
+    leaf.put(i, [X.door - 0.3, f + 0.005, -0.565], [0, -1.95 * o.open, 0], away ? [1 - 0.07 * o.lit * (1 - o.open), 1 - 0.05 * o.lit * (1 - o.open), 1] : 0); inside.put(i, [X.door, f, -0.598], [0, 0, 0], away && (o.lit || o.open) ? 1 : 0); inside.dye(i, mix('#3a2c20', '#ffffff', Math.max(o.lit * 0.9, o.open)));
     const l = lampPos(f, k); bulbs.put(i, l, [0, 0, 0], k > 0.02 && Math.abs(f) > 5 ? 0 : 1 + 0.5 * k); leaf.dye(i, f >= 0 ? '#5e7788' : '#40566c'); bulbs.dye(i, mix(f >= 0 ? '#5b4a3c' : '#2c3946', '#ffe3ae', Math.max(o.lit, f === 0 ? 0.75 : 0, o.minus * o.mine * 0.55)));
-    const v = Math.max(o.lit, f === 0 ? 0.4 + 0.3 * k : 0, o.minus * o.mine * 0.32); glows[i].set({ at: [l[0], l[1], l[2] + 0.1], size: 0.7 + 1.1 * v + k * 0.9, color: C.amber, power: k > 0.02 && Math.abs(f) > 5 ? 0 : v * 0.9 }); spill[i].set({ at: [X.door, f + 0.36, -0.2], size: [1.5, 1.7], color: '#ff9f3d', power: Math.max(o.lit * 0.42, o.open * 0.5) * away });
-    const far = k > 0.02 && Math.abs(f) > 5 ? 99 : 0; pose[`f${f}`] = [0, 0, up[2], dx + far, 0, 0.9 * k]; const c = Math.cos(up[2]), sn = Math.sin(up[2]), mx = -0.25, my = 0.012; minus.put(i, [X.plate + dx + mx * c - my * sn, f + MID + mx * sn + my * c, -0.445 + 0.9 * k], up, f < 0 && !far ? [Math.max(0.0001, o.minus) * grow, grow * Math.min(1, o.minus * 3), 1] : 0); minus.dye(i, o.mine ? C.teal : '#dfe5e6');
-    ring.put(i, [X.plate + dx, f + MID, -0.42 + 0.9 * k], [0, 0, up[2] + (1 - o.ring) * 1.5], o.ring > 0.01 ? 0.7 + 0.3 * o.ring : 0);
+    const v = Math.max(o.lit, f === 0 ? 0.4 + 0.3 * k : 0, o.minus * o.mine * 0.32); glows[i].set({ at: [l[0], l[1], l[2] + 0.1], size: 0.7 + 1.1 * v + k * 0.9, color: C.amber, power: k > 0.02 && Math.abs(f) > 5 ? 0 : v }); spill[i].set({ at: [X.door, f + 0.36, -0.2], size: [1.5, 1.7], color: '#ff9f3d', power: Math.max(o.lit * 0.62, o.open * 0.6) * away });
+    const far = k > 0.02 && Math.abs(f) > 5 ? 99 : 0; pose[`f${f}`] = [0, 0, up[2], dx + far, 0, 1.85 * k]; const c = Math.cos(up[2]), sn = Math.sin(up[2]), mx = -0.225, my = 0.012; minus.put(i, [X.plate + dx + mx * c - my * sn, f + MID + mx * sn + my * c, -0.445 + 1.85 * k], up, f < 0 && !far ? [Math.max(0.0001, o.minus) * grow, grow * Math.min(1, o.minus * 3), 1] : 0); minus.dye(i, o.mine ? C.teal : '#dfe5e6');
+    ring.put(i, [X.plate + dx, f + MID, -0.42 + 1.85 * k], [0, 0, up[2] + (1 - o.ring) * 1.5], o.ring > 0.01 ? 0.7 + 0.3 * o.ring : 0);
   }
   const api = {
     group, cage, pakka, body, lamp, glow, rope, drum, walls, plates, leaf, inside, bulbs, top, bottom, state: st,
@@ -153,8 +154,10 @@ export function makeLine(S, { from = -9, to = 9 } = {}) {
   const s = new Shape(), y = -X.cage, g = -1.05, q = chance(4);
   for (let n = from; n <= to; n++) { const x = n + MID; s.box(0.06, y - g + 0.12, 0.06, '#54677a', { at: [x, (y + g) / 2 + 0.05, -0.5], cut: 0.01, taper: 0.7 }); s.tube([[x, y + 0.08, -0.5], [x, y + 0.11, -0.2], [x, y + 0.02, 0]], 0.016, '#54677a', { sides: 5 }); if (n < to) s.tube(Array.from({ length: 6 }, (_, i) => [x + i / 5, y + 0.1 - Math.sin(i / 5 * Math.PI) * 0.12, -0.5]), 0.012, '#7f93a6', { sides: 4 }); }
   for (const z of [0.1, 0.62]) s.box(to - from + 1, 0.035, 0.04, '#8195a8', { at: [MID, g + 0.08, z], cut: 0.008 }); for (let x = from; x < to + 1; x += 0.33) s.box(0.13, 0.045, 0.95, '#4b3b30', { at: [x, g + 0.035, 0.36], cut: 0.008 });
-  s.panel([from - 8, g, 5], [to + 8, g, 5], [to + 8, g, -9], [from - 8, g, -9], '#1f2f3c', [0, 1, 0], 12, 8, (x, v) => mix('#2e434d', '#1b2c3a', Math.abs(v - 0.3) * 1.6));
-  for (const [z, h] of [[-8, 1.6], [-14, 3]]) { let a = h; for (let x = from - 10; x < to + 10; x += 2.4) { const b = h * (0.35 + q() * 0.8); s.quad([x, g, z], [x + 2.4, g, z], [x + 2.4, g + b, z], [x, g + a, z], z < -10 ? '#20364a' : '#2a4356', [0, 0, 1]); a = b; } }
+  s.panel([from - 8, g, 1.05], [to + 8, g, 1.05], [to + 8, g, -9], [from - 8, g, -9], null, [0, 1, 0], 24, 6, (x, v) => mix('#33474b', '#15242f', Math.min(1, v * 1.8 + 0.35 * Math.abs(Math.sin(x * 40)))));
+  s.panel([from - 8, g - 1.5, 1.5], [to + 8, g - 1.5, 1.5], [to + 8, g, 1.05], [from - 8, g, 1.05], null, [0, 0.2, 1], 24, 3, (x, v) => mix('#0b1521', '#2b3d48', v * (0.75 + 0.25 * Math.sin(x * 61))));
+  s.in({ glow: 0.3 }, () => s.panel([from - 8, g - 1.5, 26], [to + 8, g - 1.5, 26], [to + 8, g - 1.5, 1.5], [from - 8, g - 1.5, 1.5], null, [0, 1, 0], 8, 10, (x, v) => mix(C.night1, '#12283b', v ** 3)));   // still water below the bank
+  for (const [z, h] of [[-8, 1.6], [-14, 3]]) { let a = h; for (let x = from - 10; x < to + 10; x += 2.4) { const b = h * (0.35 + q() * 0.8); s.quad([x, g, z], [x + 2.4, g, z], [x + 2.4, g + b, z], [x, g + a, z], z < -10 ? '#2a465d' : '#355168', [0, 0, 1]); a = b; } }
   const D = MID; s.box(1.5, 1.05, 1.1, '#5f5148', { at: [D, g + 0.52, -1.7], cut: 0.03 }); for (const d of [-1, 1]) s.box(1.05, 0.09, 1.4, '#4a3634', { at: [D + d * 0.42, g + 1.3, -1.7], rot: [0, 0, -d * 0.55], cut: 0.01 }); s.box(0.2, 0.5, 0.2, '#6b5448', { at: [D + 0.42, g + 1.55, -1.7], cut: 0.01 }); s.in({ glow: 0.95 }, () => { for (const x of [-0.42, 0.42]) s.box(0.26, 0.34, 0.02, '#ffc56b', { at: [D + x, g + 0.55, -1.14], cut: 0 }); });
-  const m = S.mesh(s); m.fade(1); return { mesh: m, y, ground: g };
+  const m = S.mesh(s); m.fade(1); return { mesh: m, y, ground: g, water: g - 1.5 };
 }

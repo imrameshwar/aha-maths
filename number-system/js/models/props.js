@@ -2,13 +2,13 @@
 import { Shape, C, mix, dim, chance } from './shape.js';
 const TAU = Math.PI * 2, bank = {}, once = (id, fn) => (bank[id] ||= fn(new Shape()));
 
-const ballAt = (s, r, at, col, text, size) => s.in({ at }, () => {
+const ballAt = (s, r, at, col, text, size) => s.in({ at, glow: 0.2 }, () => {
   s.loft([-1, -0.86, -0.6, -0.25, 0.12, 0.48, 0.78, 0.95, 1].map(y => ({ at: [0, y * r * 1.06, 0], r: Math.max(0.004, r * Math.sqrt(Math.max(0, 1 - y * y)) * (y < 0 ? 1 - 0.12 * y * y : 1)), c: mix(dim(col, 0.72), mix(col, '#fff0d8', 0.2), (y + 1) / 2) })), { sides: 16, caps: [false, false] });
   s.loft([{ at: [0, -r * 1.06, 0], r: 0.02 }, { at: [0, -r * 1.06 - 0.045, 0], r: 0.036 }], { sides: 7, col: dim(col, 0.6) });
   s.in({ at: [-r * 0.42, r * 0.5, r * 0.72], rot: [-0.55, -0.45, 0], glow: 0.35 }, () => s.ball([r * 0.16, r * 0.1, r * 0.05], '#ffe9d2', { sides: 7, rows: 4 }));
   if (text) s.mark(text, size, { at: [0, -r * 0.06, 0.004], ink: '#40160c', curve: r * 1.012 });
 });
-export const balloon = (text = '+1') => once('b' + text, s => (ballAt(s, 0.31, [0, 0.4, 0], C.balloon, text, 0.27), s));
+export const balloon = (text = '+1') => once('b' + text, s => (ballAt(s, 0.31, [0, 0.4, 0], '#f77a42', text, 0.27), s));
 export const bunch = (n = 3) => once('bunch' + n, s => { ballAt(s, 0.24, [-0.21, 0.42, -0.1], dim(C.balloon, 0.86)); ballAt(s, 0.24, [0.21, 0.44, -0.1], dim(C.balloon, 0.92)); ballAt(s, 0.28, [0, 0.66, 0.08], C.balloon, `+${n}`, 0.25); for (const [x, y] of [[-0.21, 0.14], [0.21, 0.16], [0, 0.34]]) s.tube([[0, 0, 0], [x, y, 0]], 0.009, C.rope, { sides: 4 }); return s; });
 
 // A cut stone in a rope sling: square, like its mark.
@@ -18,8 +18,7 @@ export const stone = (seed = 1, text = '−1') => once(`s${seed}${text}`, s => {
   for (let i = from; i < s.count; i++) { const x = s.p[i * 3], y = s.p[i * 3 + 1] + 0.34, z = s.p[i * 3 + 2]; if (z < 0.2) { s.p[i * 3] += (sh[x > 0 ? 0 : 1] - 0.5) * 0.07 * Math.sign(y); s.p[i * 3 + 1] += (sh[y > 0 ? 2 : 3] - 0.5) * 0.06 * Math.sign(x); } else { s.p[i * 3] *= 0.96; } }
   s.bake((p, n, c) => dim(c, 0.72 + 0.3 * Math.min(1, Math.max(0, (p[1] + 0.6) / 0.45)) + 0.06 * n[1]), from);
   s.mark(text, 0.27, { at: [-0.01, -0.345, 0.2125], ink: '#0c1420' });
-  for (const x of [-0.2, 0.2]) s.tube([[0, 0, 0], [x, -0.095, 0.05], [x * 1.12, -0.12, 0.2], [x * 1.12, -0.59, 0.21]], 0.014, C.rope, { sides: 5 });
-  s.ball(0.03, dim(C.rope, 0.9), { sides: 6, rows: 4 }); return s;
+  for (const x of [-0.2, 0.2]) s.tube([[0, 0, 0], [x, -0.095, 0.05], [x * 1.12, -0.12, 0.2], [x * 1.12, -0.59, 0.21]], 0.014, C.rope, { sides: 3, caps: [false, false] }); return s;
 });
 export const pebble = () => once('pebble', s => s.rock(0.2, 0.16, 0.18, C.stone, { seed: 3 }));
 

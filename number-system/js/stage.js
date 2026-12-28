@@ -50,7 +50,7 @@ void main(){ vec3 a=vC.rgb; float glow=vC.a, alpha=1.;
   vec3 N=normalize(vN), V=normalize(cameraPosition-vP);
   vec3 L=mix(uDown,uUp,N.y*.5+.5)+uMoonC*max(dot(N,uMoonD),0.);
   for(int i=0;i<${LAMPS};i++){ vec3 d=uLampP[i].xyz-vP; float r=uLampP[i].w, q=length(d), w=max(0.,1.-q/r); L+=uLampC[i]*(w*w/(1.+6.*q*q/(r*r)))*max(0.,(dot(N,d)/max(q,.001)+.32)/1.32); }
-  float e=1.-max(dot(N,V),0.); vec3 c=a*L+uRim*(e*e*e*(.35+.65*max(N.y,0.)));
+  float e=1.-max(dot(N,V),0.); vec3 c=a*L+uRim*(e*e*e*(.35+.65*max(N.y,0.))*(1.-smoothstep(.8,.98,N.y)));   // flat ground has no rim
   c=mix(c,a*2.4,glow);
   float f=max(smoothstep(uFog.x,uFog.y,vD)*uFog.z, smoothstep(uDeep.x,uDeep.y,vP.y)); f=max(f,uFade);
   c=mix(c,sky(),f*(1.-glow*uFog.w));

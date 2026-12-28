@@ -43,7 +43,7 @@ export class ShaftSim {
     if (s.chalk !== undefined && s.chalk !== null) this.floor(s.chalk).ring.goal = 1;
     this.openAt = s.open ? s.cage : null; for (const [n, f] of this.floors) if (n !== this.openAt) f.open.goal = 0;
     this.turn.goal = s.turned ? 1 : 0; if (s.marker !== undefined) this.marker.goal = s.marker; if (s.light !== undefined && s.light !== null) this.light.goal = s.light; else this.light.goal = -1;
-    if (s.goat !== undefined && s.goat !== null) { if (this.goat.y !== s.goat) { this.goat.x.at = -5.2; this.goat.y = s.goat; } this.goat.x.goal = -3.42; } else this.goat.x.goal = -5.2;
+    if (s.goat !== undefined && s.goat !== null) { if (this.goat.y !== s.goat) { this.goat.x.at = -5.2; this.goat.y = s.goat; } this.goat.x.goal = -2.92; } else this.goat.x.goal = -5.2;
     if (!animate) this.jump();
   }
   jump() {
@@ -52,7 +52,8 @@ export class ShaftSim {
     for (const o of [this.sway, this.bow, this.turn, this.marker, this.light, this.goat.x, ...Object.values(this.cam)]) o.jump();
     for (const f of this.floors.values()) for (const k in f) f[k].jump();
   }
-  look(shot, now) { for (const [k, v] of Object.entries({ x0: shot.box[0], y0: shot.box[1], x1: shot.box[2], y1: shot.box[3], yaw: shot.yaw || 0, pitch: shot.pitch || 0, fov: shot.fov || 18 })) { const s = this.cam[k] ||= new Soft(v, 3.6); s.goal = v; if (now) s.jump(); } }
+  look(shot, now) { for (const [k, v] of Object.entries({ x0: shot.box[0], y0: shot.box[1], x1: shot.box[2], y1: shot.box[3], yaw: shot.yaw || 0, pitch: shot.pitch || 0, fov: shot.fov || 18 })) { const s = this.cam[k] ||= new Soft(v, 6.5); s.goal = v; if (now) s.jump(); } }
+  get aim() { const c = this.cam; return { box: [c.x0.goal, c.y0.goal, c.x1.goal, c.y1.goal], yaw: c.yaw.goal, pitch: c.pitch.goal, fov: c.fov.goal }; }   // where the camera is going
   get shot() { const c = this.cam; return { box: [c.x0.at, c.y0.at, c.x1.at, c.y1.at], yaw: c.yaw.at, pitch: c.pitch.at, fov: c.fov.at }; }
 
   railY(x) { const k = Math.max(0, (x - X.rail) / 4.2); return 0.52 + this.bow.at * 0.34 * k ** 1.5; }   // a bar held at one end bends
@@ -88,9 +89,10 @@ export class ShaftSim {
     } else if (!c.rest) { c.y = c.goal; c.v = 0; if (!flying.length) { c.rest = true; this.sway.v += Math.sign(before || d) * 1.6; this.items.forEach(t => { t.va += (t.id % 2 ? 1 : -1) * 0.8; }); this.beat('stop', c.goal); if (this.openAt === c.goal) this.floor(c.goal).open.goal = 1; } }
     else if (this.openAt === c.y && this.floor(c.y).open.goal !== 1) { this.floor(c.y).open.goal = 1; this.beat('door', c.y); }
     c.a = (c.v - before) / Math.max(dt, 0.001);
-    for (const o of [this.sway, this.bow, this.marker, this.light, this.goat.x, this.ghost, ...Object.values(this.cam)]) on = o.step(dt) || on;
+    for (const o of [this.sway, this.bow, this.marker, this.light, this.goat.x, this.ghost]) on = o.step(dt) || on;
     if (!this.drag) on = this.turn.step(dt) || on;
     for (const f of this.floors.values()) for (const k in f) on = f[k].step(dt) || on;
+    this.busy = !c.rest || this.items.some(t => t.phase === 'in') || [this.turn, this.marker, this.light].some(o => o.at !== o.goal); for (const o of Object.values(this.cam)) on = o.step(dt) || on;   // busy = still happening; swinging to rest and the camera do not count
     return on;
   }
 }
