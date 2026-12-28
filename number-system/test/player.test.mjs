@@ -9,6 +9,7 @@ import { speakable, pickVoice } from '../js/player/read.js';
 const CH = new URL('../js/chapters/', import.meta.url).pathname;
 const chapters = await Promise.all(readdirSync(CH).filter(f => /^ch\d+\.js$/.test(f)).map(async f => [f, (await import(CH + f)).default]));
 const ch2 = chapters.find(([f]) => f === 'ch2.js')[1];
+const ch1 = chapters.find(([f]) => f === 'ch1.js')[1];
 const said = (v, line) => v.note.some(l => l.text === line);
 
 function answer(m, sure = 'confident') {                                  // the script's own answer, played as a learner would
@@ -154,4 +155,34 @@ test('reading aloud: signs become words, a phone without the voice says so', () 
   assert.match(speakable('0 से 2, −1 पर', 'hi'), /माइनस 1/);
   const v = [{ lang: 'en-IN', localService: true, name: 'a' }, { lang: 'hi-IN', localService: false, name: 'b' }];
   assert.equal(pickVoice(v, 'en').name, 'a'); assert.equal(pickVoice(v, 'hi'), null);
+});
+// ---- Chapter 1 ----
+const one = (id, picks = {}) => { const m = makeMachine(ch1, { saved: { path: 'work', base: 'work', at: id, picked: picks } }); assert.equal(m.at, id); return m; };
+const ids1 = (m, stop = 'end') => { const ids = []; for (let k = 0; k < 200; k++) { ids.push(m.at); if (m.at === stop || m.view().kind === 'end') return ids; if (!m.canNext()) answer(m); assert.ok(m.next(), m.at); } };
+test('Chapter 1: every route meets the rope and “How does a fault know my crate numbers?”', () => {
+  for (const path of ['see', 'work', 'break']) for (const mode of ['story', 'skip', 'practise']) { const m = makeMachine(ch1); m.setMode(mode); m.start(path); const ids = playAll(m); assert.ok(ids.includes('s1-knows'), `${path} ${mode}`); if (path !== 'see') assert.ok(ids.includes('s1-packing')); }
+  const m = makeMachine(ch1); m.start('work'); m.jump(); assert.ok(playAll(m).includes('s1-knows'));
+});
+test('Chapter 1: 298 opens the choice; aiming at once goes past the loading, both ways; an address still opens it', () => {
+  const m = one('way', { ahead: [298] }); m.set(0, 'aim'); m.check(); m.next(); assert.equal(m.at, 'cards'); m.set(0, 'no'); m.check(); m.next(); assert.equal(m.at, 's4-dial'); m.back(); assert.equal(m.at, 'cards');
+  m.set(0, 'yes'); m.check(); m.next(); assert.equal(m.at, 'hard-cards'); m.back(); m.back(); m.set(0, 'load'); m.check(); m.next(); assert.equal(m.at, 's2-bays');
+  const g = one('way', { ahead: [298] }); g.set(0, 'aim'); g.check(); g.next(); assert.ok(g.goScene('s2')); assert.equal(g.at, 's2-bays');
+  const n = one('ahead'); n.set(0, 302); n.check(); n.sure('maybe'); n.next(); assert.equal(n.at, 'ahead-see'); n.next(); assert.equal(n.at, 's2-bays');
+});
+test('Chapter 1: the first dial is kept, and answered only beside the tray', () => {
+  for (const [v, want] of [[34, ['s2-was-34', 's2-was-34b']], [3004, ['s2-was-3004']], [340, ['s2-was-340']], [304, []], [7, []]]) {
+    const m = one('open-dial'); m.set(0, v); m.check(); assert.equal(m.view().note.length, 0); const ids = ids1(m, 's2-034'); assert.deepEqual(ids.filter(x => x.startsWith('s2-was')), want); assert.equal(ids.includes('open-same'), v === 34);
+    const b = one('s2-shut', { 'open-dial': [v] }); assert.equal(b.view().state.slip, v);
+  }
+});
+test('Chapter 1: plates always tell the truth about the tray, and any order of opening feeds the Finder', () => {
+  const m = one('s3-task'), worth = s => 100 * s.h + 10 * s.t + s.u; for (const a of ['feed', 'feed', 'feed', 'feed', 'open:h', 'open:t', 'feed', 'feed']) { assert.ok(m.act(a), a); const s = m.view().state; assert.equal(worth(s) + s.fed, 304); if (!s.n.includes(' ')) assert.equal(+s.n, worth(s)); }
+  assert.ok(m.view().solved); assert.equal(worth(m.view().state), 298);
+  const p = one('s2-plate'); assert.ok(p.act('plate:5')); assert.equal(p.view().state.ghost, 5); assert.ok(!p.view().undo); p.act('plate:0'); assert.ok(p.view().solved); assert.equal(p.view().state.ghost, undefined);
+});
+test('Chapter 1: the light always answers one tap at 0 and 1, two from 2 on; the lamps can be tried in any order', () => {
+  const m = one('s4-try'); for (const n of [9, 0, 5, 3, 2, 1]) { m.act(`aim:${n}`); assert.equal(m.view().state.taps[n], n < 2 ? 1 : 2); } assert.ok(m.view().solved);
+});
+test('Chapter 1: 120 in pieces is 3, 12, 21 or 30, whatever is opened', () => {
+  for (const w of [['h', 't', 't'], ['t', 't', 'h'], ['t', 'h', 't']]) { const m = one('open-dial'); m.start('break', { fresh: true }); m.goTo('bk-try'); w.forEach((k, i) => { m.act('open:' + k); const s = m.view().state; assert.equal(s.h + s.t + s.u, 12 + 9 * i); }); assert.ok(m.view().solved); }
 });

@@ -158,7 +158,7 @@ export async function playChapter(root, chapter, { scene, app }) {
           } });
           for (const d of r.value === null ? '' : String(r.value)) tapKey(d);
           filling = false;
-          return el('div.dialcol', {}, text, pad);
+          return el('div.dialcol', {}, text, !r.ask && of && sum(of), pad);
         }
         const d = dial({ value: r.value ?? r.start ?? 0, min: r.min, max: r.max, small: v.rows.length > 1, act, label: of || r.ask, onchange: x => { if (!m.set(k, x)) d.set(m.view().rows[k].value ?? r.start ?? 0); live(m.view()); } });
         return el('div.dialcol', {}, text, of && sum(of, { small: v.rows.length > 1 }), d);
@@ -246,7 +246,7 @@ export async function playChapter(root, chapter, { scene, app }) {
     closePlace(); box.hidden = true;
     const holder = el('div.game-holder'); root.append(holder); let won = false;
     const leave = async () => {
-      game.page?.dispose?.(); holder.remove(); window.__aha.state = tell; window.__aha.game = null; app.title(...chapter.title); const v = won ? m.view() : null; game = null;
+      game.page?.dispose?.(); holder.remove(); window.__aha.state = tell; window.__aha.where = where; window.__aha.game = null; app.title(...chapter.title); const v = won ? m.view() : null; game = null;
       if (v && !v.solved) return openGame(v.level);
       box.hidden = false; sig = ''; if (v?.solved) m.next(); after(true); openPlace();
     };
@@ -300,7 +300,7 @@ export async function playChapter(root, chapter, { scene, app }) {
   addEventListener('keydown', keys);
   words.addEventListener('click', e => { if (!e.target.closest('button,input,.dial') && innerWidth < 700 && ['say', 'write', 'strip'].includes(m.view().kind)) next(); });
   const tell = () => { const v = m.view(); return { ...v.state, path: v.path, mode: v.mode, kind: v.kind, solved: v.solved, answer: v.step?.answer, rows: v.rows?.map(r => ({ answer: r.answer, value: r.value, cards: r.cards?.map(c => c.id), locked: r.locked })), order: v.step?.order, game: v.level }; };
-  window.__aha.state = tell;
+  window.__aha.state = tell; const where = window.__aha.where = a => place?.where?.(a);
   render(); save();
   await openPlace().catch(e => { console.error(e); });
   return { dispose() { gone = true; removeEventListener('keydown', keys); reader.stop(); game?.page?.dispose?.(); closePlace(); } };

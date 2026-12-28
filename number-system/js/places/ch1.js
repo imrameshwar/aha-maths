@@ -34,6 +34,7 @@ export async function makePlace(host, { flat = false, inset } = {}) {
 
   // ---- which part of the world is seen ----
   function frame() {
+    if (state.scene === 'map' && CAST.map[view]) return { box: view === 'pakka' ? [0.35, 0.5, 2.75, 2.35] : [-2.75, 0.6, -0.35, 2.45], pitch: 0.02 };   // who speaks, and that side of the map
     const s = state, who = CAST[s.scene === 'pair' ? 'tray' : s.scene]?.[view]; if (who) { const [y, h] = FACE[view], w = h * 1.35; return { box: [who[0] - w / 2, who[1] + y * (who[4] || 1) - h * 0.5, who[0] + w / 2, who[1] + y * (who[4] || 1) + h * 0.5], z: who[2], yaw: 0.1, pitch: 0.03, fov: 26 }; }
     if (s.scene === 'depot') return view === 'tape' ? { box: [-0.75, 1.75, 1.2, 3.42], pitch: 0.02, fov: 24 } : view === 'crate' ? { box: [-0.62, 0.02, 1.22, 1.5], yaw: 0.1, pitch: 0.13, fov: 26 } : view === 'front' ? { box: [-1.75, -0.05, 2.0, 2.75], yaw: 0.1, pitch: 0.05, fov: 28 } : { box: [-1.6, -0.06, 1.86, 2.42], yaw: 0.06, pitch: 0.06, fov: 26 };
     if (s.scene === 'pair') return { box: [-2.1, -0.02, 2.1, 3.26], pitch: 0.05 };
@@ -85,8 +86,8 @@ export async function makePlace(host, { flat = false, inset } = {}) {
   let hand = null; const spot = e => { const r = host.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
   const has = n => can.find(a => a.split(':')[0] === n), DRAGS = ['pack', 'turn', 'unfold', 'glue', 'close', 'grow', 'aim'];
   const count = (n, p) => { bubble.textContent = n || ''; bubble.style.opacity = n ? 1 : 0; if (p) bubble.style.transform = `translate(${p[0]}px,${p[1]}px)`; };
-  function down(e) {
-    if (e.button || hand) return; const p = spot(e), a = hit(p); hand = { p, a, id: e.pointerId, moved: 0 }; if (!a) return; feel?.('tap');
+  function down(e) {   // a sweep may start beside the pile
+    if (e.button || hand) return; const p = spot(e), near = hit(p), a = near || (can.length === 1 && ['pack', 'turn', 'unfold'].includes(can[0].split(':')[0]) ? can[0] : null); hand = { p, a, id: e.pointerId, moved: 0, far: !near }; if (!a) return; feel?.('tap');
     const { act, kind } = read(a); hand.act = act; if (DRAGS.includes(act)) host.setPointerCapture?.(e.pointerId);
     if (act === 'pack') { sim.held = new Set(); hand.k = kind; move(e); } else if (act === 'open' && kind || act === 'feed') { const it = sim.pile('a', kind || 'u').at(-1); if (it) { it.hot.at = it.hot.goal = 0.45; it.y.v = 0.9; run(); } } else if (act === 'open') { sim.crates[state.crate || 34].lid.v = 1.2; run(); }
   }
@@ -102,7 +103,7 @@ export async function makePlace(host, { flat = false, inset } = {}) {
     else if (hand.act === 'close') { const v = sim[read(hand.a).kind]; v.goal = read(hand.a).kind === 'near' ? Math.max(0, Math.min(1, w[0])) : Math.max(2, Math.min(9, w[0])); run(); }
   }
   function up(e) {
-    if (!hand || e.pointerId !== hand.id) return; const h = hand, p = spot(e); hand = null; count(0); if (!h.a) return; const tapped = h.moved < 10;
+    if (!hand || e.pointerId !== hand.id) return; const h = hand, p = spot(e); hand = null; count(0); if (!h.a) return; const tapped = h.moved < 10; if (tapped && h.far) { sim.held = null; return; }
     if (h.act === 'pack') { const n = sim.held.size; sim.held = null; if (tapped) { h.first = true; return tapTen(h, p); } if (n < 10) { sim.arrange('a', h.k, true); sim.pile('a', h.k).forEach(it => { it.hot.goal = 0; }); run(); } return; }
     if (h.act === 'glue') { if (tapped || h.near) return fire(h.a); sim.set(state, true); return run(); }
     if (h.act === 'turn') { if (tapped || sim.turn.at > 0.3) { sim.turn.goal = 1; return fire(h.a); } sim.turn.goal = 0; return run(); }
@@ -212,7 +213,7 @@ function make3d(S) {
       for (const [id, m] of plates) if (!sim.plates.some(p => p.id === id)) { S.remove(m.m); plates.delete(id); }
       for (const p of sim.plates) { let q = plates.get(p.id); if (q && q.mine !== p.mine) { S.remove(q.m); q = null; } if (!q) plates.set(p.id, q = { m: M(D.digit(p.ch, p.mine), {}), mine: p.mine }); q.m.position.set(p.x.at + (s.scene === 'side' ? sim.sideX(p.tray) : 0), p.y.at, p.z.at); q.m.rotation.z = p.r.at; }
       if (cart2) { const [, ay, az] = sim.tray('a'); sets.carta.g.position.set(0, ay, az); if (sets.cartb && s.scene === 'pair') { const [, y, z] = sim.tray('b'); sets.cartb.g.position.set(0, y, z); } }
-      if (s.scene === 'tray') { sets.lid.g.position.y = sim.lid.y.at; sets.lid.g.rotation.z = sim.lid.a.at; sets.lid.g.visible = sim.lid.y.at < 3.6; if (slipMesh) slipMesh.position.set(-1.65, 0.27, 0.62); }
+      if (s.scene === 'tray') { sets.lid.g.position.y = sim.lid.y.at; sets.lid.g.rotation.z = sim.lid.a.at; sets.lid.g.visible = sim.lid.y.at < 3.6; if (slipMesh) slipMesh.position.set(-1.68, 0.27, 0.62); }
       if (s.scene === 'side' || s.scene === 'grow') { const b = sets.boards; b.a.position.set(s.scene === 'side' ? sim.sideX('a') : 0, 0, 0); b.a.rotation.y = s.scene === 'side' ? sim.spin() : 0; b.b.visible = s.scene === 'side' && !!s.two; b.b.position.x = sim.sideX('b'); b.b.rotation.y = sim.spin(); }
       // people and the Finder
       goat.group.visible = sim.goat.on; if (sim.goat.on) { const at = (CAST[s.scene] || CAST.tray).baaki; goat.group.position.set(at[0] + sim.goat.x.at, at[1] + sim.goat.y.at, at[2] - (sim.goat.x.at > 0.3 ? 0.5 : 0)); goat.group.rotation.y = sim.goat.x.goal > 1 ? 0.25 : sim.goat.x.at > 0.2 ? Math.PI + 0.2 : at[3]; } goat.shade.set({ power: sim.goat.on ? 0.6 : 0 });

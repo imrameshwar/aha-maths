@@ -203,8 +203,8 @@ const workLamps = [
   { id: 's4-stand', kind: 'say', who: V, view: 'near', text: ['Zero is where we are standing.', 'हम शून्य पर ही खड़े हैं।'] },
   { id: 's4-try', kind: 'do', task: own('One tap came back. Find the two lamps where one tap turns into two.', 'एक टिमटिमाहट लौटी। वे दो लैंप ढूँढिए, जिनके बीच एक से दो हो जाती हैं।'), can: ['aim:*'], from: 5, answer: ['aim:9', 'aim:3', 'aim:1', 'aim:2'], until: s => s.tried?.includes(1) && s.tried.includes(2), echo: tapped,
     hints: [own('0 gives one tap. Try a lamp far away. Then come closer.', '0 पर एक। कोई दूर का लैंप आज़माइए। फिर पास आइए।'), own('Together: try 9. Two taps, so the change is before it.', 'साथ में: 9 आज़माइए। दो बार, तो बदलाव उससे पहले है।'), own('3 gives two, 1 gives one. You try the lamp between them.', '3 पर दो, 1 पर एक। बीच वाला लैंप तुम आज़माओ।')] },
-  { id: 's4-tags', kind: 'choose', go: true, then: { tags: true }, rows: [{ ask: own('One tap means the light is…', 'एक बार, यानी रोशनी…'), answer: 'ahead', across: true, fixed: true, cards: [{ id: 'ahead', big: tr('AHEAD', 'आगे'), text: tr('further from the Depot', 'डिपो से और दूर') }, { id: 'behind', big: tr('BEHIND', 'पीछे'), text: own('nearer to it', 'डिपो के पास') }] }, { ask: own('Two taps mean it is…', 'दो बार, यानी रोशनी…'), answer: 'behind', across: true, fixed: true, cards: [{ id: 'ahead', big: tr('AHEAD', 'आगे') }, { id: 'behind', big: tr('BEHIND', 'पीछे') }] }],
-    hints: [own('At 0 there is one tap. Can the light be nearer than 0?', '0 पर एक बार आया। क्या रोशनी 0 से भी पास हो सकती है?')], why: [own('One tap: further on. Two taps: come back.', 'एक बार: और आगे। दो बार: पीछे।')] },
+  { id: 's4-tags', kind: 'choose', go: true, then: { tags: true }, rows: [{ ask: own('One tap. From that lamp, the light is…', 'एक बार। उस लैंप से रोशनी…'), answer: 'ahead', across: true, fixed: true, cards: [{ id: 'ahead', text: tr('AHEAD', 'आगे') }, { id: 'behind', text: tr('BEHIND', 'पीछे') }] }, { ask: own('Two taps. From that lamp, it is…', 'दो बार। उस लैंप से रोशनी…'), answer: 'behind', across: true, fixed: true, cards: [{ id: 'ahead', text: tr('AHEAD', 'आगे') }, { id: 'behind', text: tr('BEHIND', 'पीछे') }] }],
+    hints: [own('At 0 there is one tap. Can the light be nearer than 0?', '0 पर एक बार आया। क्या रोशनी 0 से भी पास हो सकती है?')], why: [own('Ahead: further from the Depot. Behind: nearer to it.', 'आगे: डिपो से और दूर। पीछे: डिपो के और पास।')] },
   { id: 's4-close', kind: 'do', task: own('Close the Strip from both ends.', 'पट्टी को दोनों सिरों से बंद कीजिए।'), can: ['close:near', 'close:far'], answer: ['close:near', 'close:far'], until: s => s.near && s.far, echo: s => (s.near && s.far ? null : own('Clunk. It stops at the last lamp that is sure.', 'खट्। यह आख़िरी पक्के लैंप पर रुकती है।')), hints: [own('Pull each end in, as far as the taps allow.', 'दोनों सिरे अंदर खींचिए, जहाँ तक टिमटिमाहट इजाज़त दे।')], why: [own('Clunk. The dial locks only at whole lamps.', 'खट्। डायल सिर्फ़ पूरे लैंपों पर टिकता है।')] },
   { id: 's4-blink', kind: 'say', text: tr('The light blinks in the gap.', 'रोशनी ख़ाली जगह में टिमटिमाती है।') },
   { id: 's4-wrong', kind: 'say', story: true, who: P, view: 'near', react: 'down', text: ['I was wrong at great speed.', 'मैं ग़लत था, पर तेज़ी से।'] },
@@ -213,7 +213,7 @@ const workLamps = [
 // ---- Break it: the extra problems, after the third rest ----
 const LOT = scene('tray', { h: 1, t: 2, u: 0, n: '120', free: true, opens: 0 }), pieces = s => s.h + s.t + s.u;
 const extras = [
-  { id: 'bk-reason', kind: 'stamp', set: scene('pair', { n: '034', t: 3, u: 4, two: { n: ' 34', t: 3, u: 4 } }), offer: ['034 is 34, because zero is nothing.', '034 यानी 34, क्योंकि शून्य कुछ नहीं होता।'], rows: [{ label: own('His answer: 34', 'उसका जवाब: 34'), answer: 'stamp' }, { label: own('His reason: zero is nothing', 'उसकी वजह: शून्य कुछ नहीं होता'), answer: 'back' }] },
+  { id: 'bk-reason', kind: 'stamp', set: scene('pair', { n: '034', t: 3, u: 4, two: { n: ' 34', t: 3, u: 4 } }), offer: ['034 is 34, because zero is nothing.', '034 यानी 34, क्योंकि शून्य कुछ नहीं होता।'], rows: [{ label: own('His answer: 34', 'उसका जवाब: 34'), answer: 'stamp' }, { label: own('His reason: zero is nothing', 'उसकी वजह: शून्य कुछ नहीं होता'), answer: 'send-back' }] },
   only(['bk-reason', 'stamp', 1], { id: 'bk-fair', kind: 'say', who: V, text: ['At the front it does do nothing. A fair guess.', 'आगे तो वह सच में कुछ नहीं करता। अंदाज़ा ठीक था।'] }),
   { id: 'bk-crate', kind: 'choose', rows: [{ ask: own('Which crate breaks his reason?', 'कौन-सा बक्सा उसकी वजह को तोड़ता है?'), answer: 304, across: true, cards: [{ id: 34, big: '034' }, { id: 45, big: '045' }, { id: 304, big: '304' }], replies: { 34: own('Take the 0 off 034: still 34. His reason survives here.', '034 से 0 हटाइए: अब भी 34। यहाँ उसकी वजह बच जाती है।'), 45: own('Take the 0 off 045: still 45. His reason survives here.', '045 से 0 हटाइए: अब भी 45। यहाँ उसकी वजह बच जाती है।') } }], hints: [own('Take the 0 off each one. Which number changes?', 'हर एक से 0 हटाइए। कौन-सी संख्या बदलती है?')], why: [own('Take the 0 out of 304, and 270 cubes are missing.', '304 से 0 हटाया, तो 270 घन कम पड़ गए।')] },
   { id: 'bk-fives', kind: 'dial', set: scene('tray', { h: 3, t: 0, u: 4, five: true, n: '304' }), rows: [{ ask: ['This depot packs in fives. The label says 304. How many cubes?', 'इस डिपो में पाँच-पाँच के बंडल बनते हैं। लेबल पर 304 है। घन कितने?'], answer: 79, keys: true, slips: [{ value: 304, text: own('304 would be right if ten made one. Here five make one.', 'दस का एक बनता, तो 304 ठीक था। यहाँ पाँच का एक बनता है।') }] }],
@@ -238,11 +238,11 @@ export default {
   paths: {
     see: [{ id: 'open', steps: seeOpen.slice(0, 5) }, { id: 's1', steps: seeOpen.slice(5) }, { id: 's2', steps: seeTray }, { id: 's3', steps: seeFinder }, { id: 's4', steps: [...seeSide, ...seeLamps, lampsEnd, ...hook, end] }],
     work: workPath.map((c, i) => (i < 4 ? c : { ...c, steps: [...c.steps, end] })),
-    break: [...workPath, { id: 'more', steps: [...extras, end] }],
+    break: [...workPath, { id: 'more', steps: [...extras, { ...end, view: null, set: scene('map', { unfolded: true }) }] }],
   },
   breakFrom: 'bk-reason',
   jump: { steps: [
-    { id: 'jump-one', kind: 'dial', one: true, noPic: true, rows: [{ ask: tr('One go.', 'एक मौक़ा।'), sum: '4,003 − 1,267', answer: 2736, keys: true }] },
+    { id: 'jump-one', kind: 'dial', one: true, noPic: true, rows: [{ sum: '4,003 − 1,267', answer: 2736, keys: true }] },
     { id: 'jump-done', kind: 'say', view: null, set: scene('depot', { crate: 304, tape: 3, open: true, finder: 'out', rope: true }), text: done }, knows, lampsEnd, { id: 'jump-end', kind: 'end' }] },
   hard: { game: 'loader', level: 3 },
   textbook: [

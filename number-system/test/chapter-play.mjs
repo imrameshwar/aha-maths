@@ -54,7 +54,7 @@ async function solve(s, wrong) {
       else { const from = r.value ?? (s.id === 'jump-sacks' ? -5 : 0), to = wrong ? -r.answer : r.answer; await dialTo(act, from, to); } }
     if (await there('maybe')) await press('maybe'); else if (await there('check')) await press('check');
   } else if (s.kind === 'stamp') { for (const [k, r] of s.rows.entries()) await press(r.answer + (s.rows.length > 1 ? `:${k + 1}` : '')); }
-  else if (s.kind === 'build') { if (wrong && await there('tile:false')) { for (const t of ['zero', 'hang', 'false', 'off']) await press('tile:' + t); return true; } if (wrong) return false; for (const t of s.order) if ((await p.locator(`[data-act="tile:${t}"][aria-pressed=true]`).count()) === 0) await press('tile:' + t); }
+  else if (s.kind === 'build') { if (wrong && await there('tile:false')) { for (const t of [s.order[0], s.order[1], 'false', s.order[2]]) await press('tile:' + t); return true; } if (wrong) return false; for (const t of s.order) if ((await p.locator(`[data-act="tile:${t}"][aria-pressed=true]`).count()) === 0) await press('tile:' + t); }
   return true;
 }
 // ---- the door ----
