@@ -35,8 +35,8 @@ export async function shot(page, name, opts = {}) {
 export async function close() { await browser?.close(); browser = undefined; }
 
 // Text that is cut off, off-screen or too small; controls under 44 px. Returns a list of plain sentences.
-export const inspect = page => page.evaluate(() => {
-  const out = [], W = innerWidth, seen = e => { const s = getComputedStyle(e), r = e.getBoundingClientRect(); return r.width > 1 && r.height > 1 && s.visibility !== 'hidden' && +s.opacity > 0.05 && !e.closest('[hidden],[inert],.sr'); };
+export const inspect = page => page.evaluate(wide => {
+  const out = [], W = wide || innerWidth, seen = e => { const s = getComputedStyle(e), r = e.getBoundingClientRect(); return r.width > 1 && r.height > 1 && s.visibility !== 'hidden' && +s.opacity > 0.05 && !e.closest('[hidden],[inert],.sr'); };
   const name = e => `${e.tagName.toLowerCase()}${e.className && typeof e.className === 'string' ? '.' + e.className.trim().split(/\s+/).join('.') : ''} "${(e.textContent || '').trim().slice(0, 30)}"`;
   if (document.documentElement.scrollWidth > W + 1) out.push(`page scrolls sideways: ${document.documentElement.scrollWidth} > ${W}`);
   for (const e of document.querySelectorAll('body *')) {
@@ -50,4 +50,4 @@ export const inspect = page => page.evaluate(() => {
     if (e.matches('button,a[href],input,select,[role=button],[role=slider]') && (r.width < 43.5 || r.height < 43.5) && !e.closest('p')) out.push(`small target ${Math.round(r.width)}x${Math.round(r.height)}: ${name(e)}`);
   }
   return [...new Set(out)];
-});
+}, page.viewportSize()?.width);

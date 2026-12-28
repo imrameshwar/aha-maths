@@ -4,7 +4,7 @@ import { el, get, set, lang, T } from './core.js';
 const root = document.getElementById('app'), html = document.documentElement;
 const PAGES = [                                                           // [address, module, stylesheet]
   [/^$|^start$/, 'start', 'start'],
-  [/^opening$/, 'opening', 'opening'], [/^doors(-|$)/, 'doors', 'doors'], [/^map$/, 'map', 'map'], [/^settings$/, 'settings', 'settings'], [/^family$/, 'family', 'family'],
+  [/^opening$/, 'opening', 'opening'], [/^doors(-|$)/, 'doors', 'doors'], [/^map$/, 'map', 'map'], [/^setup$/, 'settings', 'settings'], [/^family$/, 'family', 'family'],
   [/^kit$/, 'kit', 'kit'],
   [/^ch2-sample$/, 'sample', null],
   [/^ch\d$|^ch\d-/, 'chapter', 'chapter'],

@@ -24,7 +24,7 @@ Plain browser JavaScript modules, plain CSS, no build step, no framework. Small 
 
 ## 2. Addresses
 
-Plain hashes only, letters, digits and hyphens, so that links survive every host: `#start`, `#map`, `#ch2`, `#ch2-s3` (scene), `#cage-4` (game, level), `#practice-2`, `#daily-1`, `#family`, `#settings`. Empty = opening the first time, start page after that. Back always works. Every page module:
+Plain hashes only, letters, digits and hyphens, so that links survive every host: `#start`, `#map`, `#ch2`, `#ch2-s3` (scene), `#cage-4` (game, level), `#practice-2`, `#daily-1`, `#family`, `#setup` (settings; claude.ai keeps `#settings` for itself). Empty = opening the first time, start page after that. Back always works. Every page module:
 
 ```js
 export default async function (root, params, app) { …; return { dispose() {} }; }

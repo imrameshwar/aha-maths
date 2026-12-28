@@ -24,11 +24,11 @@ export default async function (root, params, app) {
   light.dataset.act = 'light';
 
   const who = get('who', null);
-  const mark = who && el('button.btn-icon', { type: 'button', ariaLabel: T('Whose shift?', 'किसकी पाली?'), onclick: () => app.go('settings') });
+  const mark = who && el('button.btn-icon', { type: 'button', ariaLabel: T('Whose shift?', 'किसकी पाली?'), onclick: () => app.go('setup') });
   if (mark) { mark.innerHTML = markArt(who).replace('<svg', '<svg width="36" height="36"'); mark.dataset.act = 'who'; }
 
   const bar = el('div.bar', {}, mark, button({ text: lang() === 'hi' ? 'English' : 'हिंदी', kind: 'text', act: 'lang', onclick() { set('lang', lang() === 'hi' ? 'en' : 'hi'); app.redraw(); } }),
-    iconButton({ icon: 'settings', label: ['Settings', 'सेटिंग'], act: 'settings', onclick: () => openSettings(app, [setting({ text: ['All settings', 'सारी सेटिंग'], act: 'all-settings', onclick: () => { document.querySelector('dialog.sheet')?.close(); app.go('settings'); } })]) }));
+    iconButton({ icon: 'settings', label: ['Settings', 'सेटिंग'], act: 'settings', onclick: () => openSettings(app, [setting({ text: ['All settings', 'सारी सेटिंग'], act: 'all-settings', onclick: () => { document.querySelector('dialog.sheet')?.close(); app.go('setup'); } })]) }));
   bar.querySelector('[data-act=lang]').lang = lang() === 'hi' ? 'en' : 'hi';
 
   const title = el('div.title', {}, el('h1', {}, ...(lang() === 'hi' ? ['नक्शे ', el('br'), 'पर नहीं'] : ['Not on ', el('br'), 'the Map'])), el('p', {}, T('Someone is signalling to us.', 'कोई हमें इशारा कर रहा है।')));
