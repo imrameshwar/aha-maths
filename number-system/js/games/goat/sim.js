@@ -49,7 +49,7 @@ export class GoatSim {
   drown(p) { p.phase = 'out'; p.how = 'fall'; p.t = 0; p.vy = 0; p.vr = (p.x.at + p.len / 2 < this.gaps[p.g].x + this.gaps[p.g].len / 2 ? 1 : -1) * 1.6; p.bolts = []; this.lay(p.g); this.weigh(p.g); }
   dust(x, y, n, col, { up = 0.5, wide = 0.5, size = 0.013 } = {}) { if (this.calm) return; for (let i = 0; i < n && this.bits.length < 60; i++) this.bits.push({ x: x + (Math.random() - 0.5) * 0.02, y, z: 0.2 + Math.random() * 0.05, vx: (Math.random() - 0.5) * wide, vy: up * (0.3 + Math.random() * 0.9), r: Math.random() * 6, s: size * (0.6 + Math.random() * 0.9), t: 0, col }); }
   // the equal pieces of a plank under the dial as it stands now: how many whole ones, what is left over, where the saw lines are
-  divide(p) { const G = this.gaps[p.g], c = G.cut.at, whole = Math.floor(p.len * c + 0.02), left = p.len - whole / c; return { c, whole, left: left < 0.0016 ? 0 : left }; }
+  divide(p) { const G = this.gaps[p.g], c = Math.max(1, G.cut.at), whole = Math.floor(p.len * c + 0.02), left = p.len - whole / c; return { c, whole, left: left < 0.0016 ? 0 : left }; }
   turn(g, cut, quiet) { const G = this.gaps[g]; if (G.cut.goal === cut) return; G.cut.goal = cut; if (quiet) return G.cut.jump(); G.spark = 1; for (const p of this.on(g)) { const { whole, c } = this.divide(p); for (let k = 1; k <= Math.min(whole, 5); k++) if (k / c < p.len) this.dust(p.x.at + k / c, -T, 1, '#edcf9b', { up: -0.1, wide: 0.12, size: 0.008 }); } }
   cold(p, is) { p.cold.goal = is ? 1 : 0; }
 

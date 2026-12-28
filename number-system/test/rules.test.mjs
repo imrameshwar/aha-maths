@@ -133,3 +133,8 @@ test('gap: a learner who plays well always beats Noor where the script says so; 
     }
   }
 });
+test('goat: the saw takes one whole piece, and never the last one', () => {
+  assert.deepEqual(goat.sawOff({ n: 5, d: 6 }, 12), { n: 3, d: 4 });
+  assert.equal(goat.sawOff({ n: 5, d: 6 }, 7), null);
+  assert.equal(goat.sawOff({ n: 1, d: 6 }, 6), null);
+});
