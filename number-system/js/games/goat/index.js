@@ -1,5 +1,5 @@
 // Goat Bridge. The rules are in goat-rules.js, the movement in sim.js, the picture in look.js; here the hand meets them.
-import { el, T as TT, calm, get, wait, strF, addF, lcm } from '../../core.js';
+import { el, T as TT, calm, get, strF, addF, lcm } from '../../core.js';
 import { LEVELS, pieces, fits, total, judge, glue, sawOff } from '../../goat-rules.js';
 import { WOOD } from '../../models/bridge.js';
 import { makeFrame, drag, play, feel } from '../frame.js';
@@ -21,22 +21,23 @@ export default async function mountGame(root, { level = 1, door = false, story =
   const L = LEVELS[level - 1], kind = L.kind, f = makeFrame(root, { id: 'goat', title: TITLE, names: NAMES, level, story, leave, app });
   app?.title(...TITLE);
   const gaps = L.gaps || [{ n: L.start.n, d: L.start.d }], sim = new GoatSim(gaps.map(val)), two = gaps.length > 1; sim.calm = calm();
-  let alive = true, st, past = [], found = [], intro = door, busy = false, won = false, dead = false, zoom = null, hintAt = null, hintT = 0, backT = 0, tries = 0, sums = [], used = 0, walking = false, rest = null;
+  let alive = true, st, past = [], found = [], intro = door, busy = false, won = false, dead = false, zoom = null, hintAt = null, hintT = 0, backT = 0, tries = 0, sums = [], used = 0, walking = false, rest = null, auto = 0;
+  const lock = on => { busy = on; if (on) f.hold(); else f.free(); };      // while it is shut, any touch hurries
   const flat = get('flat', false) || calm(), view = (flat ? null : await look3d(f.host, sim)) || await lookFlat(f.host, sim);
   if (!f.host.isConnected) { view.dispose(); return { dispose() {} }; }
   view.lost(() => app?.redraw());
 
   // ---- time: one step of the numbers, one drawing ----
-  let running = false; const LAST = sim.last;
+  let running = false, sized = false; const LAST = sim.last;
   function box() {
     if (zoom?.at !== undefined) { const w = zoom.w; return [zoom.at - w * 0.6, -0.42, zoom.at + w * 0.4, zoom.top]; }
     if (two) return won ? [LAST - 1.95, -0.5, LAST + 0.8, 1.05] : [-0.58, -0.5, 2.14, 1.05];
     const x1 = won || walking ? Math.max(1.4, LAST + 0.8) : 1.4; return [x1 - 1.99, -0.5, x1, 1.05];
   }
-  function step(dt) { if (!alive) return false; sim.calm = calm(); const on = sim.tick(dt); sim.look(box()); hintT += dt; draw(); running = on || (hintAt && hintT < 9); return running; }
+  function step(dt) { if (!alive) return false; sim.calm = calm(); let on = false; for (let i = 0; i < f.speed; i++) on = sim.tick(dt) || on; sim.look(box()); hintT += dt; draw(); running = on || (hintAt && hintT < 9); return running; }
   const draw = () => { view.draw(sim, { hint: hintAt && spot(hintAt), t: hintT, group: kind === 'glue' && !won && st ? st.group : 0 }); tags(); };
   const run = () => { if (!alive) return; if (calm()) { sim.calm = true; sim.jump(); sim.look(box(), true); draw(); view.redraw(); } else if (!running) { running = true; view.run(step); } };
-  const size = () => { const w = f.host.clientWidth, h = f.host.clientHeight; if (!w || !h) return; view.size(w, h, f.inset); sim.look(box(), true); running = false; run(); };
+  const size = () => { const w = f.host.clientWidth, h = f.host.clientHeight; if (!w || !h) return; view.size(w, h, f.inset); sim.look(box(), !sized); sized = true; running = false; run(); };
 
   // ---- chalk on the picture: the gap, the names of the planks, what is missing ----
   const chalk = el('div.chalks', { ariaHidden: 'true' }), dims = gaps.map(g => chalk.appendChild(el('div.chk.span', {}, el('b', {}, `${strF({ n: g.n, d: g.d }) === '1' ? '1' : val(g) && strF(kind === 'glue' ? g : g)} ${TT('m', 'मी')}`)))), metre = gaps.map(g => (val(g) < 0.86 && !two ? chalk.appendChild(el('div.chk.span.metre', {}, el('b', {}, TT('1 m', '1 मी')))) : null));
@@ -84,7 +85,7 @@ export default async function mountGame(root, { level = 1, door = false, story =
   }
   const colds = () => { for (const p of sim.planks) if (p.f) sim.cold(p, kind !== 'glue' && !fits(p.f, st.cuts[p.g])); };
   function begin(note) {
-    st = fresh(); past = []; busy = won = dead = walking = false; zoom = rest = spareAt = hintAt = null; counter.hidden = true; tries = 0; if (!found.length) { sums = []; used = 0; } sim.lamp.goal = 0; sim.home(); sim.planks = sim.planks.filter(p => p.phase === 'on' || p.phase === 'out'); if (kind !== 'join') sim.planks = [];
+    st = fresh(); past = []; won = dead = walking = false; lock(false); auto++; zoom = rest = spareAt = hintAt = null; counter.hidden = true; tries = 0; if (!found.length) { sums = []; used = 0; } sim.lamp.goal = 0; sim.home(); sim.planks = sim.planks.filter(p => p.phase === 'on' || p.phase === 'out'); if (kind !== 'join') sim.planks = [];
     f.fresh(); dial.hidden = intro; if (dial.value !== face()) dial.set(face()); sync({ still: kind !== 'join' }); f.hints(intro ? [] : HINTS[level].map((text, i) => ({ text, do: [point, one, all][i] })));
     root.querySelector('.game').classList.toggle('no-words', intro); if (intro) f.words.replaceChildren(); else { f.task(TASK[level]); if (note) f.say(note); } groups(); controls(); run(); stir(); if (level === 10 && !note && !calm()) snack();
   }
@@ -101,7 +102,7 @@ export default async function mountGame(root, { level = 1, door = false, story =
     else { const shutTwo = level === 3, seen = new Set(); rack().forEach((p, i) => { const laid = where(i), shut = laid < 0 && !open(i), other = laid >= 0 && laid !== st.now;
       if (shutTwo && shut) { if (seen.has(p.d)) return; seen.add(p.d); return list.push({ art: crateArt(p.d, p, i), act: `crate:${p.d}`, label: CRATE[p.d], disabled: busy, name: [`Crate of ${CRATE[p.d][0]}, shut`, `${CRATE[p.d][1]} की पेटी, बंद`], i, shut }); }
       list.push({ art: L.crates && !shutTwo ? crateArt(p.d, p, i, true) : plankArt(p, i, most), act: actOf(i), label: [name(i), name(i)], disabled: busy, i, shut, laid: laid >= 0, other, name: shut ? [`Crate of ${CRATE[p.d][0]}, shut`, `${CRATE[p.d][1]} की पेटी, बंद`] : laid >= 0 ? [`Take the ${name(i)} m plank back`, `${name(i)} मीटर का तख़्ता वापस लीजिए`] : [`Lay the ${name(i)} m plank`, `${name(i)} मीटर का तख़्ता बिछाइए`] }); }); }
-    list.forEach(p => { if (p.i !== undefined) { p.onclick = e => { if (e.detail === 0) tapPlate(p.act); }; p.ondown = e => { const q = now.get(p.act); hands.start(e, q.shut || q.laid ? { tap: p.act } : { plate: q.i, act: p.act }); }; } }); now.clear(); list.forEach(p => now.set(p.act, p)); f.plates(list);
+    list.forEach(p => { if (p.i !== undefined) { p.onclick = e => { if (e.detail === 0) tapPlate(p.act); }; p.ondown = e => { auto++; const q = now.get(p.act); hands.start(e, q.shut || q.laid ? { tap: p.act } : { plate: q.i, act: p.act }); }; } }); now.clear(); list.forEach(p => now.set(p.act, p)); f.plates(list);
     const box = f.thumb.querySelector('.plates'); box.classList.toggle('many', list.length > 4); for (const p of list) { const b = f.plate(p.act); b.classList.toggle('is-laid', !!p.laid); b.classList.toggle('is-shut', !!p.shut); b.classList.toggle('act', kind !== 'join' || level === 3 && !!p.shut); if (p.name) b.setAttribute('aria-label', TT(...p.name)); if (p.laid !== undefined) b.setAttribute('aria-pressed', !!p.laid); const w = b.querySelector('.word').firstChild; const t = TT(...p.label); if (w && w.nodeType === 3 && w.data !== t) w.data = t; }
     f.sum(chalkSum()); if (intro) return f.row({}); const go1 = allBolted();
     f.row({ hint, undo, canUndo: !busy && past.length > 0, main: dead ? { text: ['Start again', 'फिर से शुरू'], act: 'again', onclick: () => begin() } : go1 ? { text: ['Go', 'चलाइए'], act: 'go', disabled: busy, onclick: go } : { text: ['Bolt it', 'बोल्ट कसिए'], act: 'bolt', disabled: busy || !onGap(st.now).length, onclick: bolt } });
@@ -123,6 +124,7 @@ export default async function mountGame(root, { level = 1, door = false, story =
   }
   function take(i, { held } = {}) { const g = where(i); if (g < 0 || busy || won) return false; save(); changed(g); st.now = g; st.laid[g] = st.laid[g].filter(x => x !== i); if (held) { sync(); } else { play.plank({ pitch: 1.5, vol: 0.5 }); sync(); } dial.set(face()); controls(); run(); return true; }
   function select(g, quiet) { if (!two || busy || won || g === st.now) return; st.now = g; if (!quiet) play.tick(); sync(); dial.set(face()); controls(); run(); }
+  const turned = v => { auto++; cut(v); };
   function cut(v) {   // the dial has clicked
     if (won || busy) return dial.set(face()); awake(); const g = st.now;
     if (kind === 'glue') { if (st.group === v) return; save('dial'); st.group = v; play.tick({ pitch: 0.9 + v * 0.03 }); feel('tick'); sim.gaps[0].spark = 0.6; spareAt = null; groups(); if (!f.keep && f.taskText && !f.words.querySelector('.task')) f.again(); controls(); f.point(null); return run(); }
@@ -133,38 +135,39 @@ export default async function mountGame(root, { level = 1, door = false, story =
   async function stick() {
     if (busy || won) return; awake(); if (L.once && st.glued) { f.nudge(f.plate('glue')); play.tick(); return f.say(SAY.dry); } const { n, d } = st.bridge, g = st.group, next = glue(st.bridge, g);
     if (!next) { play.squeak({ pitch: 0.7, vol: 0.6 }); feel('soft'); sim.gaps[0].dip.v -= 0.4; groups(); f.say(n % g ? SAY.left(n, g, n % g) : SAY.noname(g, d, d % g)); return run(); }
-    save(); changed(0); busy = true; controls(); const G = sim.gaps[0], p = sim.on(0)[0]; for (let i = 0; i < next.n; i++) { G.spark = 1; G.dip.v -= 0.35; sim.dust((i + 0.5) * g / d, -T * 0.4, 3, '#ffb648', { up: 0.3, wide: 0.3, size: 0.01 }); play.squeak({ pitch: 0.8 + i * 0.08, vol: 0.55 }); play.thud({ vol: 0.35, pitch: 1.3 + i * 0.06 }); feel('soft'); run(); await wait(Math.min(150, 700 / next.n)); if (!alive) return; }
-    st.bridge = next; st.glued = true; st.cuts[0] = next.d; busy = false; p.hit = 1; sync(); spareAt = null; controls(); run(); if (next.n <= L.bolts) f.point(f.words.parentNode.querySelector('[data-act="bolt"]'), 600);
+    save(); changed(0); lock(true); controls(); const G = sim.gaps[0], p = sim.on(0)[0]; for (let i = 0; i < next.n; i++) { G.spark = 1; G.dip.v -= 0.35; sim.dust((i + 0.5) * g / d, -T * 0.4, 3, '#ffb648', { up: 0.3, wide: 0.3, size: 0.01 }); play.squeak({ pitch: 0.8 + i * 0.08, vol: 0.55 }); play.thud({ vol: 0.35, pitch: 1.3 + i * 0.06 }); feel('soft'); run(); await f.pause(Math.min(150, 700 / next.n)); if (!alive) return; }
+    st.bridge = next; st.glued = true; st.cuts[0] = next.d; lock(false); p.hit = 1; sync(); spareAt = null; controls(); run(); if (next.n <= L.bolts) f.point(f.words.parentNode.querySelector('[data-act="bolt"]'), 600);
   }
   async function saw() {
     if (busy || won) return; awake(); const c = st.cuts[0], next = sawOff(st.plank, c), p = sim.on(0)[0]; if (!next) { f.nudge(f.plate('saw')); const one1 = fits(st.plank, c); if (!one1) { sim.skid(p, Math.max(0.03, p.len - 0.03)); f.point(dial.wheel, 500); } run(); return f.say(one1 ? SAY.last : SAY.whole(c)); }
-    save(); changed(0); busy = true; controls(); if (sim.unbolt(0)) play.snap(); run(); const bit = await sim.sever(p, 1 / c); if (!alive) return; st.ate.push({ n: 1, d: c }); st.plank = next; busy = false; sync(); controls(); run(); sim.feed(bit); run();
+    save(); changed(0); lock(true); controls(); if (sim.unbolt(0)) play.snap(); run(); const bit = await sim.sever(p, 1 / c); if (!alive) return; st.ate.push({ n: 1, d: c }); st.plank = next; lock(false); sync(); controls(); run(); sim.feed(bit); run();
   }
   function renew() { if (busy || won || !st.ate.length) return; awake(); save(); changed(0); st.plank = { ...L.plank }; st.ate = []; const p = sim.on(0)[0]; if (p) sim.away(p); sync(); controls(); run(); }
-  function undo() { if (busy || won || !past.length) return; awake(); play.tick(); f.keep = false; const was = past.pop().st; changed(st.now); if (kind === 'saw' && was.ate.length !== st.ate.length) { const p = sim.on(0)[0]; if (p) sim.away(p, [0.5, -1]); } st = was; st.bolted = st.bolted.map((b, g) => b && st.laid[g].length > 0); if (kind === 'glue') sim.gaps[0].spark = 1; sync(); groups(); dial.set(face()); controls(); run(); }
+  const undo = () => { auto++; back1(); };
+  function back1() { if (busy || won || !past.length) return; awake(); play.tick(); f.keep = false; const was = past.pop().st; changed(st.now); if (kind === 'saw' && was.ate.length !== st.ate.length) { const p = sim.on(0)[0]; if (p) sim.away(p, [0.5, -1]); } st = was; st.bolted = st.bolted.map((b, g) => b && st.laid[g].length > 0); if (kind === 'glue') sim.gaps[0].spark = 1; sync(); groups(); dial.set(face()); controls(); run(); }
 
   // ---- bolts, then Baaki ----
-  async function bolt() {
-    if (busy || won) return; awake(); const g = st.now, c = st.cuts[g], ps = onGap(g); if (!ps.length) return; f.point(null); hintAt = null;
+  async function bolt(byHint) {
+    if (busy || won) return; if (byHint !== true) auto++; awake(); const g = st.now, c = st.cuts[g], ps = onGap(g); if (!ps.length) return; f.point(null); hintAt = null;
     const bad = kind === 'glue' ? -1 : ps.findIndex(p => !fits(p, c)); if (bad >= 0) { const p = sim.on(g)[bad], d = sim.divide(p); f.say(kind === 'saw' ? SAY.whole(c) : SAY.misfit(c, strF(ps[bad]))); f.point(dial.wheel, 700); run(); sim.skid(p, d.left ? p.len - d.left / 2 : p.len / 2); return run(); }
-    if (f.taskText && !f.words.querySelector('.task')) f.again(); busy = true; controls(); const n = count(g), few = L.bolts && n > L.bolts, wall = i => f.sum([{ mine: `${i}/${c}` }]); run();
-    await sim.bolt(g, c, { most: few ? L.bolts : 999, onone: i => alive && wall(i) }); if (!alive) return; busy = false;
+    if (f.taskText && !f.words.querySelector('.task')) f.again(); lock(true); controls(); const n = count(g), few = L.bolts && n > L.bolts, wall = i => f.sum([{ mine: `${i}/${c}` }]); run();
+    await sim.bolt(g, c, { most: few ? L.bolts : 999, onone: i => alive && wall(i) }); if (!alive) return; lock(false);
     if (few) { play.hm(); sim.unbolt(g); f.say(SAY.bolts(n, L.bolts)); dead = !!(L.once && st.glued); controls(); return run(); }
-    save('bolt' + past.length); st.bolted[g] = true; const next = st.bolted.indexOf(false); if (next >= 0) { controls(); await wait(420); if (!alive || busy) return; select(next, true); if (!st.laid[next].length) f.say(SAY.other); } controls(); run(); if (allBolted()) f.point(f.words.parentNode.querySelector('[data-act="go"]'), 1200);
+    save('bolt' + past.length); st.bolted[g] = true; const next = st.bolted.indexOf(false); if (next >= 0) { controls(); await f.pause(420); if (!alive || busy) return; select(next, true); if (!st.laid[next].length) f.say(SAY.other); } controls(); run(); if (allBolted()) f.point(f.words.parentNode.querySelector('[data-act="go"]'), 1200);
   }
   async function go() {
-    if (busy || won || !allBolted()) return; awake(); busy = walking = true; tries++; f.point(null); hintAt = null; rest = spareAt = null; f.keep = false; if (f.taskText && !f.words.querySelector('.task')) f.again(); controls(); await sim.meal; if (!alive) return; run(); let bolts = 0;
+    if (busy || won || !allBolted()) return; auto++; awake(); walking = true; lock(true); tries++; f.point(null); hintAt = null; rest = spareAt = null; f.keep = false; if (f.taskText && !f.words.querySelector('.task')) f.again(); controls(); f.speed = 3; await sim.meal; if (!alive) return; f.speed = tries > 1 ? 2 : 1; run(); let bolts = 0;   // she swallows fast, and a second try walks faster
     for (let g = 0; g < gaps.length; g++) {
       const ps = onGap(g), c = st.cuts[g], r = kind === 'glue' ? 0 : judge(ps, gaps[g]), counts = ps.map(p => pieces(p, c)), n = count(g); bolts += n; sim.gaps.forEach((G, i) => { G.on.goal = i === g ? 1 : 0.5; }); counter.hidden = false; counter.textContent = ''; run();
-      await sim.cross(g, { counts, cut: c, r, onstep: i => { counter.textContent = i; counter.classList.remove('pop'); void counter.offsetWidth; counter.classList.add('pop'); } }); if (!alive) return; run(); if (!calm()) await wait(160); counter.hidden = true;
+      await sim.cross(g, { counts, cut: c, r, onstep: i => { counter.textContent = i; counter.classList.remove('pop'); void counter.offsetWidth; counter.classList.add('pop'); } }); if (!alive) return; run(); if (!calm()) await f.pause(160); counter.hidden = true;
       if (r) return miss(g, r, diff(r < 0 ? gaps[g] : total(ps), r < 0 ? total(ps) : gaps[g]));
     }
-    busy = walking = false; if (L.exactly && st.laid[0].length !== L.exactly) { play.hm(); f.say(SAY.exactly(st.laid[0].length)); controls(); return run(); }
-    if (L.ways) { const way = wayOf(L, st.laid[0]); if (found.some(x => x.way === way)) { play.hm(); f.say(SAY.again); f.keep = false; controls(); run(); setTimeout(() => alive && !busy && begin(SAY.again), 1500); return; } found.push({ way, sums: written(0), short: chalkSum() }); if (found.length < L.ways) { used += bolts; shine(0.5); f.say(SAY.one); busy = true; controls(); await wait(1500); if (!alive) return; busy = false; return begin(SAY.one); } }
+    walking = false; lock(false); if (L.exactly && st.laid[0].length !== L.exactly) { play.hm(); f.say(SAY.exactly(st.laid[0].length)); controls(); return run(); }
+    if (L.ways) { const way = wayOf(L, st.laid[0]); if (found.some(x => x.way === way)) { play.hm(); f.say(SAY.again); f.keep = false; lock(true); controls(); run(); await f.pause(1500, true); return alive && begin(SAY.again); } found.push({ way, sums: written(0), short: chalkSum() }); if (found.length < L.ways) { used += bolts; shine(0.5); f.say(SAY.one); lock(true); controls(); await f.pause(1500, true); return alive && begin(SAY.one); } }
     used += bolts; win(used);
   }
   function miss(g, r, off) {
-    busy = walking = false; const G = sim.gaps[g], L1 = sim.length(g), mm = Math.round(val(off) * 1000), tiny = mm < 20; measure(g, Math.min(L1, G.len), Math.max(L1, G.len), `${strF(off)} ${TT('m', 'मी')}`); zoom = { at: G.x + Math.min(L1, G.len), w: tiny ? 0.95 : 1.2, top: r > 0 ? 0.98 : 0.76 };
+    walking = false; lock(false); const G = sim.gaps[g], L1 = sim.length(g), mm = Math.round(val(off) * 1000), tiny = mm < 20; measure(g, Math.min(L1, G.len), Math.max(L1, G.len), `${strF(off)} ${TT('m', 'मी')}`); zoom = { at: G.x + Math.min(L1, G.len), w: tiny ? 0.95 : 1.2, top: r > 0 ? 0.98 : 0.76 };
     st.now = g; dial.set(face()); f.say(r > 0 ? SAY.long(strF(off)) : tiny ? SAY.hair(strF(off), mm) : SAY.short(strF(off))); controls(); run(); clearTimeout(backT); backT = setTimeout(() => { if (alive && zoom) { zoom = null; run(); } }, tiny ? 4200 : 2800);
   }
   function awake() { clearTimeout(backT); if (zoom) zoom = null; if (Math.abs(sim.goat.x - HOME) > 0.02 || !['stand', 'low', 'chew', 'munch', 'hop'].includes(sim.goat.name)) { sim.home(); run(); } }   // any touch goes on from here
@@ -175,8 +178,8 @@ export default async function mountGame(root, { level = 1, door = false, story =
     const l = [...parts, all, ...tail], last = l.pop(), line = `${l.join(' = ')} = `; if ((line + last).length <= 34) return [[line, { mine: last }]]; const [a, ...m] = l; return [[a], ...m.slice(0, 1).map(x => [`= ${x}`]), [`= ${m.slice(1).map(x => `${x} = `).join('')}`, { mine: last }]];
   }
   async function win(bolts) {
-    won = true; busy = false; rest = spareAt = null; shine(1); view.react('nod'); setTimeout(() => alive && sim.pose(POSE.queen, 420).then(() => { sim.goat.turn.goal = -0.8; run(); }), calm() ? 0 : 260); f.row({}); f.plates([]); dial.hidden = true; const lines = L.ways ? found.flatMap(x => x.sums) : gaps.flatMap((_, g) => written(g)); f.sum(null); run(); solved(bolts);
-    await wait(700); if (!alive) return; await fold(); if (!alive) return;
+    won = true; lock(false); f.hold(); rest = spareAt = null; shine(1); view.react('nod'); setTimeout(() => alive && sim.pose(POSE.queen, 420).then(() => { sim.goat.turn.goal = -0.8; run(); }), calm() ? 0 : 260); f.row({}); f.plates([]); dial.hidden = true; const lines = L.ways ? found.flatMap(x => x.sums) : gaps.flatMap((_, g) => written(g)); f.sum(null); run(); solved(bolts);
+    await f.pause(700); if (!alive) return; f.free(); await fold(); if (!alive) return;
     const min = kind !== 'join' || L.ways ? null : gaps.reduce((s, _, g) => s + fewestIn(g), 0);
     f.done({ sums: lines, line: WHY[level], dare: min && level > 1 ? (bolts > min ? [`${bolts} bolts. It can be done with ${min}.`, `${bolts} बोल्ट लगे। ${min} में भी हो सकता है।`] : [`${bolts} bolts. Nobody can do it with fewer.`, `${bolts} बोल्ट। इससे कम में हो ही नहीं सकता।`]) : null, again: () => { found = []; begin(); } });
   }
@@ -189,17 +192,20 @@ export default async function mountGame(root, { level = 1, door = false, story =
   }
 
   // ---- the puzzle door: one free plank, no words ----
-  async function freeWalk() { if (busy) return; busy = true; const g = 0; st.cuts[0] = 4; sim.turn(0, 4); controls(); run(); await wait(220); if (!alive) return; await sim.bolt(0, 4); if (!alive) return; run(); walking = true; await sim.cross(g, { counts: [3], cut: 4, r: 0 }); if (!alive) return; shine(0.8); await wait(1100); if (!alive) return; intro = false; walking = busy = false; begin(); }
+  async function freeWalk() { if (busy) return; lock(true); const g = 0; st.cuts[0] = 4; sim.turn(0, 4); controls(); run(); await f.pause(220); if (!alive) return; await sim.bolt(0, 4); if (!alive) return; run(); walking = true; await sim.cross(g, { counts: [3], cut: 4, r: 0 }); if (!alive) return; shine(0.8); await f.pause(1100); if (!alive) return; intro = false; walking = false; lock(false); begin(); }
 
   // ---- hints: only when asked ----
   const plan = () => solve(L, { ...st, found: found.map(x => x.way) }) || [];
   const elementOf = s => (!s ? root.querySelector('[data-act="go"],[data-act="bolt"]') : s.do === 'cut' || s.do === 'group' ? dial.wheel : s.do === 'lay' ? f.plate(actOf(s.i)) || f.plate(`crate:${rack()[s.i].d}`) : s.do === 'saw' ? f.plate('saw') : s.do === 'glue' ? f.plate('glue') : s.do === 'new' ? f.plate('new') : s.do === 'undo' ? root.querySelector('[data-act=undo]') : null);
-  const hint = () => { if (busy || won) return; awake(); f.keep = true; f.hint(); f.keep = false; };
+  const hint = () => { if (busy || won) return; auto++; awake(); f.keep = true; f.hint(); f.keep = false; };
   const spot = k => { const p = sim.planks.find(p => p.key === k && p.phase === 'on'); return p && [p.x.at + p.len / 2, -T / 2]; };
   function point() { const s = plan()[0]; f.point(elementOf(s)); hintAt = s?.do === 'take' ? s.i : null; hintT = 0; run(); }
-  async function perform(s) { if (s.g !== undefined && s.g !== st.now) select(s.g, true); if (s.do === 'cut' || s.do === 'group') { dial.set(s.v); cut(s.v); } if (s.do === 'lay') lay(s.i, { g: s.g }); if (s.do === 'take') take(s.i); if (s.do === 'saw') await saw(); if (s.do === 'new') renew(); if (s.do === 'undo') undo(); if (s.do === 'glue') await stick(); }
-  async function one() { f.keep = true; const s = plan()[0], text = f.words.innerHTML; if (s) { await perform(s); f.words.innerHTML = text; } f.keep = false; f.point(elementOf(plan()[0])); }
-  async function all() { f.keep = true; const text = f.words.innerHTML; for (let k = 0; k < 16; k++) { const s = plan()[0]; if (!s) break; await perform(s); if (!alive) return; f.words.innerHTML = text; await wait(430); if (!alive || won) return; } for (let g = 0; g < gaps.length; g++) if (!st.bolted[g]) { select(g, true); await bolt(); if (!alive) return; f.words.innerHTML = text; } f.keep = false; f.point(root.querySelector('[data-act="go"]')); }
+  async function perform(s) { if (s.g !== undefined && s.g !== st.now) select(s.g, true); if (s.do === 'cut' || s.do === 'group') { dial.set(s.v); cut(s.v); } if (s.do === 'lay') lay(s.i, { g: s.g }); if (s.do === 'take') take(s.i); if (s.do === 'saw') await saw(); if (s.do === 'new') renew(); if (s.do === 'undo') back1(); if (s.do === 'glue') await stick(); }
+  async function one() { f.keep = true; const s = plan()[0], text = f.words.innerHTML; if (s) { const mine = auto; await perform(s); if (!alive) return; if (auto === mine) f.words.innerHTML = text; } f.keep = false; f.point(elementOf(plan()[0])); }
+  async function all() {
+    const text = f.words.innerHTML, mine = auto, gone = () => { f.keep = false; return !alive || won || auto !== mine; };   // the learner's own hand comes first
+    for (let k = 0; k < 16; k++) { const s = plan()[0]; if (!s) break; f.keep = true; await perform(s); if (gone()) return; f.words.innerHTML = text; await f.pause(430); if (gone()) return; }
+    for (let g = 0; g < gaps.length; g++) if (!st.bolted[g]) { select(g, true); f.keep = true; await bolt(true); if (gone()) return; f.words.innerHTML = text; } f.point(root.querySelector('[data-act="go"]')); }
   let idle = 0; function stir() { clearTimeout(idle); idle = setTimeout(() => { if (alive && !past.length && !won && !busy) f.point(intro || level < 3 ? f.plate(actOf(0)) : dial.wheel); }, intro ? 500 : 1300); }
 
   // ---- hands ----
@@ -208,10 +214,10 @@ export default async function mountGame(root, { level = 1, door = false, story =
   const gapAt = x => sim.gaps.map((G, i) => [Math.max(0, G.x - x, x - G.end), i]).sort((a, b) => a[0] - b[0])[0][1];
   let token = null; const drop = (h, p, lost) => {
     const q = h.plank, i = q.key, [x, y] = [q.x.at + q.len / 2, q.y]; sim.watch(null); if (lost || (y > 0.7) || !inPic(p)) { sim.away(q, plateAt(actOf(i))); return; }
-    const g = two ? gapAt(x) : 0, G = sim.gaps[g]; if (y < -0.3 && x > G.x && x < G.end) return sim.drown(q); if (x < G.x - 0.35 || x > G.x + 1.45) return sim.away(q, plateAt(actOf(i))); const order = st.laid[g].filter(k => { const o = sim.planks.find(z => z.key === k && z.phase === 'on'); return o && o.x.goal + o.len / 2 < x; }).length; lay(i, { g, held: q, order });
+    const g = two ? gapAt(x) : 0, G = sim.gaps[g]; if (y < -0.3 && x > G.x && x < G.end) return sim.drown(q); if (x < G.x - 0.35 || x > G.x + 1.45) return sim.away(q, plateAt(actOf(i))); const order = st.laid[g].filter(k => { const o = sim.planks.find(z => z.key === k && z.phase === 'on'); return o && o.x.goal + o.len / 2 < x; }).length; if (!lay(i, { g, held: q, order })) sim.away(q, plateAt(actOf(i)));   // Go was pressed while the plank was in the hand
   };
   const hands = drag(f.host, {
-    down(p, e) { if (busy || won) return null; e.preventDefault(); if (zoom) { awake(); run(); return null; } awake(); const q = under(p); if (q && kind === 'saw') return { saw: true }; if (q && kind === 'join') { q.size = 1.05; run(); return { on: q }; } const [x, y] = view.toWorld(p.x, p.y); return two && y < 0.7 ? { gap: gapAt(x) } : null; },
+    down(p, e) { if (busy || won) return null; auto++; e.preventDefault(); if (zoom) { awake(); run(); return null; } awake(); const q = under(p); if (q && kind === 'saw') return { saw: true }; if (q && kind === 'join') { q.size = 1.05; run(); return { on: q }; } const [x, y] = view.toWorld(p.x, p.y); return two && y < 0.7 ? { gap: gapAt(x) } : null; },
     move(p, h) {
       if (h.on && !h.plank) { const i = h.on.key; if (take(i, { held: true })) { const o = sim.planks.find(z => z.key === i && z.phase === 'out'); h.plank = o || h.on; h.plank.phase = 'held'; h.plank.how = null; sim.hold(h.plank, world(p)); play.creak({ vol: 0.4 }); } else h.on = null; }
       if (h.plate !== undefined) { if (inPic(p)) { token?.remove(); token = null; if (!h.plank) { h.plank = sim.add(h.plate, val(rack()[h.plate]), { g: st.now, at: world(p), col: h.plate }); h.plank.f = rack()[h.plate]; colds(); play.tick(); } } else { if (h.plank) { sim.planks = sim.planks.filter(z => z !== h.plank); h.plank = null; } if (!token) { token = el('div.in-hand'); token.innerHTML = plankArt(rack()[h.plate], h.plate, most); document.body.append(token); } token.style.transform = `translate(${p.x - 27}px,${p.y - 58}px)`; } }
@@ -220,12 +226,12 @@ export default async function mountGame(root, { level = 1, door = false, story =
     up(p, h, moved, lost) { token?.remove(); token = null; if (h.plank) { drop(h, p, lost); return run(); } if (lost) return; if (h.tap) return tapPlate(h.tap); if (h.plate !== undefined) { if (!moved) { awake(); lay(h.plate); } return; } if (moved) return; if (h.saw) return saw(); if (h.on) return take(h.on.key); if (h.gap !== undefined) select(h.gap); },
   });
 
-  const dial = kind === 'glue' ? makeDial({ value: L.once ? 2 : 3, min: 2, max: 9, act: 'group', word: ['Groups of', 'समूह'], name: ['How many pieces are glued into one', 'कितने टुकड़े चिपकाकर एक बनाने हैं'], onchange: cut }) : makeDial({ value: kind === 'saw' ? 6 : 2, min: 2, max: L.max, word: ['CUT', 'काट'], name: ['CUT: equal pieces in 1 metre', 'काट: 1 मीटर में बराबर टुकड़े'], onchange: cut });
+  const dial = kind === 'glue' ? makeDial({ value: L.once ? 2 : 3, min: 2, max: 9, act: 'group', word: ['Groups of', 'समूह'], name: ['How many pieces are glued into one', 'कितने टुकड़े चिपकाकर एक बनाने हैं'], onchange: turned }) : makeDial({ value: kind === 'saw' ? 6 : 2, min: 2, max: L.max, word: ['CUT', 'काट'], name: ['CUT: equal pieces in 1 metre', 'काट: 1 मीटर में बराबर टुकड़े'], onchange: turned });
   f.thumb.prepend(dial); if (two) f.over.append(el('div.sr', { role: 'group', ariaLabel: TT('Which gap', 'कौन-सी खाई') }, gaps.map((g, i) => { const b = el('button', { type: 'button', onclick: () => select(i) }, `${TT('Gap', 'खाई')} ${strF(g)} ${TT('m', 'मीटर')}`); b.dataset.act = `gap:${i}`; return b; })));
-  begin(); if (kept && kept.level === level && performance.now() - kept.at < 2500 && !door) { ({ st, past, found, sums, used } = kept); dial.set(face()); sync({ still: true }); groups(); controls(); } kept = null;
+  begin(); if (kept && kept.level === level && !door) { ({ st, past, found, sums, used } = kept); dial.set(face()); sync({ still: true }); groups(); controls(); } kept = null;
   const watch = new ResizeObserver(size); watch.observe(f.host); size();
   window.__aha.state = () => ({ game: 'goat', level, intro, now: st.now, gaps: gaps.map(strF), cuts: [...st.cuts], laid: st.laid.map(l => l.map(i => strF(rack()[i]))), ids: copy(st.laid), plank: st.plank && strF(st.plank), bridge: st.bridge && `${st.bridge.n}/${st.bridge.d}`, group: st.group, glued: st.glued, bolted: [...st.bolted], found: found.map(x => x.way), raw: copy(st), busy, won, dead, zoom: !!zoom, short: rest && lack.textContent, pose: sim.goat.name, goat: +sim.goat.x.toFixed(2), planks: sim.planks.map(p => [p.key, p.phase, +p.x.at.toFixed(3), +p.len.toFixed(3)]), flat: !view.three });
   window.__aha.step = `goat-${level}`;
   window.__aha.where = a => { const [k, v] = a.split(':'); if (k === 'gap') { const G = sim.gaps[+v]; return view.toPage(G.x + G.len / 2, -0.06); } const p = sim.planks.find(p => p.f && strF(p.f) === v && p.phase === 'on'); return p ? view.toPage(p.x.at + p.len / 2, -T / 2) : null; };   // page pixel, for tests
-  return { dispose() { if (!won && st && !intro) kept = { level, st, past, found, sums, used, at: performance.now() }; alive = false; clearTimeout(backT); clearTimeout(idle); dial.stop(); watch.disconnect(); token?.remove(); document.querySelectorAll('.falling').forEach(e => e.remove()); view.dispose(); f.dispose(); } };
+  return { dispose() { if (!won && st && !intro) kept = { level, st, past, found, sums, used }; alive = false; clearTimeout(backT); clearTimeout(idle); dial.stop(); watch.disconnect(); token?.remove(); document.querySelectorAll('.falling').forEach(e => e.remove()); view.dispose(); f.dispose(); } };
 }

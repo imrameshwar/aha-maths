@@ -13,7 +13,7 @@ export const POSE = {
   lift: { fr: [0, 0, 0.85], neck: [0, 0, -0.75], head: [0, 0, -0.3], body: [0, 0, 0.03] }, tap: { fr: [0, 0, 0.3], neck: [0, 0, -0.85], head: [0, 0, -0.35], body: [0, 0, -0.03] },
   down: { neck: [0, 0, -1.2], head: [0, 0, -0.55], body: [0, 0, -0.09], ...both(0.09, 0.09) },
   glance: { neck: [0, 0, 0.12], head: [0, -0.35, 0.12], earL: [-0.4, 0, 0], earR: [0.4, 0, 0] },
-  sit: { body: [0, 0, 0.6, -0.06, -0.165], neck: [0, 0, -0.42], head: [0, -0.5, -0.12], fl: [0, 0, -0.52], fr: [0, 0, -0.5], bl: [0, 0, 0.86], br: [0, 0, 0.86], tail: [0, 0, -0.7] },
+  sit: { body: [0, 0, 0.95, -0.23, -0.27], neck: [0, 0, -0.77], head: [0, -0.5, -0.12], fl: [0, 0, -0.52], fr: [0, 0, -0.48], bl: [0, 0, 0.42], br: [0, 0, 0.46], tail: [0, 0, -1.2] },
   queen: { body: [0, 0, 0.13, 0, 0.005], neck: [0, 0, 0.26], head: [0, 0, 0.2], fl: [0, 0, 0.62], fr: [0, 0, -0.13], bl: [0, 0, -0.13], br: [0, 0, -0.13], tail: [0, 0, 0.6] },
   hop: { body: [0, 0, 0.1, 0, 0.03], neck: [0, 0, 0.2], head: [0, 0, 0.15], ...both(0.35, -0.25), earL: [-0.7, 0, 0], earR: [0.7, 0, 0] },
   low: { body: [0, 0, 0.02], neck: [0, 0, -1.28], head: [0, 0, -0.12] }, chew: { neck: [0, 0, -1.2], head: [0, 0, -0.1], jaw: [0, 0, -0.32] }, munch: { jaw: [0, 0, -0.28] },
@@ -93,8 +93,8 @@ export class GoatSim {
     if (id !== this.wid) return;
     if (r === 0) { if (G.end === this.last) this.pakka.goal = this.last + 0.66; await this.step(G.end + 0.02 - HOOF + 0.05, 170, () => this.beat('stone')); await this.step(G.end + 0.15, 200, () => this.beat('walk')); await this.pose(POSE.stand, 140); return; }
     if (r < 0) {
-      await this.step(G.x + L - HOOF - 0.035, 150); await this.pose(POSE.down, 300); this.beat('peer'); this.dust(G.x + L, -T, 2, '#8fa0b0', { up: -0.1, wide: 0.1 }); await this.rest(470);
-      await this.pose(POSE.glance, 260); this.beat('glance'); await this.rest(420); this.beat('sit'); await this.pose(POSE.sit, 420, land); this.dust(this.goat.x - 0.1, 0.01, 5, '#cdbfa6', { up: 0.35, wide: 0.7 }); return;
+      await this.step(G.x + L - HOOF - 0.035, 150); await this.pose(POSE.down, 300); this.beat('peer'); this.dust(G.x + L, -T, 2, '#8fa0b0', { up: -0.1, wide: 0.1 }); await this.rest(330);
+      await this.pose(POSE.glance, 260); this.beat('glance'); await this.rest(280); this.beat('sit'); await this.pose(POSE.sit, 420, land); this.dust(this.goat.x - 0.1, 0.01, 5, '#cdbfa6', { up: 0.35, wide: 0.7 }); return;
     }
     await this.step(G.x + L - HOOF - 0.05, 190); await this.pose(POSE.stand, 120); this.goat.turn.goal = -0.95; this.beat('queen'); await this.pose(POSE.queen, 460, land);
   }

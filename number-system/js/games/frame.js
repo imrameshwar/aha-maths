@@ -1,6 +1,6 @@
 // The frame round every game: bar, picture, one line of words, plates, Hint, Undo, Go. The same for all nine.
 // A game fills it; it never touches the layout. Guide: design/games.md, section 1.
-import { el, T, get, set } from '../core.js';
+import { el, T, get, set, calm } from '../core.js';
 import { tx, button, iconButton, plate, row, say, task, sum, levels, sheet, openSettings } from '../ui/index.js';
 import { play, feel } from '../sound.js';
 
@@ -24,13 +24,20 @@ export function makeFrame(root, { id, title, names, level, story, leave, app }) 
     iconButton({ icon: story ? 'back' : 'map', label: story ? ['Back to the story', 'कहानी पर वापस'] : ['Map', 'नक्शा'], act: 'leave', onPic: true, onclick: () => leave?.() }), name,
     iconButton({ icon: 'settings', label: ['Settings', 'सेटिंग'], act: 'settings', onPic: true, onclick: () => openSettings(app) })));
   const box = el('div.scene.game', {}, pic, past, words, thumb); box.dataset.game = id; root.append(box);
-  let hinted = 0, plan = [], timer = 0;
+  let hinted = 0, plan = [], timer = 0, since = 0, end = null, lastMain = '', shut = 0;
+  // pointerup, not down: whatever comes next must not be pressed by the same touch
+  box.addEventListener('pointerup', e => { if (since && performance.now() - since > 300 && !e.target.closest('.bar')) { f.speed = 4; end?.(); } }, true);
 
   const f = {
     host, pic, over, words, thumb,
     // the free part of the picture, in px: everything that matters stays inside it
     get inset() { return wide() ? { top: 66, right: 96, bottom: 66, left: 20 } : { top: Math.max(54, pic.querySelector(':scope > .bar').firstChild.offsetHeight + 4), right: innerWidth > innerHeight ? 56 : 4, bottom: 42, left: 4 }; },
 
+    // While the player can do nothing: hold() … free(). Any touch then hurries: speed goes from 1 to 4 and a pause ends.
+    // read: words have to be read, so it stays long with less movement too.
+    speed: 1,
+    hold() { since = performance.now(); f.speed = 1; }, free() { since = 0; f.speed = 1; },
+    pause(ms, read) { return new Promise(done => { const stop = () => { clearTimeout(t); if (end === stop) end = null; done(); }, t = setTimeout(stop, read ? ms : calm() ? Math.min(ms, 40) : ms / f.speed); end = stop; }); },
     // One line at a time: the task, or whatever somebody says instead of it.
     task(text) { f.taskText = text; words.replaceChildren(task(text)); past.replaceChildren(); },
     say(text, who) { words.replaceChildren(say({ who, text })); if (f.taskText) past.replaceChildren(el('p.say.past', {}, tx(f.taskText))); },
@@ -53,7 +60,10 @@ export function makeFrame(root, { id, title, names, level, story, leave, app }) 
       if (undo) kids.push(worded(iconButton({ icon: 'undo', label: ['Undo', 'वापस लीजिए'], act: 'undo', disabled: !canUndo, onclick: undo }), ['Undo', 'वापस']));
       if (more) kids.push(button({ kind: 'quiet', ...more }));
       if (main) { const b = button({ wide: true, ...main }); b.classList.add('grow'); kids.push(b); }
+      thumb.style.minHeight = kids.length ? '' : `${thumb.offsetHeight}px`;   // nothing to press for a moment: the room stays, so the picture does not jump twice
       base.replaceChildren(...kids);
+      // somebody who is still tapping Go must not press what has just taken its place
+      const act = main?.act || ''; if (act !== lastMain && /^(next|again|halve|swap)$/.test(act)) { base.inert = true; clearTimeout(shut); shut = setTimeout(() => { base.inert = false; }, 400); } else if (act !== lastMain) { clearTimeout(shut); base.inert = false; } lastMain = act;
     },
     // Hints wait until they are asked for: point, then one step, then all of it. list: [{ text, do }]
     hints(list) { plan = list; hinted = 0; },
@@ -71,7 +81,7 @@ export function makeFrame(root, { id, title, names, level, story, leave, app }) 
       f.row({ more: { text: ['Again', 'फिर से'], act: 'again', onclick: () => { box.classList.remove('is-done'); again(); } }, main: { text: on, act: 'next', onclick: next || (() => (story ? leave?.() : level < count ? go(level + 1) : openLevels())) } });
     },
     fresh() { box.classList.remove('is-done'); },
-    dispose() { clearTimeout(timer); box.remove(); },
+    dispose() { clearTimeout(timer); clearTimeout(shut); end?.(); box.remove(); },
   };
   return f;
 }

@@ -32,10 +32,14 @@ export const HINTS = {
 export const WHY = {
   1: ['Stones on: down.', 'पत्थर जोड़े: नीचे।'],
   2: ['The stones were pulling down. Take them away, and the cage rises.', 'पत्थर नीचे खींच रहे थे। वे हटे, तो पिंजरा ऊपर।'],
+  3: ['3 balloons pull up, 1 stone pulls down: 3\u00a0−\u00a01\u00a0=\u00a02.', '3 गुब्बारे ऊपर खींचते हैं, 1 पत्थर नीचे: 3\u00a0−\u00a01\u00a0=\u00a02।'],
   4: ['A pair changes nothing, but it gives you a stone to take away.', 'जोड़ी से मंज़िल नहीं बदलती, पर हटाने को पत्थर मिल जाता है।'],
   5: ['Taking a balloon away does what adding a stone does.', 'गुब्बारा हटाना, पत्थर जोड़ने जैसा ही काम करता है।'],
+  6: ['Stones off: up. Stones on: down. The order decides how far you travel.', 'पत्थर हटे: ऊपर। पत्थर जुड़े: नीचे। रास्ता कितना लंबा होगा, यह क्रम से तय होता है।'],
   7: ['Three bags off, and each one pulled down 2: up 6. One bag of one stone off: up 1.', 'तीन थैलियाँ हटीं, हर एक 2 नीचे खींचती थी: 6 ऊपर। 1 पत्थर की 1 थैली हटी: 1 ऊपर।'],
+  8: ['Two bags of 2 and one bag of 3 came off: 4\u00a0+\u00a03\u00a0=\u00a07 floors up.', '2 की दो थैलियाँ और 3 की एक थैली हटी: 4\u00a0+\u00a03\u00a0=\u00a07 मंज़िल ऊपर।'],
   9: ['You found what was inside without opening it.', 'आपने बोरी खोले बिना जान लिया कि अंदर कितने पत्थर हैं।'],
+  10: ['Three 3s up is 9, two 5s down is 10: one floor below 0.', '3 बार 3 ऊपर यानी 9, 2 बार 5 नीचे यानी 10: 0 से 1 मंज़िल नीचे।'],
 };
 export const THING = {   // the word on its plate, its full name
   b: [['Balloon', 'गुब्बारा'], ['a balloon', 'गुब्बारा']], s: [['Stone', 'पत्थर'], ['a stone', 'पत्थर']], pair: [['Tied pair', 'बँधी जोड़ी'], ['a tied pair: 1 balloon and 1 stone', 'बँधी जोड़ी: 1 गुब्बारा और 1 पत्थर']],
