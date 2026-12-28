@@ -25,7 +25,8 @@ export async function makePlace(host, { flat = false, inset } = {}) {
     const s = state, y = s.cage ?? 3, name = view || (s.turned ? 'line' : 'square');
     const k = sim.turn.at;
     if (s.turned || k > 0.02) return k < 0.86 && (sim.drag || sim.turn.goal !== k || !s.turned) ? { box: [-7, -7.2 + 2.4 * k, 8.2, 7.8 - 2.6 * k] } : { box: [-5.3, -2.15, 6.2, 2.1], pitch: 0.1, fov: 22 };
-    if (name === 'wide') return S ? { box: [-3.3, 2.86, -0.4, 4.3], yaw: 0.16, pitch: 0.05, fov: 26 } : { box: [-3.3, 2.86, -0.4, 4.3] };
+    if (name === 'front') return { box: [-4.5, 2.88, -0.3, 4.3], ...(S && { yaw: 0.16, pitch: 0.05, fov: 26 }) };   // the landing with its number plates: the door of the chapter
+    if (name === 'wide') return S ? { box: [-3.02, 2.86, -0.4, 4.3], yaw: 0.16, pitch: 0.05, fov: 26 } : { box: [-3.22, 2.86, -0.4, 4.3] };
     if (name === 'close') return { box: [-3.0, y - 0.22, 0.1, y + 1.45], yaw: 0.2, pitch: 0.06, fov: 26 };
     if (name === 'all') return { box: [-6.5, -8.6, 6.5, 8.4], yaw: 0.12, pitch: 0.05, fov: 24 };
     if (s.marker !== undefined) return { box: [-4.9, -5.35, 1.9, 6.3] };
@@ -147,10 +148,12 @@ function make3d(S) {
     },
     draw(sim, s, ins, { hint, t }) {
       const y = sim.cage.y, k = sim.turn.at; S.look(sim.shot);
-      sh.setFloor(y, sim.sway.at); if (k !== this.k) { this.k = k; sh.lie(k); line.mesh.fade(Math.max(0, Math.min(1, 1.6 - k * 3))); line.mesh.position.y = -5.2 * Math.cos(k * Math.PI / 2); for (const m of loads) m.material.uniforms.uFade.value = sh.gone; const f = Math.max(0, 1 - k * 2.4); vahida.group.visible = f > 0 && !s.bench; vahida.mesh.fade(1 - f); lan.visible = f > 0; for (const m of [home, bucket]) m.material.uniforms.uFade.value = 1 - f; home.visible = !!s.home && f > 0; bucket.visible = !!s.bucket && f > 0; homeGlow.set({ power: s.home ? 0.5 * f : 0 }); lanGlow.set({ power: 0.8 * f }); sh.glow.set({ power: 0.85 * f }); shades[0].set({ power: 0.75 * f }); S.lamp(1, { power: 0.95 * f }); }
+      sh.setFloor(y, sim.sway.at); if (k !== this.k) { this.k = k; sh.lie(k); line.mesh.fade(Math.max(0, Math.min(1, 2.38 - k * 3))); line.mesh.position.y = -6.5 * Math.cos(k * Math.PI / 2);   // it rises from below once the doors and Vahida are gone: never everything at once
+        for (const m of loads) m.material.uniforms.uFade.value = sh.gone; const f = Math.max(0, 1 - k * 2.4); vahida.group.visible = f > 0 && !s.bench; vahida.mesh.fade(1 - f); lan.visible = f > 0; for (const m of [home, bucket]) m.material.uniforms.uFade.value = 1 - f; home.visible = !!s.home && f > 0; bucket.visible = !!s.bucket && f > 0; homeGlow.set({ power: s.home ? 0.5 * f : 0 }); lanGlow.set({ power: 0.8 * f }); sh.glow.set({ power: 0.85 * f }); shades[0].set({ power: 0.75 * f }); S.lamp(1, { power: 0.95 * f }); }
+      if (k < 0.02) vahida.group.visible = lan.visible = !s.bench && sim.shot.box[3] + 2 > LAND;   // not drawn while she is out of sight
       sh.cage.visible = !sim.hideCage && sh.gone < 0.99; rail.group.visible = balls.visible = stones.visible = cords.visible = sh.cage.visible; if (sim.hideCage) sh.glow.set({ power: 0 }); else if (k === 0) sh.glow.set({ power: 0.85 }); sh.rope.visible = sh.cage.visible;
       for (const [n, o] of sim.floors) { const i = n - sh.bottom, q = sh.state[i]; if (q) { q.lit = o.lit.at; q.open = Math.max(0, o.open.at); q.minus = o.minus.at; q.ring = Math.max(0, o.ring.at); } } sh.paint();
-      const lit = [s.lit].flat()[0]; if (typeof lit === 'number' && k < 0.4) S.lamp(2, { at: [X.door, lit + 0.75, 0.25], power: 0.9 * (sim.floors.get(lit)?.lit.at || 0), reach: 2 }); else S.lamp(2, { power: 0 }); S.lamp(4, { at: k > 0.5 ? [0.5, 2, 6] : [1.8, y + 1.6, 5.5], power: 0.72 - 0.3 * k }); const real = !s.bench && k < 0.86; sh.walls.visible = real; sh.plates.visible = sh.leaf.visible = sh.inside.visible = sh.bulbs.visible = !s.bench; if (!real) lanGlow.set({ power: 0 });
+      const lit = [s.lit].flat()[0]; if (typeof lit === 'number' && k < 0.4) S.lamp(2, { at: [X.door, lit + 0.75, 0.25], power: 0.9 * (sim.floors.get(lit)?.lit.at || 0), reach: 2 }); else S.lamp(2, { power: 0 }); S.lamp(4, { at: k > 0.5 ? [0.5, 2, 6] : [1.8, y + 1.6, 5.5], power: 0.72 - 0.3 * k }); const real = !s.bench && k < 0.86; sh.walls.visible = real; sh.plates.visible = sh.bulbs.visible = !s.bench; sh.leaf.visible = sh.inside.visible = !s.bench && k < 0.46; if (!real) lanGlow.set({ power: 0 });
       rail.group.position.y = y + 0.52; rail.bow(sim.bow.at); let ib = 0, is = 0, ic = 0;
       for (const o of sim.items) {
         if (ib > 13 || is > 13) break; const up = o.k === 'b', m = up ? balls : stones, i = up ? ib++ : is++, row = Math.floor(o.i / 5), z = 0.26 - row * 0.24, sz = o.hide ? 0 : 1 - 0.1 * o.dim.at; m.put(i, [o.x, y + o.y, z], [0, up ? 0.12 : ((o.id * 37) % 7 - 3) * 0.05, o.r || 0], sz); m.dye(i, mix('#ffffff', '#5b6a7a', o.dim.at * 0.8));
