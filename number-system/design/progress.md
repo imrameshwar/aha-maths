@@ -1,5 +1,9 @@
 # Progress (lead's note, for picking the work up again)
 
+**THE OWNER CHANGED THE PLAN (28 Dec, 18:55).** Phase 1 = the opening, Chapters 1 and 2, their games, then the ten reviewers and fixes (up to four rounds, all ten at 8/10 or more, no serious problem). Chapters 3 to 9, the other games, Practice Room and daily pages wait for the next phase: **do not start them** until the owner says so. Goat Bridge and The Gap Game are finished already and stay on the site.
+
+Gate 1 passed: UI, 3D and game leads each report no serious fault left. Known and accepted: Chapter 2 reaches 31,349 triangles in one ride (budget 30,000; 17 ms a frame at 6x slowdown on this Mac); `#ch2` opened directly in Hindi is 341 KB.
+
 **28 Dec 2026, evening window (resets 21:30 IST).** Every piece of the slice exists. Gate 1 inspection by three design leads (`inspect-ui`, `inspect-3d`, `inspect-game`) is running; then the private link.
 
 - **Goat Bridge: accepted by the lead.** Level 10 hang fixed (CUT spring overshot below zero). All ten levels won in 3D English and flat Hindi; 1, 4, 7, 10 calm Hindi; 1, 2, 8, 10 wide. Hints, dragging and the puzzle door tried.
