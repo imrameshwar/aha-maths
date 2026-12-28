@@ -63,5 +63,5 @@ Same tone of voice, right or wrong. The buttons are always **Stamp / मुह�
 
 ## D. Not taken, and why
 - Hiding the marks in the Gap Game (coaching head): the gamer and both weaker students need them; players can switch them off.
-- 0.2727… = 3/11 on the main path (professor): it stays in the Loop Room and goes into the Practice Room. Ch9 only needs the other direction, which Ch6 now teaches.
+- 0.2727… = 3/11 on the main path (professor): it stays in the Loop Room and goes into the Practice Room. ~~Ch9 only needs the other direction, which Ch6 now teaches.~~ **Wrong, corrected in draft 4:** to show that √2's digits never end or loop, Ch9 needs "a decimal that ends or loops is a fraction", which is this 3/11 trick. It is now on Ch9's main path.
 - A digit per A4 sheet, Loop Home stars, "RUDE": nice, but optional for a writer with room to spare.
